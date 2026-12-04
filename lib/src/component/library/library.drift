@@ -65,6 +65,10 @@ CREATE TABLE "WorkContents"(
     "macronizedWord" TEXT NOT NULL,
     "uncertaintyBitMask" INTEGER NOT NULL,
     "ictusBitMask" INTEGER NOT NULL DEFAULT 0, --bit N: the edition's acute of the ictus on the Nth letter of word
+    "italicBitMask" INTEGER NOT NULL DEFAULT 0, --bit N: the Nth character of word in italics
+    "boldBitMask" INTEGER NOT NULL DEFAULT 0, --bit N: the Nth character of word in bold
+    "overlineBitMask" INTEGER NOT NULL DEFAULT 0, --bit N: the Nth character of word under an overline
+    "boxBitMask" INTEGER NOT NULL DEFAULT 0, --bit N: the Nth character of word in a box
     "isTitle" BOOLEAN NOT NULL DEFAULT FALSE, --TRUE when part of a TITL sequence
     -- aux (internal use only)
     "aux_expansionNoMacrons" TEXT GENERATED ALWAYS AS (
@@ -233,7 +237,7 @@ CREATE UNIQUE INDEX "WorkContentSubdivisions_Title"
 
 CREATE TABLE "WorkContentSupplementary"(
     "workId" TEXT NOT NULL,
-    "typ" TEXT NOT NULL CHECK( typ IN ('NOTE','GAP','ABBR') ),
+    "typ" TEXT NOT NULL CHECK( typ IN ('NOTE','GAP','ABBR','LANG','REND','WORK','DATE','BIBL') ),
     "cnt" INTEGER NOT NULL CHECK( cnt >= 0 ),
     "fromIndex" INTEGER NOT NULL CHECK( fromIndex >= 0 ),
     "toIndex" INTEGER NOT NULL,
@@ -299,7 +303,7 @@ CREATE VIEW "library.staging.ResolvedMacronizations" AS
                                        AND WorkContents.idx = WorkMacronizations.idx
                                 -- Non-word tokens ("M.", "?") are never contract-cased
                                 LEFT JOIN UnambiguousMacronizations AS RawMatches
-                                    ON WorkContents.tokenType > 1
+                                    ON WorkContents.tokenType BETWEEN 2 AND 5 -- 6 is no Latin, whatever its letters
                                        AND WorkContents.word = RawMatches.word
                                 -- Word tokens are stored under the contract-cased form
                                 LEFT JOIN UnambiguousMacronizations AS ProperNounMatches
@@ -464,6 +468,7 @@ CREATE VIEW "library.WorkContents" AS
                                         WorkContents.macronLookupForm,
                                         WorkContents.baseNormForm,
                                         WorkContents.properNounState,
+                                        COALESCE( Languages.val, 'la' ) AS language,
                                         WorkContents.tokenType = 3 AS isNumeral,
                                         WorkContents.expansion IS NOT NULL AS hasExpansion,
                                         SubdivsHierarchy.node,
@@ -477,6 +482,11 @@ CREATE VIEW "library.WorkContents" AS
                                                                      SubdivsHierarchy.toIndex ASC,
                                                                      SubdivsHierarchy.node ) AS rn
                                      FROM WorkContents
+                                     -- Before the subdivisions, so that each token's row is looked up once
+                                     LEFT JOIN WorkContentSupplementary AS Languages
+                                         ON WorkContents.workId = Languages.workId
+                                            AND Languages.typ = 'LANG'
+                                            AND WorkContents.idx BETWEEN Languages.fromIndex AND Languages.toIndex
                                      INNER JOIN "library.WorkContentSubdivisionsHierarchy" AS SubdivsHierarchy 
                                          ON WorkContents.workId = SubdivsHierarchy.workId
                                             AND WorkContents.idx BETWEEN SubdivsHierarchy.fromIndex AND SubdivsHierarchy.toIndex
@@ -496,7 +506,9 @@ CREATE VIEW "library.WorkContents" AS
                macronLookupForm,
                baseNormForm,
                properNounState,
+               language,
                isNumeral,
+               language = 'la' AS isLatin,
                hasExpansion,
                sourceReference --( SELECT name FROM WorkContentSubdivisions AS aux WHERE aux.parent = ClosestSubdivision.parent AND aux.typ = 'TITL' LIMIT 1 ) AS title
             FROM ClosestSubdivision

@@ -150,6 +150,10 @@ final operations = [
                   enclitic: stringValue(row[8].toString()),
                   expansion: stringValue(row[9].toString()),
                   ictusBitMask: Value(int.parse(row[10].toString())),
+                  italicBitMask: Value(int.parse(row[11].toString())),
+                  boldBitMask: Value(int.parse(row[12].toString())),
+                  overlineBitMask: Value(int.parse(row[13].toString())),
+                  boxBitMask: Value(int.parse(row[14].toString())),
                   macronizedWord: const Value(''), // easier error tracking
                   uncertaintyBitMask: const Value(-1), // fully uncertain until staging
                 ),
@@ -215,7 +219,10 @@ final operations = [
     },
     insert: (AppDb db) async {
       final csvData = await db.csvSource.loadString('work_content_supplementary.csv');
-      final rows = const CsvParser.withAutoDetectedSettings().convert(csvData);
+      final rows = const CsvParser.withAutoDetectedSettings().convert(
+        csvData,
+        shouldParseNumbers: false,
+      );
       await db.batch(
         (b) => b.insertAll(
           db.workContentSupplementary,
@@ -225,9 +232,9 @@ final operations = [
                 (row) => WorkContentSupplementaryCompanion(
                   workId: Value(row[0].toString()),
                   typ: Value(row[1].toString()),
-                  cnt: Value(row[2] as int),
-                  fromIndex: Value(row[3] as int),
-                  toIndex: Value(row[4] as int),
+                  cnt: Value(int.parse(row[2].toString())),
+                  fromIndex: Value(int.parse(row[3].toString())),
+                  toIndex: Value(int.parse(row[4].toString())),
                   val: Value(row[5].toString()),
                 ),
               ),

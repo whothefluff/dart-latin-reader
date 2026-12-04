@@ -12,6 +12,13 @@ de,0,1,adverb,dē,,,,,,,,,,
 est,0,0,verb,ēst,,irregular,,singular,,,indicative,present,active,3rd
 est,1,0,verb,est,,irregular,,singular,,,indicative,present,active,3rd
 et,0,0,conjunction,et,,,,,,,,,,
+illi,0,0,pronoun,illī,,,masculine,singular,,dative,,,,
+illi,0,1,pronoun,illī,,,feminine,singular,,dative,,,,
+illi,0,2,pronoun,illī,,,neuter,singular,,dative,,,,
+illi,0,3,pronoun,illī,,,masculine,plural,,nominative,,,,
+illi,0,4,pronoun,illī,,,masculine,plural,,vocative,,,,
+illi,1,0,pronoun,illī,,,masculine,plural,,nominative,,,,
+illi,1,1,pronoun,illī,,,masculine,plural,,vocative,,,,
 levi,0,0,adjective,lev,ī,"is, -e",masculine,singular,3rd,dative,,,,
 levi,0,1,adjective,lev,ī,"is, -e",feminine,singular,3rd,dative,,,,
 levi,0,2,adjective,lev,ī,"is, -e",neuter,singular,3rd,dative,,,,

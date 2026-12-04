@@ -85,6 +85,33 @@ void main() {
     );
   });
 
+  group('WorkContentSupplementary', () {
+    test('a row can give a language, an indent, a work, a date or a source', () async {
+      await db.customStatement(
+        '''
+        INSERT INTO WorkContentSupplementary( workId, typ, cnt, fromIndex, toIndex, val )
+            VALUES ( ?, 'LANG', 0, 0, 0, 'grc' ),
+                   ( ?, 'REND', 0, 0, 1, 'blockquote' ),
+                   ( ?, 'WORK', 0, 1, 1, 'urn:cts:latinLit:phi0474.phi040.perseus-lat2' ),
+                   ( ?, 'DATE', 0, 0, 1, '-0065' ),
+                   ( ?, 'BIBL', 0, 1, 1, 'Eph. IV, 30.' )
+        ''',
+        List.filled(5, fables),
+      );
+
+      final rows = await db
+          .customSelect('SELECT typ, val FROM WorkContentSupplementary ORDER BY typ')
+          .get();
+      expect(rows.map((row) => row.data.values.toList()), [
+        ['BIBL', 'Eph. IV, 30.'],
+        ['DATE', '-0065'],
+        ['LANG', 'grc'],
+        ['REND', 'blockquote'],
+        ['WORK', 'urn:cts:latinLit:phi0474.phi040.perseus-lat2'],
+      ]);
+    });
+  });
+
   group('WorkContentSubdivisions', () {
     test('a work without books has its poems as roots, with line groups and speeches', () async {
       await _addSubdivision(db, node: _poem, typ: 'POEM', editionLabel: '8');

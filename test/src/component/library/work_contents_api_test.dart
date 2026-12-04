@@ -103,6 +103,57 @@ void main() {
       );
     });
 
+    test('each token has the language of the code-switch that holds it, or else Latin', () async {
+      final db = await smallLibrary();
+      await db.customStatement(
+        '''
+        INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx,
+                                  wordIdx, macronizedWord, uncertaintyBitMask, isTitle )
+            VALUES ( ?, 0, 'Dicet', '1', 1, 0, 0, 'Dicet', 0, FALSE ),
+                   ( ?, 1, 'illi', '1', 1, 0, 1, 'illī', 0, FALSE ),
+                   ( ?, 2, '.', '1', 4, 0, NULL, '.', 0, FALSE ),
+                   ( ?, 3, 'Auamma', '2', 6, 1, NULL, 'Auamma', 0, FALSE ),
+                   ( ?, 4, 'illi', '2', 6, 1, NULL, 'illi', 0, FALSE ),
+                   ( ?, 5, '.', '2', 4, 1, NULL, '.', 0, FALSE )
+        ''',
+        List.filled(6, duties),
+      );
+      await db.customStatement(
+        '''
+        INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex,
+                                             toIndex, editionLabel )
+            VALUES ( ?, '$_firstPoem', 'POEM', 0, '', NULL, 0, 5, '1' ),
+                   ( ?, '00000000-0000-0000-0000-0000000000c2', 'VERS', 0, 'Dicet illi.',
+                     '$_firstPoem', 0, 2, '1' ),
+                   ( ?, '00000000-0000-0000-0000-0000000000c3', 'VERS', 1, 'Auamma illi.',
+                     '$_firstPoem', 3, 5, '2' )
+        ''',
+        List.filled(3, duties),
+      );
+      await db.customStatement(
+        '''
+        INSERT INTO WorkContentSupplementary( workId, typ, cnt, fromIndex, toIndex, val )
+            VALUES ( ?, 'LANG', 0, 3, 4, 'xpu-Latn' ),
+                   ( ?, 'NOTE', 0, 0, 1, 'Dicit' ),
+                   ( ?, 'LANG', 0, 0, 1, 'grc' )
+        ''',
+        [duties, duties, fables],
+      );
+      final contents = await _contents(db, duties, 0, 5);
+
+      expect(
+        contents.map((segment) => (segment.word, segment.language, segment.isLatin)),
+        [
+          ('Dicet', 'la', true),
+          ('illi', 'la', true),
+          ('.', 'la', true),
+          ('Auamma', 'xpu-Latn', false),
+          ('illi', 'xpu-Latn', false),
+          ('.', 'la', true),
+        ],
+      );
+    });
+
     test('each word of a contraction is looked up by its expansion', () async {
       final db = await smallLibrary();
       await db.customStatement(

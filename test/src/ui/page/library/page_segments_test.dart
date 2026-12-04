@@ -11,6 +11,7 @@ WorkContentsSegment _segment(
   String? macronized,
   int ictusBitMask = 0,
   bool isNumeral = false,
+  String language = 'la',
   bool hasExpansion = false,
   String node = 'verse',
   SubdivisionType typ = SubdivisionType.verse,
@@ -31,7 +32,9 @@ WorkContentsSegment _segment(
   macronLookupForm: macronized ?? word,
   baseNormForm: word,
   properNounState: null,
+  language: language,
   isNumeral: isNumeral,
+  isLatin: language == 'la',
   hasExpansion: hasExpansion,
   sourceReference: '1',
 );
@@ -230,6 +233,11 @@ void main() {
       );
     });
 
+    test('a raised point goes right after a Greek word, and keeps its space after a Latin one', () {
+      expect(isSpacedFromNext(null, _segment(1, 'ὀνομάζουσιν'), _segment(2, '·')), isFalse);
+      expect(isSpacedFromNext(null, _segment(1, 'IMP'), _segment(2, '·')), isTrue);
+    });
+
     test('a word after the apostrophe that ends another word is spaced from it', () {
       expect(
         isSpacedFromNext(_segment(1, 'talin'), _segment(2, "'"), _segment(3, 'pavidissime')),
@@ -303,6 +311,58 @@ void main() {
         );
       },
     );
+
+    test('a word of another language keeps its letters, however Latin is spelled', () {
+      const vOnly = SemivowelOrthography(
+        uvLowercase: SemivowelForm.consonantal,
+        uvCapitals: SemivowelForm.consonantal,
+        ijLowercase: SemivowelForm.vocalicConsonantal,
+        ijCapitals: SemivowelForm.vocalicConsonantal,
+      );
+
+      expect(
+        shownLetters(
+          _segment(1, 'ualonuth', language: 'xpu-Latn'),
+          vOnly,
+          showMacrons: false,
+          showIctus: false,
+        ).join(),
+        'ualonuth',
+      );
+    });
+  });
+
+  group('staysWithPrevious', () {
+    test('a raised point stays on the page of the Greek word before it', () {
+      expect(staysWithPrevious(_segment(1, 'ὀνομάζουσιν'), _segment(2, '·')), isTrue);
+    });
+
+    test('a page can start at a raised point after a Latin word', () {
+      expect(staysWithPrevious(_segment(1, 'IMP'), _segment(2, '·')), isFalse);
+    });
+
+    test('punctuation that closes a clause stays on the page of the word before it', () {
+      expect(staysWithPrevious(_segment(1, 'est'), _segment(2, ',')), isTrue);
+    });
+  });
+
+  group('PageUnits', () {
+    final greekWithARaisedPoint = PageUnits(
+      WorkContentsSegments([
+        _paragraph(1, 'παιδαγωγοὺς', node: 'paragraph', piece: 'chapter 1'),
+        _paragraph(2, 'ὀνομάζουσιν', node: 'paragraph', piece: 'chapter 1'),
+        _paragraph(3, '·', node: 'paragraph', piece: 'chapter 1'),
+        _paragraph(4, 'εἰσὶν', node: 'paragraph', piece: 'chapter 1'),
+      ]),
+    );
+
+    test('a Greek word goes to the next page with the raised point after it', () {
+      expect(greekWithARaisedPoint.settleEnd(1), 0);
+    });
+
+    test('a raised point goes to the previous page with the Greek word before it', () {
+      expect(greekWithARaisedPoint.settleStart(2), 3);
+    });
   });
 
   group('lineBreaksBefore', () {

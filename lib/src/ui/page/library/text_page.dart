@@ -11,7 +11,6 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../logger.dart';
 import '../../../component/library/proper_noun_state.dart';
-import '../../../component/library/punctuation.dart';
 import '../../../component/library/semivowel_orthography.dart';
 import '../../../component/library/subdivision_type.dart';
 import '../../../component/library/work_contents_api.dart';
@@ -39,26 +38,6 @@ import 'work_index_sheet.dart';
 
 /// Line terminator that will be stable across all platforms even after rendering
 const _lineTerminator = '\n';
-
-/// Whether tokens of [type] introduce the text after them
-bool _isHeadingType(SubdivisionType type) => switch (type) {
-  (SubdivisionType.book ||
-      SubdivisionType.prologue ||
-      SubdivisionType.poem ||
-      SubdivisionType.epilogue ||
-      SubdivisionType.chapter ||
-      SubdivisionType.section ||
-      SubdivisionType.act ||
-      SubdivisionType.scene ||
-      SubdivisionType.speech ||
-      SubdivisionType.title) =>
-    true,
-  SubdivisionType.lineGroup || SubdivisionType.verse || SubdivisionType.paragraph => false,
-};
-
-/// Whether nodes of [type] never break across pages
-bool _isUnbreakableType(SubdivisionType type) =>
-    type == SubdivisionType.verse || _isHeadingType(type);
 
 const _blank = ' ';
 
@@ -759,7 +738,7 @@ class _PageBreaks {
     return _VisibleSegmentRange._(
       first: 0,
       // Keep a non-empty range even if one token exceeds the viewport
-      last: _settleEnd(max(0, lastFitting)),
+      last: PageUnits(_segments).settleEnd(max(0, lastFitting)),
       fitsWholeBuffer: lastFitting == _length - 1,
     );
   }
@@ -769,41 +748,11 @@ class _PageBreaks {
     final firstFitting = _firstWhere(0, _length - 1, (start) => _fits(start, _length - 1));
     return _VisibleSegmentRange._(
       // Keep a non-empty range even if one token exceeds the viewport
-      first: _settleStart(min(firstFitting, _length - 1)),
+      first: PageUnits(_segments).settleStart(min(firstFitting, _length - 1)),
       last: _length - 1,
       fitsWholeBuffer: firstFitting == 0,
     );
   }
-
-  /// Moves [end] back to avoid splitting a unit or stranding a heading
-  int _settleEnd(int end) {
-    final splitsUnit = _continuesPrevious(end + 1);
-    final strandsHeading = end + 1 < _length && _isHeading(end);
-    final unitStart = _unitStart(end);
-    return (splitsUnit || strandsHeading) && unitStart > 0 ? _settleEnd(unitStart - 1) : end;
-  }
-
-  /// Moves [start] forward to avoid splitting a unit or stranding a heading
-  int _settleStart(int start) {
-    final splitsUnit = _continuesPrevious(start);
-    final strandsHeading = start > 0 && _isHeading(start - 1);
-    final nextUnit = _unitEnd(start) + 1;
-    return (splitsUnit || strandsHeading) && nextUnit < _length ? _settleStart(nextUnit) : start;
-  }
-
-  int _unitStart(int index) => _continuesPrevious(index) ? _unitStart(index - 1) : index;
-
-  int _unitEnd(int index) => _continuesPrevious(index + 1) ? _unitEnd(index + 1) : index;
-
-  /// Whether [index] belongs to the same unit as the segment before it
-  bool _continuesPrevious(int index) =>
-      index > 0 &&
-      index < _length &&
-      (_isUnbreakableType(_segments[index].typ)
-          ? _segments[index - 1].node == _segments[index].node
-          : _isPunctuation(_segments[index].word));
-
-  bool _isHeading(int index) => _isHeadingType(_segments[index].typ);
 
   bool _fits(int first, int last) {
     _painter
@@ -823,7 +772,6 @@ class _PageBreaks {
         : _firstWhere(mid + 1, high, test);
   }
 
-  static bool _isPunctuation(String word) => closingPunctSigns.any(word.startsWith);
   //
 }
 

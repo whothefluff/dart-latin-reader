@@ -780,6 +780,10 @@ typedef $WorkContentsCreateCompanionBuilder =
       required String macronizedWord,
       required int uncertaintyBitMask,
       i0.Value<int> ictusBitMask,
+      i0.Value<int> italicBitMask,
+      i0.Value<int> boldBitMask,
+      i0.Value<int> overlineBitMask,
+      i0.Value<int> boxBitMask,
       i0.Value<bool> isTitle,
     });
 typedef $WorkContentsUpdateCompanionBuilder =
@@ -797,6 +801,10 @@ typedef $WorkContentsUpdateCompanionBuilder =
       i0.Value<String> macronizedWord,
       i0.Value<int> uncertaintyBitMask,
       i0.Value<int> ictusBitMask,
+      i0.Value<int> italicBitMask,
+      i0.Value<int> boldBitMask,
+      i0.Value<int> overlineBitMask,
+      i0.Value<int> boxBitMask,
       i0.Value<bool> isTitle,
     });
 
@@ -876,6 +884,26 @@ class $WorkContentsFilterComposer
 
   i0.ColumnFilters<int> get ictusBitMask => $composableBuilder(
     column: $table.ictusBitMask,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<int> get italicBitMask => $composableBuilder(
+    column: $table.italicBitMask,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<int> get boldBitMask => $composableBuilder(
+    column: $table.boldBitMask,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<int> get overlineBitMask => $composableBuilder(
+    column: $table.overlineBitMask,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<int> get boxBitMask => $composableBuilder(
+    column: $table.boxBitMask,
     builder: (column) => i0.ColumnFilters(column),
   );
 
@@ -1014,6 +1042,26 @@ class $WorkContentsOrderingComposer
     builder: (column) => i0.ColumnOrderings(column),
   );
 
+  i0.ColumnOrderings<int> get italicBitMask => $composableBuilder(
+    column: $table.italicBitMask,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<int> get boldBitMask => $composableBuilder(
+    column: $table.boldBitMask,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<int> get overlineBitMask => $composableBuilder(
+    column: $table.overlineBitMask,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<int> get boxBitMask => $composableBuilder(
+    column: $table.boxBitMask,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
   i0.ColumnOrderings<bool> get isTitle => $composableBuilder(
     column: $table.isTitle,
     builder: (column) => i0.ColumnOrderings(column),
@@ -1136,6 +1184,26 @@ class $WorkContentsAnnotationComposer
     builder: (column) => column,
   );
 
+  i0.GeneratedColumn<int> get italicBitMask => $composableBuilder(
+    column: $table.italicBitMask,
+    builder: (column) => column,
+  );
+
+  i0.GeneratedColumn<int> get boldBitMask => $composableBuilder(
+    column: $table.boldBitMask,
+    builder: (column) => column,
+  );
+
+  i0.GeneratedColumn<int> get overlineBitMask => $composableBuilder(
+    column: $table.overlineBitMask,
+    builder: (column) => column,
+  );
+
+  i0.GeneratedColumn<int> get boxBitMask => $composableBuilder(
+    column: $table.boxBitMask,
+    builder: (column) => column,
+  );
+
   i0.GeneratedColumn<bool> get isTitle =>
       $composableBuilder(column: $table.isTitle, builder: (column) => column);
 
@@ -1242,6 +1310,10 @@ class $WorkContentsTableManager
                 i0.Value<String> macronizedWord = const i0.Value.absent(),
                 i0.Value<int> uncertaintyBitMask = const i0.Value.absent(),
                 i0.Value<int> ictusBitMask = const i0.Value.absent(),
+                i0.Value<int> italicBitMask = const i0.Value.absent(),
+                i0.Value<int> boldBitMask = const i0.Value.absent(),
+                i0.Value<int> overlineBitMask = const i0.Value.absent(),
+                i0.Value<int> boxBitMask = const i0.Value.absent(),
                 i0.Value<bool> isTitle = const i0.Value.absent(),
               }) => i1.WorkContentsCompanion(
                 workId: workId,
@@ -1257,6 +1329,10 @@ class $WorkContentsTableManager
                 macronizedWord: macronizedWord,
                 uncertaintyBitMask: uncertaintyBitMask,
                 ictusBitMask: ictusBitMask,
+                italicBitMask: italicBitMask,
+                boldBitMask: boldBitMask,
+                overlineBitMask: overlineBitMask,
+                boxBitMask: boxBitMask,
                 isTitle: isTitle,
               ),
           createCompanionCallback:
@@ -1275,6 +1351,10 @@ class $WorkContentsTableManager
                 required String macronizedWord,
                 required int uncertaintyBitMask,
                 i0.Value<int> ictusBitMask = const i0.Value.absent(),
+                i0.Value<int> italicBitMask = const i0.Value.absent(),
+                i0.Value<int> boldBitMask = const i0.Value.absent(),
+                i0.Value<int> overlineBitMask = const i0.Value.absent(),
+                i0.Value<int> boxBitMask = const i0.Value.absent(),
                 i0.Value<bool> isTitle = const i0.Value.absent(),
               }) => i1.WorkContentsCompanion.insert(
                 workId: workId,
@@ -1290,6 +1370,10 @@ class $WorkContentsTableManager
                 macronizedWord: macronizedWord,
                 uncertaintyBitMask: uncertaintyBitMask,
                 ictusBitMask: ictusBitMask,
+                italicBitMask: italicBitMask,
+                boldBitMask: boldBitMask,
+                overlineBitMask: overlineBitMask,
+                boxBitMask: boxBitMask,
                 isTitle: isTitle,
               ),
           withReferenceMapper: (p0) => p0
@@ -3785,6 +3869,52 @@ class WorkContents extends i0.Table
     $customConstraints: 'NOT NULL DEFAULT 0',
     defaultValue: const i0.CustomExpression('0'),
   );
+  static const i0.VerificationMeta _italicBitMaskMeta =
+      const i0.VerificationMeta('italicBitMask');
+  late final i0.GeneratedColumn<int> italicBitMask = i0.GeneratedColumn<int>(
+    'italicBitMask',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 0',
+    defaultValue: const i0.CustomExpression('0'),
+  );
+  static const i0.VerificationMeta _boldBitMaskMeta = const i0.VerificationMeta(
+    'boldBitMask',
+  );
+  late final i0.GeneratedColumn<int> boldBitMask = i0.GeneratedColumn<int>(
+    'boldBitMask',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 0',
+    defaultValue: const i0.CustomExpression('0'),
+  );
+  static const i0.VerificationMeta _overlineBitMaskMeta =
+      const i0.VerificationMeta('overlineBitMask');
+  late final i0.GeneratedColumn<int> overlineBitMask = i0.GeneratedColumn<int>(
+    'overlineBitMask',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 0',
+    defaultValue: const i0.CustomExpression('0'),
+  );
+  static const i0.VerificationMeta _boxBitMaskMeta = const i0.VerificationMeta(
+    'boxBitMask',
+  );
+  late final i0.GeneratedColumn<int> boxBitMask = i0.GeneratedColumn<int>(
+    'boxBitMask',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 0',
+    defaultValue: const i0.CustomExpression('0'),
+  );
   static const i0.VerificationMeta _isTitleMeta = const i0.VerificationMeta(
     'isTitle',
   );
@@ -4010,6 +4140,10 @@ class WorkContents extends i0.Table
     macronizedWord,
     uncertaintyBitMask,
     ictusBitMask,
+    italicBitMask,
+    boldBitMask,
+    overlineBitMask,
+    boxBitMask,
     isTitle,
     auxExpansionNoMacrons,
     auxPlainBase,
@@ -4136,6 +4270,39 @@ class WorkContents extends i0.Table
           data['ictusBitMask']!,
           _ictusBitMaskMeta,
         ),
+      );
+    }
+    if (data.containsKey('italicBitMask')) {
+      context.handle(
+        _italicBitMaskMeta,
+        italicBitMask.isAcceptableOrUnknown(
+          data['italicBitMask']!,
+          _italicBitMaskMeta,
+        ),
+      );
+    }
+    if (data.containsKey('boldBitMask')) {
+      context.handle(
+        _boldBitMaskMeta,
+        boldBitMask.isAcceptableOrUnknown(
+          data['boldBitMask']!,
+          _boldBitMaskMeta,
+        ),
+      );
+    }
+    if (data.containsKey('overlineBitMask')) {
+      context.handle(
+        _overlineBitMaskMeta,
+        overlineBitMask.isAcceptableOrUnknown(
+          data['overlineBitMask']!,
+          _overlineBitMaskMeta,
+        ),
+      );
+    }
+    if (data.containsKey('boxBitMask')) {
+      context.handle(
+        _boxBitMaskMeta,
+        boxBitMask.isAcceptableOrUnknown(data['boxBitMask']!, _boxBitMaskMeta),
       );
     }
     if (data.containsKey('isTitle')) {
@@ -4300,6 +4467,22 @@ class WorkContents extends i0.Table
         i0.DriftSqlType.int,
         data['${effectivePrefix}ictusBitMask'],
       )!,
+      italicBitMask: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.int,
+        data['${effectivePrefix}italicBitMask'],
+      )!,
+      boldBitMask: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.int,
+        data['${effectivePrefix}boldBitMask'],
+      )!,
+      overlineBitMask: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.int,
+        data['${effectivePrefix}overlineBitMask'],
+      )!,
+      boxBitMask: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.int,
+        data['${effectivePrefix}boxBitMask'],
+      )!,
       isTitle: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.bool,
         data['${effectivePrefix}isTitle'],
@@ -4407,6 +4590,18 @@ class WorkContent extends i0.DataClass
   final int ictusBitMask;
 
   ///bit N: the edition's acute of the ictus on the Nth letter of word
+  final int italicBitMask;
+
+  ///bit N: the Nth character of word in italics
+  final int boldBitMask;
+
+  ///bit N: the Nth character of word in bold
+  final int overlineBitMask;
+
+  ///bit N: the Nth character of word under an overline
+  final int boxBitMask;
+
+  ///bit N: the Nth character of word in a box
   final bool isTitle;
 
   ///TRUE when part of a TITL sequence
@@ -4440,6 +4635,10 @@ class WorkContent extends i0.DataClass
     required this.macronizedWord,
     required this.uncertaintyBitMask,
     required this.ictusBitMask,
+    required this.italicBitMask,
+    required this.boldBitMask,
+    required this.overlineBitMask,
+    required this.boxBitMask,
     required this.isTitle,
     this.auxExpansionNoMacrons,
     this.auxPlainBase,
@@ -4479,6 +4678,10 @@ class WorkContent extends i0.DataClass
     map['macronizedWord'] = i0.Variable<String>(macronizedWord);
     map['uncertaintyBitMask'] = i0.Variable<int>(uncertaintyBitMask);
     map['ictusBitMask'] = i0.Variable<int>(ictusBitMask);
+    map['italicBitMask'] = i0.Variable<int>(italicBitMask);
+    map['boldBitMask'] = i0.Variable<int>(boldBitMask);
+    map['overlineBitMask'] = i0.Variable<int>(overlineBitMask);
+    map['boxBitMask'] = i0.Variable<int>(boxBitMask);
     map['isTitle'] = i0.Variable<bool>(isTitle);
     return map;
   }
@@ -4506,6 +4709,10 @@ class WorkContent extends i0.DataClass
       macronizedWord: i0.Value(macronizedWord),
       uncertaintyBitMask: i0.Value(uncertaintyBitMask),
       ictusBitMask: i0.Value(ictusBitMask),
+      italicBitMask: i0.Value(italicBitMask),
+      boldBitMask: i0.Value(boldBitMask),
+      overlineBitMask: i0.Value(overlineBitMask),
+      boxBitMask: i0.Value(boxBitMask),
       isTitle: i0.Value(isTitle),
     );
   }
@@ -4531,6 +4738,10 @@ class WorkContent extends i0.DataClass
       macronizedWord: serializer.fromJson<String>(json['macronizedWord']),
       uncertaintyBitMask: serializer.fromJson<int>(json['uncertaintyBitMask']),
       ictusBitMask: serializer.fromJson<int>(json['ictusBitMask']),
+      italicBitMask: serializer.fromJson<int>(json['italicBitMask']),
+      boldBitMask: serializer.fromJson<int>(json['boldBitMask']),
+      overlineBitMask: serializer.fromJson<int>(json['overlineBitMask']),
+      boxBitMask: serializer.fromJson<int>(json['boxBitMask']),
       isTitle: serializer.fromJson<bool>(json['isTitle']),
       auxExpansionNoMacrons: serializer.fromJson<String?>(
         json['aux_expansionNoMacrons'],
@@ -4572,6 +4783,10 @@ class WorkContent extends i0.DataClass
       'macronizedWord': serializer.toJson<String>(macronizedWord),
       'uncertaintyBitMask': serializer.toJson<int>(uncertaintyBitMask),
       'ictusBitMask': serializer.toJson<int>(ictusBitMask),
+      'italicBitMask': serializer.toJson<int>(italicBitMask),
+      'boldBitMask': serializer.toJson<int>(boldBitMask),
+      'overlineBitMask': serializer.toJson<int>(overlineBitMask),
+      'boxBitMask': serializer.toJson<int>(boxBitMask),
       'isTitle': serializer.toJson<bool>(isTitle),
       'aux_expansionNoMacrons': serializer.toJson<String?>(
         auxExpansionNoMacrons,
@@ -4603,6 +4818,10 @@ class WorkContent extends i0.DataClass
     String? macronizedWord,
     int? uncertaintyBitMask,
     int? ictusBitMask,
+    int? italicBitMask,
+    int? boldBitMask,
+    int? overlineBitMask,
+    int? boxBitMask,
     bool? isTitle,
     i0.Value<String?> auxExpansionNoMacrons = const i0.Value.absent(),
     i0.Value<String?> auxPlainBase = const i0.Value.absent(),
@@ -4631,6 +4850,10 @@ class WorkContent extends i0.DataClass
     macronizedWord: macronizedWord ?? this.macronizedWord,
     uncertaintyBitMask: uncertaintyBitMask ?? this.uncertaintyBitMask,
     ictusBitMask: ictusBitMask ?? this.ictusBitMask,
+    italicBitMask: italicBitMask ?? this.italicBitMask,
+    boldBitMask: boldBitMask ?? this.boldBitMask,
+    overlineBitMask: overlineBitMask ?? this.overlineBitMask,
+    boxBitMask: boxBitMask ?? this.boxBitMask,
     isTitle: isTitle ?? this.isTitle,
     auxExpansionNoMacrons: auxExpansionNoMacrons.present
         ? auxExpansionNoMacrons.value
@@ -4674,6 +4897,10 @@ class WorkContent extends i0.DataClass
           ..write('macronizedWord: $macronizedWord, ')
           ..write('uncertaintyBitMask: $uncertaintyBitMask, ')
           ..write('ictusBitMask: $ictusBitMask, ')
+          ..write('italicBitMask: $italicBitMask, ')
+          ..write('boldBitMask: $boldBitMask, ')
+          ..write('overlineBitMask: $overlineBitMask, ')
+          ..write('boxBitMask: $boxBitMask, ')
           ..write('isTitle: $isTitle, ')
           ..write('auxExpansionNoMacrons: $auxExpansionNoMacrons, ')
           ..write('auxPlainBase: $auxPlainBase, ')
@@ -4705,6 +4932,10 @@ class WorkContent extends i0.DataClass
     macronizedWord,
     uncertaintyBitMask,
     ictusBitMask,
+    italicBitMask,
+    boldBitMask,
+    overlineBitMask,
+    boxBitMask,
     isTitle,
     auxExpansionNoMacrons,
     auxPlainBase,
@@ -4735,6 +4966,10 @@ class WorkContent extends i0.DataClass
           other.macronizedWord == this.macronizedWord &&
           other.uncertaintyBitMask == this.uncertaintyBitMask &&
           other.ictusBitMask == this.ictusBitMask &&
+          other.italicBitMask == this.italicBitMask &&
+          other.boldBitMask == this.boldBitMask &&
+          other.overlineBitMask == this.overlineBitMask &&
+          other.boxBitMask == this.boxBitMask &&
           other.isTitle == this.isTitle &&
           other.auxExpansionNoMacrons == this.auxExpansionNoMacrons &&
           other.auxPlainBase == this.auxPlainBase &&
@@ -4763,6 +4998,10 @@ class WorkContentsCompanion extends i0.UpdateCompanion<i1.WorkContent> {
   final i0.Value<String> macronizedWord;
   final i0.Value<int> uncertaintyBitMask;
   final i0.Value<int> ictusBitMask;
+  final i0.Value<int> italicBitMask;
+  final i0.Value<int> boldBitMask;
+  final i0.Value<int> overlineBitMask;
+  final i0.Value<int> boxBitMask;
   final i0.Value<bool> isTitle;
   const WorkContentsCompanion({
     this.workId = const i0.Value.absent(),
@@ -4778,6 +5017,10 @@ class WorkContentsCompanion extends i0.UpdateCompanion<i1.WorkContent> {
     this.macronizedWord = const i0.Value.absent(),
     this.uncertaintyBitMask = const i0.Value.absent(),
     this.ictusBitMask = const i0.Value.absent(),
+    this.italicBitMask = const i0.Value.absent(),
+    this.boldBitMask = const i0.Value.absent(),
+    this.overlineBitMask = const i0.Value.absent(),
+    this.boxBitMask = const i0.Value.absent(),
     this.isTitle = const i0.Value.absent(),
   });
   WorkContentsCompanion.insert({
@@ -4794,6 +5037,10 @@ class WorkContentsCompanion extends i0.UpdateCompanion<i1.WorkContent> {
     required String macronizedWord,
     required int uncertaintyBitMask,
     this.ictusBitMask = const i0.Value.absent(),
+    this.italicBitMask = const i0.Value.absent(),
+    this.boldBitMask = const i0.Value.absent(),
+    this.overlineBitMask = const i0.Value.absent(),
+    this.boxBitMask = const i0.Value.absent(),
     this.isTitle = const i0.Value.absent(),
   }) : workId = i0.Value(workId),
        idx = i0.Value(idx),
@@ -4817,6 +5064,10 @@ class WorkContentsCompanion extends i0.UpdateCompanion<i1.WorkContent> {
     i0.Expression<String>? macronizedWord,
     i0.Expression<int>? uncertaintyBitMask,
     i0.Expression<int>? ictusBitMask,
+    i0.Expression<int>? italicBitMask,
+    i0.Expression<int>? boldBitMask,
+    i0.Expression<int>? overlineBitMask,
+    i0.Expression<int>? boxBitMask,
     i0.Expression<bool>? isTitle,
   }) {
     return i0.RawValuesInsertable({
@@ -4833,6 +5084,10 @@ class WorkContentsCompanion extends i0.UpdateCompanion<i1.WorkContent> {
       if (macronizedWord != null) 'macronizedWord': macronizedWord,
       if (uncertaintyBitMask != null) 'uncertaintyBitMask': uncertaintyBitMask,
       if (ictusBitMask != null) 'ictusBitMask': ictusBitMask,
+      if (italicBitMask != null) 'italicBitMask': italicBitMask,
+      if (boldBitMask != null) 'boldBitMask': boldBitMask,
+      if (overlineBitMask != null) 'overlineBitMask': overlineBitMask,
+      if (boxBitMask != null) 'boxBitMask': boxBitMask,
       if (isTitle != null) 'isTitle': isTitle,
     });
   }
@@ -4851,6 +5106,10 @@ class WorkContentsCompanion extends i0.UpdateCompanion<i1.WorkContent> {
     i0.Value<String>? macronizedWord,
     i0.Value<int>? uncertaintyBitMask,
     i0.Value<int>? ictusBitMask,
+    i0.Value<int>? italicBitMask,
+    i0.Value<int>? boldBitMask,
+    i0.Value<int>? overlineBitMask,
+    i0.Value<int>? boxBitMask,
     i0.Value<bool>? isTitle,
   }) {
     return i1.WorkContentsCompanion(
@@ -4867,6 +5126,10 @@ class WorkContentsCompanion extends i0.UpdateCompanion<i1.WorkContent> {
       macronizedWord: macronizedWord ?? this.macronizedWord,
       uncertaintyBitMask: uncertaintyBitMask ?? this.uncertaintyBitMask,
       ictusBitMask: ictusBitMask ?? this.ictusBitMask,
+      italicBitMask: italicBitMask ?? this.italicBitMask,
+      boldBitMask: boldBitMask ?? this.boldBitMask,
+      overlineBitMask: overlineBitMask ?? this.overlineBitMask,
+      boxBitMask: boxBitMask ?? this.boxBitMask,
       isTitle: isTitle ?? this.isTitle,
     );
   }
@@ -4915,6 +5178,18 @@ class WorkContentsCompanion extends i0.UpdateCompanion<i1.WorkContent> {
     if (ictusBitMask.present) {
       map['ictusBitMask'] = i0.Variable<int>(ictusBitMask.value);
     }
+    if (italicBitMask.present) {
+      map['italicBitMask'] = i0.Variable<int>(italicBitMask.value);
+    }
+    if (boldBitMask.present) {
+      map['boldBitMask'] = i0.Variable<int>(boldBitMask.value);
+    }
+    if (overlineBitMask.present) {
+      map['overlineBitMask'] = i0.Variable<int>(overlineBitMask.value);
+    }
+    if (boxBitMask.present) {
+      map['boxBitMask'] = i0.Variable<int>(boxBitMask.value);
+    }
     if (isTitle.present) {
       map['isTitle'] = i0.Variable<bool>(isTitle.value);
     }
@@ -4937,6 +5212,10 @@ class WorkContentsCompanion extends i0.UpdateCompanion<i1.WorkContent> {
           ..write('macronizedWord: $macronizedWord, ')
           ..write('uncertaintyBitMask: $uncertaintyBitMask, ')
           ..write('ictusBitMask: $ictusBitMask, ')
+          ..write('italicBitMask: $italicBitMask, ')
+          ..write('boldBitMask: $boldBitMask, ')
+          ..write('overlineBitMask: $overlineBitMask, ')
+          ..write('boxBitMask: $boxBitMask, ')
           ..write('isTitle: $isTitle')
           ..write(')'))
         .toString();
@@ -5585,7 +5864,8 @@ class WorkContentSupplementary extends i0.Table
     false,
     type: i0.DriftSqlType.string,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL CHECK (typ IN (\'NOTE\', \'GAP\', \'ABBR\'))',
+    $customConstraints:
+        'NOT NULL CHECK (typ IN (\'NOTE\', \'GAP\', \'ABBR\', \'LANG\', \'REND\', \'WORK\', \'DATE\', \'BIBL\'))',
   );
   static const i0.VerificationMeta _cntMeta = const i0.VerificationMeta('cnt');
   late final i0.GeneratedColumn<int> cnt = i0.GeneratedColumn<int>(
@@ -6862,7 +7142,7 @@ class LibraryStagingResolvedMacronizations
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
     i0.SqlDialect.sqlite:
-        'CREATE VIEW "library.staging.ResolvedMacronizations" AS WITH RawResolution AS (SELECT WorkContents.workId, WorkContents.idx, WorkContents.word, WorkContents.tokenType, COALESCE(WorkMacronizations.macronizedWord, RawMatches.macronizedWord, ProperNounMatches.macronizedWord, CommonWordMatches.macronizedWord, WorkContents.word) AS rawMacron, CASE WHEN WorkContents.tokenType > 1 THEN 0 WHEN WorkMacronizations.macronizedWord IS NOT NULL THEN WorkMacronizations.uncertaintyBitMask WHEN ProperNounMatches.macronizedWord IS NOT NULL OR CommonWordMatches.macronizedWord IS NOT NULL THEN 0 ELSE -1 END AS finalMask FROM WorkContents LEFT JOIN WorkMacronizations ON WorkContents.workId = WorkMacronizations.workId AND WorkContents.idx = WorkMacronizations.idx LEFT JOIN UnambiguousMacronizations AS RawMatches ON WorkContents.tokenType > 1 AND WorkContents.word = RawMatches.word LEFT JOIN UnambiguousMacronizations AS ProperNounMatches ON WorkContents.tokenType = 1 AND(WorkContents.properNounState IN (1, 2) OR WorkContents.properNounState IS NULL)AND UPPER(SUBSTR(WorkContents.word, 1, 1)) || LOWER(SUBSTR(WorkContents.word, 2)) = ProperNounMatches.word LEFT JOIN UnambiguousMacronizations AS CommonWordMatches ON WorkContents.tokenType = 1 AND(WorkContents.properNounState IN (0, 2) OR WorkContents.properNounState IS NULL)AND LOWER(WorkContents.word) = CommonWordMatches.word), Lowered AS (SELECT *, "REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"(LOWER(rawMacron), \'Ā\', \'ā\'), \'Ē\', \'ē\'), \'Ī\', \'ī\'), \'Ō\', \'ō\'), \'Ū\', \'ū\'), \'Ȳ\', \'ȳ\') AS lowerCaseMacron FROM RawResolution) SELECT workId, idx, finalMask AS uncertaintyBitMask, CASE WHEN word = UPPER(word) AND LENGTH(word) > 1 THEN "REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"(UPPER(lowerCaseMacron), \'ā\', \'Ā\'), \'ē\', \'Ē\'), \'ī\', \'Ī\'), \'ō\', \'Ō\'), \'ū\', \'Ū\'), \'ȳ\', \'Ȳ\') WHEN SUBSTR(word, 1, 1) = UPPER(SUBSTR(word, 1, 1)) AND SUBSTR(word, 1, 1) <> LOWER(SUBSTR(word, 1, 1)) AND SUBSTR(word, 2) = LOWER(SUBSTR(word, 2)) THEN(CASE SUBSTR(lowerCaseMacron, 1, 1) WHEN \'ā\' THEN \'Ā\' WHEN \'ē\' THEN \'Ē\' WHEN \'ī\' THEN \'Ī\' WHEN \'ō\' THEN \'Ō\' WHEN \'ū\' THEN \'Ū\' WHEN \'ȳ\' THEN \'Ȳ\' ELSE UPPER(SUBSTR(lowerCaseMacron, 1, 1)) END)|| SUBSTR(lowerCaseMacron, 2) WHEN word = LOWER(word) THEN lowerCaseMacron ELSE rawMacron END AS finalMacronizedWord FROM Lowered',
+        'CREATE VIEW "library.staging.ResolvedMacronizations" AS WITH RawResolution AS (SELECT WorkContents.workId, WorkContents.idx, WorkContents.word, WorkContents.tokenType, COALESCE(WorkMacronizations.macronizedWord, RawMatches.macronizedWord, ProperNounMatches.macronizedWord, CommonWordMatches.macronizedWord, WorkContents.word) AS rawMacron, CASE WHEN WorkContents.tokenType > 1 THEN 0 WHEN WorkMacronizations.macronizedWord IS NOT NULL THEN WorkMacronizations.uncertaintyBitMask WHEN ProperNounMatches.macronizedWord IS NOT NULL OR CommonWordMatches.macronizedWord IS NOT NULL THEN 0 ELSE -1 END AS finalMask FROM WorkContents LEFT JOIN WorkMacronizations ON WorkContents.workId = WorkMacronizations.workId AND WorkContents.idx = WorkMacronizations.idx LEFT JOIN UnambiguousMacronizations AS RawMatches ON WorkContents.tokenType BETWEEN 2 AND 5 AND WorkContents.word = RawMatches.word LEFT JOIN UnambiguousMacronizations AS ProperNounMatches ON WorkContents.tokenType = 1 AND(WorkContents.properNounState IN (1, 2) OR WorkContents.properNounState IS NULL)AND UPPER(SUBSTR(WorkContents.word, 1, 1)) || LOWER(SUBSTR(WorkContents.word, 2)) = ProperNounMatches.word LEFT JOIN UnambiguousMacronizations AS CommonWordMatches ON WorkContents.tokenType = 1 AND(WorkContents.properNounState IN (0, 2) OR WorkContents.properNounState IS NULL)AND LOWER(WorkContents.word) = CommonWordMatches.word), Lowered AS (SELECT *, "REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"(LOWER(rawMacron), \'Ā\', \'ā\'), \'Ē\', \'ē\'), \'Ī\', \'ī\'), \'Ō\', \'ō\'), \'Ū\', \'ū\'), \'Ȳ\', \'ȳ\') AS lowerCaseMacron FROM RawResolution) SELECT workId, idx, finalMask AS uncertaintyBitMask, CASE WHEN word = UPPER(word) AND LENGTH(word) > 1 THEN "REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"(UPPER(lowerCaseMacron), \'ā\', \'Ā\'), \'ē\', \'Ē\'), \'ī\', \'Ī\'), \'ō\', \'Ō\'), \'ū\', \'Ū\'), \'ȳ\', \'Ȳ\') WHEN SUBSTR(word, 1, 1) = UPPER(SUBSTR(word, 1, 1)) AND SUBSTR(word, 1, 1) <> LOWER(SUBSTR(word, 1, 1)) AND SUBSTR(word, 2) = LOWER(SUBSTR(word, 2)) THEN(CASE SUBSTR(lowerCaseMacron, 1, 1) WHEN \'ā\' THEN \'Ā\' WHEN \'ē\' THEN \'Ē\' WHEN \'ī\' THEN \'Ī\' WHEN \'ō\' THEN \'Ō\' WHEN \'ū\' THEN \'Ū\' WHEN \'ȳ\' THEN \'Ȳ\' ELSE UPPER(SUBSTR(lowerCaseMacron, 1, 1)) END)|| SUBSTR(lowerCaseMacron, 2) WHEN word = LOWER(word) THEN lowerCaseMacron ELSE rawMacron END AS finalMacronizedWord FROM Lowered',
   };
   @override
   LibraryStagingResolvedMacronizations get asDslTable => this;
@@ -7994,7 +8274,9 @@ class LibraryWorkContent extends i0.DataClass {
   final String? macronLookupForm;
   final String? baseNormForm;
   final i4.ProperNounState? properNounState;
+  final String language;
   final bool isNumeral;
+  final bool isLatin;
   final bool hasExpansion;
   final String sourceReference;
   const LibraryWorkContent({
@@ -8013,7 +8295,9 @@ class LibraryWorkContent extends i0.DataClass {
     this.macronLookupForm,
     this.baseNormForm,
     this.properNounState,
+    required this.language,
     required this.isNumeral,
+    required this.isLatin,
     required this.hasExpansion,
     required this.sourceReference,
   });
@@ -8040,7 +8324,9 @@ class LibraryWorkContent extends i0.DataClass {
       properNounState: serializer.fromJson<i4.ProperNounState?>(
         json['properNounState'],
       ),
+      language: serializer.fromJson<String>(json['language']),
       isNumeral: serializer.fromJson<bool>(json['isNumeral']),
+      isLatin: serializer.fromJson<bool>(json['isLatin']),
       hasExpansion: serializer.fromJson<bool>(json['hasExpansion']),
       sourceReference: serializer.fromJson<String>(json['sourceReference']),
     );
@@ -8066,7 +8352,9 @@ class LibraryWorkContent extends i0.DataClass {
       'properNounState': serializer.toJson<i4.ProperNounState?>(
         properNounState,
       ),
+      'language': serializer.toJson<String>(language),
       'isNumeral': serializer.toJson<bool>(isNumeral),
+      'isLatin': serializer.toJson<bool>(isLatin),
       'hasExpansion': serializer.toJson<bool>(hasExpansion),
       'sourceReference': serializer.toJson<String>(sourceReference),
     };
@@ -8088,7 +8376,9 @@ class LibraryWorkContent extends i0.DataClass {
     i0.Value<String?> macronLookupForm = const i0.Value.absent(),
     i0.Value<String?> baseNormForm = const i0.Value.absent(),
     i0.Value<i4.ProperNounState?> properNounState = const i0.Value.absent(),
+    String? language,
     bool? isNumeral,
+    bool? isLatin,
     bool? hasExpansion,
     String? sourceReference,
   }) => i1.LibraryWorkContent(
@@ -8111,7 +8401,9 @@ class LibraryWorkContent extends i0.DataClass {
     properNounState: properNounState.present
         ? properNounState.value
         : this.properNounState,
+    language: language ?? this.language,
     isNumeral: isNumeral ?? this.isNumeral,
+    isLatin: isLatin ?? this.isLatin,
     hasExpansion: hasExpansion ?? this.hasExpansion,
     sourceReference: sourceReference ?? this.sourceReference,
   );
@@ -8133,7 +8425,9 @@ class LibraryWorkContent extends i0.DataClass {
           ..write('macronLookupForm: $macronLookupForm, ')
           ..write('baseNormForm: $baseNormForm, ')
           ..write('properNounState: $properNounState, ')
+          ..write('language: $language, ')
           ..write('isNumeral: $isNumeral, ')
+          ..write('isLatin: $isLatin, ')
           ..write('hasExpansion: $hasExpansion, ')
           ..write('sourceReference: $sourceReference')
           ..write(')'))
@@ -8157,7 +8451,9 @@ class LibraryWorkContent extends i0.DataClass {
     macronLookupForm,
     baseNormForm,
     properNounState,
+    language,
     isNumeral,
+    isLatin,
     hasExpansion,
     sourceReference,
   );
@@ -8180,7 +8476,9 @@ class LibraryWorkContent extends i0.DataClass {
           other.macronLookupForm == this.macronLookupForm &&
           other.baseNormForm == this.baseNormForm &&
           other.properNounState == this.properNounState &&
+          other.language == this.language &&
           other.isNumeral == this.isNumeral &&
+          other.isLatin == this.isLatin &&
           other.hasExpansion == this.hasExpansion &&
           other.sourceReference == this.sourceReference);
 }
@@ -8209,7 +8507,9 @@ class LibraryWorkContents
     macronLookupForm,
     baseNormForm,
     properNounState,
+    language,
     isNumeral,
+    isLatin,
     hasExpansion,
     sourceReference,
   ];
@@ -8220,7 +8520,7 @@ class LibraryWorkContents
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
     i0.SqlDialect.sqlite:
-        'CREATE VIEW "library.WorkContents" AS WITH ClosestSubdivision AS (SELECT WorkContents.workId, WorkContents.idx, WorkContents.word, WorkContents.macronizedWord, WorkContents.uncertaintyBitMask, WorkContents.ictusBitMask, WorkContents.sourceReference, WorkContents.lookupForm, WorkContents.macronLookupForm, WorkContents.baseNormForm, WorkContents.properNounState, WorkContents.tokenType = 3 AS isNumeral, WorkContents.expansion IS NOT NULL AS hasExpansion, SubdivsHierarchy.node, SubdivsHierarchy.typ, SubdivsHierarchy.parent, SubdivsHierarchy.depth, SubdivsHierarchy.piece, ROW_NUMBER()OVER (PARTITION BY WorkContents.workId, WorkContents.idx ORDER BY SubdivsHierarchy.fromIndex DESC, SubdivsHierarchy.depth DESC, SubdivsHierarchy.toIndex ASC, SubdivsHierarchy.node RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE NO OTHERS) AS rn FROM WorkContents INNER JOIN "library.WorkContentSubdivisionsHierarchy" AS SubdivsHierarchy ON WorkContents.workId = SubdivsHierarchy.workId AND WorkContents.idx BETWEEN SubdivsHierarchy.fromIndex AND SubdivsHierarchy.toIndex AND SubdivsHierarchy.typ <> \'TITL\') SELECT workId, parent, node, idx, word, macronizedWord, uncertaintyBitMask, ictusBitMask, typ, depth, piece, lookupForm, macronLookupForm, baseNormForm, properNounState, isNumeral, hasExpansion, sourceReference FROM ClosestSubdivision WHERE rn = 1 ORDER BY idx',
+        'CREATE VIEW "library.WorkContents" AS WITH ClosestSubdivision AS (SELECT WorkContents.workId, WorkContents.idx, WorkContents.word, WorkContents.macronizedWord, WorkContents.uncertaintyBitMask, WorkContents.ictusBitMask, WorkContents.sourceReference, WorkContents.lookupForm, WorkContents.macronLookupForm, WorkContents.baseNormForm, WorkContents.properNounState, COALESCE(Languages.val, \'la\') AS language, WorkContents.tokenType = 3 AS isNumeral, WorkContents.expansion IS NOT NULL AS hasExpansion, SubdivsHierarchy.node, SubdivsHierarchy.typ, SubdivsHierarchy.parent, SubdivsHierarchy.depth, SubdivsHierarchy.piece, ROW_NUMBER()OVER (PARTITION BY WorkContents.workId, WorkContents.idx ORDER BY SubdivsHierarchy.fromIndex DESC, SubdivsHierarchy.depth DESC, SubdivsHierarchy.toIndex ASC, SubdivsHierarchy.node RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE NO OTHERS) AS rn FROM WorkContents LEFT JOIN WorkContentSupplementary AS Languages ON WorkContents.workId = Languages.workId AND Languages.typ = \'LANG\' AND WorkContents.idx BETWEEN Languages.fromIndex AND Languages.toIndex INNER JOIN "library.WorkContentSubdivisionsHierarchy" AS SubdivsHierarchy ON WorkContents.workId = SubdivsHierarchy.workId AND WorkContents.idx BETWEEN SubdivsHierarchy.fromIndex AND SubdivsHierarchy.toIndex AND SubdivsHierarchy.typ <> \'TITL\') SELECT workId, parent, node, idx, word, macronizedWord, uncertaintyBitMask, ictusBitMask, typ, depth, piece, lookupForm, macronLookupForm, baseNormForm, properNounState, language, isNumeral, language = \'la\' AS isLatin, hasExpansion, sourceReference FROM ClosestSubdivision WHERE rn = 1 ORDER BY idx',
   };
   @override
   LibraryWorkContents get asDslTable => this;
@@ -8292,9 +8592,17 @@ class LibraryWorkContents
           data['${effectivePrefix}properNounState'],
         ),
       ),
+      language: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.string,
+        data['${effectivePrefix}language'],
+      )!,
       isNumeral: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.bool,
         data['${effectivePrefix}isNumeral'],
+      )!,
+      isLatin: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.bool,
+        data['${effectivePrefix}isLatin'],
       )!,
       hasExpansion: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.bool,
@@ -8406,6 +8714,12 @@ class LibraryWorkContents
       ).withConverter<i4.ProperNounState?>(
         i1.WorkContents.$converterproperNounStaten,
       );
+  late final i0.GeneratedColumn<String> language = i0.GeneratedColumn<String>(
+    'language',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.string,
+  );
   late final i0.GeneratedColumn<bool> isNumeral = i0.GeneratedColumn<bool>(
     'isNumeral',
     aliasedName,
@@ -8413,6 +8727,15 @@ class LibraryWorkContents
     type: i0.DriftSqlType.bool,
     defaultConstraints: i0.GeneratedColumn.constraintIsAlways(
       'CHECK ("isNumeral" IN (0, 1))',
+    ),
+  );
+  late final i0.GeneratedColumn<bool> isLatin = i0.GeneratedColumn<bool>(
+    'isLatin',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.bool,
+    defaultConstraints: i0.GeneratedColumn.constraintIsAlways(
+      'CHECK ("isLatin" IN (0, 1))',
     ),
   );
   late final i0.GeneratedColumn<bool> hasExpansion = i0.GeneratedColumn<bool>(
@@ -8441,6 +8764,7 @@ class LibraryWorkContents
   @override
   Set<String> get readTables => const {
     'WorkContents',
+    'WorkContentSupplementary',
     'WorkContentSubdivisions',
   };
 }
@@ -9204,7 +9528,11 @@ class LibraryDrift extends i6.ModularAccessor {
         i0.Variable<int>(var2),
         i0.Variable<int>(var3),
       ],
-      readsFrom: {workContents, workContentSubdivisions},
+      readsFrom: {
+        workContents,
+        workContentSupplementary,
+        workContentSubdivisions,
+      },
     ).map(
       (i0.QueryRow row) => i9.WorkContentsSegment(
         workId: row.read<String>('workId'),
@@ -9227,7 +9555,9 @@ class LibraryDrift extends i6.ModularAccessor {
           i1.WorkContents.$converterproperNounState,
           row.readNullable<int>('properNounState'),
         ),
+        language: row.read<String>('language'),
         isNumeral: row.read<bool>('isNumeral'),
+        isLatin: row.read<bool>('isLatin'),
         hasExpansion: row.read<bool>('hasExpansion'),
         sourceReference: row.read<String>('sourceReference'),
       ),
@@ -9311,6 +9641,10 @@ class LibraryDrift extends i6.ModularAccessor {
   i1.LibraryWorkContents get libraryWorkContents => i6.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.LibraryWorkContents>('library.WorkContents');
+  i1.WorkContentSupplementary get workContentSupplementary =>
+      i6.ReadDatabaseContainer(
+        attachedDatabase,
+      ).resultSet<i1.WorkContentSupplementary>('WorkContentSupplementary');
   i1.WorkContentSubdivisions get workContentSubdivisions =>
       i6.ReadDatabaseContainer(
         attachedDatabase,

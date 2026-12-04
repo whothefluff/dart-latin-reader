@@ -33,7 +33,9 @@ WorkContentsSegment _segment(
   macronLookupForm: macronLookupForm ?? macronized ?? word,
   baseNormForm: baseNormForm ?? word.toLowerCase(),
   properNounState: state,
+  language: 'la',
   isNumeral: false,
+  isLatin: true,
   hasExpansion: hasExpansion,
   sourceReference: '1',
 );
