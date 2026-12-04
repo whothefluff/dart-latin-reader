@@ -1319,10 +1319,10 @@ e7276bd8-fcd0-5676-8e6d-ab421bbfd713,e312347b-3ae4-50ba-8c9a-51ce0cb15d73,VERS,5
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,e7260c80-f0d1-5ac7-b392-49bb7052e05b,VERS,6,Atque inter illas tenui contentus cibo,79eb5d4f-de07-590a-b5c0-b7001de8e340,8229,8234,7
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,e2e15880-680f-5abf-884e-af375fe8ef82,VERS,7,Sancta incorrupta iura reddebat fide.,79eb5d4f-de07-590a-b5c0-b7001de8e340,8235,8240,8
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,c09a7190-4b3d-57cd-a823-0d30911a61b0,VERS,8,"Postquam labare coepit paenitentia,",79eb5d4f-de07-590a-b5c0-b7001de8e340,8241,8245,9
-e7276bd8-fcd0-5676-8e6d-ab421bbfd713,262d80ff-dfba-53ad-a870-6e0a506ee157,VERS,9,,79eb5d4f-de07-590a-b5c0-b7001de8e340,8246,8246,10
+e7276bd8-fcd0-5676-8e6d-ab421bbfd713,262d80ff-dfba-53ad-a870-6e0a506ee157,VERS,9,[...],79eb5d4f-de07-590a-b5c0-b7001de8e340,8246,8246,10
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,317e6264-8338-59c9-a52b-3d11d92b34af,POEM,13,Prometheus.,7eb1df1f-f8b4-560c-b1d3-514fc95c2dee,8247,8260,14
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,ab1f8ec2-6b5d-59ca-9bd8-a1f84e317fe4,TITL,0,Prometheus.,317e6264-8338-59c9-a52b-3d11d92b34af,8247,8248,
-e7276bd8-fcd0-5676-8e6d-ab421bbfd713,7fe3f1fa-6146-5e9a-8790-66292c0e56fd,VERS,0,,317e6264-8338-59c9-a52b-3d11d92b34af,8249,8249,1
+e7276bd8-fcd0-5676-8e6d-ab421bbfd713,7fe3f1fa-6146-5e9a-8790-66292c0e56fd,VERS,0,[...],317e6264-8338-59c9-a52b-3d11d92b34af,8249,8249,1
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,a2309777-3fd6-5bed-8488-72a04f927008,VERS,1,A fictione veretri linguam mulieris.,317e6264-8338-59c9-a52b-3d11d92b34af,8250,8255,2
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,09256f87-9ec6-5315-bb19-aff35481de66,VERS,2,Affinitatem traxit inde obscenitas.,317e6264-8338-59c9-a52b-3d11d92b34af,8256,8260,3
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,bc0c5f34-e7a4-5440-a6f4-ea38b648fec1,POEM,14,Idem.,7eb1df1f-f8b4-560c-b1d3-514fc95c2dee,8261,8353,15
@@ -1575,7 +1575,7 @@ e7276bd8-fcd0-5676-8e6d-ab421bbfd713,52f754e0-f2b7-5068-8e6b-7b5a9f0682bf,TITL,0
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,498333ad-587a-5caa-93b0-3118d27378b7,VERS,0,"Demetrius qui dictus est Phalereus,",f6771386-8e78-5263-a50c-d53a5bfd21ee,9799,9804,1
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,e1a83bf6-5384-58f7-bc3a-fa0522be73b2,VERS,1,Athenas occupavit imperio improbo.,f6771386-8e78-5263-a50c-d53a5bfd21ee,9805,9809,2
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,0460e034-35a7-5b10-8ea0-ecfa3230d942,VERS,2,"Ut mos est vulgi, passim et certatim ruit,",f6771386-8e78-5263-a50c-d53a5bfd21ee,9810,9819,3
-e7276bd8-fcd0-5676-8e6d-ab421bbfd713,8d237c39-2cc1-5bb5-a7a3-7505b198563f,VERS,3,"""Feliciter!"" succlamans. Ipsi principes",f6771386-8e78-5263-a50c-d53a5bfd21ee,9820,9827,4
+e7276bd8-fcd0-5676-8e6d-ab421bbfd713,8d237c39-2cc1-5bb5-a7a3-7505b198563f,VERS,3,“Feliciter!” succlamans. Ipsi principes,f6771386-8e78-5263-a50c-d53a5bfd21ee,9820,9827,4
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,cbd90278-82ee-5487-8caf-6e61293e1ca6,VERS,4,"Illam osculantur, qua sunt oppressi, manum,",f6771386-8e78-5263-a50c-d53a5bfd21ee,9828,9836,5
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,66eca003-a04b-5a24-81d0-b474777716ee,VERS,5,Tacite gementes tristem fortunae vicem.,f6771386-8e78-5263-a50c-d53a5bfd21ee,9837,9842,6
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,1d8ad86f-73b7-5b31-8093-acd2cb0b8bad,VERS,6,"Quin etiam resides et sequentes otium,",f6771386-8e78-5263-a50c-d53a5bfd21ee,9843,9849,7
@@ -1993,8 +1993,7 @@ e7276bd8-fcd0-5676-8e6d-ab421bbfd713,9789be6e-147d-5b57-95dd-2f7c371090a6,VERS,2
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,6ca8890b-567d-5e6b-863a-9da6d2240948,VERS,28,"Virique corpus tradit figendum cruci,",d4569fe6-0a8f-5eda-807d-b71903c4d48e,12453,12458,29
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,d2a790ab-05dd-5187-9af9-2b7cfeb389a8,VERS,29,Ne subeat ille poenas neglegentiae.,d4569fe6-0a8f-5eda-807d-b71903c4d48e,12459,12464,30
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,901266c6-9483-59bb-ba7e-72f07b8ab244,VERS,30,Sic turpitudo laudis obsedit locum.,d4569fe6-0a8f-5eda-807d-b71903c4d48e,12465,12470,31
-e7276bd8-fcd0-5676-8e6d-ab421bbfd713,6d23905c-5571-525e-888f-f8d473f126be,POEM,13,"Duo iuvenes sponsi dives et pauper: Fortunam interdum praeter spem hominibus favere.
-                        ",90087396-1209-54c4-8eff-2d3a6df540e6,12471,12694,14
+e7276bd8-fcd0-5676-8e6d-ab421bbfd713,6d23905c-5571-525e-888f-f8d473f126be,POEM,13,Duo iuvenes sponsi dives et pauper: Fortunam interdum praeter spem hominibus favere.,90087396-1209-54c4-8eff-2d3a6df540e6,12471,12694,14
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,3adf72ee-3d9d-523b-b065-711b8bce6983,TITL,0,Duo juvenes sponsi dives et pauper: Fortunam interdum praeter spem hominibus favere.,6d23905c-5571-525e-888f-f8d473f126be,12471,12484,
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,27c28fe7-45c4-5414-9616-0329fddd0a9a,VERS,0,Unam expetebant virginem iuvenes duo;,6d23905c-5571-525e-888f-f8d473f126be,12485,12490,1
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,e646d560-36a0-59e8-862f-587cae2c4a19,VERS,1,Vicit locuples genus et formam pauperis.,6d23905c-5571-525e-888f-f8d473f126be,12491,12497,2
@@ -2047,22 +2046,17 @@ e7276bd8-fcd0-5676-8e6d-ab421bbfd713,a403fcff-f91e-5f94-bd93-27e1039fbef9,VERS,1
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,46b2c433-c50d-58d2-acdc-501fc1cc0847,VERS,13,"Proponit gravia, verum si non dixerint.",28e593cb-994f-5991-acda-8ef55bb93c09,12804,12811,14
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,58577c93-aef9-5e99-9fbc-c6ea6f3c8391,VERS,14,"Aliis minare inquit me non falles, era;",28e593cb-994f-5991-acda-8ef55bb93c09,12812,12820,15
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,8368d2a4-ded6-594f-baaf-196bfae7f9c2,VERS,15,"Flagris sum caesus, verum quia dixi modo.",28e593cb-994f-5991-acda-8ef55bb93c09,12821,12829,16
-e7276bd8-fcd0-5676-8e6d-ab421bbfd713,af94492d-173b-5bbd-9a3c-ef9d970a72ed,POEM,15,"Gallus lectica a felibus vectus: Nimiam securitatem saepe in periculum homines ducere.
-                        ",90087396-1209-54c4-8eff-2d3a6df540e6,12830,12890,16
+e7276bd8-fcd0-5676-8e6d-ab421bbfd713,af94492d-173b-5bbd-9a3c-ef9d970a72ed,POEM,15,Gallus lectica a felibus vectus: Nimiam securitatem saepe in periculum homines ducere.,90087396-1209-54c4-8eff-2d3a6df540e6,12830,12890,16
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,c231392c-9f1b-536e-be02-b325205583cc,TITL,0,Gallus lectica a felibus vectus: Nimiam securitatem saepe in periculum homines ducere.,af94492d-173b-5bbd-9a3c-ef9d970a72ed,12830,12843,
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,bbaf3205-11c7-5732-9a52-fd62d2a1f22b,VERS,0,Feles habebat gallus lecticarios.,af94492d-173b-5bbd-9a3c-ef9d970a72ed,12844,12848,1
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,8c68f599-909f-5519-bdd7-4acff864779f,VERS,1,"Hunc gloriosum vulpes ut vidit vehi,",af94492d-173b-5bbd-9a3c-ef9d970a72ed,12849,12855,2
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,b6910d92-c29b-50ec-92c8-07d8bc437e01,VERS,2,Sic est locuta: Moneo praecaveas dolum;,af94492d-173b-5bbd-9a3c-ef9d970a72ed,12856,12863,3
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,6722297c-b6f2-5f02-83f3-3dff02fe5828,VERS,3,"Istorum vultus namque si consideras,",af94492d-173b-5bbd-9a3c-ef9d970a72ed,12864,12869,4
-e7276bd8-fcd0-5676-8e6d-ab421bbfd713,2237ee12-c40c-57dc-86e6-5ad430a4c5a5,VERS,4,"Praedam portare iudices, non sarcinam.",af94492d-173b-5bbd-9a3c-ef9d970a72ed,12870,12876,5
-e7276bd8-fcd0-5676-8e6d-ab421bbfd713,3ff9fbfe-fcb0-5006-9e95-0fb187aaa12a,VERS,5,,af94492d-173b-5bbd-9a3c-ef9d970a72ed,12877,12877,6
-e7276bd8-fcd0-5676-8e6d-ab421bbfd713,7e4b6d00-8271-5883-b774-fdff8a0f1156,VERS,6,"Postquam esurire coepit societas fera,",af94492d-173b-5bbd-9a3c-ef9d970a72ed,12878,12883,7
-e7276bd8-fcd0-5676-8e6d-ab421bbfd713,e4e16a25-7561-523d-9c2f-e9c19925ce0c,VERS,7,Discerpsit dominum et fecit partes facinoris.,af94492d-173b-5bbd-9a3c-ef9d970a72ed,12884,12890,8
-e7276bd8-fcd0-5676-8e6d-ab421bbfd713,4af99b65-50ab-5492-bc9c-9f6a3f3f9372,POEM,16,"Scrofa parturiens et lupus: Faciendum prius de homine periculum, quam eius te committas
-                            fidei.
-                        ",90087396-1209-54c4-8eff-2d3a6df540e6,12891,12960,17
-e7276bd8-fcd0-5676-8e6d-ab421bbfd713,35c2da75-f2ee-5efa-869a-57a46e471529,TITL,0,"Scrofa parturiens et lupus: Faciendum prius de homine periculum, quam ejus te committas
-                            fidei.",4af99b65-50ab-5492-bc9c-9f6a3f3f9372,12891,12907,
+e7276bd8-fcd0-5676-8e6d-ab421bbfd713,2237ee12-c40c-57dc-86e6-5ad430a4c5a5,VERS,4,"Praedam portare iudices, non sarcinam. [...]",af94492d-173b-5bbd-9a3c-ef9d970a72ed,12870,12877,5
+e7276bd8-fcd0-5676-8e6d-ab421bbfd713,3ff9fbfe-fcb0-5006-9e95-0fb187aaa12a,VERS,5,"Postquam esurire coepit societas fera,",af94492d-173b-5bbd-9a3c-ef9d970a72ed,12878,12883,6
+e7276bd8-fcd0-5676-8e6d-ab421bbfd713,7e4b6d00-8271-5883-b774-fdff8a0f1156,VERS,6,Discerpsit dominum et fecit partes facinoris.,af94492d-173b-5bbd-9a3c-ef9d970a72ed,12884,12890,7
+e7276bd8-fcd0-5676-8e6d-ab421bbfd713,4af99b65-50ab-5492-bc9c-9f6a3f3f9372,POEM,16,"Scrofa parturiens et lupus: Faciendum prius de homine periculum, quam eius te committas fidei.",90087396-1209-54c4-8eff-2d3a6df540e6,12891,12960,17
+e7276bd8-fcd0-5676-8e6d-ab421bbfd713,35c2da75-f2ee-5efa-869a-57a46e471529,TITL,0,"Scrofa parturiens et lupus: Faciendum prius de homine periculum, quam ejus te committas fidei.",4af99b65-50ab-5492-bc9c-9f6a3f3f9372,12891,12907,
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,8f646879-e330-5e29-af1f-31e33e876964,VERS,0,"Premente partu scrofa cum gemeret iacens,",4af99b65-50ab-5492-bc9c-9f6a3f3f9372,12908,12914,1
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,130d816a-c462-5309-bd6f-d695d87ee017,VERS,1,Accurrit lupus et obstetricis partibus,4af99b65-50ab-5492-bc9c-9f6a3f3f9372,12915,12919,2
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,01d025b1-d46c-5197-9da1-d8c5884584e5,VERS,2,"Se posse fungi dixit, promittens opem.",4af99b65-50ab-5492-bc9c-9f6a3f3f9372,12920,12927,3
@@ -2092,8 +2086,7 @@ e7276bd8-fcd0-5676-8e6d-ab421bbfd713,08eb10ba-d3cf-5784-ba1c-de18c58c5aba,VERS,1
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,7a85a528-564a-570d-8a5b-760a160ad502,VERS,16,"Haec experiris, ut refers, incommoda;",570dc541-b283-5867-94a0-cc21965cf7b2,13093,13100,17
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,81ef2989-0608-591a-b9b5-11d417b1c992,VERS,17,Quid si peccaris? quae te passurum putas?,570dc541-b283-5867-94a0-cc21965cf7b2,13101,13109,18
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,1683ddcc-228c-5cf8-9946-c7666fce8d5e,VERS,18,Tali consilio est a fuga deterritus.,570dc541-b283-5867-94a0-cc21965cf7b2,13110,13116,19
-e7276bd8-fcd0-5676-8e6d-ab421bbfd713,fa4851ca-7ba5-576b-9c81-03dd13984acc,POEM,18,"Equus quadrigalis in pistrinum venumdatus: Ferendum esse aequo animo quicquid acciderit.
-                        ",90087396-1209-54c4-8eff-2d3a6df540e6,13117,13191,19
+e7276bd8-fcd0-5676-8e6d-ab421bbfd713,fa4851ca-7ba5-576b-9c81-03dd13984acc,POEM,18,Equus quadrigalis in pistrinum venumdatus: Ferendum esse aequo animo quicquid acciderit.,90087396-1209-54c4-8eff-2d3a6df540e6,13117,13191,19
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,3dbf0fa6-67aa-504d-a953-f01dec44a56e,TITL,0,Equus quadrigalis in pistrinum venumdatus: Ferendum esse aequo animo quicquid acciderit.,fa4851ca-7ba5-576b-9c81-03dd13984acc,13117,13129,
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,829d8380-23c8-5a1f-9524-7c5a9c89821b,VERS,0,Equum ex quadriga multis palmis nobilem,fa4851ca-7ba5-576b-9c81-03dd13984acc,13130,13135,1
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,531a334a-47a6-52b6-a7c3-ba944f5fa891,VERS,1,Abegit quidam et in pistrinum vendidit.,fa4851ca-7ba5-576b-9c81-03dd13984acc,13136,13142,2
@@ -2133,11 +2126,8 @@ e7276bd8-fcd0-5676-8e6d-ab421bbfd713,8d79ed08-e374-5a01-8c1c-53bc65a5e8bd,VERS,0
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,368a9a01-fd6c-5efd-8aa1-6ad20f0c51f8,VERS,1,Rogare coepit ne se domino proderet.,d62a4687-6405-5182-882a-d0b0ffeefc9f,13349,13355,2
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,6d0452dc-9642-570f-bc93-3bad3439a62a,VERS,2,"Quamvis indigne laesa, reticebo tamen;",d62a4687-6405-5182-882a-d0b0ffeefc9f,13356,13362,3
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,6af0c107-66dc-567d-a88c-6443f281fbc7,VERS,3,Sed res clamabit ipsa quid deliqueris.,d62a4687-6405-5182-882a-d0b0ffeefc9f,13363,13369,4
-e7276bd8-fcd0-5676-8e6d-ab421bbfd713,c0dfb57b-334d-5f53-9a13-6052cfb58f71,POEM,22,"Serpens et lacerta: Ubi leonis pellis deficit, vulpinam insuendam esse, hoc est, ubi
-                            deficiunt vires, astu utendum.
-                        ",90087396-1209-54c4-8eff-2d3a6df540e6,13370,13429,23
-e7276bd8-fcd0-5676-8e6d-ab421bbfd713,6dc507aa-0ec3-5875-95e4-577eb7f52af4,TITL,0,"Serpens et lacerta: Ubi leonis pellis deficit, vulpinam insuendam esse, hoc est, ubi
-                            deficiunt vires, astu utendum.",c0dfb57b-334d-5f53-9a13-6052cfb58f71,13370,13392,
+e7276bd8-fcd0-5676-8e6d-ab421bbfd713,c0dfb57b-334d-5f53-9a13-6052cfb58f71,POEM,22,"Serpens et lacerta: Ubi leonis pellis deficit, vulpinam insuendam esse, hoc est, ubi deficiunt vires, astu utendum.",90087396-1209-54c4-8eff-2d3a6df540e6,13370,13429,23
+e7276bd8-fcd0-5676-8e6d-ab421bbfd713,6dc507aa-0ec3-5875-95e4-577eb7f52af4,TITL,0,"Serpens et lacerta: Ubi leonis pellis deficit, vulpinam insuendam esse, hoc est, ubi deficiunt vires, astu utendum.",c0dfb57b-334d-5f53-9a13-6052cfb58f71,13370,13392,
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,8d4ae881-ac25-5767-bf0a-19b7132fb0f6,VERS,0,Serpens lacertam forte aversam prenderat;,c0dfb57b-334d-5f53-9a13-6052cfb58f71,13393,13398,1
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,c12701bb-d070-591f-b41a-a3d10819c945,VERS,1,"Quam devorare patula cum vellet gula,",c0dfb57b-334d-5f53-9a13-6052cfb58f71,13399,13405,2
 e7276bd8-fcd0-5676-8e6d-ab421bbfd713,716576dd-eb03-58c8-b95d-d4976487e36c,VERS,2,"Arripuit illa prope iacentem surculum,",c0dfb57b-334d-5f53-9a13-6052cfb58f71,13406,13411,3
