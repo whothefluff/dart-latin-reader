@@ -11,7 +11,9 @@ import '../../../component/library/work_contents_api.dart';
 SemivowelOrthography semivowelOrthographyOf(
   WorkContentsSegment segment,
   SemivowelOrthography orthography,
-) => segment.isNumeral ? SemivowelOrthography.allVocalicConsonantal : orthography;
+) => segment.isNumeral || !segment.isLatin
+    ? SemivowelOrthography.allVocalicConsonantal
+    : orthography;
 
 /// The acute that marks the ictus, written after the letter that it goes on.
 const _ictusMark = '\u0301';
@@ -69,7 +71,10 @@ bool isSpacedFromNext(
   WorkContentsSegment segment,
   WorkContentsSegment? next,
 ) {
-  final nextGoesRightAfter = next != null && signsWithoutSpaceBefore.any(next.word.startsWith);
+  final nextGoesRightAfter =
+      next != null &&
+      (signsWithoutSpaceBefore.any(next.word.startsWith) ||
+          isGreekRaisedPoint(next.word, wordBefore: segment.word));
   final endsWithOpeningSign = ['(', ...openingQuotationMarks].any(segment.word.endsWith);
   final joinsContraction = isContractionApostrophe(
     segment.word,
@@ -77,6 +82,72 @@ bool isSpacedFromNext(
     wordAfterHasExpansion: next?.hasExpansion ?? false,
   );
   return !(nextGoesRightAfter || endsWithOpeningSign || joinsContraction);
+}
+
+/// Returns whether [segment] is a sign that a page break never separates from [previous].
+bool staysWithPrevious(WorkContentsSegment previous, WorkContentsSegment segment) =>
+    closingPunctSigns.any(segment.word.startsWith) ||
+    isGreekRaisedPoint(segment.word, wordBefore: previous.word);
+
+/// Whether tokens of [type] introduce the text after them
+bool _isHeadingType(SubdivisionType type) => switch (type) {
+  (SubdivisionType.book ||
+      SubdivisionType.prologue ||
+      SubdivisionType.poem ||
+      SubdivisionType.epilogue ||
+      SubdivisionType.chapter ||
+      SubdivisionType.section ||
+      SubdivisionType.act ||
+      SubdivisionType.scene ||
+      SubdivisionType.speech ||
+      SubdivisionType.title) =>
+    true,
+  SubdivisionType.lineGroup || SubdivisionType.verse || SubdivisionType.paragraph => false,
+};
+
+/// Whether nodes of [type] never break across pages
+bool _isUnbreakableType(SubdivisionType type) =>
+    type == SubdivisionType.verse || _isHeadingType(type);
+
+/// Where a page of segments may start or end without splitting a unit or stranding a heading.
+class PageUnits {
+  const PageUnits(
+    this._segments,
+  );
+
+  final WorkContentsSegments _segments;
+  int get _length => _segments.length;
+
+  /// Moves [end] back to avoid splitting a unit or stranding a heading
+  int settleEnd(int end) {
+    final splitsUnit = _continuesPrevious(end + 1);
+    final strandsHeading = end + 1 < _length && _isHeading(end);
+    final unitStart = _unitStart(end);
+    return (splitsUnit || strandsHeading) && unitStart > 0 ? settleEnd(unitStart - 1) : end;
+  }
+
+  /// Moves [start] forward to avoid splitting a unit or stranding a heading
+  int settleStart(int start) {
+    final splitsUnit = _continuesPrevious(start);
+    final strandsHeading = start > 0 && _isHeading(start - 1);
+    final nextUnit = _unitEnd(start) + 1;
+    return (splitsUnit || strandsHeading) && nextUnit < _length ? settleStart(nextUnit) : start;
+  }
+
+  int _unitStart(int index) => _continuesPrevious(index) ? _unitStart(index - 1) : index;
+
+  int _unitEnd(int index) => _continuesPrevious(index + 1) ? _unitEnd(index + 1) : index;
+
+  /// Whether [index] belongs to the same unit as the segment before it
+  bool _continuesPrevious(int index) =>
+      index > 0 &&
+      index < _length &&
+      (_isUnbreakableType(_segments[index].typ)
+          ? _segments[index - 1].node == _segments[index].node
+          : staysWithPrevious(_segments[index - 1], _segments[index]));
+
+  bool _isHeading(int index) => _isHeadingType(_segments[index].typ);
+  //
 }
 
 /// True when [segment] belongs to another poem, prologue, epilogue, chapter or scene than

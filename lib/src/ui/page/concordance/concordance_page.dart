@@ -457,6 +457,7 @@ class _HitText {
         final previous when previous.reference != token.reference => _lineBreak,
         final previous
             when signsWithoutSpaceBefore.any(token.word.startsWith) ||
+                isGreekRaisedPoint(token.word, wordBefore: previous.word) ||
                 _openingSigns.any(previous.word.endsWith) ||
                 followsContractionApostrophe =>
           '',

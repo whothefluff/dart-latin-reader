@@ -19,3 +19,10 @@ bool isContractionApostrophe(
   required bool wordBeforeHasExpansion,
   required bool wordAfterHasExpansion,
 }) => wordBeforeHasExpansion && sign == apostrophe && wordAfterHasExpansion;
+
+const _raisedPoint = '·';
+final _greekScript = RegExp(r'\p{Script=Greek}', unicode: true);
+
+/// Returns `true` when [sign] and [wordBefore] correspond to something like `ὀνομάζουσιν·`.
+bool isGreekRaisedPoint(String sign, {required String wordBefore}) =>
+    sign == _raisedPoint && _greekScript.hasMatch(wordBefore);

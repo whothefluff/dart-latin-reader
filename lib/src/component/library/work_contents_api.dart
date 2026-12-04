@@ -105,7 +105,9 @@ class WorkContentsSegment {
     required this.macronLookupForm,
     required this.baseNormForm,
     required this.properNounState,
+    required this.language,
     required this.isNumeral,
+    required this.isLatin,
     required this.hasExpansion,
     required this.sourceReference,
   });
@@ -136,6 +138,8 @@ class WorkContentsSegment {
   final String? piece;
 
   final bool isNumeral;
+  final String language;
+  final bool isLatin;
   final bool hasExpansion;
   final String macronizedWord;
   final String workId;
