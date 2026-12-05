@@ -5504,7 +5504,7 @@ class WorkContentSubdivisions extends i0.Table
     'CHECK(typ NOT IN (\'BOOK\', \'ACT\') OR parent IS NULL)',
     'CHECK(parent IS NOT NULL OR typ IN (\'BOOK\', \'POEM\', \'PROL\', \'EPIL\', \'CHAP\', \'SECT\', \'ACT\', \'VERS\', \'SPCH\'))',
     'CHECK(typ IN (\'VERS\', \'BOOK\', \'POEM\', \'PROL\', \'EPIL\', \'CHAP\', \'SECT\', \'ACT\', \'SCEN\', \'LGRP\', \'SPCH\', \'PARA\') OR LENGTH(TRIM(name)) > 0)',
-    'CHECK((editionLabel IS NOT NULL)=(typ IN (\'BOOK\', \'POEM\', \'PROL\', \'EPIL\', \'CHAP\', \'SECT\', \'ACT\', \'SCEN\', \'VERS\')))',
+    'CHECK(typ = \'VERS\' OR(editionLabel IS NOT NULL)=(typ IN (\'BOOK\', \'POEM\', \'PROL\', \'EPIL\', \'CHAP\', \'SECT\', \'ACT\', \'SCEN\')))',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -8270,6 +8270,8 @@ class LibraryWorkContent extends i0.DataClass {
   final i5.SubdivisionType typ;
   final int depth;
   final String? piece;
+  final String? editionLabel;
+  final bool startsNodeRow;
   final String? lookupForm;
   final String? macronLookupForm;
   final String? baseNormForm;
@@ -8278,6 +8280,7 @@ class LibraryWorkContent extends i0.DataClass {
   final bool isNumeral;
   final bool isLatin;
   final bool hasExpansion;
+  final bool isUnderBlockquote;
   final String sourceReference;
   const LibraryWorkContent({
     required this.workId,
@@ -8291,6 +8294,8 @@ class LibraryWorkContent extends i0.DataClass {
     required this.typ,
     required this.depth,
     this.piece,
+    this.editionLabel,
+    required this.startsNodeRow,
     this.lookupForm,
     this.macronLookupForm,
     this.baseNormForm,
@@ -8299,6 +8304,7 @@ class LibraryWorkContent extends i0.DataClass {
     required this.isNumeral,
     required this.isLatin,
     required this.hasExpansion,
+    required this.isUnderBlockquote,
     required this.sourceReference,
   });
   factory LibraryWorkContent.fromJson(
@@ -8318,6 +8324,8 @@ class LibraryWorkContent extends i0.DataClass {
       typ: serializer.fromJson<i5.SubdivisionType>(json['typ']),
       depth: serializer.fromJson<int>(json['depth']),
       piece: serializer.fromJson<String?>(json['piece']),
+      editionLabel: serializer.fromJson<String?>(json['editionLabel']),
+      startsNodeRow: serializer.fromJson<bool>(json['startsNodeRow']),
       lookupForm: serializer.fromJson<String?>(json['lookupForm']),
       macronLookupForm: serializer.fromJson<String?>(json['macronLookupForm']),
       baseNormForm: serializer.fromJson<String?>(json['baseNormForm']),
@@ -8328,6 +8336,7 @@ class LibraryWorkContent extends i0.DataClass {
       isNumeral: serializer.fromJson<bool>(json['isNumeral']),
       isLatin: serializer.fromJson<bool>(json['isLatin']),
       hasExpansion: serializer.fromJson<bool>(json['hasExpansion']),
+      isUnderBlockquote: serializer.fromJson<bool>(json['isUnderBlockquote']),
       sourceReference: serializer.fromJson<String>(json['sourceReference']),
     );
   }
@@ -8346,6 +8355,8 @@ class LibraryWorkContent extends i0.DataClass {
       'typ': serializer.toJson<i5.SubdivisionType>(typ),
       'depth': serializer.toJson<int>(depth),
       'piece': serializer.toJson<String?>(piece),
+      'editionLabel': serializer.toJson<String?>(editionLabel),
+      'startsNodeRow': serializer.toJson<bool>(startsNodeRow),
       'lookupForm': serializer.toJson<String?>(lookupForm),
       'macronLookupForm': serializer.toJson<String?>(macronLookupForm),
       'baseNormForm': serializer.toJson<String?>(baseNormForm),
@@ -8356,6 +8367,7 @@ class LibraryWorkContent extends i0.DataClass {
       'isNumeral': serializer.toJson<bool>(isNumeral),
       'isLatin': serializer.toJson<bool>(isLatin),
       'hasExpansion': serializer.toJson<bool>(hasExpansion),
+      'isUnderBlockquote': serializer.toJson<bool>(isUnderBlockquote),
       'sourceReference': serializer.toJson<String>(sourceReference),
     };
   }
@@ -8372,6 +8384,8 @@ class LibraryWorkContent extends i0.DataClass {
     i5.SubdivisionType? typ,
     int? depth,
     i0.Value<String?> piece = const i0.Value.absent(),
+    i0.Value<String?> editionLabel = const i0.Value.absent(),
+    bool? startsNodeRow,
     i0.Value<String?> lookupForm = const i0.Value.absent(),
     i0.Value<String?> macronLookupForm = const i0.Value.absent(),
     i0.Value<String?> baseNormForm = const i0.Value.absent(),
@@ -8380,6 +8394,7 @@ class LibraryWorkContent extends i0.DataClass {
     bool? isNumeral,
     bool? isLatin,
     bool? hasExpansion,
+    bool? isUnderBlockquote,
     String? sourceReference,
   }) => i1.LibraryWorkContent(
     workId: workId ?? this.workId,
@@ -8393,6 +8408,8 @@ class LibraryWorkContent extends i0.DataClass {
     typ: typ ?? this.typ,
     depth: depth ?? this.depth,
     piece: piece.present ? piece.value : this.piece,
+    editionLabel: editionLabel.present ? editionLabel.value : this.editionLabel,
+    startsNodeRow: startsNodeRow ?? this.startsNodeRow,
     lookupForm: lookupForm.present ? lookupForm.value : this.lookupForm,
     macronLookupForm: macronLookupForm.present
         ? macronLookupForm.value
@@ -8405,6 +8422,7 @@ class LibraryWorkContent extends i0.DataClass {
     isNumeral: isNumeral ?? this.isNumeral,
     isLatin: isLatin ?? this.isLatin,
     hasExpansion: hasExpansion ?? this.hasExpansion,
+    isUnderBlockquote: isUnderBlockquote ?? this.isUnderBlockquote,
     sourceReference: sourceReference ?? this.sourceReference,
   );
   @override
@@ -8421,6 +8439,8 @@ class LibraryWorkContent extends i0.DataClass {
           ..write('typ: $typ, ')
           ..write('depth: $depth, ')
           ..write('piece: $piece, ')
+          ..write('editionLabel: $editionLabel, ')
+          ..write('startsNodeRow: $startsNodeRow, ')
           ..write('lookupForm: $lookupForm, ')
           ..write('macronLookupForm: $macronLookupForm, ')
           ..write('baseNormForm: $baseNormForm, ')
@@ -8429,13 +8449,14 @@ class LibraryWorkContent extends i0.DataClass {
           ..write('isNumeral: $isNumeral, ')
           ..write('isLatin: $isLatin, ')
           ..write('hasExpansion: $hasExpansion, ')
+          ..write('isUnderBlockquote: $isUnderBlockquote, ')
           ..write('sourceReference: $sourceReference')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     workId,
     parent,
     node,
@@ -8447,6 +8468,8 @@ class LibraryWorkContent extends i0.DataClass {
     typ,
     depth,
     piece,
+    editionLabel,
+    startsNodeRow,
     lookupForm,
     macronLookupForm,
     baseNormForm,
@@ -8455,8 +8478,9 @@ class LibraryWorkContent extends i0.DataClass {
     isNumeral,
     isLatin,
     hasExpansion,
+    isUnderBlockquote,
     sourceReference,
-  );
+  ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -8472,6 +8496,8 @@ class LibraryWorkContent extends i0.DataClass {
           other.typ == this.typ &&
           other.depth == this.depth &&
           other.piece == this.piece &&
+          other.editionLabel == this.editionLabel &&
+          other.startsNodeRow == this.startsNodeRow &&
           other.lookupForm == this.lookupForm &&
           other.macronLookupForm == this.macronLookupForm &&
           other.baseNormForm == this.baseNormForm &&
@@ -8480,6 +8506,7 @@ class LibraryWorkContent extends i0.DataClass {
           other.isNumeral == this.isNumeral &&
           other.isLatin == this.isLatin &&
           other.hasExpansion == this.hasExpansion &&
+          other.isUnderBlockquote == this.isUnderBlockquote &&
           other.sourceReference == this.sourceReference);
 }
 
@@ -8503,6 +8530,8 @@ class LibraryWorkContents
     typ,
     depth,
     piece,
+    editionLabel,
+    startsNodeRow,
     lookupForm,
     macronLookupForm,
     baseNormForm,
@@ -8511,6 +8540,7 @@ class LibraryWorkContents
     isNumeral,
     isLatin,
     hasExpansion,
+    isUnderBlockquote,
     sourceReference,
   ];
   @override
@@ -8520,7 +8550,7 @@ class LibraryWorkContents
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
     i0.SqlDialect.sqlite:
-        'CREATE VIEW "library.WorkContents" AS WITH ClosestSubdivision AS (SELECT WorkContents.workId, WorkContents.idx, WorkContents.word, WorkContents.macronizedWord, WorkContents.uncertaintyBitMask, WorkContents.ictusBitMask, WorkContents.sourceReference, WorkContents.lookupForm, WorkContents.macronLookupForm, WorkContents.baseNormForm, WorkContents.properNounState, COALESCE(Languages.val, \'la\') AS language, WorkContents.tokenType = 3 AS isNumeral, WorkContents.expansion IS NOT NULL AS hasExpansion, SubdivsHierarchy.node, SubdivsHierarchy.typ, SubdivsHierarchy.parent, SubdivsHierarchy.depth, SubdivsHierarchy.piece, ROW_NUMBER()OVER (PARTITION BY WorkContents.workId, WorkContents.idx ORDER BY SubdivsHierarchy.fromIndex DESC, SubdivsHierarchy.depth DESC, SubdivsHierarchy.toIndex ASC, SubdivsHierarchy.node RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE NO OTHERS) AS rn FROM WorkContents LEFT JOIN WorkContentSupplementary AS Languages ON WorkContents.workId = Languages.workId AND Languages.typ = \'LANG\' AND WorkContents.idx BETWEEN Languages.fromIndex AND Languages.toIndex INNER JOIN "library.WorkContentSubdivisionsHierarchy" AS SubdivsHierarchy ON WorkContents.workId = SubdivsHierarchy.workId AND WorkContents.idx BETWEEN SubdivsHierarchy.fromIndex AND SubdivsHierarchy.toIndex AND SubdivsHierarchy.typ <> \'TITL\') SELECT workId, parent, node, idx, word, macronizedWord, uncertaintyBitMask, ictusBitMask, typ, depth, piece, lookupForm, macronLookupForm, baseNormForm, properNounState, language, isNumeral, language = \'la\' AS isLatin, hasExpansion, sourceReference FROM ClosestSubdivision WHERE rn = 1 ORDER BY idx',
+        'CREATE VIEW "library.WorkContents" AS WITH ClosestSubdivision AS (SELECT WorkContents.workId, WorkContents.idx, WorkContents.word, WorkContents.macronizedWord, WorkContents.uncertaintyBitMask, WorkContents.ictusBitMask, WorkContents.sourceReference, WorkContents.lookupForm, WorkContents.macronLookupForm, WorkContents.baseNormForm, WorkContents.properNounState, COALESCE(Languages.val, \'la\') AS language, WorkContents.tokenType = 3 AS isNumeral, WorkContents.expansion IS NOT NULL AS hasExpansion, Blockquotes.workId IS NOT NULL AS isUnderBlockquote, SubdivsHierarchy.node, SubdivsHierarchy.typ, SubdivsHierarchy.parent, SubdivsHierarchy.depth, SubdivsHierarchy.piece, SubdivsHierarchy.editionLabel, WorkContents.idx = SubdivsHierarchy.fromIndex AS startsNodeRow, ROW_NUMBER()OVER (PARTITION BY WorkContents.workId, WorkContents.idx ORDER BY SubdivsHierarchy.fromIndex DESC, SubdivsHierarchy.depth DESC, SubdivsHierarchy.toIndex ASC, SubdivsHierarchy.node RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE NO OTHERS) AS rn FROM WorkContents LEFT JOIN WorkContentSupplementary AS Languages ON WorkContents.workId = Languages.workId AND Languages.typ = \'LANG\' AND WorkContents.idx BETWEEN Languages.fromIndex AND Languages.toIndex LEFT JOIN WorkContentSupplementary AS Blockquotes ON WorkContents.workId = Blockquotes.workId AND Blockquotes.typ = \'REND\' AND Blockquotes.val = \'blockquote\' AND WorkContents.idx BETWEEN Blockquotes.fromIndex AND Blockquotes.toIndex INNER JOIN "library.WorkContentSubdivisionsHierarchy" AS SubdivsHierarchy ON WorkContents.workId = SubdivsHierarchy.workId AND WorkContents.idx BETWEEN SubdivsHierarchy.fromIndex AND SubdivsHierarchy.toIndex AND SubdivsHierarchy.typ <> \'TITL\') SELECT workId, parent, node, idx, word, macronizedWord, uncertaintyBitMask, ictusBitMask, typ, depth, piece, editionLabel, startsNodeRow, lookupForm, macronLookupForm, baseNormForm, properNounState, language, isNumeral, language = \'la\' AS isLatin, hasExpansion, isUnderBlockquote, sourceReference FROM ClosestSubdivision WHERE rn = 1 ORDER BY idx',
   };
   @override
   LibraryWorkContents get asDslTable => this;
@@ -8574,6 +8604,14 @@ class LibraryWorkContents
         i0.DriftSqlType.string,
         data['${effectivePrefix}piece'],
       ),
+      editionLabel: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.string,
+        data['${effectivePrefix}editionLabel'],
+      ),
+      startsNodeRow: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.bool,
+        data['${effectivePrefix}startsNodeRow'],
+      )!,
       lookupForm: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}lookupForm'],
@@ -8607,6 +8645,10 @@ class LibraryWorkContents
       hasExpansion: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.bool,
         data['${effectivePrefix}hasExpansion'],
+      )!,
+      isUnderBlockquote: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.bool,
+        data['${effectivePrefix}isUnderBlockquote'],
       )!,
       sourceReference: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
@@ -8684,6 +8726,22 @@ class LibraryWorkContents
     true,
     type: i0.DriftSqlType.string,
   );
+  late final i0.GeneratedColumn<String> editionLabel =
+      i0.GeneratedColumn<String>(
+        'editionLabel',
+        aliasedName,
+        true,
+        type: i0.DriftSqlType.string,
+      );
+  late final i0.GeneratedColumn<bool> startsNodeRow = i0.GeneratedColumn<bool>(
+    'startsNodeRow',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.bool,
+    defaultConstraints: i0.GeneratedColumn.constraintIsAlways(
+      'CHECK ("startsNodeRow" IN (0, 1))',
+    ),
+  );
   late final i0.GeneratedColumn<String> lookupForm = i0.GeneratedColumn<String>(
     'lookupForm',
     aliasedName,
@@ -8747,6 +8805,16 @@ class LibraryWorkContents
       'CHECK ("hasExpansion" IN (0, 1))',
     ),
   );
+  late final i0.GeneratedColumn<bool> isUnderBlockquote =
+      i0.GeneratedColumn<bool>(
+        'isUnderBlockquote',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.bool,
+        defaultConstraints: i0.GeneratedColumn.constraintIsAlways(
+          'CHECK ("isUnderBlockquote" IN (0, 1))',
+        ),
+      );
   late final i0.GeneratedColumn<String> sourceReference =
       i0.GeneratedColumn<String>(
         'sourceReference',
@@ -8842,7 +8910,7 @@ class LibraryReadingStarts
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
     i0.SqlDialect.sqlite:
-        'CREATE VIEW "library.ReadingStarts" AS SELECT WorkContents.workId, WorkContents.idx, COALESCE((SELECT MAX(Lines.fromIndex) FROM WorkContentSubdivisions AS Lines WHERE Lines.workId = WorkContents.workId AND Lines.typ IN (\'VERS\', \'TITL\') AND WorkContents.idx BETWEEN Lines.fromIndex AND Lines.toIndex), (SELECT MIN(Sentence.idx) FROM WorkContents AS Sentence WHERE Sentence.workId = WorkContents.workId AND Sentence.idx BETWEEN WorkContents.idx - 30 AND WorkContents.idx AND Sentence.sentenceIdx = WorkContents.sentenceIdx), WorkContents.idx) AS startIdx FROM WorkContents',
+        'CREATE VIEW "library.ReadingStarts" AS SELECT WorkContents.workId, WorkContents.idx, COALESCE((SELECT MAX(Lines.fromIndex) FROM WorkContentSubdivisions AS Lines WHERE Lines.workId = WorkContents.workId AND Lines.typ IN (\'VERS\', \'TITL\') AND WorkContents.idx BETWEEN Lines.fromIndex AND Lines.toIndex), (SELECT MIN(COALESCE(Lines.fromIndex, Sentence.idx)) FROM WorkContents AS Sentence LEFT JOIN WorkContentSubdivisions AS Lines ON Sentence.workId = Lines.workId AND Lines.typ IN (\'VERS\', \'TITL\') AND Sentence.idx BETWEEN Lines.fromIndex AND Lines.toIndex WHERE Sentence.workId = WorkContents.workId AND Sentence.idx BETWEEN WorkContents.idx - 30 AND WorkContents.idx AND Sentence.sentenceIdx = WorkContents.sentenceIdx), WorkContents.idx) AS startIdx FROM WorkContents',
   };
   @override
   LibraryReadingStarts get asDslTable => this;
@@ -9548,6 +9616,8 @@ class LibraryDrift extends i6.ModularAccessor {
         ),
         depth: row.read<int>('depth'),
         piece: row.readNullable<String>('piece'),
+        editionLabel: row.readNullable<String>('editionLabel'),
+        startsNodeRow: row.read<bool>('startsNodeRow'),
         lookupForm: row.readNullable<String>('lookupForm'),
         macronLookupForm: row.readNullable<String>('macronLookupForm'),
         baseNormForm: row.readNullable<String>('baseNormForm'),
@@ -9559,6 +9629,7 @@ class LibraryDrift extends i6.ModularAccessor {
         isNumeral: row.read<bool>('isNumeral'),
         isLatin: row.read<bool>('isLatin'),
         hasExpansion: row.read<bool>('hasExpansion'),
+        isUnderBlockquote: row.read<bool>('isUnderBlockquote'),
         sourceReference: row.read<String>('sourceReference'),
       ),
     );

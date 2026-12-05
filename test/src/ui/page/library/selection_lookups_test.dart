@@ -29,6 +29,8 @@ WorkContentsSegment _segment(
   typ: SubdivisionType.verse,
   depth: 1,
   piece: 'poem',
+  editionLabel: '1',
+  startsNodeRow: true,
   lookupForm: lookupForm ?? word,
   macronLookupForm: macronLookupForm ?? macronized ?? word,
   baseNormForm: baseNormForm ?? word.toLowerCase(),
@@ -37,6 +39,7 @@ WorkContentsSegment _segment(
   isNumeral: false,
   isLatin: true,
   hasExpansion: hasExpansion,
+  isUnderBlockquote: false,
   sourceReference: '1',
 );
 

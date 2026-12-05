@@ -101,6 +101,8 @@ class WorkContentsSegment {
     required this.typ,
     required this.depth,
     required this.piece,
+    required this.editionLabel,
+    required this.startsNodeRow,
     required this.lookupForm,
     required this.macronLookupForm,
     required this.baseNormForm,
@@ -109,6 +111,7 @@ class WorkContentsSegment {
     required this.isNumeral,
     required this.isLatin,
     required this.hasExpansion,
+    required this.isUnderBlockquote,
     required this.sourceReference,
   });
 
@@ -137,10 +140,12 @@ class WorkContentsSegment {
   /// book. `null` for the title of a book or an act, and outside all of those.
   final String? piece;
 
+  final bool startsNodeRow;
   final bool isNumeral;
   final String language;
   final bool isLatin;
   final bool hasExpansion;
+  final bool isUnderBlockquote;
   final String macronizedWord;
   final String workId;
   final String? parent;
@@ -149,6 +154,7 @@ class WorkContentsSegment {
   final String word;
   final SubdivisionType typ;
   final int depth;
+  final String? editionLabel;
   final String sourceReference;
 
   @override

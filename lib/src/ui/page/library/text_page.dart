@@ -466,7 +466,9 @@ class _TextRenderer {
           : mergedStyle;
       // Pagination expects one outer span per segment
       return TextSpan(
-        text: _lineTerminator * lineBreaksBefore(previousSegment, segment),
+        text:
+            _lineTerminator * lineBreaksBefore(previousSegment, segment) +
+            indentAtNodeRowStart(segment),
         style: finalStyle,
         children: [
           ..._wordSpans(segment, finalStyle.color ?? theme.colorScheme.onSurface),
@@ -477,10 +479,19 @@ class _TextRenderer {
   }
 
   /// Spans for segments [first]..[last], as laid out on a page
-  static List<TextSpan> pageSpans(List<TextSpan> spans, int first, int last) {
+  static List<TextSpan> pageSpans(
+    List<TextSpan> spans,
+    WorkContentsSegments segments,
+    int first,
+    int last,
+  ) {
     final opening = spans[first];
     return [
-      TextSpan(text: _pageStartBreak, style: opening.style, children: opening.children),
+      TextSpan(
+        text: _pageStartBreak + indentAtNodeRowStart(segments[first]),
+        style: opening.style,
+        children: opening.children,
+      ),
       ...spans.sublist(first + 1, last + 1),
     ];
   }
@@ -756,7 +767,7 @@ class _PageBreaks {
 
   bool _fits(int first, int last) {
     _painter
-      ..text = TextSpan(children: _TextRenderer.pageSpans(_spans, first, last))
+      ..text = TextSpan(children: _TextRenderer.pageSpans(_spans, _segments, first, last))
       ..layout(maxWidth: _constraints.maxWidth);
     return _painter.height <= _constraints.maxHeight;
   }
@@ -1215,7 +1226,7 @@ class _StyledWordListState extends ConsumerState<_StyledWordList> {
       }
     });
     return PageSegments(
-      _TextRenderer.pageSpans(allSpans, visible.first, visible.last),
+      _TextRenderer.pageSpans(allSpans, segments, visible.first, visible.last),
       segments.sublist(visible.first, visible.last + 1),
       showMacrons: settings.showMacrons,
       showIctus: settings.showIctus,

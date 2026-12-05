@@ -16,6 +16,9 @@ WorkContentsSegment _segment(
   String node = 'verse',
   SubdivisionType typ = SubdivisionType.verse,
   String? piece = 'poem',
+  String? editionLabel = '1',
+  bool startsNodeRow = true,
+  bool isUnderBlockquote = false,
 }) => WorkContentsSegment(
   workId: 'fables',
   parent: null,
@@ -28,6 +31,8 @@ WorkContentsSegment _segment(
   typ: typ,
   depth: 1,
   piece: piece,
+  editionLabel: editionLabel,
+  startsNodeRow: startsNodeRow,
   lookupForm: word,
   macronLookupForm: macronized ?? word,
   baseNormForm: word,
@@ -36,6 +41,7 @@ WorkContentsSegment _segment(
   isNumeral: isNumeral,
   isLatin: language == 'la',
   hasExpansion: hasExpansion,
+  isUnderBlockquote: isUnderBlockquote,
   sourceReference: '1',
 );
 
@@ -44,7 +50,18 @@ WorkContentsSegment _paragraph(
   String word, {
   required String node,
   required String piece,
-}) => _segment(idx, word, node: node, typ: SubdivisionType.paragraph, piece: piece);
+  bool startsNodeRow = true,
+  bool isUnderBlockquote = false,
+}) => _segment(
+  idx,
+  word,
+  node: node,
+  typ: SubdivisionType.paragraph,
+  piece: piece,
+  editionLabel: null,
+  startsNodeRow: startsNodeRow,
+  isUnderBlockquote: isUnderBlockquote,
+);
 
 /// A page with two verses, each preceded by a line break, and no spaces before punctuation.
 PageSegments _page({
@@ -174,6 +191,27 @@ void main() {
       expect(withIctus.selectedSegment(_select(withIctus, 'a\u0301gnus'))?.idx, 12);
       expect(withIctus.selectedSegment(_select(withIctus, 'et', occurrence: 1))?.idx, 14);
       expect(page.selectedSegment(_select(page, 'agnus'))?.idx, 12);
+    });
+
+    test('a word that starts an indented line is found by its selection', () {
+      final quoted = _segment(
+        17,
+        'cum',
+        node: 'quoted verse',
+        piece: 'chapter 1',
+        editionLabel: null,
+      );
+      final indented = _pageOf(
+        [
+          (_paragraph(16, 'ait', node: 'paragraph', piece: 'chapter 1'), before: '\n', after: ''),
+          (quoted, before: '\n${indentAtNodeRowStart(quoted)}', after: ''),
+        ],
+        showMacrons: false,
+        showIctus: false,
+        semivowelOrthography: SemivowelOrthography.allVocalicConsonantal,
+      );
+
+      expect(indented.selectedSegment(_select(indented, 'cum'))?.idx, 17);
     });
   });
 
@@ -454,6 +492,101 @@ void main() {
 
     test('the first segment starts a line, whatever poem it belongs to', () {
       expect(lineBreaksBefore(null, _segment(17, 'Ranae', piece: 'poem 2')), 1);
+    });
+  });
+
+  group('indentAtNodeRowStart', () {
+    final quotedVerse = _segment(
+      17,
+      'cum',
+      node: 'quoted verse',
+      piece: 'chapter 1',
+      editionLabel: null,
+    );
+    final quotedParagraph = _paragraph(
+      17,
+      'Philippus',
+      node: 'quoted paragraph',
+      piece: 'chapter 1',
+      isUnderBlockquote: true,
+    );
+
+    test('a verse that prose quotes starts its line with an indent', () {
+      expect(indentAtNodeRowStart(quotedVerse), isNotEmpty);
+    });
+
+    test('a verse that prose quotes goes on with no indent', () {
+      expect(
+        indentAtNodeRowStart(
+          _segment(
+            18,
+            'saxum',
+            node: 'quoted verse',
+            piece: 'chapter 1',
+            editionLabel: null,
+            startsNodeRow: false,
+          ),
+        ),
+        isEmpty,
+      );
+    });
+
+    test('a numbered verse starts its line at the margin', () {
+      expect(
+        indentAtNodeRowStart(_segment(17, 'Ranae', node: 'next verse', piece: 'poem 1')),
+        isEmpty,
+      );
+    });
+
+    test('a paragraph under a blockquote starts its line with an indent', () {
+      expect(indentAtNodeRowStart(quotedParagraph), isNotEmpty);
+    });
+
+    test("a paragraph under a blockquote that goes on at a page's top has no indent", () {
+      expect(
+        indentAtNodeRowStart(
+          _paragraph(
+            18,
+            'Macedonum',
+            node: 'quoted paragraph',
+            piece: 'chapter 1',
+            startsNodeRow: false,
+            isUnderBlockquote: true,
+          ),
+        ),
+        isEmpty,
+      );
+    });
+
+    test('the paragraph after a blockquote starts its line at the margin', () {
+      expect(
+        indentAtNodeRowStart(
+          _paragraph(18, 'Valerius', node: 'next paragraph', piece: 'chapter 1'),
+        ),
+        isEmpty,
+      );
+    });
+
+    test("a paragraph's words after a verse in an indented quote start a line with no indent", () {
+      final verseEnd = _segment(
+        18,
+        'saxum',
+        node: 'verse of the quote',
+        piece: 'chapter 1',
+        editionLabel: null,
+        startsNodeRow: false,
+        isUnderBlockquote: true,
+      );
+      final after = _paragraph(
+        19,
+        'inquit',
+        node: 'quoted paragraph',
+        piece: 'chapter 1',
+        startsNodeRow: false,
+        isUnderBlockquote: true,
+      );
+
+      expect((lineBreaksBefore(verseEnd, after), indentAtNodeRowStart(after)), (1, ''));
     });
   });
 }
