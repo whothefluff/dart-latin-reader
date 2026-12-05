@@ -65,6 +65,17 @@ int _lineBreaksBefore(SubdivisionType type) => switch (type) {
   SubdivisionType.paragraph => 1,
 };
 
+const _twoEmSpaces = '\u2003\u2003';
+
+String indentAtNodeRowStart(WorkContentsSegment segment) =>
+    segment.startsNodeRow && _isNodeRowIndented(segment) ? _twoEmSpaces : '';
+
+bool _isNodeRowIndented(WorkContentsSegment segment) =>
+    segment.isUnderBlockquote || _isInQuotedVerse(segment);
+
+bool _isInQuotedVerse(WorkContentsSegment segment) =>
+    segment.typ == SubdivisionType.verse && segment.editionLabel == null;
+
 /// Returns whether a space separates [segment] from [next].
 bool isSpacedFromNext(
   WorkContentsSegment? previous,
@@ -162,7 +173,7 @@ bool _belongsToAnotherPiece(WorkContentsSegment? previous, WorkContentsSegment s
 @immutable
 class PageSegments {
   /// [spans] and [segments] must have the same length and order.
-  /// Each span's [TextSpan.text] contains only preceding line breaks;
+  /// Each span's [TextSpan.text] contains only the line breaks and the indent before it;
   /// its children contain the segment's text.
   PageSegments(
     List<TextSpan> spans,

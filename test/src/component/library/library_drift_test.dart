@@ -229,5 +229,20 @@ void main() {
         _checkFailure,
       );
     });
+
+    test('a verse that prose quotes has no edition label', () async {
+      await _addSubdivision(db, node: _section, typ: 'SECT', editionLabel: '1');
+      await _addSubdivision(db, node: _paragraph, typ: 'PARA', parent: _section);
+      await _addSubdivision(db, node: _verse, typ: 'VERS', parent: _paragraph);
+
+      final rows = await db
+          .customSelect('SELECT typ, editionLabel FROM WorkContentSubdivisions ORDER BY node')
+          .get();
+      expect(rows.map((row) => row.data.values.toList()), [
+        ['VERS', null],
+        ['SECT', '1'],
+        ['PARA', null],
+      ]);
+    });
   });
 }

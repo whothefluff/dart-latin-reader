@@ -476,5 +476,73 @@ void main() {
         ],
       );
     });
+
+    test(
+      'a verse that prose quotes has no edition label, a blockquote row marks its tokens, and the '
+      'first token of each row starts it',
+      () async {
+        final db = await smallLibrary();
+        await db.customStatement(
+          '''
+          INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx,
+                                    wordIdx, macronizedWord, uncertaintyBitMask, isTitle )
+              VALUES ( ?, 0, 'Ennius', '49', 1, 0, 0, 'Ennius', 0, TRUE ),
+                     ( ?, 1, 'Ennius', '49', 1, 1, 0, 'Ennius', 0, FALSE ),
+                     ( ?, 2, ':', '49', 4, 1, NULL, ':', 0, FALSE ),
+                     ( ?, 3, 'Adspice', '49', 1, 1, 1, 'Adspice', 0, FALSE ),
+                     ( ?, 4, 'populi', '49', 1, 1, 2, 'populi', 0, FALSE ),
+                     ( ?, 5, 'Magno', '49', 1, 2, 0, 'Magno', 0, FALSE )
+          ''',
+          List.filled(6, duties),
+        );
+        await db.customStatement(
+          '''
+          INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex,
+                                               toIndex, editionLabel )
+              VALUES ( ?, '00000000-0000-0000-0000-0000000000d6', 'SECT', 0, '', NULL, 0, 5,
+                       '49' ),
+                     ( ?, '00000000-0000-0000-0000-0000000000d7', 'TITL', 0, 'Ennius',
+                       '00000000-0000-0000-0000-0000000000d6', 0, 0, NULL ),
+                     ( ?, '00000000-0000-0000-0000-0000000000d8', 'PARA', 0,
+                       'Ennius: Adspice populi Magno', '00000000-0000-0000-0000-0000000000d6',
+                       1, 5, NULL ),
+                     ( ?, '00000000-0000-0000-0000-0000000000d9', 'VERS', 0, 'Adspice populi',
+                       '00000000-0000-0000-0000-0000000000d8', 3, 4, NULL )
+          ''',
+          List.filled(4, duties),
+        );
+        await db.customStatement(
+          '''
+          INSERT INTO WorkContentSupplementary( workId, typ, cnt, fromIndex, toIndex, val )
+              VALUES ( ?, 'REND', 0, 3, 4, 'blockquote' ),
+                     ( ?, 'REND', 1, 1, 2, 'center' ),
+                     ( ?, 'NOTE', 0, 1, 2, 'blockquote' ),
+                     ( ?, 'REND', 0, 5, 5, 'blockquote' )
+          ''',
+          [duties, duties, duties, fables],
+        );
+        final contents = await _contents(db, duties, 0, 5);
+
+        expect(
+          contents.map(
+            (segment) => (
+              segment.idx,
+              segment.typ,
+              segment.editionLabel,
+              segment.isUnderBlockquote,
+              segment.startsNodeRow,
+            ),
+          ),
+          [
+            (0, SubdivisionType.section, '49', false, true),
+            (1, SubdivisionType.paragraph, null, false, true),
+            (2, SubdivisionType.paragraph, null, false, false),
+            (3, SubdivisionType.verse, null, true, true),
+            (4, SubdivisionType.verse, null, true, false),
+            (5, SubdivisionType.paragraph, null, false, false),
+          ],
+        );
+      },
+    );
   });
 }
