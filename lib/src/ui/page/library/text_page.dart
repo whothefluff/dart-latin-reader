@@ -429,6 +429,8 @@ class _TextRenderer {
     SubdivisionType.chapter => textTheme.titleMedium!,
     SubdivisionType.section => textTheme.titleSmall!,
     SubdivisionType.scene => textTheme.titleMedium!,
+    SubdivisionType.letter => textTheme.titleMedium!,
+    SubdivisionType.oration => textTheme.headlineSmall!,
     SubdivisionType.lineGroup => textTheme.bodyLarge!,
     SubdivisionType.speech => textTheme.titleSmall!,
     SubdivisionType.title => textTheme.bodyMedium!,

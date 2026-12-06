@@ -401,6 +401,32 @@ void main() {
     test('a raised point goes to the previous page with the Greek word before it', () {
       expect(greekWithARaisedPoint.settleStart(2), 3);
     });
+
+    test("a letter's greeting goes to the next page with the text after it", () {
+      final secondLetter = PageUnits(
+        WorkContentsSegments([
+          _paragraph(1, 'diligentius', node: 'paragraph 1', piece: 'letter 8'),
+          _segment(2, 'Cicero', node: 'letter 9', typ: SubdivisionType.letter, piece: 'letter 9'),
+          _segment(3, 'Bruto', node: 'letter 9', typ: SubdivisionType.letter, piece: 'letter 9'),
+          _paragraph(4, 'fungerer', node: 'paragraph 2', piece: 'letter 9'),
+        ]),
+      );
+
+      expect(secondLetter.settleEnd(2), 0);
+    });
+
+    test("an oration's title goes to the next page with the text after it", () {
+      final secondOration = PageUnits(
+        WorkContentsSegments([
+          _paragraph(1, 'dixi', node: 'paragraph 1', piece: 'oration 1'),
+          _segment(2, 'ORATIO', node: 'oration 2', typ: SubdivisionType.oration, piece: null),
+          _segment(3, 'SECVNDA', node: 'oration 2', typ: SubdivisionType.oration, piece: null),
+          _paragraph(4, 'Quonam', node: 'paragraph 2', piece: 'oration 2'),
+        ]),
+      );
+
+      expect(secondOration.settleEnd(2), 0);
+    });
   });
 
   group('lineBreaksBefore', () {
@@ -428,6 +454,26 @@ void main() {
         lineBreaksBefore(
           lastVerse,
           _segment(17, 'LIBER', node: 'book title', typ: SubdivisionType.book, piece: null),
+        ),
+        3,
+      );
+    });
+
+    test("the greeting of a book's first letter comes after a blank line", () {
+      expect(
+        lineBreaksBefore(
+          _segment(16, 'I', node: 'book', typ: SubdivisionType.book, piece: null),
+          _segment(17, 'Cicero', node: 'letter 1', typ: SubdivisionType.letter, piece: 'letter 1'),
+        ),
+        2,
+      );
+    });
+
+    test('the title of the next oration comes after two blank lines', () {
+      expect(
+        lineBreaksBefore(
+          _paragraph(16, '.', node: 'last paragraph', piece: 'oration 1'),
+          _segment(17, 'ORATIO', node: 'oration 2', typ: SubdivisionType.oration, piece: null),
         ),
         3,
       );

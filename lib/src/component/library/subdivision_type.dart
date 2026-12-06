@@ -26,6 +26,8 @@ enum SubdivisionType {
   section('SECT'),
   act('ACT'),
   scene('SCEN'),
+  letter('LETT'),
+  oration('ORAT'),
   lineGroup('LGRP'),
   speech('SPCH'),
   title('TITL'),

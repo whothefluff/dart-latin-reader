@@ -14,6 +14,10 @@ const _prologueScene = '00000000-0000-0000-0000-0000000000e2';
 const _firstScene = '00000000-0000-0000-0000-0000000000e6';
 const _firstBook = '00000000-0000-0000-0000-0000000000f1';
 const _secondBook = '00000000-0000-0000-0000-0000000000f6';
+const _firstLetter = '00000000-0000-0000-0000-000000000012';
+const _secondLetter = '00000000-0000-0000-0000-000000000015';
+const _firstOration = '00000000-0000-0000-0000-000000000021';
+const _secondOration = '00000000-0000-0000-0000-000000000024';
 
 Future<WorkContentsSegments> _contents(AppDb db, String work, int fromIndex, int toIndex) {
   final container = ProviderContainer(overrides: [dbProvider.overrideWith((_) => db)]);
@@ -355,6 +359,122 @@ void main() {
           (0, SubdivisionType.paragraph, _firstBook),
           (1, SubdivisionType.paragraph, _firstBook),
           (2, SubdivisionType.paragraph, _secondBook),
+        ],
+      );
+    });
+
+    test("each token of a book's letter belongs to the letter, its greeting too", () async {
+      final db = await smallLibrary();
+      await db.customStatement(
+        '''
+        INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx,
+                                  wordIdx, macronizedWord, uncertaintyBitMask, isTitle )
+            VALUES ( ?, 0, 'Cicero', '1.9', 1, 0, 0, 'Cicero', 0, TRUE ),
+                   ( ?, 1, 'fungerer', '1.9.1', 1, 1, 0, 'fungerer', 0, FALSE ),
+                   ( ?, 2, 'Quod', '1.10.1', 1, 2, 0, 'Quod', 0, FALSE )
+        ''',
+        List.filled(3, duties),
+      );
+      await db.customStatement(
+        '''
+        INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex,
+                                             toIndex, editionLabel )
+            VALUES ( ?, '00000000-0000-0000-0000-000000000011', 'BOOK', 0, '', NULL, 0, 2, '1' ),
+                   ( ?, '$_firstLetter', 'LETT', 0, 'Cicero',
+                     '00000000-0000-0000-0000-000000000011', 0, 1, '9' ),
+                   ( ?, '00000000-0000-0000-0000-000000000013', 'TITL', 0, 'Cicero',
+                     '$_firstLetter', 0, 0, NULL ),
+                   ( ?, '00000000-0000-0000-0000-000000000014', 'SECT', 0, '', '$_firstLetter',
+                     1, 1, '1' ),
+                   ( ?, '$_secondLetter', 'LETT', 1, '', '00000000-0000-0000-0000-000000000011', 2,
+                     2, '10' ),
+                   ( ?, '00000000-0000-0000-0000-000000000016', 'SECT', 0, '', '$_secondLetter', 2,
+                     2, '1' )
+        ''',
+        List.filled(6, duties),
+      );
+      final contents = await _contents(db, duties, 0, 2);
+
+      expect(
+        contents.map((segment) => (segment.idx, segment.typ, segment.piece)),
+        [
+          (0, SubdivisionType.letter, _firstLetter),
+          (1, SubdivisionType.section, _firstLetter),
+          (2, SubdivisionType.section, _secondLetter),
+        ],
+      );
+    });
+
+    test('each token of a letter with no division above it belongs to the letter', () async {
+      final db = await smallLibrary();
+      await db.customStatement(
+        '''
+        INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx,
+                                  wordIdx, macronizedWord, uncertaintyBitMask, isTitle )
+            VALUES ( ?, 0, 'Ver', '19.1', 1, 0, 0, 'Ver', 0, FALSE ),
+                   ( ?, 1, 'Proxima', '20.1', 1, 1, 0, 'Proxima', 0, FALSE )
+        ''',
+        [duties, duties],
+      );
+      await db.customStatement(
+        '''
+        INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex,
+                                             toIndex, editionLabel )
+            VALUES ( ?, '$_firstLetter', 'LETT', 0, '', NULL, 0, 0, '19' ),
+                   ( ?, '00000000-0000-0000-0000-000000000017', 'VERS', 0, 'Ver', '$_firstLetter',
+                     0, 0, '1' ),
+                   ( ?, '$_secondLetter', 'LETT', 1, '', NULL, 1, 1, '20' ),
+                   ( ?, '00000000-0000-0000-0000-000000000018', 'VERS', 0, 'Proxima',
+                     '$_secondLetter', 1, 1, '1' )
+        ''',
+        List.filled(4, duties),
+      );
+      final contents = await _contents(db, duties, 0, 1);
+
+      expect(
+        contents.map((segment) => (segment.idx, segment.typ, segment.piece)),
+        [
+          (0, SubdivisionType.verse, _firstLetter),
+          (1, SubdivisionType.verse, _secondLetter),
+        ],
+      );
+    });
+
+    test("an oration's section belongs to the oration, and its title to none", () async {
+      final db = await smallLibrary();
+      await db.customStatement(
+        '''
+        INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx,
+                                  wordIdx, macronizedWord, uncertaintyBitMask, isTitle )
+            VALUES ( ?, 0, 'PHILIPPICA', '1', 1, 0, 0, 'PHILIPPICA', 0, TRUE ),
+                   ( ?, 1, 'Antequam', '1.1', 1, 1, 0, 'Antequam', 0, FALSE ),
+                   ( ?, 2, 'Quonam', '2.1', 1, 2, 0, 'Quonam', 0, FALSE )
+        ''',
+        List.filled(3, duties),
+      );
+      await db.customStatement(
+        '''
+        INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex,
+                                             toIndex, editionLabel )
+            VALUES ( ?, '$_firstOration', 'ORAT', 0, 'PHILIPPICA', NULL, 0, 1, '1' ),
+                   ( ?, '00000000-0000-0000-0000-000000000022', 'TITL', 0, 'PHILIPPICA',
+                     '$_firstOration', 0, 0, NULL ),
+                   ( ?, '00000000-0000-0000-0000-000000000023', 'SECT', 0, '', '$_firstOration', 1,
+                     1, '1' ),
+                   ( ?, '$_secondOration', 'ORAT', 1, '', NULL, 2, 2, '2' ),
+                   ( ?, '00000000-0000-0000-0000-000000000025', 'SECT', 0, '', '$_secondOration', 2,
+                     2, '1' )
+        ''',
+        List.filled(5, duties),
+      );
+      final contents = await _contents(db, duties, 0, 2);
+
+      expect(
+        contents.map((segment) => (segment.idx, segment.typ, segment.piece)),
+        [
+          (0, SubdivisionType.oration, null),
+          (1, SubdivisionType.section, _firstOration),
+          (2, SubdivisionType.section, _secondOration),
         ],
       );
     });
