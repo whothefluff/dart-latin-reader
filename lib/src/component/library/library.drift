@@ -206,7 +206,7 @@ CREATE INDEX "WorkContents_WordPosition"
 CREATE TABLE "WorkContentSubdivisions"(
     "workId" TEXT NOT NULL,
     "node" TEXT NOT NULL CHECK( node LIKE '________-____-____-____-____________' ),
-    "typ" TEXT NOT NULL MAPPED BY `const SubdivisionTypeConverter()` CHECK( typ IN ('VERS','BOOK','POEM','PROL','EPIL','CHAP','SECT','ACT','SCEN','LGRP','SPCH','TITL','PARA') ),
+    "typ" TEXT NOT NULL MAPPED BY `const SubdivisionTypeConverter()` CHECK( typ IN ('VERS','BOOK','POEM','PROL','EPIL','CHAP','SECT','ACT','SCEN','LETT','ORAT','LGRP','SPCH','TITL','PARA') ),
     "cnt" INTEGER NOT NULL CHECK( cnt >= 0 ),
     "name" TEXT NOT NULL,
     "parent" TEXT CHECK( parent IS NULL OR parent LIKE '________-____-____-____-____________' ),
@@ -218,10 +218,10 @@ CREATE TABLE "WorkContentSubdivisions"(
     FOREIGN KEY( workId, toIndex ) REFERENCES WorkContents( workId, idx ),
     FOREIGN KEY( workId, parent ) REFERENCES WorkContentSubdivisions( workId, node ) DEFERRABLE INITIALLY DEFERRED,
     CHECK( fromIndex <= toIndex ),
-    CHECK( typ NOT IN ('BOOK','ACT') OR parent IS NULL ), --Books and acts are roots...
-    CHECK( parent IS NOT NULL OR typ IN ('BOOK','POEM','PROL','EPIL','CHAP','SECT','ACT','VERS','SPCH') ), --...and so are the poems, chapters, sections, verses and speeches with no division above them.
-    CHECK( typ IN ('VERS','BOOK','POEM','PROL','EPIL','CHAP','SECT','ACT','SCEN','LGRP','SPCH','PARA') OR LENGTH( TRIM( name ) ) > 0 ), --titles must be labelled
-    CHECK( typ = 'VERS' OR ( editionLabel IS NOT NULL ) = ( typ IN ('BOOK','POEM','PROL','EPIL','CHAP','SECT','ACT','SCEN') ) ) --A verse that prose quotes has no label.
+    CHECK( typ NOT IN ('BOOK','ACT','ORAT') OR parent IS NULL ), --Books, acts and orations are roots...
+    CHECK( parent IS NOT NULL OR typ IN ('BOOK','POEM','PROL','EPIL','CHAP','SECT','ACT','LETT','ORAT','VERS','SPCH') ), --...and so are the poems, chapters, sections, letters, verses and speeches with no division above them.
+    CHECK( typ IN ('VERS','BOOK','POEM','PROL','EPIL','CHAP','SECT','ACT','SCEN','LETT','ORAT','LGRP','SPCH','PARA') OR LENGTH( TRIM( name ) ) > 0 ), --titles must be labelled
+    CHECK( typ = 'VERS' OR ( editionLabel IS NOT NULL ) = ( typ IN ('BOOK','POEM','PROL','EPIL','CHAP','SECT','ACT','SCEN','LETT','ORAT') ) ) --A verse that prose quotes has no label.
 ) 
 STRICT, 
 WITHOUT ROWID;
@@ -355,19 +355,19 @@ CREATE VIEW "library.staging.ResolvedMacronizations" AS
 CREATE VIEW "library.WorkContentSubdivisionsHierarchy" AS 
     WITH RECURSIVE Subsets AS ( SELECT *,
                                        0 AS depth,
-                                       CASE WHEN typ IN ('POEM','PROL','EPIL','CHAP','SCEN') 
+                                       CASE WHEN typ IN ('POEM','PROL','EPIL','CHAP','SCEN','LETT') 
                                             THEN node 
                                             ELSE NULL -- required because of Drift typing
-                                       END AS piece -- the poem, prologue, epilogue, chapter or scene that holds it, or else its book
+                                       END AS piece -- the poem, prologue, epilogue, chapter, scene or letter that holds it, or else its book or oration
                                     FROM WorkContentSubdivisions
                                     WHERE parent IS NULL
                                 UNION ALL
                                 -- Recursively find descendants until reaching leaf nodes
                                 SELECT s.*,
                                        Subsets.depth + 1,
-                                       CASE WHEN s.typ IN ('POEM','PROL','EPIL','CHAP','SCEN') 
+                                       CASE WHEN s.typ IN ('POEM','PROL','EPIL','CHAP','SCEN','LETT') 
                                             THEN s.node 
-                                            WHEN Subsets.typ = 'BOOK'
+                                            WHEN Subsets.typ IN ('BOOK','ORAT')
                                             THEN Subsets.node
                                             ELSE Subsets.piece 
                                        END
@@ -590,13 +590,13 @@ CREATE VIEW "library.WorkIndexes" AS
         INNER JOIN WorkContents AS EndToken
             ON SubdivsHierarchy.workId = EndToken.workId
                AND SubdivsHierarchy.toIndex = EndToken.idx
-        WHERE SubdivsHierarchy.typ IN ('BOOK','POEM','PROL','EPIL','CHAP','ACT','SCEN')
+        WHERE SubdivsHierarchy.typ IN ('BOOK','POEM','PROL','EPIL','CHAP','ACT','SCEN','LETT','ORAT')
               OR ( SubdivsHierarchy.typ = 'SECT'
                    AND NOT EXISTS ( SELECT 1
-                                        FROM WorkContentSubdivisions AS Chapters
-                                        WHERE Chapters.workId = SubdivsHierarchy.workId
-                                              AND Chapters.node = SubdivsHierarchy.parent
-                                              AND Chapters.typ = 'CHAP' ) ) -- outside a chapter
+                                        FROM WorkContentSubdivisions AS ChaptersAndLetters
+                                        WHERE ChaptersAndLetters.workId = SubdivsHierarchy.workId
+                                              AND ChaptersAndLetters.node = SubdivsHierarchy.parent
+                                              AND ChaptersAndLetters.typ IN ('CHAP','LETT') ) ) -- outside a chapter or a letter
         ORDER BY SubdivsHierarchy.fromIndex, SubdivsHierarchy.toIndex DESC, SubdivsHierarchy.depth, SubdivsHierarchy.cnt,
                  SubdivsHierarchy.node;
 

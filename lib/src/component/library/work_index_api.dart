@@ -73,8 +73,8 @@ abstract interface class IGetWorkIndexUseCase {
   //
 }
 
-/// A book, poem, prologue, epilogue, chapter, act or scene of a work, or a section outside a
-/// chapter
+/// A book, poem, prologue, epilogue, chapter, act, scene, letter or oration of a work, or a section
+/// outside a chapter or a letter
 @immutable
 class WorkIndexEntry {
   const WorkIndexEntry({
@@ -169,6 +169,8 @@ class WorkIndexEntry {
     SubdivisionType.section => 'Section $editionLabel',
     SubdivisionType.act => 'Act ${int.tryParse(editionLabel) ?? cnt + 1}',
     SubdivisionType.scene => 'Scene ${int.tryParse(editionLabel) ?? cnt + 1}',
+    SubdivisionType.letter => 'Letter $editionLabel',
+    SubdivisionType.oration => 'Oration $editionLabel',
     SubdivisionType.lineGroup => 'Line group ${cnt + 1}',
     SubdivisionType.speech => 'Speech ${cnt + 1}',
     SubdivisionType.verse => 'Verse $editionLabel',
@@ -224,8 +226,8 @@ extension type const LabelWordIndexes._(UnmodifiableSetView<int> unm)
       );
 }
 
-/// The tree of a work's books, poems, prologues, epilogues, chapters, acts and scenes, and of its
-/// sections outside a chapter
+/// The tree of a work's books, poems, prologues, epilogues, chapters, acts, scenes, letters and
+/// orations, and of its sections outside a chapter or a letter
 @immutable
 class WorkIndex {
   WorkIndex(

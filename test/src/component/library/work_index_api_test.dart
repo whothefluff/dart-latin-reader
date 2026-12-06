@@ -93,6 +93,11 @@ void main() {
       expect(_entry(SubdivisionType.scene, editionLabel: '3').typeLabel, 'Scene 3');
       expect(_entry(SubdivisionType.scene, editionLabel: 'pr').typeLabel, 'Scene 1');
     });
+
+    test('a letter or an oration is labelled with its TEI n', () {
+      expect(_entry(SubdivisionType.letter, editionLabel: '11A').typeLabel, 'Letter 11A');
+      expect(_entry(SubdivisionType.oration, editionLabel: '14').typeLabel, 'Oration 14');
+    });
   });
 
   group('workIndexProvider', () {
@@ -417,6 +422,97 @@ void main() {
           (SubdivisionType.scene, 'Scene 1', '1'),
           (SubdivisionType.act, 'Act 1', '153'),
           (SubdivisionType.scene, 'Scene 1', '153'),
+        ],
+      );
+    });
+
+    test('a book of letters lists its letters, greeted or not, and not their sections', () async {
+      final db = await smallLibrary();
+      await db.customStatement(
+        '''
+        INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx,
+                                  wordIdx, macronizedWord, uncertaintyBitMask, isTitle )
+            VALUES ( ?, 0, 'Cicero', '1.9', 1, 0, 0, 'Cicero', 0, TRUE ),
+                   ( ?, 1, 'Bruto', '1.9', 1, 0, 1, 'Bruto', 0, TRUE ),
+                   ( ?, 2, 'fungerer', '1.9.1', 1, 1, 0, 'fungerer', 0, FALSE ),
+                   ( ?, 3, 'itaque', '1.9.2', 1, 2, 0, 'itaque', 0, FALSE ),
+                   ( ?, 4, 'Quod', '1.10.1', 1, 3, 0, 'Quod', 0, FALSE )
+        ''',
+        List.filled(5, duties),
+      );
+      await db.customStatement(
+        '''
+        INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex,
+                                             toIndex, editionLabel )
+            VALUES ( ?, '00000000-0000-0000-0000-0000000000c1', 'BOOK', 0, '', NULL, 0, 4, '1' ),
+                   ( ?, '00000000-0000-0000-0000-0000000000c2', 'LETT', 0, 'Cicero Bruto',
+                     '00000000-0000-0000-0000-0000000000c1', 0, 3, '9' ),
+                   ( ?, '00000000-0000-0000-0000-0000000000c3', 'TITL', 0, 'Cicero Bruto',
+                     '00000000-0000-0000-0000-0000000000c2', 0, 1, NULL ),
+                   ( ?, '00000000-0000-0000-0000-0000000000c4', 'SECT', 0, '',
+                     '00000000-0000-0000-0000-0000000000c2', 2, 2, '1' ),
+                   ( ?, '00000000-0000-0000-0000-0000000000c5', 'SECT', 1, '',
+                     '00000000-0000-0000-0000-0000000000c2', 3, 3, '2' ),
+                   ( ?, '00000000-0000-0000-0000-0000000000c6', 'LETT', 1, '',
+                     '00000000-0000-0000-0000-0000000000c1', 4, 4, '10' ),
+                   ( ?, '00000000-0000-0000-0000-0000000000c7', 'SECT', 0, '',
+                     '00000000-0000-0000-0000-0000000000c6', 4, 4, '1' )
+        ''',
+        List.filled(7, duties),
+      );
+      final index = await _index(db, duties);
+
+      expect(
+        index.entries.map(
+          (entry) => (entry.typ, entry.labelSpelledWith(_uAndIOnly), entry.referenceLabel),
+        ),
+        [
+          (SubdivisionType.book, 'Book 1', '1.9 – 1.10.1'),
+          (SubdivisionType.letter, 'Cicero Bruto', '1.9 – 1.9.2'),
+          (SubdivisionType.letter, 'Letter 10', '1.10.1'),
+        ],
+      );
+    });
+
+    test('a work of orations lists its orations, titled or not, and their sections', () async {
+      final db = await smallLibrary();
+      await db.customStatement(
+        '''
+        INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx,
+                                  wordIdx, macronizedWord, uncertaintyBitMask, isTitle )
+            VALUES ( ?, 0, 'PHILIPPICA', '1', 1, 0, 0, 'PHILIPPICA', 0, TRUE ),
+                   ( ?, 1, 'Antequam', '1.1', 1, 1, 0, 'Antequam', 0, FALSE ),
+                   ( ?, 2, 'Quonam', '2.1', 1, 2, 0, 'Quonam', 0, FALSE )
+        ''',
+        List.filled(3, duties),
+      );
+      await db.customStatement(
+        '''
+        INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex,
+                                             toIndex, editionLabel )
+            VALUES ( ?, '00000000-0000-0000-0000-0000000000c1', 'ORAT', 0, 'PHILIPPICA', NULL, 0,
+                     1, '1' ),
+                   ( ?, '00000000-0000-0000-0000-0000000000c2', 'TITL', 0, 'PHILIPPICA',
+                     '00000000-0000-0000-0000-0000000000c1', 0, 0, NULL ),
+                   ( ?, '00000000-0000-0000-0000-0000000000c3', 'SECT', 0, '',
+                     '00000000-0000-0000-0000-0000000000c1', 1, 1, '1' ),
+                   ( ?, '00000000-0000-0000-0000-0000000000c4', 'ORAT', 1, '', NULL, 2, 2, '2' ),
+                   ( ?, '00000000-0000-0000-0000-0000000000c5', 'SECT', 0, '',
+                     '00000000-0000-0000-0000-0000000000c4', 2, 2, '1' )
+        ''',
+        List.filled(5, duties),
+      );
+      final index = await _index(db, duties);
+
+      expect(
+        index.entries.map(
+          (entry) => (entry.typ, entry.labelSpelledWith(_uAndIOnly), entry.referenceLabel),
+        ),
+        [
+          (SubdivisionType.oration, 'PHILIPPICA', '1 – 1.1'),
+          (SubdivisionType.section, 'Section 1', '1.1'),
+          (SubdivisionType.oration, 'Oration 2', '2.1'),
+          (SubdivisionType.section, 'Section 1', '2.1'),
         ],
       );
     });

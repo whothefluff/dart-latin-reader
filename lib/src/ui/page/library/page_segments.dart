@@ -52,11 +52,13 @@ int lineBreaksBefore(WorkContentsSegment? previous, WorkContentsSegment segment)
 int _lineBreaksBefore(SubdivisionType type) => switch (type) {
   SubdivisionType.book => 3,
   SubdivisionType.act => 3,
+  SubdivisionType.oration => 3,
   SubdivisionType.prologue => 2,
   SubdivisionType.epilogue => 2,
   SubdivisionType.poem => 2,
   SubdivisionType.chapter => 2,
   SubdivisionType.scene => 2,
+  SubdivisionType.letter => 2,
   SubdivisionType.section => 1,
   SubdivisionType.lineGroup => 1,
   SubdivisionType.speech => 1,
@@ -110,6 +112,8 @@ bool _isHeadingType(SubdivisionType type) => switch (type) {
       SubdivisionType.section ||
       SubdivisionType.act ||
       SubdivisionType.scene ||
+      SubdivisionType.letter ||
+      SubdivisionType.oration ||
       SubdivisionType.speech ||
       SubdivisionType.title) =>
     true,
@@ -161,8 +165,8 @@ class PageUnits {
   //
 }
 
-/// True when [segment] belongs to another poem, prologue, epilogue, chapter or scene than
-/// [previous], or to another book when no such division holds them.
+/// True when [segment] belongs to another poem, prologue, epilogue, chapter, scene or letter than
+/// [previous], or to another book or oration when no such division holds them.
 bool _belongsToAnotherPiece(WorkContentsSegment? previous, WorkContentsSegment segment) =>
     switch (previous?.piece) {
       final piece? => piece != segment.piece,

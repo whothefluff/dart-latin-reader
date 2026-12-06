@@ -15,6 +15,8 @@ const _section = '00000000-0000-0000-0000-0000000000c8';
 const _act = '00000000-0000-0000-0000-0000000000c9';
 const _scene = '00000000-0000-0000-0000-0000000000ca';
 const _paragraph = '00000000-0000-0000-0000-0000000000cb';
+const _letter = '00000000-0000-0000-0000-0000000000cc';
+const _oration = '00000000-0000-0000-0000-0000000000cd';
 
 final Matcher _checkFailure = throwsA(
   isA<SqliteException>().having(
@@ -190,6 +192,39 @@ void main() {
         _addSubdivision(db, node: _poem, typ: 'ACT', parent: _act, editionLabel: '2'),
         _checkFailure,
       );
+    });
+
+    test("a letter is a root or a book's part, and holds sections", () async {
+      await _addSubdivision(db, node: _letter, typ: 'LETT', editionLabel: '9');
+      await _addSubdivision(db, node: _section, typ: 'SECT', parent: _letter, editionLabel: '1');
+      await _addSubdivision(db, node: _book, typ: 'BOOK', editionLabel: '1');
+      await _addSubdivision(db, node: _poem, typ: 'LETT', parent: _book, editionLabel: '10');
+
+      final rows = await db
+          .customSelect('SELECT typ, parent FROM WorkContentSubdivisions ORDER BY node')
+          .get();
+      expect(rows.map((row) => row.data.values.toList()), [
+        ['BOOK', null],
+        ['LETT', _book],
+        ['SECT', _letter],
+        ['LETT', null],
+      ]);
+    });
+
+    test('an oration is always a root, and holds sections', () async {
+      await _addSubdivision(db, node: _oration, typ: 'ORAT', editionLabel: '1');
+      await _addSubdivision(db, node: _section, typ: 'SECT', parent: _oration, editionLabel: '1');
+      await _addSubdivision(db, node: _book, typ: 'BOOK', editionLabel: '1');
+
+      await expectLater(
+        _addSubdivision(db, node: _poem, typ: 'ORAT', parent: _book, editionLabel: '2'),
+        _checkFailure,
+      );
+    });
+
+    test('a letter or an oration has its TEI n as its edition label', () async {
+      await expectLater(_addSubdivision(db, node: _letter, typ: 'LETT'), _checkFailure);
+      await expectLater(_addSubdivision(db, node: _oration, typ: 'ORAT'), _checkFailure);
     });
 
     test('a poem has its TEI n as its edition label', () async {
