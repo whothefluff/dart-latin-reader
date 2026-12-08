@@ -38,14 +38,21 @@ List<String> shownLetters(
 /// Returns how many line breaks go before [segment], which comes after [previous].
 ///
 /// The next word of a verse or title stays on the same line, and the next verse starts a new line.
-/// Where one kind of block follows another, as the verses after a title do, the new kind decides
+/// Where one kind of block follows another, like the verses after a title, the new kind decides,
+/// but a speech's paragraph starts on the line of its title
 int lineBreaksBefore(WorkContentsSegment? previous, WorkContentsSegment segment) {
-  final lineBreaks = previous != null && segment.typ != previous.typ
+  final lineBreaks = _startsTheParagraphOfASpeech(previous, segment)
+      ? 0
+      : previous != null && segment.typ != previous.typ
       ? _lineBreaksBefore(segment.typ)
       : (segment.node != previous?.node ? 1 : 0);
   final pieceLineBreaks = _lineBreaksBefore(SubdivisionType.poem);
   return _belongsToAnotherPiece(previous, segment) ? max(lineBreaks, pieceLineBreaks) : lineBreaks;
 }
+
+/// A speech's tokens outside its blocks are its title's, so [previous] ends the speech's title
+bool _startsTheParagraphOfASpeech(WorkContentsSegment? previous, WorkContentsSegment segment) =>
+    previous?.typ == SubdivisionType.speech && segment.typ == SubdivisionType.paragraph;
 
 /// Returns how many line breaks go before a block of [type] when the block before it is of
 /// another kind.

@@ -539,6 +539,46 @@ void main() {
     test('the first segment starts a line, whatever poem it belongs to', () {
       expect(lineBreaksBefore(null, _segment(17, 'Ranae', piece: 'poem 2')), 1);
     });
+
+    test("a speech's paragraph starts on the line of its title, the speaker's label", () {
+      expect(
+        lineBreaksBefore(
+          _segment(16, 'PH.', node: 'speech', typ: SubdivisionType.speech, piece: 'book 1'),
+          _paragraph(17, 'Quaesierat', node: 'paragraph', piece: 'book 1'),
+        ),
+        0,
+      );
+    });
+
+    test("a speech's verse comes on the line after its speaker", () {
+      expect(
+        lineBreaksBefore(
+          _segment(16, 'Sosia', node: 'speech', typ: SubdivisionType.speech, piece: 'scene 1'),
+          _segment(17, 'Qui', piece: 'scene 1'),
+        ),
+        1,
+      );
+    });
+
+    test("a chapter's paragraph comes on the line after the chapter's title", () {
+      expect(
+        lineBreaksBefore(
+          _segment(16, 'I', node: 'chapter', typ: SubdivisionType.chapter, piece: 'chapter 1'),
+          _paragraph(17, 'Apud', node: 'paragraph', piece: 'chapter 1'),
+        ),
+        1,
+      );
+    });
+
+    test("the next speech's title comes on the line after the paragraph of the speech before", () {
+      expect(
+        lineBreaksBefore(
+          _paragraph(16, '?', node: 'paragraph', piece: 'book 1'),
+          _segment(17, 'L.', node: 'next speech', typ: SubdivisionType.speech, piece: 'book 1'),
+        ),
+        1,
+      );
+    });
   });
 
   group('indentAtNodeRowStart', () {
