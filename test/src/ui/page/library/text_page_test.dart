@@ -90,6 +90,48 @@ Future<AppDb> _quotations() async {
   return db;
 }
 
+/// [fables] as a section of a paragraph and two speeches of a prose dialogue, each a speaker's
+/// label for its title and a paragraph.
+Future<AppDb> _dialogue() async {
+  final db = await smallLibrary();
+  await db.customStatement(
+    '''
+    INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx, wordIdx,
+                              macronizedWord, uncertaintyBitMask, isTitle )
+        VALUES ( ?, 0, 'Ait', '62', 1, 0, 0, 'Ait', 0, FALSE ),
+               ( ?, 1, '.', '62', 4, 0, NULL, '.', 0, FALSE ),
+               ( ?, 2, 'L.', '62', 2, 1, 0, 'L.', 0, TRUE ),
+               ( ?, 3, 'Video', '62', 1, 2, 0, 'Video', 0, FALSE ),
+               ( ?, 4, 'S.', '62', 2, 3, 0, 'S.', 0, TRUE ),
+               ( ?, 5, 'Quid', '62', 1, 4, 0, 'Quid', 0, FALSE )
+    ''',
+    List.filled(6, fables),
+  );
+  await db.customStatement(
+    '''
+    INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex, toIndex,
+                                         editionLabel )
+        VALUES ( ?, '00000000-0000-0000-0000-0000000000f1', 'SECT', 0, '', NULL, 0, 5, '62' ),
+               ( ?, '00000000-0000-0000-0000-0000000000f2', 'PARA', 0, 'Ait.',
+                 '00000000-0000-0000-0000-0000000000f1', 0, 1, NULL ),
+               ( ?, '00000000-0000-0000-0000-0000000000f3', 'SPCH', 0, 'L.',
+                 '00000000-0000-0000-0000-0000000000f1', 2, 3, NULL ),
+               ( ?, '00000000-0000-0000-0000-0000000000f4', 'TITL', 0, 'L.',
+                 '00000000-0000-0000-0000-0000000000f3', 2, 2, NULL ),
+               ( ?, '00000000-0000-0000-0000-0000000000f5', 'PARA', 0, 'Video',
+                 '00000000-0000-0000-0000-0000000000f3', 3, 3, NULL ),
+               ( ?, '00000000-0000-0000-0000-0000000000f6', 'SPCH', 1, 'S.',
+                 '00000000-0000-0000-0000-0000000000f1', 4, 5, NULL ),
+               ( ?, '00000000-0000-0000-0000-0000000000f7', 'TITL', 0, 'S.',
+                 '00000000-0000-0000-0000-0000000000f6', 4, 4, NULL ),
+               ( ?, '00000000-0000-0000-0000-0000000000f8', 'PARA', 0, 'Quid',
+                 '00000000-0000-0000-0000-0000000000f6', 5, 5, NULL )
+    ''',
+    List.filled(8, fables),
+  );
+  return db;
+}
+
 Future<String> _fablesPageText(WidgetTester tester, AppDb db, {required int startingPoint}) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -107,11 +149,11 @@ Future<String> _fablesPageText(WidgetTester tester, AppDb db, {required int star
 void main() {
   late AppDb db;
 
-  setUp(() async {
-    db = await _quotations();
-  });
-
   group('TextPage', () {
+    setUp(() async {
+      db = await _quotations();
+    });
+
     testWidgets(
       'the page indents a quoted verse at its top and the rows of a blockquote, and nothing else',
       (tester) async {
@@ -139,5 +181,20 @@ void main() {
         );
       },
     );
+  });
+
+  group('TextPage of a dialogue', () {
+    setUp(() async {
+      db = await _dialogue();
+    });
+
+    testWidgets("the page starts each speech's paragraph on the line of its title", (tester) async {
+      expect(
+        await _fablesPageText(tester, db, startingPoint: 0),
+        '\nAit. '
+        '\nL. Video '
+        '\nS. Quid ',
+      );
+    });
   });
 }
