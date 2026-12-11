@@ -8,9 +8,7 @@ import 'package:latin_reader/src/component/concordance/concordance_query.dart'
     as i3;
 import 'package:latin_reader/src/component/concordance/grammar_values_api.dart'
     as i4;
-import 'package:latin_reader/src/component/dictionary/dictionary.drift.dart'
-    as i5;
-import 'package:latin_reader/src/component/library/library.drift.dart' as i6;
+import 'package:latin_reader/src/component/library/library.drift.dart' as i5;
 
 typedef $ConcordanceDetailsCreateCompanionBuilder =
     i1.ConcordanceDetailsCompanion Function({
@@ -547,6 +545,208 @@ typedef $ConcordanceDetailInflectionsProcessedTableManager =
         >,
       ),
       i1.ConcordanceDetailInflection,
+      i0.PrefetchHooks Function()
+    >;
+typedef $ConcordanceResolvedLnsRefsCreateCompanionBuilder =
+    i1.ConcordanceResolvedLnsRefsCompanion Function({
+      required String dictionaryRef,
+      required String lnsEntryKey,
+      i0.Value<String?> partOfSpeech,
+      i0.Value<String?> inflection,
+    });
+typedef $ConcordanceResolvedLnsRefsUpdateCompanionBuilder =
+    i1.ConcordanceResolvedLnsRefsCompanion Function({
+      i0.Value<String> dictionaryRef,
+      i0.Value<String> lnsEntryKey,
+      i0.Value<String?> partOfSpeech,
+      i0.Value<String?> inflection,
+    });
+
+class $ConcordanceResolvedLnsRefsFilterComposer
+    extends i0.Composer<i0.GeneratedDatabase, i1.ConcordanceResolvedLnsRefs> {
+  $ConcordanceResolvedLnsRefsFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  i0.ColumnFilters<String> get dictionaryRef => $composableBuilder(
+    column: $table.dictionaryRef,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<String> get lnsEntryKey => $composableBuilder(
+    column: $table.lnsEntryKey,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<String> get partOfSpeech => $composableBuilder(
+    column: $table.partOfSpeech,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<String> get inflection => $composableBuilder(
+    column: $table.inflection,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+}
+
+class $ConcordanceResolvedLnsRefsOrderingComposer
+    extends i0.Composer<i0.GeneratedDatabase, i1.ConcordanceResolvedLnsRefs> {
+  $ConcordanceResolvedLnsRefsOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  i0.ColumnOrderings<String> get dictionaryRef => $composableBuilder(
+    column: $table.dictionaryRef,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<String> get lnsEntryKey => $composableBuilder(
+    column: $table.lnsEntryKey,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<String> get partOfSpeech => $composableBuilder(
+    column: $table.partOfSpeech,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<String> get inflection => $composableBuilder(
+    column: $table.inflection,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+}
+
+class $ConcordanceResolvedLnsRefsAnnotationComposer
+    extends i0.Composer<i0.GeneratedDatabase, i1.ConcordanceResolvedLnsRefs> {
+  $ConcordanceResolvedLnsRefsAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  i0.GeneratedColumn<String> get dictionaryRef => $composableBuilder(
+    column: $table.dictionaryRef,
+    builder: (column) => column,
+  );
+
+  i0.GeneratedColumn<String> get lnsEntryKey => $composableBuilder(
+    column: $table.lnsEntryKey,
+    builder: (column) => column,
+  );
+
+  i0.GeneratedColumn<String> get partOfSpeech => $composableBuilder(
+    column: $table.partOfSpeech,
+    builder: (column) => column,
+  );
+
+  i0.GeneratedColumn<String> get inflection => $composableBuilder(
+    column: $table.inflection,
+    builder: (column) => column,
+  );
+}
+
+class $ConcordanceResolvedLnsRefsTableManager
+    extends
+        i0.RootTableManager<
+          i0.GeneratedDatabase,
+          i1.ConcordanceResolvedLnsRefs,
+          i1.ConcordanceResolvedLnsRef,
+          i1.$ConcordanceResolvedLnsRefsFilterComposer,
+          i1.$ConcordanceResolvedLnsRefsOrderingComposer,
+          i1.$ConcordanceResolvedLnsRefsAnnotationComposer,
+          $ConcordanceResolvedLnsRefsCreateCompanionBuilder,
+          $ConcordanceResolvedLnsRefsUpdateCompanionBuilder,
+          (
+            i1.ConcordanceResolvedLnsRef,
+            i0.BaseReferences<
+              i0.GeneratedDatabase,
+              i1.ConcordanceResolvedLnsRefs,
+              i1.ConcordanceResolvedLnsRef
+            >,
+          ),
+          i1.ConcordanceResolvedLnsRef,
+          i0.PrefetchHooks Function()
+        > {
+  $ConcordanceResolvedLnsRefsTableManager(
+    i0.GeneratedDatabase db,
+    i1.ConcordanceResolvedLnsRefs table,
+  ) : super(
+        i0.TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              i1.$ConcordanceResolvedLnsRefsFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              i1.$ConcordanceResolvedLnsRefsOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              i1.$ConcordanceResolvedLnsRefsAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                i0.Value<String> dictionaryRef = const i0.Value.absent(),
+                i0.Value<String> lnsEntryKey = const i0.Value.absent(),
+                i0.Value<String?> partOfSpeech = const i0.Value.absent(),
+                i0.Value<String?> inflection = const i0.Value.absent(),
+              }) => i1.ConcordanceResolvedLnsRefsCompanion(
+                dictionaryRef: dictionaryRef,
+                lnsEntryKey: lnsEntryKey,
+                partOfSpeech: partOfSpeech,
+                inflection: inflection,
+              ),
+          createCompanionCallback:
+              ({
+                required String dictionaryRef,
+                required String lnsEntryKey,
+                i0.Value<String?> partOfSpeech = const i0.Value.absent(),
+                i0.Value<String?> inflection = const i0.Value.absent(),
+              }) => i1.ConcordanceResolvedLnsRefsCompanion.insert(
+                dictionaryRef: dictionaryRef,
+                lnsEntryKey: lnsEntryKey,
+                partOfSpeech: partOfSpeech,
+                inflection: inflection,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $ConcordanceResolvedLnsRefsProcessedTableManager =
+    i0.ProcessedTableManager<
+      i0.GeneratedDatabase,
+      i1.ConcordanceResolvedLnsRefs,
+      i1.ConcordanceResolvedLnsRef,
+      i1.$ConcordanceResolvedLnsRefsFilterComposer,
+      i1.$ConcordanceResolvedLnsRefsOrderingComposer,
+      i1.$ConcordanceResolvedLnsRefsAnnotationComposer,
+      $ConcordanceResolvedLnsRefsCreateCompanionBuilder,
+      $ConcordanceResolvedLnsRefsUpdateCompanionBuilder,
+      (
+        i1.ConcordanceResolvedLnsRef,
+        i0.BaseReferences<
+          i0.GeneratedDatabase,
+          i1.ConcordanceResolvedLnsRefs,
+          i1.ConcordanceResolvedLnsRef
+        >,
+      ),
+      i1.ConcordanceResolvedLnsRef,
       i0.PrefetchHooks Function()
     >;
 typedef $ConcordanceCountableWordCandidateAnalysesCreateCompanionBuilder =
@@ -2013,6 +2213,353 @@ class ConcordanceDetailInflectionsCompanion
   }
 }
 
+class ConcordanceResolvedLnsRefs extends i0.Table
+    with
+        i0.TableInfo<ConcordanceResolvedLnsRefs, i1.ConcordanceResolvedLnsRef> {
+  @override
+  final i0.GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  ConcordanceResolvedLnsRefs(this.attachedDatabase, [this._alias]);
+  static const i0.VerificationMeta _dictionaryRefMeta =
+      const i0.VerificationMeta('dictionaryRef');
+  late final i0.GeneratedColumn<String> dictionaryRef =
+      i0.GeneratedColumn<String>(
+        'dictionaryRef',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.string,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL',
+      );
+  static const i0.VerificationMeta _lnsEntryKeyMeta = const i0.VerificationMeta(
+    'lnsEntryKey',
+  );
+  late final i0.GeneratedColumn<String> lnsEntryKey =
+      i0.GeneratedColumn<String>(
+        'lnsEntryKey',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.string,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL',
+      );
+  static const i0.VerificationMeta _partOfSpeechMeta =
+      const i0.VerificationMeta('partOfSpeech');
+  late final i0.GeneratedColumn<String> partOfSpeech =
+      i0.GeneratedColumn<String>(
+        'partOfSpeech',
+        aliasedName,
+        true,
+        type: i0.DriftSqlType.string,
+        requiredDuringInsert: false,
+        $customConstraints: '',
+      );
+  static const i0.VerificationMeta _inflectionMeta = const i0.VerificationMeta(
+    'inflection',
+  );
+  late final i0.GeneratedColumn<String> inflection = i0.GeneratedColumn<String>(
+    'inflection',
+    aliasedName,
+    true,
+    type: i0.DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: '',
+  );
+  @override
+  List<i0.GeneratedColumn> get $columns => [
+    dictionaryRef,
+    lnsEntryKey,
+    partOfSpeech,
+    inflection,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'ConcordanceResolvedLnsRefs';
+  @override
+  i0.VerificationContext validateIntegrity(
+    i0.Insertable<i1.ConcordanceResolvedLnsRef> instance, {
+    bool isInserting = false,
+  }) {
+    final context = i0.VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('dictionaryRef')) {
+      context.handle(
+        _dictionaryRefMeta,
+        dictionaryRef.isAcceptableOrUnknown(
+          data['dictionaryRef']!,
+          _dictionaryRefMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_dictionaryRefMeta);
+    }
+    if (data.containsKey('lnsEntryKey')) {
+      context.handle(
+        _lnsEntryKeyMeta,
+        lnsEntryKey.isAcceptableOrUnknown(
+          data['lnsEntryKey']!,
+          _lnsEntryKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_lnsEntryKeyMeta);
+    }
+    if (data.containsKey('partOfSpeech')) {
+      context.handle(
+        _partOfSpeechMeta,
+        partOfSpeech.isAcceptableOrUnknown(
+          data['partOfSpeech']!,
+          _partOfSpeechMeta,
+        ),
+      );
+    }
+    if (data.containsKey('inflection')) {
+      context.handle(
+        _inflectionMeta,
+        inflection.isAcceptableOrUnknown(data['inflection']!, _inflectionMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<i0.GeneratedColumn> get $primaryKey => {dictionaryRef};
+  @override
+  i1.ConcordanceResolvedLnsRef map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return i1.ConcordanceResolvedLnsRef(
+      dictionaryRef: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.string,
+        data['${effectivePrefix}dictionaryRef'],
+      )!,
+      lnsEntryKey: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.string,
+        data['${effectivePrefix}lnsEntryKey'],
+      )!,
+      partOfSpeech: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.string,
+        data['${effectivePrefix}partOfSpeech'],
+      ),
+      inflection: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.string,
+        data['${effectivePrefix}inflection'],
+      ),
+    );
+  }
+
+  @override
+  ConcordanceResolvedLnsRefs createAlias(String alias) {
+    return ConcordanceResolvedLnsRefs(attachedDatabase, alias);
+  }
+
+  @override
+  bool get withoutRowId => true;
+  @override
+  bool get isStrict => true;
+  @override
+  List<String> get customConstraints => const ['PRIMARY KEY(dictionaryRef)'];
+  @override
+  bool get dontWriteConstraints => true;
+}
+
+class ConcordanceResolvedLnsRef extends i0.DataClass
+    implements i0.Insertable<i1.ConcordanceResolvedLnsRef> {
+  final String dictionaryRef;
+  final String lnsEntryKey;
+  final String? partOfSpeech;
+  final String? inflection;
+  const ConcordanceResolvedLnsRef({
+    required this.dictionaryRef,
+    required this.lnsEntryKey,
+    this.partOfSpeech,
+    this.inflection,
+  });
+  @override
+  Map<String, i0.Expression> toColumns(bool nullToAbsent) {
+    final map = <String, i0.Expression>{};
+    map['dictionaryRef'] = i0.Variable<String>(dictionaryRef);
+    map['lnsEntryKey'] = i0.Variable<String>(lnsEntryKey);
+    if (!nullToAbsent || partOfSpeech != null) {
+      map['partOfSpeech'] = i0.Variable<String>(partOfSpeech);
+    }
+    if (!nullToAbsent || inflection != null) {
+      map['inflection'] = i0.Variable<String>(inflection);
+    }
+    return map;
+  }
+
+  i1.ConcordanceResolvedLnsRefsCompanion toCompanion(bool nullToAbsent) {
+    return i1.ConcordanceResolvedLnsRefsCompanion(
+      dictionaryRef: i0.Value(dictionaryRef),
+      lnsEntryKey: i0.Value(lnsEntryKey),
+      partOfSpeech: partOfSpeech == null && nullToAbsent
+          ? const i0.Value.absent()
+          : i0.Value(partOfSpeech),
+      inflection: inflection == null && nullToAbsent
+          ? const i0.Value.absent()
+          : i0.Value(inflection),
+    );
+  }
+
+  factory ConcordanceResolvedLnsRef.fromJson(
+    Map<String, dynamic> json, {
+    i0.ValueSerializer? serializer,
+  }) {
+    serializer ??= i0.driftRuntimeOptions.defaultSerializer;
+    return ConcordanceResolvedLnsRef(
+      dictionaryRef: serializer.fromJson<String>(json['dictionaryRef']),
+      lnsEntryKey: serializer.fromJson<String>(json['lnsEntryKey']),
+      partOfSpeech: serializer.fromJson<String?>(json['partOfSpeech']),
+      inflection: serializer.fromJson<String?>(json['inflection']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({i0.ValueSerializer? serializer}) {
+    serializer ??= i0.driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'dictionaryRef': serializer.toJson<String>(dictionaryRef),
+      'lnsEntryKey': serializer.toJson<String>(lnsEntryKey),
+      'partOfSpeech': serializer.toJson<String?>(partOfSpeech),
+      'inflection': serializer.toJson<String?>(inflection),
+    };
+  }
+
+  i1.ConcordanceResolvedLnsRef copyWith({
+    String? dictionaryRef,
+    String? lnsEntryKey,
+    i0.Value<String?> partOfSpeech = const i0.Value.absent(),
+    i0.Value<String?> inflection = const i0.Value.absent(),
+  }) => i1.ConcordanceResolvedLnsRef(
+    dictionaryRef: dictionaryRef ?? this.dictionaryRef,
+    lnsEntryKey: lnsEntryKey ?? this.lnsEntryKey,
+    partOfSpeech: partOfSpeech.present ? partOfSpeech.value : this.partOfSpeech,
+    inflection: inflection.present ? inflection.value : this.inflection,
+  );
+  ConcordanceResolvedLnsRef copyWithCompanion(
+    i1.ConcordanceResolvedLnsRefsCompanion data,
+  ) {
+    return ConcordanceResolvedLnsRef(
+      dictionaryRef: data.dictionaryRef.present
+          ? data.dictionaryRef.value
+          : this.dictionaryRef,
+      lnsEntryKey: data.lnsEntryKey.present
+          ? data.lnsEntryKey.value
+          : this.lnsEntryKey,
+      partOfSpeech: data.partOfSpeech.present
+          ? data.partOfSpeech.value
+          : this.partOfSpeech,
+      inflection: data.inflection.present
+          ? data.inflection.value
+          : this.inflection,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ConcordanceResolvedLnsRef(')
+          ..write('dictionaryRef: $dictionaryRef, ')
+          ..write('lnsEntryKey: $lnsEntryKey, ')
+          ..write('partOfSpeech: $partOfSpeech, ')
+          ..write('inflection: $inflection')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(dictionaryRef, lnsEntryKey, partOfSpeech, inflection);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is i1.ConcordanceResolvedLnsRef &&
+          other.dictionaryRef == this.dictionaryRef &&
+          other.lnsEntryKey == this.lnsEntryKey &&
+          other.partOfSpeech == this.partOfSpeech &&
+          other.inflection == this.inflection);
+}
+
+class ConcordanceResolvedLnsRefsCompanion
+    extends i0.UpdateCompanion<i1.ConcordanceResolvedLnsRef> {
+  final i0.Value<String> dictionaryRef;
+  final i0.Value<String> lnsEntryKey;
+  final i0.Value<String?> partOfSpeech;
+  final i0.Value<String?> inflection;
+  const ConcordanceResolvedLnsRefsCompanion({
+    this.dictionaryRef = const i0.Value.absent(),
+    this.lnsEntryKey = const i0.Value.absent(),
+    this.partOfSpeech = const i0.Value.absent(),
+    this.inflection = const i0.Value.absent(),
+  });
+  ConcordanceResolvedLnsRefsCompanion.insert({
+    required String dictionaryRef,
+    required String lnsEntryKey,
+    this.partOfSpeech = const i0.Value.absent(),
+    this.inflection = const i0.Value.absent(),
+  }) : dictionaryRef = i0.Value(dictionaryRef),
+       lnsEntryKey = i0.Value(lnsEntryKey);
+  static i0.Insertable<i1.ConcordanceResolvedLnsRef> custom({
+    i0.Expression<String>? dictionaryRef,
+    i0.Expression<String>? lnsEntryKey,
+    i0.Expression<String>? partOfSpeech,
+    i0.Expression<String>? inflection,
+  }) {
+    return i0.RawValuesInsertable({
+      if (dictionaryRef != null) 'dictionaryRef': dictionaryRef,
+      if (lnsEntryKey != null) 'lnsEntryKey': lnsEntryKey,
+      if (partOfSpeech != null) 'partOfSpeech': partOfSpeech,
+      if (inflection != null) 'inflection': inflection,
+    });
+  }
+
+  i1.ConcordanceResolvedLnsRefsCompanion copyWith({
+    i0.Value<String>? dictionaryRef,
+    i0.Value<String>? lnsEntryKey,
+    i0.Value<String?>? partOfSpeech,
+    i0.Value<String?>? inflection,
+  }) {
+    return i1.ConcordanceResolvedLnsRefsCompanion(
+      dictionaryRef: dictionaryRef ?? this.dictionaryRef,
+      lnsEntryKey: lnsEntryKey ?? this.lnsEntryKey,
+      partOfSpeech: partOfSpeech ?? this.partOfSpeech,
+      inflection: inflection ?? this.inflection,
+    );
+  }
+
+  @override
+  Map<String, i0.Expression> toColumns(bool nullToAbsent) {
+    final map = <String, i0.Expression>{};
+    if (dictionaryRef.present) {
+      map['dictionaryRef'] = i0.Variable<String>(dictionaryRef.value);
+    }
+    if (lnsEntryKey.present) {
+      map['lnsEntryKey'] = i0.Variable<String>(lnsEntryKey.value);
+    }
+    if (partOfSpeech.present) {
+      map['partOfSpeech'] = i0.Variable<String>(partOfSpeech.value);
+    }
+    if (inflection.present) {
+      map['inflection'] = i0.Variable<String>(inflection.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ConcordanceResolvedLnsRefsCompanion(')
+          ..write('dictionaryRef: $dictionaryRef, ')
+          ..write('lnsEntryKey: $lnsEntryKey, ')
+          ..write('partOfSpeech: $partOfSpeech, ')
+          ..write('inflection: $inflection')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class ConcordanceCountableWordCandidateAnalyses extends i0.Table
     with
         i0.TableInfo<
@@ -3121,7 +3668,7 @@ class ConcordanceLemmas
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
     i0.SqlDialect.sqlite:
-        'CREATE VIEW "concordance.Lemmas" AS SELECT DISTINCT Details.dictionaryRef, Details.sublemma, Resolved."key" AS lnsEntryKey, Resolved.partOfSpeech AS lnsPartOfSpeech, Resolved.inflection AS lnsInflection FROM ConcordanceDetails AS Details LEFT OUTER JOIN "dictionary.ResolvedLnsRefs" AS Resolved ON Resolved.dictionaryRef = Details.dictionaryRef',
+        'CREATE VIEW "concordance.Lemmas" AS SELECT DISTINCT Details.dictionaryRef, Details.sublemma, Resolved.lnsEntryKey, Resolved.partOfSpeech AS lnsPartOfSpeech, Resolved.inflection AS lnsInflection FROM ConcordanceDetails AS Details LEFT OUTER JOIN ConcordanceResolvedLnsRefs AS Resolved ON Resolved.dictionaryRef = Details.dictionaryRef',
   };
   @override
   ConcordanceLemmas get asDslTable => this;
@@ -3196,9 +3743,7 @@ class ConcordanceLemmas
   @override
   Set<String> get readTables => const {
     'ConcordanceDetails',
-    'LnsRefResolutions',
-    'DictionaryEntries',
-    'Dictionaries',
+    'ConcordanceResolvedLnsRefs',
   };
 }
 
@@ -3361,12 +3906,7 @@ class ConcordanceDrift extends i2.ModularAccessor {
     return customSelect(
       'SELECT COALESCE(lnsEntryKey, dictionaryRef) AS entryRef, sublemma, COALESCE(GROUP_CONCAT(dictionaryRef), \'\') AS dictionaryRefs, MIN(lnsPartOfSpeech) AS partOfSpeech, MIN(lnsInflection) AS inflection FROM "concordance.Lemmas" GROUP BY COALESCE(lnsEntryKey, dictionaryRef), sublemma HAVING MAX(dictionaryRef LIKE ?1 || \'%\' OR lnsEntryKey LIKE ?1 || \'%\' OR sublemma LIKE ?1 || \'%\') ORDER BY IIF(sublemma = \'\', COALESCE(lnsEntryKey, dictionaryRef), sublemma) <> ?1, LENGTH(IIF(sublemma = \'\', COALESCE(lnsEntryKey, dictionaryRef), sublemma)), IIF(sublemma = \'\', COALESCE(lnsEntryKey, dictionaryRef), sublemma), COALESCE(lnsEntryKey, dictionaryRef) LIMIT ?2',
       variables: [i0.Variable<String>(prefix), i0.Variable<int>(limit)],
-      readsFrom: {
-        concordanceDetails,
-        lnsRefResolutions,
-        dictionaryEntries,
-        dictionaries,
-      },
+      readsFrom: {concordanceDetails, concordanceResolvedLnsRefs},
     ).map(
       (i0.QueryRow row) => i3.LemmaChoice.fromSql(
         entryRef: row.read<String>('entryRef'),
@@ -3464,15 +4004,10 @@ class ConcordanceDrift extends i2.ModularAccessor {
   i1.ConcordanceDetails get concordanceDetails => i2.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.ConcordanceDetails>('ConcordanceDetails');
-  i5.LnsRefResolutions get lnsRefResolutions => i2.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i5.LnsRefResolutions>('LnsRefResolutions');
-  i5.DictionaryEntries get dictionaryEntries => i2.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i5.DictionaryEntries>('DictionaryEntries');
-  i5.Dictionaries get dictionaries => i2.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i5.Dictionaries>('Dictionaries');
+  i1.ConcordanceResolvedLnsRefs get concordanceResolvedLnsRefs =>
+      i2.ReadDatabaseContainer(
+        attachedDatabase,
+      ).resultSet<i1.ConcordanceResolvedLnsRefs>('ConcordanceResolvedLnsRefs');
   i1.ConcordanceGrammarValues get concordanceGrammarValues =>
       i2.ReadDatabaseContainer(
         attachedDatabase,
@@ -3490,9 +4025,9 @@ class ConcordanceDrift extends i2.ModularAccessor {
       ).resultSet<i1.ConcordanceAnalysesWithOptionalInflections>(
         'concordance.AnalysesWithOptionalInflections',
       );
-  i6.WorkContents get workContents => i2.ReadDatabaseContainer(
+  i5.WorkContents get workContents => i2.ReadDatabaseContainer(
     attachedDatabase,
-  ).resultSet<i6.WorkContents>('WorkContents');
+  ).resultSet<i5.WorkContents>('WorkContents');
   i1.ConcordanceCountableWordCandidateAnalyses
   get concordanceCountableWordCandidateAnalyses =>
       i2.ReadDatabaseContainer(
@@ -3500,9 +4035,7 @@ class ConcordanceDrift extends i2.ModularAccessor {
       ).resultSet<i1.ConcordanceCountableWordCandidateAnalyses>(
         'ConcordanceCountableWordCandidateAnalyses',
       );
-  i6.LibraryDrift get libraryDrift => this.accessor(i6.LibraryDrift.new);
-  i5.DictionaryDrift get dictionaryDrift =>
-      this.accessor(i5.DictionaryDrift.new);
+  i5.LibraryDrift get libraryDrift => this.accessor(i5.LibraryDrift.new);
 }
 
 class GetConcordanceHitsResult {
