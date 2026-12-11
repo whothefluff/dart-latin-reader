@@ -51,6 +51,23 @@ final operations = [
     },
   ),
   (
+    id: 'ConcordanceResolvedLnsRefs',
+    delete: (AppDb db) async {
+      await db.delete(db.concordanceResolvedLnsRefs).go();
+    },
+    insert: (AppDb db) async {
+      await db.customStatement('''
+        INSERT INTO ConcordanceResolvedLnsRefs( dictionaryRef, lnsEntryKey, partOfSpeech, inflection )
+            SELECT dictionaryRef,
+                   key,
+                   partOfSpeech,
+                   inflection
+                FROM "dictionary.ResolvedLnsRefs"
+                WHERE dictionaryRef IN ( SELECT dictionaryRef FROM ConcordanceDetails )
+      ''');
+    },
+  ),
+  (
     id: 'ConcordanceCountableWordCandidateAnalyses',
     delete: (AppDb db) async {
       await db.delete(db.concordanceCountableWordCandidateAnalyses).go();

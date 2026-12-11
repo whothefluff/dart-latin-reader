@@ -1,5 +1,4 @@
 import '../library/library.drift';
-import '../dictionary/dictionary.drift';
 import 'package:latin_reader/src/component/concordance/concordance_query.dart';
 import 'package:latin_reader/src/component/concordance/grammar_values_api.dart';
 
@@ -32,6 +31,16 @@ CREATE TABLE "ConcordanceDetailInflections"(
     "voice" TEXT,
     PRIMARY KEY( form, item, cnt ),
     FOREIGN KEY( form, item ) REFERENCES ConcordanceDetails( form, item )
+)
+STRICT,
+WITHOUT ROWID;
+
+CREATE TABLE "ConcordanceResolvedLnsRefs"(
+    "dictionaryRef" TEXT NOT NULL,
+    "lnsEntryKey" TEXT NOT NULL,
+    "partOfSpeech" TEXT,
+    "inflection" TEXT,
+    PRIMARY KEY( dictionaryRef )
 )
 STRICT,
 WITHOUT ROWID;
@@ -86,11 +95,11 @@ CREATE VIEW "concordance.AnalysesWithOptionalInflections" AS
 CREATE VIEW "concordance.Lemmas" AS
     SELECT DISTINCT Details.dictionaryRef,
                     Details.sublemma,
-                    Resolved.key AS lnsEntryKey,
+                    Resolved.lnsEntryKey,
                     Resolved.partOfSpeech AS lnsPartOfSpeech,
                     Resolved.inflection AS lnsInflection
         FROM ConcordanceDetails AS Details
-        LEFT OUTER JOIN "dictionary.ResolvedLnsRefs" AS Resolved
+        LEFT OUTER JOIN ConcordanceResolvedLnsRefs AS Resolved
             ON Resolved.dictionaryRef = Details.dictionaryRef;
 
 searchConcordanceLemmasStartingWith WITH LemmaChoice.fromSql:

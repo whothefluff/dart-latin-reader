@@ -97,6 +97,7 @@ void main() {
         'ScopedLookupLemmas': 19,
         'ConcordanceDetails': 13,
         'ConcordanceDetailInflections': 45,
+        'ConcordanceResolvedLnsRefs': 12,
         'ConcordanceCountableWordCandidateAnalyses': 26,
         'ConcordanceSpellingsWithSemivowels': 2,
         'DataVersion': 1,
@@ -404,6 +405,29 @@ void main() {
         ['lino', 'lino'],
         ['speculum', 'speculum'],
         ['sum1', 'sum1'],
+      ],
+    );
+  });
+
+  test('copies the Lewis & Short entry of each dictionaryRef in ConcordanceDetails', () async {
+    expect(
+      await rows('''
+        SELECT dictionaryRef, lnsEntryKey, partOfSpeech, inflection
+            FROM ConcordanceResolvedLnsRefs
+            ORDER BY dictionaryRef'''),
+      [
+        ['Roma', 'Roma', 'adjective', 'ae'],
+        ['ad', 'ad', 'preposition', null],
+        ['aura', 'aura', 'noun', 'ae'],
+        ['aurum', 'aurum', 'noun', 'i'],
+        ['de', 'de1', 'adverb', 'indeclinable'],
+        ['et', 'et', null, null],
+        ['ille', 'ille', 'adverb', 'a, ud'],
+        ['illic1', 'illic1', 'adverb', null],
+        ['levis1', 'levis1', 'adjective', 'e'],
+        ['levis2', 'levis2', 'adjective', 'e'],
+        ['speculum', 'speculum', 'noun', 'i'],
+        ['sum1', 'sum1', 'verb', 'fŭi, esse'],
       ],
     );
   });
