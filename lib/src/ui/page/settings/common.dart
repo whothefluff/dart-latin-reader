@@ -185,6 +185,7 @@ List<ChoiceChip> choiceChips<T>({
 }) => values
     .map(
       (value) => ChoiceChip(
+        key: ValueKey(value),
         label: Text(label(value)),
         selected: value == current,
         onSelected: (_) => onChanged(value),

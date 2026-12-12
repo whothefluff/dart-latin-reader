@@ -247,6 +247,7 @@ class _AccentColorSelector extends StatelessWidget {
   Iterable<_ColorSwatch> _presetSwatches(Brightness brightness) => _presets.map((p) {
     final appScheme = appTheme(p.seed, brightness).colorScheme;
     return _ColorSwatch(
+      key: ValueKey(p.seed),
       color: appScheme.primary,
       iconColor: appScheme.onPrimary,
       label: p.label,
@@ -306,6 +307,7 @@ class _AccentColorSelector extends StatelessWidget {
 
 class _ColorSwatch extends StatelessWidget {
   const _ColorSwatch({
+    super.key,
     required this.color,
     required this.iconColor,
     required this.label,

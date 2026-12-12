@@ -80,7 +80,7 @@ void main() {
     testWidgets('hiding the ictus saves only that', (tester) async {
       final container = await _pumpPage(tester);
 
-      await _tap(tester, find.text('Show Ictus'));
+      await _tap(tester, find.byKey(LibrarySettingsPage.ictusToggleKey));
 
       expect(
         container.read(readerSettingsNotifierProvider).value,
@@ -92,8 +92,10 @@ void main() {
   group('Typography', () {
     testWidgets('dragging word spacing to its maximum saves only that', (tester) async {
       final container = await _pumpPage(tester);
-      final row = find.ancestor(of: find.text('Word Spacing'), matching: find.byType(Column)).first;
-      final slider = find.descendant(of: row, matching: find.byType(Slider));
+      final slider = find.descendant(
+        of: find.byKey(LibrarySettingsPage.wordSpaceSliderRowKey),
+        matching: find.byType(Slider),
+      );
 
       await _drag(tester, slider, const Offset(1000, 0));
 
@@ -108,7 +110,7 @@ void main() {
     testWidgets('marking common words saves only that', (tester) async {
       final container = await _pumpPage(tester);
 
-      await _tap(tester, find.text('Mark Common Words'));
+      await _tap(tester, find.byKey(LibrarySettingsPage.commonWordsToggleKey));
 
       expect(
         container.read(readerSettingsNotifierProvider).value,
@@ -119,7 +121,7 @@ void main() {
     testWidgets('choosing the author saves only the scope', (tester) async {
       final container = await _pumpPage(tester);
 
-      await _tap(tester, find.widgetWithText(ChoiceChip, 'Its Author'));
+      await _tap(tester, find.byKey(const ValueKey(FrequencyScope.author)));
 
       expect(
         container.read(readerSettingsNotifierProvider).value,
