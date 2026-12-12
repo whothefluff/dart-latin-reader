@@ -183,26 +183,6 @@ CREATE TABLE "WorkContents"(
 STRICT,
 WITHOUT ROWID;
 
--- Corpus search (concordance): a spelled word is sought by lookupForm...
-CREATE INDEX "WorkContents_LookupForm"
-    ON WorkContents( lookupForm )
-    WHERE lookupForm IS NOT NULL;
-
--- plus the few tokens carrying an enclitic by host (baseNormForm; for the rest it's lookupForm)...
-CREATE INDEX "WorkContents_EncliticHost"
-    ON WorkContents( baseNormForm )
-    WHERE enclitic IS NOT NULL;
-
--- and by enclitic...
-CREATE INDEX "WorkContents_Enclitic"
-    ON WorkContents( enclitic )
-    WHERE enclitic IS NOT NULL;
-
--- and the next word of a phrase by its position.
-CREATE INDEX "WorkContents_WordPosition"
-    ON WorkContents( workId, sentenceIdx, wordIdx )
-    WHERE wordIdx IS NOT NULL;
-
 CREATE TABLE "WorkContentSubdivisions"(
     "workId" TEXT NOT NULL,
     "node" TEXT NOT NULL CHECK( node LIKE '________-____-____-____-____________' ),

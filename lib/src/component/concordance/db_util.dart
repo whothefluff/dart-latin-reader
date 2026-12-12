@@ -68,6 +68,37 @@ final operations = [
     },
   ),
   (
+    id: 'ConcordanceWorkContents',
+    delete: (AppDb db) async {
+      await db.delete(db.concordanceWorkContents).go();
+    },
+    insert: (AppDb db) async {
+      await db.customStatement('''
+        INSERT INTO ConcordanceWorkContents( workId, idx, word, sourceReference, sentenceIdx, wordIdx, enclitic, expansion, macronizedWord, isTitle, normForm, encliticHostForm, macronEncliticHostForm, lookupForm, macronLookupForm )
+            SELECT workId,
+                   idx,
+                   word,
+                   sourceReference,
+                   sentenceIdx,
+                   wordIdx,
+                   enclitic,
+                   expansion,
+                   macronizedWord,
+                   isTitle,
+                   normForm,
+                   CASE WHEN enclitic IS NOT NULL
+                        THEN baseNormForm
+                   END,
+                   CASE WHEN enclitic IS NOT NULL
+                        THEN macronBaseNormForm
+                   END,
+                   lookupForm,
+                   macronLookupForm
+                FROM WorkContents
+      ''');
+    },
+  ),
+  (
     id: 'ConcordanceCountableWordCandidateAnalyses',
     delete: (AppDb db) async {
       await db.delete(db.concordanceCountableWordCandidateAnalyses).go();
@@ -93,24 +124,24 @@ final operations = [
       await db.customStatement('''
         INSERT INTO ConcordanceSpellingsWithSemivowels( spellingInVowelLetters, spelling )
             WITH Spellings AS ( SELECT lookupForm AS spelling
-                                    FROM WorkContents
+                                    FROM ConcordanceWorkContents
                                     WHERE lookupForm IS NOT NULL
                                 UNION
                                 SELECT macronLookupForm
-                                    FROM WorkContents
+                                    FROM ConcordanceWorkContents
                                     WHERE macronLookupForm IS NOT NULL
                                 UNION
                                 SELECT enclitic
-                                    FROM WorkContents
+                                    FROM ConcordanceWorkContents
                                     WHERE enclitic IS NOT NULL
                                 UNION
-                                SELECT baseNormForm
-                                    FROM WorkContents
-                                    WHERE enclitic IS NOT NULL
+                                SELECT encliticHostForm
+                                    FROM ConcordanceWorkContents
+                                    WHERE encliticHostForm IS NOT NULL
                                 UNION
-                                SELECT macronBaseNormForm
-                                    FROM WorkContents
-                                    WHERE enclitic IS NOT NULL )
+                                SELECT macronEncliticHostForm
+                                    FROM ConcordanceWorkContents
+                                    WHERE macronEncliticHostForm IS NOT NULL )
             SELECT "REPLACE"( "REPLACE"( "REPLACE"( "REPLACE"( spelling, 'j', 'i' ), 'J', 'I' ), 'v', 'u' ), 'V', 'U' ),
                    spelling
                 FROM Spellings

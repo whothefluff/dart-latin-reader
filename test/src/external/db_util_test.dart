@@ -98,6 +98,7 @@ void main() {
         'ConcordanceDetails': 13,
         'ConcordanceDetailInflections': 45,
         'ConcordanceResolvedLnsRefs': 12,
+        'ConcordanceWorkContents': 36,
         'ConcordanceCountableWordCandidateAnalyses': 26,
         'ConcordanceSpellingsWithSemivowels': 2,
         'DataVersion': 1,
@@ -428,6 +429,57 @@ void main() {
         ['levis2', 'levis2', 'adjective', 'e'],
         ['speculum', 'speculum', 'noun', 'i'],
         ['sum1', 'sum1', 'verb', 'fŭi, esse'],
+      ],
+    );
+  });
+
+  test("copies each token's macronized word, title flag and spellings", () async {
+    expect(
+      await rows('''
+        SELECT Works.name AS work, Token.idx, Token.macronizedWord, Token.isTitle, Token.normForm,
+               Token.lookupForm, Token.macronLookupForm, Token.encliticHostForm,
+               Token.macronEncliticHostForm
+            FROM ConcordanceWorkContents AS Token
+            INNER JOIN Works
+                ON Works.id = Token.workId
+            ORDER BY Token.workId, Token.idx'''),
+      [
+        [_carminaPrima, 0, 'Ad', 1, 'ad', 'ad', 'ad', null, null],
+        [_carminaPrima, 1, 'amīcum', 1, 'amicum', 'amicum', 'amīcum', null, null],
+        [_carminaPrima, 2, 'Levis', 0, 'levis', 'levis', 'levis', null, null],
+        [_carminaPrima, 3, 'et', 0, 'et', 'et', 'et', null, null],
+        [_carminaPrima, 4, 'Rōma', 0, 'Roma', 'Roma', 'Rōma', null, null],
+        [_carminaPrima, 5, 'est', 0, 'est', 'est', 'est', null, null],
+        [_carminaPrima, 6, '.', 0, '.', null, null, null, null],
+        [_carminaPrima, 7, 'et', 0, 'et', 'et', 'et', null, null],
+        [_carminaPrima, 8, 'levis', 0, 'levis', 'levis', 'levis', null, null],
+        [_carminaPrima, 9, 'aura', 0, 'aura', 'aura', 'aura', null, null],
+        [_carminaPrima, 10, '.', 0, '.', null, null, null, null],
+        [_carminaPrima, 11, 'Īdibus', 0, 'idibus', 'idibus', 'īdibus', null, null],
+        [_carminaPrima, 12, 'illī', 0, 'illi', 'illi', 'illī', null, null],
+        [_carminaPrima, 13, 'est', 0, 'est', 'est', 'est', null, null],
+        [_carminaPrima, 14, 'XXXX', 0, 'xxxx', 'quadraginta', 'quadrāgintā', null, null],
+        [_carminaPrima, 15, '.', 0, '.', null, null, null, null],
+        [_carminaAltera, 0, 'Dē', 1, 'de', 'de', 'dē', null, null],
+        [_carminaAltera, 1, 'speculō', 1, 'speculo', 'speculo', 'speculō', null, null],
+        [_carminaAltera, 2, 'lēvis', 0, 'levis', 'levis', 'lēvis', null, null],
+        [_carminaAltera, 3, 'speculum', 0, 'speculum', 'speculum', 'speculum', null, null],
+        [_carminaAltera, 4, 'et', 0, 'et', 'et', 'et', null, null],
+        [_carminaAltera, 5, 'Rōma', 0, 'Roma', 'Roma', 'Rōma', null, null],
+        [_carminaAltera, 6, '.', 0, '.', null, null, null, null],
+        [_carminaAltera, 7, 'est', 0, 'est', 'est', 'est', null, null],
+        [_carminaAltera, 8, 'levis', 0, 'levis', 'levis', 'levis', null, null],
+        [_carminaAltera, 9, '.', 0, '.', null, null, null, null],
+        [_carminaAltera, 10, 'Rōma', 0, 'Roma', 'Roma', 'Rōma', null, null],
+        [_carminaAltera, 11, 'est', 0, 'est', 'est', 'est', null, null],
+        [_carminaAltera, 12, '.', 0, '.', null, null, null, null],
+        [_carminaAltera, 13, 'lēvi', 0, 'levi', 'levis', 'lēvis', null, null],
+        [_carminaAltera, 14, "'", 0, "'", null, null, null, null],
+        [_carminaAltera, 15, 's', 0, 's', 'es', 'es', null, null],
+        [_carminaAltera, 16, '.', 0, '.', null, null, null, null],
+        [_carminaAltera, 17, 'Auamma', 0, 'auamma', null, null, null, null],
+        [_carminaAltera, 18, 'illi', 0, 'illi', null, null, null, null],
+        [_carminaAltera, 19, '.', 0, '.', null, null, null, null],
       ],
     );
   });

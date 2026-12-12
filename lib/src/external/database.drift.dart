@@ -3,13 +3,13 @@
 import 'package:drift/drift.dart' as i0;
 import 'package:latin_reader/src/component/concordance/concordance.drift.dart'
     as i1;
-import 'package:latin_reader/src/component/library/library.drift.dart' as i2;
 import 'package:latin_reader/src/component/word_frequency/word_frequency.drift.dart'
-    as i3;
+    as i2;
 import 'package:latin_reader/src/component/morph_analysis/morph_analysis.drift.dart'
-    as i4;
+    as i3;
 import 'package:latin_reader/src/component/dictionary/dictionary.drift.dart'
-    as i5;
+    as i4;
+import 'package:latin_reader/src/component/library/library.drift.dart' as i5;
 import 'package:latin_reader/src/external/data_version.drift.dart' as i6;
 import 'package:drift/internal/modular.dart' as i7;
 import 'package:sqlite3/common.dart' as i8;
@@ -24,6 +24,8 @@ abstract class $AppDb extends i0.GeneratedDatabase {
       i1.ConcordanceDetailInflections(this);
   late final i1.ConcordanceResolvedLnsRefs concordanceResolvedLnsRefs =
       i1.ConcordanceResolvedLnsRefs(this);
+  late final i1.ConcordanceWorkContents concordanceWorkContents =
+      i1.ConcordanceWorkContents(this);
   late final i1.ConcordanceCountableWordCandidateAnalyses
   concordanceCountableWordCandidateAnalyses =
       i1.ConcordanceCountableWordCandidateAnalyses(this);
@@ -39,110 +41,110 @@ abstract class $AppDb extends i0.GeneratedDatabase {
   );
   late final i1.ConcordanceGrammarValues concordanceGrammarValues =
       i1.ConcordanceGrammarValues(this);
-  late final i2.Works works = i2.Works(this);
-  late final i2.WorkContents workContents = i2.WorkContents(this);
-  late final i3.ScopedFormFreq scopedFormFreq = i3.ScopedFormFreq(this);
-  late final i3.ResolvedFreqMorphForms resolvedFreqMorphForms =
-      i3.ResolvedFreqMorphForms(this);
-  late final i3.ScopedFormLemmaFreq scopedFormLemmaFreq =
-      i3.ScopedFormLemmaFreq(this);
-  late final i3.ScopedLemmaFreq scopedLemmaFreq = i3.ScopedLemmaFreq(this);
-  late final i3.ScopedFreqTotals scopedFreqTotals = i3.ScopedFreqTotals(this);
-  late final i3.ScopedLookupFreq scopedLookupFreq = i3.ScopedLookupFreq(this);
-  late final i3.ScopedLookupLemmas scopedLookupLemmas = i3.ScopedLookupLemmas(
+  late final i2.ScopedFormFreq scopedFormFreq = i2.ScopedFormFreq(this);
+  late final i2.ResolvedFreqMorphForms resolvedFreqMorphForms =
+      i2.ResolvedFreqMorphForms(this);
+  late final i2.ScopedFormLemmaFreq scopedFormLemmaFreq =
+      i2.ScopedFormLemmaFreq(this);
+  late final i2.ScopedLemmaFreq scopedLemmaFreq = i2.ScopedLemmaFreq(this);
+  late final i2.ScopedFreqTotals scopedFreqTotals = i2.ScopedFreqTotals(this);
+  late final i2.ScopedLookupFreq scopedLookupFreq = i2.ScopedLookupFreq(this);
+  late final i2.ScopedLookupLemmas scopedLookupLemmas = i2.ScopedLookupLemmas(
     this,
   );
-  late final i4.MorphologicalDetails morphologicalDetails =
-      i4.MorphologicalDetails(this);
-  late final i4.MorphologicalDetailInflections morphologicalDetailInflections =
-      i4.MorphologicalDetailInflections(this);
-  late final i4.CountableWordCandidateAnalyses countableWordCandidateAnalyses =
-      i4.CountableWordCandidateAnalyses(this);
-  late final i4.SearchableMorphDetInflections searchableMorphDetInflections =
-      i4.SearchableMorphDetInflections(this);
-  late final i4.MorphologyPeek morphologyPeek = i4.MorphologyPeek(this);
-  late final i4.MorphologyLookupFormCandidateInflections
+  late final i3.MorphologicalDetails morphologicalDetails =
+      i3.MorphologicalDetails(this);
+  late final i3.MorphologicalDetailInflections morphologicalDetailInflections =
+      i3.MorphologicalDetailInflections(this);
+  late final i3.CountableWordCandidateAnalyses countableWordCandidateAnalyses =
+      i3.CountableWordCandidateAnalyses(this);
+  late final i3.SearchableMorphDetInflections searchableMorphDetInflections =
+      i3.SearchableMorphDetInflections(this);
+  late final i3.MorphologyPeek morphologyPeek = i3.MorphologyPeek(this);
+  late final i3.MorphologyLookupFormCandidateInflections
   morphologyLookupFormCandidateInflections =
-      i4.MorphologyLookupFormCandidateInflections(this);
-  late final i4.MorphologyAnalyses morphologyAnalyses = i4.MorphologyAnalyses(
+      i3.MorphologyLookupFormCandidateInflections(this);
+  late final i3.MorphologyAnalyses morphologyAnalyses = i3.MorphologyAnalyses(
     this,
   );
-  late final i5.Dictionaries dictionaries = i5.Dictionaries(this);
-  late final i5.DictionaryEntries dictionaryEntries = i5.DictionaryEntries(
+  late final i4.Dictionaries dictionaries = i4.Dictionaries(this);
+  late final i4.DictionaryEntries dictionaryEntries = i4.DictionaryEntries(
     this,
   );
-  late final i5.DictionaryAlphabets dictionaryAlphabets =
-      i5.DictionaryAlphabets(this);
-  late final i5.DictEntrySenses dictEntrySenses = i5.DictEntrySenses(this);
-  late final i5.DictEntrySenseQuotes dictEntrySenseQuotes =
-      i5.DictEntrySenseQuotes(this);
-  late final i5.LnsRefResolutions lnsRefResolutions = i5.LnsRefResolutions(
+  late final i4.DictionaryAlphabets dictionaryAlphabets =
+      i4.DictionaryAlphabets(this);
+  late final i4.DictEntrySenses dictEntrySenses = i4.DictEntrySenses(this);
+  late final i4.DictEntrySenseQuotes dictEntrySenseQuotes =
+      i4.DictEntrySenseQuotes(this);
+  late final i4.LnsRefResolutions lnsRefResolutions = i4.LnsRefResolutions(
     this,
   );
-  late final i5.DictionaryDictionaries dictionaryDictionaries =
-      i5.DictionaryDictionaries(this);
-  late final i5.DictionaryLewisAndShortDictionary
-  dictionaryLewisAndShortDictionary = i5.DictionaryLewisAndShortDictionary(
+  late final i4.DictionaryDictionaries dictionaryDictionaries =
+      i4.DictionaryDictionaries(this);
+  late final i4.DictionaryLewisAndShortDictionary
+  dictionaryLewisAndShortDictionary = i4.DictionaryLewisAndShortDictionary(
     this,
   );
-  late final i5.DictionaryDictionaryEntries dictionaryDictionaryEntries =
-      i5.DictionaryDictionaryEntries(this);
-  late final i5.SearchableDictionaryEntries searchableDictionaryEntries =
-      i5.SearchableDictionaryEntries(this);
-  late final i5.DictionaryResolvedLnsRefs dictionaryResolvedLnsRefs =
-      i5.DictionaryResolvedLnsRefs(this);
-  late final i2.Authors authors = i2.Authors(this);
-  late final i2.AuthorAbbreviations authorAbbreviations =
-      i2.AuthorAbbreviations(this);
-  late final i2.WorkAbbreviations workAbbreviations = i2.WorkAbbreviations(
+  late final i4.DictionaryDictionaryEntries dictionaryDictionaryEntries =
+      i4.DictionaryDictionaryEntries(this);
+  late final i4.SearchableDictionaryEntries searchableDictionaryEntries =
+      i4.SearchableDictionaryEntries(this);
+  late final i4.DictionaryResolvedLnsRefs dictionaryResolvedLnsRefs =
+      i4.DictionaryResolvedLnsRefs(this);
+  late final i5.Authors authors = i5.Authors(this);
+  late final i5.AuthorAbbreviations authorAbbreviations =
+      i5.AuthorAbbreviations(this);
+  late final i5.Works works = i5.Works(this);
+  late final i5.WorkAbbreviations workAbbreviations = i5.WorkAbbreviations(
     this,
   );
-  late final i2.WorkContentSubdivisions workContentSubdivisions =
-      i2.WorkContentSubdivisions(this);
-  late final i2.WorkContentSupplementary workContentSupplementary =
-      i2.WorkContentSupplementary(this);
-  late final i2.UnambiguousMacronizations unambiguousMacronizations =
-      i2.UnambiguousMacronizations(this);
-  late final i2.WorkMacronizations workMacronizations = i2.WorkMacronizations(
+  late final i5.WorkContents workContents = i5.WorkContents(this);
+  late final i5.WorkContentSubdivisions workContentSubdivisions =
+      i5.WorkContentSubdivisions(this);
+  late final i5.WorkContentSupplementary workContentSupplementary =
+      i5.WorkContentSupplementary(this);
+  late final i5.UnambiguousMacronizations unambiguousMacronizations =
+      i5.UnambiguousMacronizations(this);
+  late final i5.WorkMacronizations workMacronizations = i5.WorkMacronizations(
     this,
   );
-  late final i2.AuthorsAndWorks authorsAndWorks = i2.AuthorsAndWorks(this);
-  late final i2.LibraryStagingResolvedMacronizations
+  late final i5.AuthorsAndWorks authorsAndWorks = i5.AuthorsAndWorks(this);
+  late final i5.LibraryStagingResolvedMacronizations
   libraryStagingResolvedMacronizations =
-      i2.LibraryStagingResolvedMacronizations(this);
-  late final i2.LibraryWorkContentSubdivisionsHierarchy
+      i5.LibraryStagingResolvedMacronizations(this);
+  late final i5.LibraryWorkContentSubdivisionsHierarchy
   libraryWorkContentSubdivisionsHierarchy =
-      i2.LibraryWorkContentSubdivisionsHierarchy(this);
-  late final i2.LibraryAuthors libraryAuthors = i2.LibraryAuthors(this);
-  late final i2.LibraryAuthorDetails libraryAuthorDetails =
-      i2.LibraryAuthorDetails(this);
-  late final i2.LibraryWorkDetails libraryWorkDetails = i2.LibraryWorkDetails(
+      i5.LibraryWorkContentSubdivisionsHierarchy(this);
+  late final i5.LibraryAuthors libraryAuthors = i5.LibraryAuthors(this);
+  late final i5.LibraryAuthorDetails libraryAuthorDetails =
+      i5.LibraryAuthorDetails(this);
+  late final i5.LibraryWorkDetails libraryWorkDetails = i5.LibraryWorkDetails(
     this,
   );
-  late final i2.LibraryWorkContents libraryWorkContents =
-      i2.LibraryWorkContents(this);
-  late final i2.LibraryReadingStarts libraryReadingStarts =
-      i2.LibraryReadingStarts(this);
-  late final i2.LibraryWorkIndexes libraryWorkIndexes = i2.LibraryWorkIndexes(
+  late final i5.LibraryWorkContents libraryWorkContents =
+      i5.LibraryWorkContents(this);
+  late final i5.LibraryReadingStarts libraryReadingStarts =
+      i5.LibraryReadingStarts(this);
+  late final i5.LibraryWorkIndexes libraryWorkIndexes = i5.LibraryWorkIndexes(
     this,
   );
-  late final i2.LibraryCatalog libraryCatalog = i2.LibraryCatalog(this);
+  late final i5.LibraryCatalog libraryCatalog = i5.LibraryCatalog(this);
   late final i6.DataVersion dataVersion = i6.DataVersion(this);
   late final i6.LatestDataVersion latestDataVersion = i6.LatestDataVersion(
     this,
   );
-  i2.LibraryDrift get libraryDrift => i7.ReadDatabaseContainer(
+  i5.LibraryDrift get libraryDrift => i7.ReadDatabaseContainer(
     this,
-  ).accessor<i2.LibraryDrift>(i2.LibraryDrift.new);
-  i5.DictionaryDrift get dictionaryDrift => i7.ReadDatabaseContainer(
+  ).accessor<i5.LibraryDrift>(i5.LibraryDrift.new);
+  i4.DictionaryDrift get dictionaryDrift => i7.ReadDatabaseContainer(
     this,
-  ).accessor<i5.DictionaryDrift>(i5.DictionaryDrift.new);
-  i4.MorphAnalysisDrift get morphAnalysisDrift => i7.ReadDatabaseContainer(
+  ).accessor<i4.DictionaryDrift>(i4.DictionaryDrift.new);
+  i3.MorphAnalysisDrift get morphAnalysisDrift => i7.ReadDatabaseContainer(
     this,
-  ).accessor<i4.MorphAnalysisDrift>(i4.MorphAnalysisDrift.new);
-  i3.WordFrequencyDrift get wordFrequencyDrift => i7.ReadDatabaseContainer(
+  ).accessor<i3.MorphAnalysisDrift>(i3.MorphAnalysisDrift.new);
+  i2.WordFrequencyDrift get wordFrequencyDrift => i7.ReadDatabaseContainer(
     this,
-  ).accessor<i3.WordFrequencyDrift>(i3.WordFrequencyDrift.new);
+  ).accessor<i2.WordFrequencyDrift>(i2.WordFrequencyDrift.new);
   i1.ConcordanceDrift get concordanceDrift => i7.ReadDatabaseContainer(
     this,
   ).accessor<i1.ConcordanceDrift>(i1.ConcordanceDrift.new);
@@ -155,19 +157,22 @@ abstract class $AppDb extends i0.GeneratedDatabase {
     i1.concordanceDetailsDictRef,
     concordanceDetailInflections,
     concordanceResolvedLnsRefs,
+    concordanceWorkContents,
+    i1.concordanceWorkContentsLookupForm,
+    i1.concordanceWorkContentsEncliticHostForm,
+    i1.concordanceWorkContentsEnclitic,
+    i1.concordanceWorkContentsWordPosition,
     concordanceCountableWordCandidateAnalyses,
     i1.concordanceCountableWordCandidateAnalysesAnalysis,
     concordanceSpellingsWithSemivowels,
     concordanceAnalysesWithOptionalInflections,
     concordanceLemmas,
     concordanceGrammarValues,
-    works,
-    workContents,
     scopedFormFreq,
     resolvedFreqMorphForms,
-    i3.resolvedFreqMorphFormsLemma,
+    i2.resolvedFreqMorphFormsLemma,
     scopedFormLemmaFreq,
-    i3.scopedFormLemmaFreqMacronForm,
+    i2.scopedFormLemmaFreqMacronForm,
     scopedLemmaFreq,
     scopedFreqTotals,
     scopedLookupFreq,
@@ -192,14 +197,12 @@ abstract class $AppDb extends i0.GeneratedDatabase {
     dictionaryResolvedLnsRefs,
     authors,
     authorAbbreviations,
+    works,
     workAbbreviations,
-    i2.workContentsLookupForm,
-    i2.workContentsEncliticHost,
-    i2.workContentsEnclitic,
-    i2.workContentsWordPosition,
+    workContents,
     workContentSubdivisions,
-    i2.workContentSubdivisionsParent,
-    i2.workContentSubdivisionsTitle,
+    i5.workContentSubdivisionsParent,
+    i5.workContentSubdivisionsTitle,
     workContentSupplementary,
     unambiguousMacronizations,
     workMacronizations,
@@ -237,6 +240,8 @@ class $AppDbManager {
         _db,
         _db.concordanceResolvedLnsRefs,
       );
+  i1.$ConcordanceWorkContentsTableManager get concordanceWorkContents =>
+      i1.$ConcordanceWorkContentsTableManager(_db, _db.concordanceWorkContents);
   i1.$ConcordanceCountableWordCandidateAnalysesTableManager
   get concordanceCountableWordCandidateAnalyses =>
       i1.$ConcordanceCountableWordCandidateAnalysesTableManager(
@@ -249,79 +254,79 @@ class $AppDbManager {
         _db,
         _db.concordanceSpellingsWithSemivowels,
       );
-  i2.$WorksTableManager get works => i2.$WorksTableManager(_db, _db.works);
-  i2.$WorkContentsTableManager get workContents =>
-      i2.$WorkContentsTableManager(_db, _db.workContents);
-  i3.$ScopedFormFreqTableManager get scopedFormFreq =>
-      i3.$ScopedFormFreqTableManager(_db, _db.scopedFormFreq);
-  i3.$ResolvedFreqMorphFormsTableManager get resolvedFreqMorphForms =>
-      i3.$ResolvedFreqMorphFormsTableManager(_db, _db.resolvedFreqMorphForms);
-  i3.$ScopedFormLemmaFreqTableManager get scopedFormLemmaFreq =>
-      i3.$ScopedFormLemmaFreqTableManager(_db, _db.scopedFormLemmaFreq);
-  i3.$ScopedLemmaFreqTableManager get scopedLemmaFreq =>
-      i3.$ScopedLemmaFreqTableManager(_db, _db.scopedLemmaFreq);
-  i3.$ScopedFreqTotalsTableManager get scopedFreqTotals =>
-      i3.$ScopedFreqTotalsTableManager(_db, _db.scopedFreqTotals);
-  i3.$ScopedLookupFreqTableManager get scopedLookupFreq =>
-      i3.$ScopedLookupFreqTableManager(_db, _db.scopedLookupFreq);
-  i3.$ScopedLookupLemmasTableManager get scopedLookupLemmas =>
-      i3.$ScopedLookupLemmasTableManager(_db, _db.scopedLookupLemmas);
-  i4.$MorphologicalDetailsTableManager get morphologicalDetails =>
-      i4.$MorphologicalDetailsTableManager(_db, _db.morphologicalDetails);
-  i4.$MorphologicalDetailInflectionsTableManager
+  i2.$ScopedFormFreqTableManager get scopedFormFreq =>
+      i2.$ScopedFormFreqTableManager(_db, _db.scopedFormFreq);
+  i2.$ResolvedFreqMorphFormsTableManager get resolvedFreqMorphForms =>
+      i2.$ResolvedFreqMorphFormsTableManager(_db, _db.resolvedFreqMorphForms);
+  i2.$ScopedFormLemmaFreqTableManager get scopedFormLemmaFreq =>
+      i2.$ScopedFormLemmaFreqTableManager(_db, _db.scopedFormLemmaFreq);
+  i2.$ScopedLemmaFreqTableManager get scopedLemmaFreq =>
+      i2.$ScopedLemmaFreqTableManager(_db, _db.scopedLemmaFreq);
+  i2.$ScopedFreqTotalsTableManager get scopedFreqTotals =>
+      i2.$ScopedFreqTotalsTableManager(_db, _db.scopedFreqTotals);
+  i2.$ScopedLookupFreqTableManager get scopedLookupFreq =>
+      i2.$ScopedLookupFreqTableManager(_db, _db.scopedLookupFreq);
+  i2.$ScopedLookupLemmasTableManager get scopedLookupLemmas =>
+      i2.$ScopedLookupLemmasTableManager(_db, _db.scopedLookupLemmas);
+  i3.$MorphologicalDetailsTableManager get morphologicalDetails =>
+      i3.$MorphologicalDetailsTableManager(_db, _db.morphologicalDetails);
+  i3.$MorphologicalDetailInflectionsTableManager
   get morphologicalDetailInflections =>
-      i4.$MorphologicalDetailInflectionsTableManager(
+      i3.$MorphologicalDetailInflectionsTableManager(
         _db,
         _db.morphologicalDetailInflections,
       );
-  i4.$CountableWordCandidateAnalysesTableManager
+  i3.$CountableWordCandidateAnalysesTableManager
   get countableWordCandidateAnalyses =>
-      i4.$CountableWordCandidateAnalysesTableManager(
+      i3.$CountableWordCandidateAnalysesTableManager(
         _db,
         _db.countableWordCandidateAnalyses,
       );
-  i4.$SearchableMorphDetInflectionsTableManager
+  i3.$SearchableMorphDetInflectionsTableManager
   get searchableMorphDetInflections =>
-      i4.$SearchableMorphDetInflectionsTableManager(
+      i3.$SearchableMorphDetInflectionsTableManager(
         _db,
         _db.searchableMorphDetInflections,
       );
-  i5.$DictionariesTableManager get dictionaries =>
-      i5.$DictionariesTableManager(_db, _db.dictionaries);
-  i5.$DictionaryEntriesTableManager get dictionaryEntries =>
-      i5.$DictionaryEntriesTableManager(_db, _db.dictionaryEntries);
-  i5.$DictionaryAlphabetsTableManager get dictionaryAlphabets =>
-      i5.$DictionaryAlphabetsTableManager(_db, _db.dictionaryAlphabets);
-  i5.$DictEntrySensesTableManager get dictEntrySenses =>
-      i5.$DictEntrySensesTableManager(_db, _db.dictEntrySenses);
-  i5.$DictEntrySenseQuotesTableManager get dictEntrySenseQuotes =>
-      i5.$DictEntrySenseQuotesTableManager(_db, _db.dictEntrySenseQuotes);
-  i5.$LnsRefResolutionsTableManager get lnsRefResolutions =>
-      i5.$LnsRefResolutionsTableManager(_db, _db.lnsRefResolutions);
-  i5.$SearchableDictionaryEntriesTableManager get searchableDictionaryEntries =>
-      i5.$SearchableDictionaryEntriesTableManager(
+  i4.$DictionariesTableManager get dictionaries =>
+      i4.$DictionariesTableManager(_db, _db.dictionaries);
+  i4.$DictionaryEntriesTableManager get dictionaryEntries =>
+      i4.$DictionaryEntriesTableManager(_db, _db.dictionaryEntries);
+  i4.$DictionaryAlphabetsTableManager get dictionaryAlphabets =>
+      i4.$DictionaryAlphabetsTableManager(_db, _db.dictionaryAlphabets);
+  i4.$DictEntrySensesTableManager get dictEntrySenses =>
+      i4.$DictEntrySensesTableManager(_db, _db.dictEntrySenses);
+  i4.$DictEntrySenseQuotesTableManager get dictEntrySenseQuotes =>
+      i4.$DictEntrySenseQuotesTableManager(_db, _db.dictEntrySenseQuotes);
+  i4.$LnsRefResolutionsTableManager get lnsRefResolutions =>
+      i4.$LnsRefResolutionsTableManager(_db, _db.lnsRefResolutions);
+  i4.$SearchableDictionaryEntriesTableManager get searchableDictionaryEntries =>
+      i4.$SearchableDictionaryEntriesTableManager(
         _db,
         _db.searchableDictionaryEntries,
       );
-  i2.$AuthorsTableManager get authors =>
-      i2.$AuthorsTableManager(_db, _db.authors);
-  i2.$AuthorAbbreviationsTableManager get authorAbbreviations =>
-      i2.$AuthorAbbreviationsTableManager(_db, _db.authorAbbreviations);
-  i2.$WorkAbbreviationsTableManager get workAbbreviations =>
-      i2.$WorkAbbreviationsTableManager(_db, _db.workAbbreviations);
-  i2.$WorkContentSubdivisionsTableManager get workContentSubdivisions =>
-      i2.$WorkContentSubdivisionsTableManager(_db, _db.workContentSubdivisions);
-  i2.$WorkContentSupplementaryTableManager get workContentSupplementary => i2
+  i5.$AuthorsTableManager get authors =>
+      i5.$AuthorsTableManager(_db, _db.authors);
+  i5.$AuthorAbbreviationsTableManager get authorAbbreviations =>
+      i5.$AuthorAbbreviationsTableManager(_db, _db.authorAbbreviations);
+  i5.$WorksTableManager get works => i5.$WorksTableManager(_db, _db.works);
+  i5.$WorkAbbreviationsTableManager get workAbbreviations =>
+      i5.$WorkAbbreviationsTableManager(_db, _db.workAbbreviations);
+  i5.$WorkContentsTableManager get workContents =>
+      i5.$WorkContentsTableManager(_db, _db.workContents);
+  i5.$WorkContentSubdivisionsTableManager get workContentSubdivisions =>
+      i5.$WorkContentSubdivisionsTableManager(_db, _db.workContentSubdivisions);
+  i5.$WorkContentSupplementaryTableManager get workContentSupplementary => i5
       .$WorkContentSupplementaryTableManager(_db, _db.workContentSupplementary);
-  i2.$UnambiguousMacronizationsTableManager get unambiguousMacronizations =>
-      i2.$UnambiguousMacronizationsTableManager(
+  i5.$UnambiguousMacronizationsTableManager get unambiguousMacronizations =>
+      i5.$UnambiguousMacronizationsTableManager(
         _db,
         _db.unambiguousMacronizations,
       );
-  i2.$WorkMacronizationsTableManager get workMacronizations =>
-      i2.$WorkMacronizationsTableManager(_db, _db.workMacronizations);
-  i2.$AuthorsAndWorksTableManager get authorsAndWorks =>
-      i2.$AuthorsAndWorksTableManager(_db, _db.authorsAndWorks);
+  i5.$WorkMacronizationsTableManager get workMacronizations =>
+      i5.$WorkMacronizationsTableManager(_db, _db.workMacronizations);
+  i5.$AuthorsAndWorksTableManager get authorsAndWorks =>
+      i5.$AuthorsAndWorksTableManager(_db, _db.authorsAndWorks);
   i6.$DataVersionTableManager get dataVersion =>
       i6.$DataVersionTableManager(_db, _db.dataVersion);
 }
