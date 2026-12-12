@@ -63,6 +63,9 @@ Future<BuildContext> _pumpPage(WidgetTester tester) async {
   return pageContext;
 }
 
+Finder get _lookupMenuButtonLabel =>
+    find.descendant(of: find.byType(AdaptiveTextSelectionToolbar), matching: find.byType(Text));
+
 void main() {
   group('LookupMenuButton', () {
     testWidgets('the chosen entry runs once the selection toolbar is gone', (tester) async {
@@ -89,13 +92,13 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Wiktionary ›'));
+      await tester.tap(_lookupMenuButtonLabel);
       await tester.pumpAndSettle();
       await tester.tap(find.text('venere'));
       await tester.pumpAndSettle();
 
       expect(opened, ['venere']);
-    });
+    }, variant: TargetPlatformVariant.all());
   });
 
   group('lookUpThenOpen', () {
