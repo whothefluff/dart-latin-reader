@@ -102,7 +102,6 @@ jobs:
           # Pull requests only need it for their own builds; 0 keeps the repository default
           retention-days: ${{ github.event_name == 'pull_request' && 1 || 0 }}
 
-  # Builds use the committed files either way, so only merging waits for this
   generated-code:
     name: Generated code
     runs-on: ubuntu-latest
@@ -186,10 +185,11 @@ jobs:
             flutter test integration_test -d linux \
             --dart-define=BUNDLED_DATABASE_ID="$DATABASE_SHA256"
 
-  # Each platform needs the checks too, because its publish job must wait for them
+  # Each platform needs the checks too, because its publish job must wait for them,
+  # and the generated code, which usually ends before them, so that stale generated files waste no build minutes
   android:
     name: Android
-    needs: [checks, database]
+    needs: [checks, database, generated-code]
     permissions:
       contents: write
     uses: ./.github/workflows/android.yml
@@ -202,7 +202,7 @@ jobs:
 
   windows:
     name: Windows
-    needs: [checks, database]
+    needs: [checks, database, generated-code]
     permissions:
       contents: write
     uses: ./.github/workflows/windows.yml
@@ -212,7 +212,7 @@ jobs:
 
   linux:
     name: Linux
-    needs: [checks, database]
+    needs: [checks, database, generated-code]
     permissions:
       contents: write
     uses: ./.github/workflows/linux.yml
@@ -222,7 +222,7 @@ jobs:
 
   macos:
     name: macOS
-    needs: [checks, database]
+    needs: [checks, database, generated-code]
     permissions:
       contents: write
     uses: ./.github/workflows/macos.yml
@@ -232,7 +232,7 @@ jobs:
 
   ios:
     name: iOS
-    needs: [checks, database]
+    needs: [checks, database, generated-code]
     permissions:
       contents: write
     uses: ./.github/workflows/ios.yml
