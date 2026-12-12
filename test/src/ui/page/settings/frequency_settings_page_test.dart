@@ -39,40 +39,40 @@ Future<ProviderContainer> _pumpPage(WidgetTester tester) async {
   );
 }
 
-Finder _chip(String label) => find.widgetWithText(ChoiceChip, label);
+Finder _chip(NarrowLemmaCoverage coverage) => find.byKey(ValueKey(coverage));
 
-bool _selected(WidgetTester tester, String label) =>
-    tester.widget<ChoiceChip>(_chip(label)).selected;
+bool _selected(WidgetTester tester, NarrowLemmaCoverage coverage) =>
+    tester.widget<ChoiceChip>(_chip(coverage)).selected;
 
 void main() {
   group('Lemma Coverage on Small Screens', () {
     testWidgets('starts on any candidate', (tester) async {
       await _pumpPage(tester);
 
-      expect(_selected(tester, 'Any Candidate'), isTrue);
-      expect(_selected(tester, 'Certain'), isFalse);
+      expect(_selected(tester, NarrowLemmaCoverage.anyCandidate), isTrue);
+      expect(_selected(tester, NarrowLemmaCoverage.certain), isFalse);
     });
 
     testWidgets('choosing Certain saves it and selects it', (tester) async {
       final container = await _pumpPage(tester);
 
-      await tester.ensureVisible(_chip('Certain'));
-      await tester.tap(_chip('Certain'));
+      await tester.ensureVisible(_chip(NarrowLemmaCoverage.certain));
+      await tester.tap(_chip(NarrowLemmaCoverage.certain));
       await tester.pumpAndSettle();
 
       expect(
         container.read(frequencyViewSettingsNotifierProvider).value?.narrowLemmaCoverage,
         NarrowLemmaCoverage.certain,
       );
-      expect(_selected(tester, 'Certain'), isTrue);
-      expect(_selected(tester, 'Any Candidate'), isFalse);
+      expect(_selected(tester, NarrowLemmaCoverage.certain), isTrue);
+      expect(_selected(tester, NarrowLemmaCoverage.anyCandidate), isFalse);
     });
 
     testWidgets('choosing it leaves the other settings alone', (tester) async {
       final container = await _pumpPage(tester);
 
-      await tester.ensureVisible(_chip('Certain'));
-      await tester.tap(_chip('Certain'));
+      await tester.ensureVisible(_chip(NarrowLemmaCoverage.certain));
+      await tester.tap(_chip(NarrowLemmaCoverage.certain));
       await tester.pumpAndSettle();
 
       expect(

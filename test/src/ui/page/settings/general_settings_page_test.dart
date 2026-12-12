@@ -47,6 +47,8 @@ Future<ProviderContainer> _pumpPage(WidgetTester tester) async {
   );
 }
 
+Finder _presetSwatch(Color? seed) => find.byKey(ValueKey(seed));
+
 Finder _selectedSwatches() => find.byWidgetPredicate(
   (widget) => widget is Semantics && (widget.properties.selected ?? false),
 );
@@ -66,26 +68,30 @@ void main() {
 
       expect(_selectedSwatches(), findsOneWidget);
       expect(
-        find.descendant(of: find.byTooltip('Teal'), matching: _selectedSwatches()),
+        find.descendant(
+          of: _presetSwatch(_tealInTheDark.accentColor),
+          matching: _selectedSwatches(),
+        ),
         findsOneWidget,
       );
     });
 
     testWidgets('choosing a preset saves only its color', (tester) async {
       final container = await _pumpPage(tester);
+      const pink = Color(0xFFE91E63);
 
-      await _tap(tester, find.byTooltip('Pink'));
+      await _tap(tester, _presetSwatch(pink));
 
       expect(
         container.read(generalSettingsNotifierProvider).value,
-        _tealInTheDark.copyWith(accentColor: const Color(0xFFE91E63)),
+        _tealInTheDark.copyWith(accentColor: pink),
       );
     });
 
     testWidgets('choosing the baseline saves no color', (tester) async {
       final container = await _pumpPage(tester);
 
-      await _tap(tester, find.byTooltip('Baseline'));
+      await _tap(tester, _presetSwatch(null));
 
       expect(
         container.read(generalSettingsNotifierProvider).value,

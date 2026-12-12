@@ -23,6 +23,10 @@ class LibrarySettingsPage extends ConsumerWidget {
     super.key,
   });
 
+  static const ictusToggleKey = Key('librarySettings.ictusToggle');
+  static const commonWordsToggleKey = Key('librarySettings.commonWordsToggle');
+  static const wordSpaceSliderRowKey = Key('librarySettings.wordSpaceSliderRow');
+
   @override
   Widget build(context, ref) => SafeBodyScaffold(
     appBar: AppBar(title: const Text('Library Settings')),
@@ -180,6 +184,7 @@ class _ReaderSettingsSection extends StatelessWidget {
   );
 
   SwitchListTile _ictusToggle() => SwitchListTile(
+    key: LibrarySettingsPage.ictusToggleKey,
     title: const Text('Show Ictus'),
     value: settings.showIctus,
     onChanged: (val) => notifier.updateSettings(
@@ -324,6 +329,7 @@ class _ReaderSettingsSection extends StatelessWidget {
   );
 
   SwitchListTile _commonWordsToggle() => SwitchListTile(
+    key: LibrarySettingsPage.commonWordsToggleKey,
     title: const Text('Mark Common Words'),
     subtitle: const Text(
       'Color the most frequent lemmas that together make up at least this share of the text',
@@ -475,6 +481,7 @@ class _ReaderSettingsSection extends StatelessWidget {
   );
 
   _LabeledSliderRow _wordSpaceSlider() => _LabeledSliderRow(
+    key: LibrarySettingsPage.wordSpaceSliderRowKey,
     label: 'Word Spacing',
     icon: Icons.space_bar,
     value: settings.wordSpacing.clamp(_wordSpaceMin, _wordSpaceMax),
@@ -576,6 +583,7 @@ class _FontPickerState extends State<_FontPicker> {
 
 class _LabeledSliderRow extends StatefulWidget {
   const _LabeledSliderRow({
+    super.key,
     required this.label,
     required this.icon,
     required this.value,
