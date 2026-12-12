@@ -2,10 +2,11 @@ import 'package:latin_reader/src/component/word_frequency/word_frequency_api.dar
 import 'package:latin_reader/src/component/word_frequency/resolved_freq_morph_form_api.dart';
 import 'package:latin_reader/src/component/word_frequency/text_coverage_api.dart';
 import 'package:latin_reader/src/component/word_frequency/lookup_frequency_api.dart';
+import 'package:latin_reader/src/external/uuid_converter.dart';
 
 -- Occurrence counts for each work, plain form, and macronized spelling
 CREATE TABLE "ScopedFormFreq"(
-    "workId" TEXT NOT NULL,
+    "workId" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
     "form" TEXT NOT NULL,
     "macronForm" TEXT NOT NULL,
     "occurrences" INTEGER NOT NULL CHECK( occurrences > 0 ),
@@ -19,7 +20,7 @@ WITHOUT ROWID;
 -- morphForm and morphItem identify the matching MorphologicalDetails record.
 -- A counted form can have several matches.
 CREATE TABLE "ResolvedFreqMorphForms"(
-    "workId" TEXT NOT NULL,
+    "workId" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
     "form" TEXT NOT NULL,
     "macronForm" TEXT NOT NULL,
     "morphForm" TEXT NOT NULL,
@@ -39,7 +40,7 @@ CREATE INDEX "ResolvedFreqMorphForms_Lemma"
 -- singleCandidateOccurrences counts units with no other candidate lemma.
 -- A unit can contribute to possibleOccurrences for several lemmas.
 CREATE TABLE "ScopedFormLemmaFreq"(
-    "workId" TEXT NOT NULL,
+    "workId" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
     "form" TEXT NOT NULL,
     "macronForm" TEXT NOT NULL,
     "dictionaryRef" TEXT NOT NULL,
@@ -56,7 +57,7 @@ CREATE INDEX "ScopedFormLemmaFreq_MacronForm"
     ON ScopedFormLemmaFreq( macronForm, workId );
 
 CREATE TABLE "ScopedLemmaFreq"(
-    "workId" TEXT NOT NULL,
+    "workId" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
     "dictionaryRef" TEXT NOT NULL,
     "sublemma" TEXT NOT NULL,
     "possibleOccurrences" INTEGER NOT NULL CHECK( possibleOccurrences > 0 ),
@@ -71,7 +72,7 @@ WITHOUT ROWID;
 -- Distinct form and lemma totals cannot simply be added across works:
 -- the same form or lemma may occur in several works.
 CREATE TABLE "ScopedFreqTotals"(
-    "workId" TEXT NOT NULL,
+    "workId" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
     "totalForms" INTEGER NOT NULL, -- don't aggregate, just for reference
     "totalMacronForms" INTEGER NOT NULL, -- don't aggregate, just for reference
     "totalLemmas" INTEGER NOT NULL, -- don't aggregate, just for reference
@@ -88,7 +89,7 @@ WITHOUT ROWID;
 -- Identical display forms can have different candidate sets, so group by lookup.
 -- Certain macrons can rule candidates out, so the lookup includes them.
 CREATE TABLE "ScopedLookupFreq"(
-    "workId" TEXT NOT NULL,
+    "workId" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
     "lookupForm" TEXT NOT NULL,
     "alsoLowercase" BOOLEAN NOT NULL, -- properNounState = 2
     "macronLookupForm" TEXT NOT NULL,
@@ -101,7 +102,7 @@ WITHOUT ROWID;
 
 -- no rows for a lookup means it has no candidate lemma
 CREATE TABLE "ScopedLookupLemmas"(
-    "workId" TEXT NOT NULL,
+    "workId" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
     "lookupForm" TEXT NOT NULL,
     "alsoLowercase" BOOLEAN NOT NULL,
     "macronLookupForm" TEXT NOT NULL,

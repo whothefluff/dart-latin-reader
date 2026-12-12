@@ -1,7 +1,8 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:collection/collection.dart';
-import 'package:drift/drift.dart' show Variable;
+import 'package:drift/drift.dart' show QueryRow, Variable;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/component/concordance/concordance_api.dart';
@@ -9,6 +10,7 @@ import 'package:latin_reader/src/component/concordance/concordance_parameters.da
 import 'package:latin_reader/src/component/concordance/concordance_query.dart';
 import 'package:latin_reader/src/external/database.dart';
 import 'package:latin_reader/src/external/db_util.dart' as util;
+import 'package:latin_reader/src/external/uuid_converter.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart' show OpenMode, sqlite3;
 
@@ -83,7 +85,7 @@ void main() {
                      AND Neighbour.sentenceIdx = Word.sentenceIdx
                      AND Neighbour.isTitle = Word.isTitle
                      AND Neighbour.wordIdx = Word.wordIdx + ?
-              WHERE Word.workId = ?
+              WHERE Word.workId = unhex( ?, '-' )
                     AND Word.idx = ?''',
           variables: [Variable.withInt(step), Variable.withString(workId), Variable.withInt(idx)],
         )
@@ -260,7 +262,7 @@ void main() {
     final crossed = await _inTurn(
       crossings,
       (row) async {
-        final workId = row.read<String>('workId');
+        final workId = _workIdOf(row);
         final idx = row.read<int>('idx');
         final found = await hits(
           ConcordanceQuery(
@@ -280,9 +282,7 @@ void main() {
     final titleRows = await db
         .customSelect('SELECT workId, idx FROM WorkContents WHERE isTitle')
         .get();
-    final titleTokens = titleRows
-        .map((row) => (row.read<String>('workId'), row.read<int>('idx')))
-        .toSet();
+    final titleTokens = titleRows.map((row) => (_workIdOf(row), row.read<int>('idx'))).toSet();
     final forms = await db
         .customSelect(
           'SELECT DISTINCT lookupForm AS form FROM WorkContents '
@@ -354,3 +354,6 @@ File _builtDatabase() {
 /// Calls [toFuture] on each of [items], one after another, and returns the results in order.
 Future<List<R>> _inTurn<T, R>(Iterable<T> items, Future<R> Function(T item) toFuture) =>
     Stream.fromIterable(items).asyncMap(toFuture).toList();
+
+/// Returns the work id in [row], a token of a plain SQL query.
+String _workIdOf(QueryRow row) => const UuidConverter().fromSql(row.read<Uint8List>('workId'));

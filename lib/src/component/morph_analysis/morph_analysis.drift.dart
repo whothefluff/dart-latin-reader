@@ -3,11 +3,13 @@
 import 'package:drift/drift.dart' as i0;
 import 'package:latin_reader/src/component/morph_analysis/morph_analysis.drift.dart'
     as i1;
+import 'dart:typed_data' as i2;
+import 'package:latin_reader/src/external/uuid_converter.dart' as i3;
 import 'package:latin_reader/src/component/morph_analysis/morphological_details_api.dart'
-    as i2;
-import 'package:drift/internal/modular.dart' as i3;
-import 'package:latin_reader/src/component/morph_analysis/morphological_search_api.dart'
     as i4;
+import 'package:drift/internal/modular.dart' as i5;
+import 'package:latin_reader/src/component/morph_analysis/morphological_search_api.dart'
+    as i6;
 
 typedef $MorphologicalDetailsCreateCompanionBuilder =
     i1.MorphologicalDetailsCompanion Function({
@@ -650,10 +652,11 @@ class $CountableWordCandidateAnalysesFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnFilters<String> get workId => $composableBuilder(
-    column: $table.workId,
-    builder: (column) => i0.ColumnFilters(column),
-  );
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List> get workId =>
+      $composableBuilder(
+        column: $table.workId,
+        builder: (column) => i0.ColumnWithTypeConverterFilters(column),
+      );
 
   i0.ColumnFilters<int> get idx => $composableBuilder(
     column: $table.idx,
@@ -686,7 +689,7 @@ class $CountableWordCandidateAnalysesOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnOrderings<String> get workId => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get workId => $composableBuilder(
     column: $table.workId,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -722,7 +725,7 @@ class $CountableWordCandidateAnalysesAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.GeneratedColumn<String> get workId =>
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get workId =>
       $composableBuilder(column: $table.workId, builder: (column) => column);
 
   i0.GeneratedColumn<int> get idx =>
@@ -2326,17 +2329,17 @@ class CountableWordCandidateAnalyses extends i0.Table
   final i0.GeneratedDatabase attachedDatabase;
   final String? _alias;
   CountableWordCandidateAnalyses(this.attachedDatabase, [this._alias]);
-  static const i0.VerificationMeta _workIdMeta = const i0.VerificationMeta(
-    'workId',
-  );
-  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
-    'workId',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL',
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL',
+      ).withConverter<String>(
+        i1.CountableWordCandidateAnalyses.$converterworkId,
+      );
   static const i0.VerificationMeta _idxMeta = const i0.VerificationMeta('idx');
   late final i0.GeneratedColumn<int> idx = i0.GeneratedColumn<int>(
     'idx',
@@ -2398,14 +2401,6 @@ class CountableWordCandidateAnalyses extends i0.Table
   }) {
     final context = i0.VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('workId')) {
-      context.handle(
-        _workIdMeta,
-        workId.isAcceptableOrUnknown(data['workId']!, _workIdMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_workIdMeta);
-    }
     if (data.containsKey('idx')) {
       context.handle(
         _idxMeta,
@@ -2459,10 +2454,12 @@ class CountableWordCandidateAnalyses extends i0.Table
   }) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.CountableWordCandidateAnalyse(
-      workId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}workId'],
-      )!,
+      workId: i1.CountableWordCandidateAnalyses.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
+      ),
       idx: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.int,
         data['${effectivePrefix}idx'],
@@ -2487,6 +2484,8 @@ class CountableWordCandidateAnalyses extends i0.Table
     return CountableWordCandidateAnalyses(attachedDatabase, alias);
   }
 
+  static i0.TypeConverter<String, i2.Uint8List> $converterworkId =
+      const i3.UuidConverter();
   @override
   bool get withoutRowId => true;
   @override
@@ -2519,7 +2518,11 @@ class CountableWordCandidateAnalyse extends i0.DataClass
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
-    map['workId'] = i0.Variable<String>(workId);
+    {
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.CountableWordCandidateAnalyses.$converterworkId.toSql(workId),
+      );
+    }
     map['idx'] = i0.Variable<int>(idx);
     map['componentOrdinal'] = i0.Variable<int>(componentOrdinal);
     map['form'] = i0.Variable<String>(form);
@@ -2640,7 +2643,7 @@ class CountableWordCandidateAnalysesCompanion
        form = i0.Value(form),
        item = i0.Value(item);
   static i0.Insertable<i1.CountableWordCandidateAnalyse> custom({
-    i0.Expression<String>? workId,
+    i0.Expression<i2.Uint8List>? workId,
     i0.Expression<int>? idx,
     i0.Expression<int>? componentOrdinal,
     i0.Expression<String>? form,
@@ -2675,7 +2678,9 @@ class CountableWordCandidateAnalysesCompanion
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
     if (workId.present) {
-      map['workId'] = i0.Variable<String>(workId.value);
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.CountableWordCandidateAnalyses.$converterworkId.toSql(workId.value),
+      );
     }
     if (idx.present) {
       map['idx'] = i0.Variable<int>(idx.value);
@@ -3522,10 +3527,12 @@ class MorphologyLookupFormCandidateInflections
   }) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.MorphologyLookupFormCandidateInflection(
-      workId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}workId'],
-      )!,
+      workId: i1.CountableWordCandidateAnalyses.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
+      ),
       idx: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.int,
         data['${effectivePrefix}idx'],
@@ -3545,12 +3552,15 @@ class MorphologyLookupFormCandidateInflections
     );
   }
 
-  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
-    'workId',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+      ).withConverter<String>(
+        i1.CountableWordCandidateAnalyses.$converterworkId,
+      );
   late final i0.GeneratedColumn<int> idx = i0.GeneratedColumn<int>(
     'idx',
     aliasedName,
@@ -3589,7 +3599,7 @@ class MorphologyLookupFormCandidateInflections
   };
 }
 
-class MorphologyAnalyses extends i0.ViewInfo<i1.MorphologyAnalyses, i2.Analysis>
+class MorphologyAnalyses extends i0.ViewInfo<i1.MorphologyAnalyses, i4.Analysis>
     implements i0.HasResultSet {
   final String? _alias;
   @override
@@ -3629,9 +3639,9 @@ class MorphologyAnalyses extends i0.ViewInfo<i1.MorphologyAnalyses, i2.Analysis>
   @override
   MorphologyAnalyses get asDslTable => this;
   @override
-  i2.Analysis map(Map<String, dynamic> data, {String? tablePrefix}) {
+  i4.Analysis map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return i2.Analysis(
+    return i4.Analysis(
       form: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}form'],
@@ -3843,7 +3853,7 @@ class MorphologyAnalyses extends i0.ViewInfo<i1.MorphologyAnalyses, i2.Analysis>
   };
 }
 
-class MorphAnalysisDrift extends i3.ModularAccessor {
+class MorphAnalysisDrift extends i5.ModularAccessor {
   MorphAnalysisDrift(i0.GeneratedDatabase db) : super(db);
   Future<int> fillSearchableMorphDetInflections() {
     return customInsert(
@@ -3853,7 +3863,7 @@ class MorphAnalysisDrift extends i3.ModularAccessor {
     );
   }
 
-  i0.Selectable<i4.Result> searchMorphologicalDataWithFts(String var1) {
+  i0.Selectable<i6.Result> searchMorphologicalDataWithFts(String var1) {
     return customSelect(
       'SELECT Peek.*, Search.macronizedForm FROM SearchableMorphDetInflections AS Search INNER JOIN "morphology.Peek" AS Peek ON Search.form = Peek.form AND Search.item = Peek.item AND Search.cnt = Peek.cnt WHERE Search.form MATCH ?1 ORDER BY BM25(SearchableMorphDetInflections), Peek.form, Peek.item, Peek.cnt',
       variables: [i0.Variable<String>(var1)],
@@ -3863,7 +3873,7 @@ class MorphAnalysisDrift extends i3.ModularAccessor {
         morphologicalDetails,
       },
     ).map(
-      (i0.QueryRow row) => i4.Result(
+      (i0.QueryRow row) => i6.Result(
         form: row.read<String>('form'),
         macronizedForm: row.readNullable<String>('macronizedForm'),
         partOfSpeech: row.readNullable<String>('partOfSpeech'),
@@ -3876,7 +3886,7 @@ class MorphAnalysisDrift extends i3.ModularAccessor {
     );
   }
 
-  i0.Selectable<i4.Result> searchMorphologicalDataWithLike(String var1) {
+  i0.Selectable<i6.Result> searchMorphologicalDataWithLike(String var1) {
     return customSelect(
       'SELECT Peek.*, Search.macronizedForm FROM SearchableMorphDetInflections AS Search INNER JOIN "morphology.Peek" AS Peek ON Search.form = Peek.form AND Search.item = Peek.item AND Search.cnt = Peek.cnt WHERE Search.form LIKE ?1 ORDER BY Peek.form, Peek.item, Peek.cnt',
       variables: [i0.Variable<String>(var1)],
@@ -3886,7 +3896,7 @@ class MorphAnalysisDrift extends i3.ModularAccessor {
         morphologicalDetails,
       },
     ).map(
-      (i0.QueryRow row) => i4.Result(
+      (i0.QueryRow row) => i6.Result(
         form: row.read<String>('form'),
         macronizedForm: row.readNullable<String>('macronizedForm'),
         partOfSpeech: row.readNullable<String>('partOfSpeech'),
@@ -3899,7 +3909,7 @@ class MorphAnalysisDrift extends i3.ModularAccessor {
     );
   }
 
-  i0.Selectable<i4.Result> searchMacronizedMorphologicalDataWithFts(
+  i0.Selectable<i6.Result> searchMacronizedMorphologicalDataWithFts(
     String var1,
   ) {
     return customSelect(
@@ -3911,7 +3921,7 @@ class MorphAnalysisDrift extends i3.ModularAccessor {
         morphologicalDetails,
       },
     ).map(
-      (i0.QueryRow row) => i4.Result(
+      (i0.QueryRow row) => i6.Result(
         form: row.read<String>('form'),
         macronizedForm: row.readNullable<String>('macronizedForm'),
         partOfSpeech: row.readNullable<String>('partOfSpeech'),
@@ -3924,7 +3934,7 @@ class MorphAnalysisDrift extends i3.ModularAccessor {
     );
   }
 
-  i0.Selectable<i4.Result> searchMacronizedMorphologicalDataWithLike(
+  i0.Selectable<i6.Result> searchMacronizedMorphologicalDataWithLike(
     String var1,
   ) {
     return customSelect(
@@ -3936,7 +3946,7 @@ class MorphAnalysisDrift extends i3.ModularAccessor {
         morphologicalDetails,
       },
     ).map(
-      (i0.QueryRow row) => i4.Result(
+      (i0.QueryRow row) => i6.Result(
         form: row.read<String>('form'),
         macronizedForm: row.readNullable<String>('macronizedForm'),
         partOfSpeech: row.readNullable<String>('partOfSpeech'),
@@ -3949,7 +3959,7 @@ class MorphAnalysisDrift extends i3.ModularAccessor {
     );
   }
 
-  i0.Selectable<i4.Result> searchMorphologicalDataInVowelLettersWithFts(
+  i0.Selectable<i6.Result> searchMorphologicalDataInVowelLettersWithFts(
     String var1,
   ) {
     return customSelect(
@@ -3961,7 +3971,7 @@ class MorphAnalysisDrift extends i3.ModularAccessor {
         morphologicalDetails,
       },
     ).map(
-      (i0.QueryRow row) => i4.Result(
+      (i0.QueryRow row) => i6.Result(
         form: row.read<String>('form'),
         macronizedForm: row.readNullable<String>('macronizedForm'),
         partOfSpeech: row.readNullable<String>('partOfSpeech'),
@@ -3974,7 +3984,7 @@ class MorphAnalysisDrift extends i3.ModularAccessor {
     );
   }
 
-  i0.Selectable<i4.Result> searchMorphologicalDataInVowelLettersWithLike(
+  i0.Selectable<i6.Result> searchMorphologicalDataInVowelLettersWithLike(
     String var1,
   ) {
     return customSelect(
@@ -3986,7 +3996,7 @@ class MorphAnalysisDrift extends i3.ModularAccessor {
         morphologicalDetails,
       },
     ).map(
-      (i0.QueryRow row) => i4.Result(
+      (i0.QueryRow row) => i6.Result(
         form: row.read<String>('form'),
         macronizedForm: row.readNullable<String>('macronizedForm'),
         partOfSpeech: row.readNullable<String>('partOfSpeech'),
@@ -3999,7 +4009,7 @@ class MorphAnalysisDrift extends i3.ModularAccessor {
     );
   }
 
-  i0.Selectable<i4.Result>
+  i0.Selectable<i6.Result>
   searchMacronizedMorphologicalDataInVowelLettersWithFts(String var1) {
     return customSelect(
       'SELECT Peek.*, Search.macronizedForm FROM SearchableMorphDetInflections AS Search INNER JOIN "morphology.Peek" AS Peek ON Search.form = Peek.form AND Search.item = Peek.item AND Search.cnt = Peek.cnt WHERE Search.macronizedFormInVowelLetters MATCH ?1 ORDER BY BM25(SearchableMorphDetInflections), Peek.form, Peek.item, Peek.cnt',
@@ -4010,7 +4020,7 @@ class MorphAnalysisDrift extends i3.ModularAccessor {
         morphologicalDetails,
       },
     ).map(
-      (i0.QueryRow row) => i4.Result(
+      (i0.QueryRow row) => i6.Result(
         form: row.read<String>('form'),
         macronizedForm: row.readNullable<String>('macronizedForm'),
         partOfSpeech: row.readNullable<String>('partOfSpeech'),
@@ -4023,7 +4033,7 @@ class MorphAnalysisDrift extends i3.ModularAccessor {
     );
   }
 
-  i0.Selectable<i4.Result>
+  i0.Selectable<i6.Result>
   searchMacronizedMorphologicalDataInVowelLettersWithLike(String var1) {
     return customSelect(
       'SELECT Peek.*, Search.macronizedForm FROM SearchableMorphDetInflections AS Search INNER JOIN "morphology.Peek" AS Peek ON Search.form = Peek.form AND Search.item = Peek.item AND Search.cnt = Peek.cnt WHERE Search.macronizedFormInVowelLetters LIKE ?1 ORDER BY Peek.form, Peek.item, Peek.cnt',
@@ -4034,7 +4044,7 @@ class MorphAnalysisDrift extends i3.ModularAccessor {
         morphologicalDetails,
       },
     ).map(
-      (i0.QueryRow row) => i4.Result(
+      (i0.QueryRow row) => i6.Result(
         form: row.read<String>('form'),
         macronizedForm: row.readNullable<String>('macronizedForm'),
         partOfSpeech: row.readNullable<String>('partOfSpeech'),
@@ -4047,13 +4057,13 @@ class MorphAnalysisDrift extends i3.ModularAccessor {
     );
   }
 
-  i0.Selectable<i2.AnalysisKey> getAnalysisKeysOf(String var1) {
+  i0.Selectable<i4.AnalysisKey> getAnalysisKeysOf(String var1) {
     return customSelect(
       'SELECT form, item, cnt FROM MorphologicalDetailInflections WHERE form = ?1 ORDER BY form, item, cnt',
       variables: [i0.Variable<String>(var1)],
       readsFrom: {morphologicalDetailInflections},
     ).map(
-      (i0.QueryRow row) => i2.AnalysisKey.fromSql(
+      (i0.QueryRow row) => i4.AnalysisKey.fromSql(
         form: row.read<String>('form'),
         item: row.read<int>('item'),
         cnt: row.read<int>('cnt'),
@@ -4061,19 +4071,24 @@ class MorphAnalysisDrift extends i3.ModularAccessor {
     );
   }
 
-  i0.Selectable<i2.AnalysisKey> getLookupFormCandidateAnalysisKeys(
+  i0.Selectable<i4.AnalysisKey> getLookupFormCandidateAnalysisKeys(
     String var1,
     int var2,
   ) {
     return customSelect(
       'SELECT form, item, cnt FROM "morphology.LookupFormCandidateInflections" WHERE workId = ?1 AND idx = ?2 ORDER BY form, item, cnt',
-      variables: [i0.Variable<String>(var1), i0.Variable<int>(var2)],
+      variables: [
+        i0.Variable<i2.Uint8List>(
+          i1.CountableWordCandidateAnalyses.$converterworkId.toSql(var1),
+        ),
+        i0.Variable<int>(var2),
+      ],
       readsFrom: {
         countableWordCandidateAnalyses,
         morphologicalDetailInflections,
       },
     ).map(
-      (i0.QueryRow row) => i2.AnalysisKey.fromSql(
+      (i0.QueryRow row) => i4.AnalysisKey.fromSql(
         form: row.read<String>('form'),
         item: row.read<int>('item'),
         cnt: row.read<int>('cnt'),
@@ -4081,7 +4096,7 @@ class MorphAnalysisDrift extends i3.ModularAccessor {
     );
   }
 
-  i0.Selectable<i2.Analysis> dummy() {
+  i0.Selectable<i4.Analysis> dummy() {
     return customSelect(
       'SELECT * FROM "morphology.Analyses"',
       variables: [],
@@ -4090,37 +4105,37 @@ class MorphAnalysisDrift extends i3.ModularAccessor {
   }
 
   i1.SearchableMorphDetInflections get searchableMorphDetInflections =>
-      i3.ReadDatabaseContainer(
+      i5.ReadDatabaseContainer(
         attachedDatabase,
       ).resultSet<i1.SearchableMorphDetInflections>(
         'SearchableMorphDetInflections',
       );
   i1.MorphologicalDetailInflections get morphologicalDetailInflections =>
-      i3.ReadDatabaseContainer(
+      i5.ReadDatabaseContainer(
         attachedDatabase,
       ).resultSet<i1.MorphologicalDetailInflections>(
         'MorphologicalDetailInflections',
       );
-  i1.MorphologyPeek get morphologyPeek => i3.ReadDatabaseContainer(
+  i1.MorphologyPeek get morphologyPeek => i5.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.MorphologyPeek>('morphology.Peek');
-  i1.MorphologicalDetails get morphologicalDetails => i3.ReadDatabaseContainer(
+  i1.MorphologicalDetails get morphologicalDetails => i5.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.MorphologicalDetails>('MorphologicalDetails');
   i1.MorphologyLookupFormCandidateInflections
   get morphologyLookupFormCandidateInflections =>
-      i3.ReadDatabaseContainer(
+      i5.ReadDatabaseContainer(
         attachedDatabase,
       ).resultSet<i1.MorphologyLookupFormCandidateInflections>(
         'morphology.LookupFormCandidateInflections',
       );
   i1.CountableWordCandidateAnalyses get countableWordCandidateAnalyses =>
-      i3.ReadDatabaseContainer(
+      i5.ReadDatabaseContainer(
         attachedDatabase,
       ).resultSet<i1.CountableWordCandidateAnalyses>(
         'CountableWordCandidateAnalyses',
       );
-  i1.MorphologyAnalyses get morphologyAnalyses => i3.ReadDatabaseContainer(
+  i1.MorphologyAnalyses get morphologyAnalyses => i5.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.MorphologyAnalyses>('morphology.Analyses');
 }

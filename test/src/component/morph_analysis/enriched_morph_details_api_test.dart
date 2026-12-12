@@ -33,14 +33,14 @@ Future<AppDb> _romaAndRomani() async {
   await db.customStatement(
     '''
     INSERT INTO Dictionaries( id, name, language, publisher, publicationDate )
-        VALUES ( '00000000-0000-0000-0000-000000000001', 'Lewis & Short', 'EN', 'Harper and Brothers',
+        VALUES ( unhex( '00000000-0000-0000-0000-000000000001', '-' ), 'Lewis & Short', 'EN', 'Harper and Brothers',
                  '1879-07-01 00:00:00.000Z' )
     ''',
   );
   await db.customStatement(
     '''
     INSERT INTO DictionaryEntries( dictionary, key, partOfSpeech, inflection, idx )
-        VALUES ( '00000000-0000-0000-0000-000000000001', 'Roma', 'noun', 'ae', 0 )
+        VALUES ( unhex( '00000000-0000-0000-0000-000000000001', '-' ), 'Roma', 'noun', 'ae', 0 )
     ''',
   );
   await db.customStatement(

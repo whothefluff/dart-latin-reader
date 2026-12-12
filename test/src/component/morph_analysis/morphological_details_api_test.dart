@@ -6,8 +6,8 @@ import 'package:latin_reader/src/component/morph_analysis/morphological_details_
 import 'package:latin_reader/src/external/database.dart';
 import 'package:latin_reader/src/external/db_util.dart' as util;
 
-const _fables = 'fables';
-const _letters = 'letters';
+const _fables = '00000000-0000-0000-0000-000000000001';
+const _letters = '00000000-0000-0000-0000-000000000002';
 
 class _EmptyDb extends AppDb {
   _EmptyDb() : super(executor: NativeDatabase.memory(setup: util.setupRegExp));
@@ -77,10 +77,10 @@ Future<AppDb> _magnoque() async {
   await db.customStatement(
     '''
     INSERT INTO CountableWordCandidateAnalyses( workId, idx, componentOrdinal, form, item )
-        VALUES ( ?, 5, 0, 'Magnoque', 0 ),
-               ( ?, 5, 1, '-que', 0 ),
-               ( ?, 6, 0, 'magno', 0 ),
-               ( ?, 5, 0, 'magno', 0 )
+        VALUES ( unhex( ?, '-' ), 5, 0, 'Magnoque', 0 ),
+               ( unhex( ?, '-' ), 5, 1, '-que', 0 ),
+               ( unhex( ?, '-' ), 6, 0, 'magno', 0 ),
+               ( unhex( ?, '-' ), 5, 0, 'magno', 0 )
     ''',
     [_fables, _fables, _fables, _letters],
   );

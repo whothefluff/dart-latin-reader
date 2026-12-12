@@ -21,10 +21,10 @@ class FixtureDb extends AppDb {
 
 Future<void> seedCatalog(AppDb db) async {
   await db.customStatement(
-    "INSERT INTO Works VALUES (?, ?, ?, 'uv', 'UV', 'i', 'I'), (?, ?, ?, 'uv', 'UV', 'i', 'I')",
+    "INSERT INTO Works VALUES (unhex( ?, '-' ), ?, ?, 'uv', 'UV', 'i', 'I'), (unhex( ?, '-' ), ?, ?, 'uv', 'UV', 'i', 'I')",
     [work, 'Fables', '', otherWork, 'Other work', ''],
   );
-  await db.customStatement('INSERT INTO Dictionaries VALUES (?, ?, ?, ?, ?)', [
+  await db.customStatement("INSERT INTO Dictionaries VALUES (unhex( ?, '-' ), ?, ?, ?, ?)", [
     dictionary,
     'Lewis & Short',
     'Latin',
@@ -52,7 +52,7 @@ Future<void> token(
   '''
   INSERT INTO WorkContents(workId, idx, word, sourceReference, properNounState,
     tokenType, sentenceIdx, wordIdx, enclitic, expansion, macronizedWord, uncertaintyBitMask)
-  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  VALUES (unhex( ?, '-' ), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 ''',
   [
     workId,
@@ -122,7 +122,7 @@ Future<void> resolution(AppDb db, String reference, String entryKey) async {
   await db.customStatement(
     '''
     INSERT OR IGNORE INTO DictionaryEntries(dictionary, key, idx)
-    SELECT ?, ?, COUNT(*) FROM DictionaryEntries
+    SELECT unhex( ?, '-' ), ?, COUNT(*) FROM DictionaryEntries
   ''',
     [dictionary, entryKey],
   );

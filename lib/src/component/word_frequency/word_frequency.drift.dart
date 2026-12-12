@@ -3,15 +3,17 @@
 import 'package:drift/drift.dart' as i0;
 import 'package:latin_reader/src/component/word_frequency/word_frequency.drift.dart'
     as i1;
-import 'package:drift/internal/modular.dart' as i2;
+import 'dart:typed_data' as i2;
+import 'package:latin_reader/src/external/uuid_converter.dart' as i3;
+import 'package:drift/internal/modular.dart' as i4;
 import 'package:latin_reader/src/component/word_frequency/word_frequency_api.dart'
-    as i3;
-import 'package:latin_reader/src/component/word_frequency/text_coverage_api.dart'
-    as i4;
-import 'package:latin_reader/src/component/word_frequency/lookup_frequency_api.dart'
     as i5;
-import 'package:latin_reader/src/component/word_frequency/resolved_freq_morph_form_api.dart'
+import 'package:latin_reader/src/component/word_frequency/text_coverage_api.dart'
     as i6;
+import 'package:latin_reader/src/component/word_frequency/lookup_frequency_api.dart'
+    as i7;
+import 'package:latin_reader/src/component/word_frequency/resolved_freq_morph_form_api.dart'
+    as i8;
 
 typedef $ScopedFormFreqCreateCompanionBuilder =
     i1.ScopedFormFreqCompanion Function({
@@ -37,10 +39,11 @@ class $ScopedFormFreqFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnFilters<String> get workId => $composableBuilder(
-    column: $table.workId,
-    builder: (column) => i0.ColumnFilters(column),
-  );
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List> get workId =>
+      $composableBuilder(
+        column: $table.workId,
+        builder: (column) => i0.ColumnWithTypeConverterFilters(column),
+      );
 
   i0.ColumnFilters<String> get form => $composableBuilder(
     column: $table.form,
@@ -67,7 +70,7 @@ class $ScopedFormFreqOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnOrderings<String> get workId => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get workId => $composableBuilder(
     column: $table.workId,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -97,7 +100,7 @@ class $ScopedFormFreqAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.GeneratedColumn<String> get workId =>
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get workId =>
       $composableBuilder(column: $table.workId, builder: (column) => column);
 
   i0.GeneratedColumn<String> get form =>
@@ -230,10 +233,11 @@ class $ResolvedFreqMorphFormsFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnFilters<String> get workId => $composableBuilder(
-    column: $table.workId,
-    builder: (column) => i0.ColumnFilters(column),
-  );
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List> get workId =>
+      $composableBuilder(
+        column: $table.workId,
+        builder: (column) => i0.ColumnWithTypeConverterFilters(column),
+      );
 
   i0.ColumnFilters<String> get form => $composableBuilder(
     column: $table.form,
@@ -275,7 +279,7 @@ class $ResolvedFreqMorphFormsOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnOrderings<String> get workId => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get workId => $composableBuilder(
     column: $table.workId,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -320,7 +324,7 @@ class $ResolvedFreqMorphFormsAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.GeneratedColumn<String> get workId =>
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get workId =>
       $composableBuilder(column: $table.workId, builder: (column) => column);
 
   i0.GeneratedColumn<String> get form =>
@@ -479,10 +483,11 @@ class $ScopedFormLemmaFreqFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnFilters<String> get workId => $composableBuilder(
-    column: $table.workId,
-    builder: (column) => i0.ColumnFilters(column),
-  );
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List> get workId =>
+      $composableBuilder(
+        column: $table.workId,
+        builder: (column) => i0.ColumnWithTypeConverterFilters(column),
+      );
 
   i0.ColumnFilters<String> get form => $composableBuilder(
     column: $table.form,
@@ -524,7 +529,7 @@ class $ScopedFormLemmaFreqOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnOrderings<String> get workId => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get workId => $composableBuilder(
     column: $table.workId,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -569,7 +574,7 @@ class $ScopedFormLemmaFreqAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.GeneratedColumn<String> get workId =>
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get workId =>
       $composableBuilder(column: $table.workId, builder: (column) => column);
 
   i0.GeneratedColumn<String> get form =>
@@ -726,10 +731,11 @@ class $ScopedLemmaFreqFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnFilters<String> get workId => $composableBuilder(
-    column: $table.workId,
-    builder: (column) => i0.ColumnFilters(column),
-  );
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List> get workId =>
+      $composableBuilder(
+        column: $table.workId,
+        builder: (column) => i0.ColumnWithTypeConverterFilters(column),
+      );
 
   i0.ColumnFilters<String> get dictionaryRef => $composableBuilder(
     column: $table.dictionaryRef,
@@ -761,7 +767,7 @@ class $ScopedLemmaFreqOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnOrderings<String> get workId => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get workId => $composableBuilder(
     column: $table.workId,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -796,7 +802,7 @@ class $ScopedLemmaFreqAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.GeneratedColumn<String> get workId =>
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get workId =>
       $composableBuilder(column: $table.workId, builder: (column) => column);
 
   i0.GeneratedColumn<String> get dictionaryRef => $composableBuilder(
@@ -943,10 +949,11 @@ class $ScopedFreqTotalsFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnFilters<String> get workId => $composableBuilder(
-    column: $table.workId,
-    builder: (column) => i0.ColumnFilters(column),
-  );
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List> get workId =>
+      $composableBuilder(
+        column: $table.workId,
+        builder: (column) => i0.ColumnWithTypeConverterFilters(column),
+      );
 
   i0.ColumnFilters<int> get totalForms => $composableBuilder(
     column: $table.totalForms,
@@ -993,7 +1000,7 @@ class $ScopedFreqTotalsOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnOrderings<String> get workId => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get workId => $composableBuilder(
     column: $table.workId,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -1043,7 +1050,7 @@ class $ScopedFreqTotalsAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.GeneratedColumn<String> get workId =>
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get workId =>
       $composableBuilder(column: $table.workId, builder: (column) => column);
 
   i0.GeneratedColumn<int> get totalForms => $composableBuilder(
@@ -1214,10 +1221,11 @@ class $ScopedLookupFreqFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnFilters<String> get workId => $composableBuilder(
-    column: $table.workId,
-    builder: (column) => i0.ColumnFilters(column),
-  );
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List> get workId =>
+      $composableBuilder(
+        column: $table.workId,
+        builder: (column) => i0.ColumnWithTypeConverterFilters(column),
+      );
 
   i0.ColumnFilters<String> get lookupForm => $composableBuilder(
     column: $table.lookupForm,
@@ -1254,7 +1262,7 @@ class $ScopedLookupFreqOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnOrderings<String> get workId => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get workId => $composableBuilder(
     column: $table.workId,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -1294,7 +1302,7 @@ class $ScopedLookupFreqAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.GeneratedColumn<String> get workId =>
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get workId =>
       $composableBuilder(column: $table.workId, builder: (column) => column);
 
   i0.GeneratedColumn<String> get lookupForm => $composableBuilder(
@@ -1449,10 +1457,11 @@ class $ScopedLookupLemmasFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnFilters<String> get workId => $composableBuilder(
-    column: $table.workId,
-    builder: (column) => i0.ColumnFilters(column),
-  );
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List> get workId =>
+      $composableBuilder(
+        column: $table.workId,
+        builder: (column) => i0.ColumnWithTypeConverterFilters(column),
+      );
 
   i0.ColumnFilters<String> get lookupForm => $composableBuilder(
     column: $table.lookupForm,
@@ -1494,7 +1503,7 @@ class $ScopedLookupLemmasOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnOrderings<String> get workId => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get workId => $composableBuilder(
     column: $table.workId,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -1539,7 +1548,7 @@ class $ScopedLookupLemmasAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.GeneratedColumn<String> get workId =>
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get workId =>
       $composableBuilder(column: $table.workId, builder: (column) => column);
 
   i0.GeneratedColumn<String> get lookupForm => $composableBuilder(
@@ -1678,17 +1687,15 @@ class ScopedFormFreq extends i0.Table
   final i0.GeneratedDatabase attachedDatabase;
   final String? _alias;
   ScopedFormFreq(this.attachedDatabase, [this._alias]);
-  static const i0.VerificationMeta _workIdMeta = const i0.VerificationMeta(
-    'workId',
-  );
-  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
-    'workId',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL',
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL',
+      ).withConverter<String>(i1.ScopedFormFreq.$converterworkId);
   static const i0.VerificationMeta _formMeta = const i0.VerificationMeta(
     'form',
   );
@@ -1741,14 +1748,6 @@ class ScopedFormFreq extends i0.Table
   }) {
     final context = i0.VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('workId')) {
-      context.handle(
-        _workIdMeta,
-        workId.isAcceptableOrUnknown(data['workId']!, _workIdMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_workIdMeta);
-    }
     if (data.containsKey('form')) {
       context.handle(
         _formMeta,
@@ -1785,10 +1784,12 @@ class ScopedFormFreq extends i0.Table
   i1.ScopedFormFreqData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.ScopedFormFreqData(
-      workId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}workId'],
-      )!,
+      workId: i1.ScopedFormFreq.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
+      ),
       form: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}form'],
@@ -1809,6 +1810,8 @@ class ScopedFormFreq extends i0.Table
     return ScopedFormFreq(attachedDatabase, alias);
   }
 
+  static i0.TypeConverter<String, i2.Uint8List> $converterworkId =
+      const i3.UuidConverter();
   @override
   bool get withoutRowId => true;
   @override
@@ -1836,7 +1839,11 @@ class ScopedFormFreqData extends i0.DataClass
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
-    map['workId'] = i0.Variable<String>(workId);
+    {
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.ScopedFormFreq.$converterworkId.toSql(workId),
+      );
+    }
     map['form'] = i0.Variable<String>(form);
     map['macronForm'] = i0.Variable<String>(macronForm);
     map['occurrences'] = i0.Variable<int>(occurrences);
@@ -1944,7 +1951,7 @@ class ScopedFormFreqCompanion
        macronForm = i0.Value(macronForm),
        occurrences = i0.Value(occurrences);
   static i0.Insertable<i1.ScopedFormFreqData> custom({
-    i0.Expression<String>? workId,
+    i0.Expression<i2.Uint8List>? workId,
     i0.Expression<String>? form,
     i0.Expression<String>? macronForm,
     i0.Expression<int>? occurrences,
@@ -1975,7 +1982,9 @@ class ScopedFormFreqCompanion
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
     if (workId.present) {
-      map['workId'] = i0.Variable<String>(workId.value);
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.ScopedFormFreq.$converterworkId.toSql(workId.value),
+      );
     }
     if (form.present) {
       map['form'] = i0.Variable<String>(form.value);
@@ -2007,17 +2016,15 @@ class ResolvedFreqMorphForms extends i0.Table
   final i0.GeneratedDatabase attachedDatabase;
   final String? _alias;
   ResolvedFreqMorphForms(this.attachedDatabase, [this._alias]);
-  static const i0.VerificationMeta _workIdMeta = const i0.VerificationMeta(
-    'workId',
-  );
-  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
-    'workId',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL',
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL',
+      ).withConverter<String>(i1.ResolvedFreqMorphForms.$converterworkId);
   static const i0.VerificationMeta _formMeta = const i0.VerificationMeta(
     'form',
   );
@@ -2106,14 +2113,6 @@ class ResolvedFreqMorphForms extends i0.Table
   }) {
     final context = i0.VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('workId')) {
-      context.handle(
-        _workIdMeta,
-        workId.isAcceptableOrUnknown(data['workId']!, _workIdMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_workIdMeta);
-    }
     if (data.containsKey('form')) {
       context.handle(
         _formMeta,
@@ -2183,10 +2182,12 @@ class ResolvedFreqMorphForms extends i0.Table
   }) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.ResolvedFreqMorphForm(
-      workId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}workId'],
-      )!,
+      workId: i1.ResolvedFreqMorphForms.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
+      ),
       form: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}form'],
@@ -2219,6 +2220,8 @@ class ResolvedFreqMorphForms extends i0.Table
     return ResolvedFreqMorphForms(attachedDatabase, alias);
   }
 
+  static i0.TypeConverter<String, i2.Uint8List> $converterworkId =
+      const i3.UuidConverter();
   @override
   bool get withoutRowId => true;
   @override
@@ -2252,7 +2255,11 @@ class ResolvedFreqMorphForm extends i0.DataClass
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
-    map['workId'] = i0.Variable<String>(workId);
+    {
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.ResolvedFreqMorphForms.$converterworkId.toSql(workId),
+      );
+    }
     map['form'] = i0.Variable<String>(form);
     map['macronForm'] = i0.Variable<String>(macronForm);
     map['morphForm'] = i0.Variable<String>(morphForm);
@@ -2409,7 +2416,7 @@ class ResolvedFreqMorphFormsCompanion
        dictionaryRef = i0.Value(dictionaryRef),
        sublemma = i0.Value(sublemma);
   static i0.Insertable<i1.ResolvedFreqMorphForm> custom({
-    i0.Expression<String>? workId,
+    i0.Expression<i2.Uint8List>? workId,
     i0.Expression<String>? form,
     i0.Expression<String>? macronForm,
     i0.Expression<String>? morphForm,
@@ -2452,7 +2459,9 @@ class ResolvedFreqMorphFormsCompanion
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
     if (workId.present) {
-      map['workId'] = i0.Variable<String>(workId.value);
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.ResolvedFreqMorphForms.$converterworkId.toSql(workId.value),
+      );
     }
     if (form.present) {
       map['form'] = i0.Variable<String>(form.value);
@@ -2501,17 +2510,15 @@ class ScopedFormLemmaFreq extends i0.Table
   final i0.GeneratedDatabase attachedDatabase;
   final String? _alias;
   ScopedFormLemmaFreq(this.attachedDatabase, [this._alias]);
-  static const i0.VerificationMeta _workIdMeta = const i0.VerificationMeta(
-    'workId',
-  );
-  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
-    'workId',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL',
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL',
+      ).withConverter<String>(i1.ScopedFormLemmaFreq.$converterworkId);
   static const i0.VerificationMeta _formMeta = const i0.VerificationMeta(
     'form',
   );
@@ -2601,14 +2608,6 @@ class ScopedFormLemmaFreq extends i0.Table
   }) {
     final context = i0.VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('workId')) {
-      context.handle(
-        _workIdMeta,
-        workId.isAcceptableOrUnknown(data['workId']!, _workIdMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_workIdMeta);
-    }
     if (data.containsKey('form')) {
       context.handle(
         _formMeta,
@@ -2684,10 +2683,12 @@ class ScopedFormLemmaFreq extends i0.Table
   }) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.ScopedFormLemmaFreqData(
-      workId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}workId'],
-      )!,
+      workId: i1.ScopedFormLemmaFreq.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
+      ),
       form: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}form'],
@@ -2720,6 +2721,8 @@ class ScopedFormLemmaFreq extends i0.Table
     return ScopedFormLemmaFreq(attachedDatabase, alias);
   }
 
+  static i0.TypeConverter<String, i2.Uint8List> $converterworkId =
+      const i3.UuidConverter();
   @override
   bool get withoutRowId => true;
   @override
@@ -2753,7 +2756,11 @@ class ScopedFormLemmaFreqData extends i0.DataClass
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
-    map['workId'] = i0.Variable<String>(workId);
+    {
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.ScopedFormLemmaFreq.$converterworkId.toSql(workId),
+      );
+    }
     map['form'] = i0.Variable<String>(form);
     map['macronForm'] = i0.Variable<String>(macronForm);
     map['dictionaryRef'] = i0.Variable<String>(dictionaryRef);
@@ -2923,7 +2930,7 @@ class ScopedFormLemmaFreqCompanion
        possibleOccurrences = i0.Value(possibleOccurrences),
        singleCandidateOccurrences = i0.Value(singleCandidateOccurrences);
   static i0.Insertable<i1.ScopedFormLemmaFreqData> custom({
-    i0.Expression<String>? workId,
+    i0.Expression<i2.Uint8List>? workId,
     i0.Expression<String>? form,
     i0.Expression<String>? macronForm,
     i0.Expression<String>? dictionaryRef,
@@ -2969,7 +2976,9 @@ class ScopedFormLemmaFreqCompanion
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
     if (workId.present) {
-      map['workId'] = i0.Variable<String>(workId.value);
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.ScopedFormLemmaFreq.$converterworkId.toSql(workId.value),
+      );
     }
     if (form.present) {
       map['form'] = i0.Variable<String>(form.value);
@@ -3020,17 +3029,15 @@ class ScopedLemmaFreq extends i0.Table
   final i0.GeneratedDatabase attachedDatabase;
   final String? _alias;
   ScopedLemmaFreq(this.attachedDatabase, [this._alias]);
-  static const i0.VerificationMeta _workIdMeta = const i0.VerificationMeta(
-    'workId',
-  );
-  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
-    'workId',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL',
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL',
+      ).withConverter<String>(i1.ScopedLemmaFreq.$converterworkId);
   static const i0.VerificationMeta _dictionaryRefMeta =
       const i0.VerificationMeta('dictionaryRef');
   late final i0.GeneratedColumn<String> dictionaryRef =
@@ -3096,14 +3103,6 @@ class ScopedLemmaFreq extends i0.Table
   }) {
     final context = i0.VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('workId')) {
-      context.handle(
-        _workIdMeta,
-        workId.isAcceptableOrUnknown(data['workId']!, _workIdMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_workIdMeta);
-    }
     if (data.containsKey('dictionaryRef')) {
       context.handle(
         _dictionaryRefMeta,
@@ -3154,10 +3153,12 @@ class ScopedLemmaFreq extends i0.Table
   i1.ScopedLemmaFreqData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.ScopedLemmaFreqData(
-      workId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}workId'],
-      )!,
+      workId: i1.ScopedLemmaFreq.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
+      ),
       dictionaryRef: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}dictionaryRef'],
@@ -3182,6 +3183,8 @@ class ScopedLemmaFreq extends i0.Table
     return ScopedLemmaFreq(attachedDatabase, alias);
   }
 
+  static i0.TypeConverter<String, i2.Uint8List> $converterworkId =
+      const i3.UuidConverter();
   @override
   bool get withoutRowId => true;
   @override
@@ -3211,7 +3214,11 @@ class ScopedLemmaFreqData extends i0.DataClass
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
-    map['workId'] = i0.Variable<String>(workId);
+    {
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.ScopedLemmaFreq.$converterworkId.toSql(workId),
+      );
+    }
     map['dictionaryRef'] = i0.Variable<String>(dictionaryRef);
     map['sublemma'] = i0.Variable<String>(sublemma);
     map['possibleOccurrences'] = i0.Variable<int>(possibleOccurrences);
@@ -3349,7 +3356,7 @@ class ScopedLemmaFreqCompanion
        possibleOccurrences = i0.Value(possibleOccurrences),
        singleCandidateOccurrences = i0.Value(singleCandidateOccurrences);
   static i0.Insertable<i1.ScopedLemmaFreqData> custom({
-    i0.Expression<String>? workId,
+    i0.Expression<i2.Uint8List>? workId,
     i0.Expression<String>? dictionaryRef,
     i0.Expression<String>? sublemma,
     i0.Expression<int>? possibleOccurrences,
@@ -3387,7 +3394,9 @@ class ScopedLemmaFreqCompanion
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
     if (workId.present) {
-      map['workId'] = i0.Variable<String>(workId.value);
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.ScopedLemmaFreq.$converterworkId.toSql(workId.value),
+      );
     }
     if (dictionaryRef.present) {
       map['dictionaryRef'] = i0.Variable<String>(dictionaryRef.value);
@@ -3425,17 +3434,15 @@ class ScopedFreqTotals extends i0.Table
   final i0.GeneratedDatabase attachedDatabase;
   final String? _alias;
   ScopedFreqTotals(this.attachedDatabase, [this._alias]);
-  static const i0.VerificationMeta _workIdMeta = const i0.VerificationMeta(
-    'workId',
-  );
-  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
-    'workId',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL',
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL',
+      ).withConverter<String>(i1.ScopedFreqTotals.$converterworkId);
   static const i0.VerificationMeta _totalFormsMeta = const i0.VerificationMeta(
     'totalForms',
   );
@@ -3535,14 +3542,6 @@ class ScopedFreqTotals extends i0.Table
   }) {
     final context = i0.VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('workId')) {
-      context.handle(
-        _workIdMeta,
-        workId.isAcceptableOrUnknown(data['workId']!, _workIdMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_workIdMeta);
-    }
     if (data.containsKey('totalForms')) {
       context.handle(
         _totalFormsMeta,
@@ -3626,10 +3625,12 @@ class ScopedFreqTotals extends i0.Table
   i1.ScopedFreqTotal map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.ScopedFreqTotal(
-      workId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}workId'],
-      )!,
+      workId: i1.ScopedFreqTotals.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
+      ),
       totalForms: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.int,
         data['${effectivePrefix}totalForms'],
@@ -3666,6 +3667,8 @@ class ScopedFreqTotals extends i0.Table
     return ScopedFreqTotals(attachedDatabase, alias);
   }
 
+  static i0.TypeConverter<String, i2.Uint8List> $converterworkId =
+      const i3.UuidConverter();
   @override
   bool get withoutRowId => true;
   @override
@@ -3708,7 +3711,11 @@ class ScopedFreqTotal extends i0.DataClass
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
-    map['workId'] = i0.Variable<String>(workId);
+    {
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.ScopedFreqTotals.$converterworkId.toSql(workId),
+      );
+    }
     map['totalForms'] = i0.Variable<int>(totalForms);
     map['totalMacronForms'] = i0.Variable<int>(totalMacronForms);
     map['totalLemmas'] = i0.Variable<int>(totalLemmas);
@@ -3893,7 +3900,7 @@ class ScopedFreqTotalsCompanion extends i0.UpdateCompanion<i1.ScopedFreqTotal> {
        singleCandidateTokens = i0.Value(singleCandidateTokens),
        multipleCandidateTokens = i0.Value(multipleCandidateTokens);
   static i0.Insertable<i1.ScopedFreqTotal> custom({
-    i0.Expression<String>? workId,
+    i0.Expression<i2.Uint8List>? workId,
     i0.Expression<int>? totalForms,
     i0.Expression<int>? totalMacronForms,
     i0.Expression<int>? totalLemmas,
@@ -3944,7 +3951,9 @@ class ScopedFreqTotalsCompanion extends i0.UpdateCompanion<i1.ScopedFreqTotal> {
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
     if (workId.present) {
-      map['workId'] = i0.Variable<String>(workId.value);
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.ScopedFreqTotals.$converterworkId.toSql(workId.value),
+      );
     }
     if (totalForms.present) {
       map['totalForms'] = i0.Variable<int>(totalForms.value);
@@ -3996,17 +4005,15 @@ class ScopedLookupFreq extends i0.Table
   final i0.GeneratedDatabase attachedDatabase;
   final String? _alias;
   ScopedLookupFreq(this.attachedDatabase, [this._alias]);
-  static const i0.VerificationMeta _workIdMeta = const i0.VerificationMeta(
-    'workId',
-  );
-  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
-    'workId',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL',
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL',
+      ).withConverter<String>(i1.ScopedLookupFreq.$converterworkId);
   static const i0.VerificationMeta _lookupFormMeta = const i0.VerificationMeta(
     'lookupForm',
   );
@@ -4082,14 +4089,6 @@ class ScopedLookupFreq extends i0.Table
   }) {
     final context = i0.VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('workId')) {
-      context.handle(
-        _workIdMeta,
-        workId.isAcceptableOrUnknown(data['workId']!, _workIdMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_workIdMeta);
-    }
     if (data.containsKey('lookupForm')) {
       context.handle(
         _lookupFormMeta,
@@ -4160,10 +4159,12 @@ class ScopedLookupFreq extends i0.Table
   }) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.ScopedLookupFreqData(
-      workId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}workId'],
-      )!,
+      workId: i1.ScopedLookupFreq.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
+      ),
       lookupForm: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}lookupForm'],
@@ -4192,6 +4193,8 @@ class ScopedLookupFreq extends i0.Table
     return ScopedLookupFreq(attachedDatabase, alias);
   }
 
+  static i0.TypeConverter<String, i2.Uint8List> $converterworkId =
+      const i3.UuidConverter();
   @override
   bool get withoutRowId => true;
   @override
@@ -4225,7 +4228,11 @@ class ScopedLookupFreqData extends i0.DataClass
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
-    map['workId'] = i0.Variable<String>(workId);
+    {
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.ScopedLookupFreq.$converterworkId.toSql(workId),
+      );
+    }
     map['lookupForm'] = i0.Variable<String>(lookupForm);
     map['alsoLowercase'] = i0.Variable<bool>(alsoLowercase);
     map['macronLookupForm'] = i0.Variable<String>(macronLookupForm);
@@ -4372,7 +4379,7 @@ class ScopedLookupFreqCompanion
        uncertaintyBitMask = i0.Value(uncertaintyBitMask),
        occurrences = i0.Value(occurrences);
   static i0.Insertable<i1.ScopedLookupFreqData> custom({
-    i0.Expression<String>? workId,
+    i0.Expression<i2.Uint8List>? workId,
     i0.Expression<String>? lookupForm,
     i0.Expression<bool>? alsoLowercase,
     i0.Expression<String>? macronLookupForm,
@@ -4411,7 +4418,9 @@ class ScopedLookupFreqCompanion
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
     if (workId.present) {
-      map['workId'] = i0.Variable<String>(workId.value);
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.ScopedLookupFreq.$converterworkId.toSql(workId.value),
+      );
     }
     if (lookupForm.present) {
       map['lookupForm'] = i0.Variable<String>(lookupForm.value);
@@ -4451,17 +4460,15 @@ class ScopedLookupLemmas extends i0.Table
   final i0.GeneratedDatabase attachedDatabase;
   final String? _alias;
   ScopedLookupLemmas(this.attachedDatabase, [this._alias]);
-  static const i0.VerificationMeta _workIdMeta = const i0.VerificationMeta(
-    'workId',
-  );
-  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
-    'workId',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL',
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL',
+      ).withConverter<String>(i1.ScopedLookupLemmas.$converterworkId);
   static const i0.VerificationMeta _lookupFormMeta = const i0.VerificationMeta(
     'lookupForm',
   );
@@ -4549,14 +4556,6 @@ class ScopedLookupLemmas extends i0.Table
   }) {
     final context = i0.VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('workId')) {
-      context.handle(
-        _workIdMeta,
-        workId.isAcceptableOrUnknown(data['workId']!, _workIdMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_workIdMeta);
-    }
     if (data.containsKey('lookupForm')) {
       context.handle(
         _lookupFormMeta,
@@ -4634,10 +4633,12 @@ class ScopedLookupLemmas extends i0.Table
   i1.ScopedLookupLemma map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.ScopedLookupLemma(
-      workId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}workId'],
-      )!,
+      workId: i1.ScopedLookupLemmas.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
+      ),
       lookupForm: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}lookupForm'],
@@ -4670,6 +4671,8 @@ class ScopedLookupLemmas extends i0.Table
     return ScopedLookupLemmas(attachedDatabase, alias);
   }
 
+  static i0.TypeConverter<String, i2.Uint8List> $converterworkId =
+      const i3.UuidConverter();
   @override
   bool get withoutRowId => true;
   @override
@@ -4703,7 +4706,11 @@ class ScopedLookupLemma extends i0.DataClass
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
-    map['workId'] = i0.Variable<String>(workId);
+    {
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.ScopedLookupLemmas.$converterworkId.toSql(workId),
+      );
+    }
     map['lookupForm'] = i0.Variable<String>(lookupForm);
     map['alsoLowercase'] = i0.Variable<bool>(alsoLowercase);
     map['macronLookupForm'] = i0.Variable<String>(macronLookupForm);
@@ -4864,7 +4871,7 @@ class ScopedLookupLemmasCompanion
        dictionaryRef = i0.Value(dictionaryRef),
        sublemma = i0.Value(sublemma);
   static i0.Insertable<i1.ScopedLookupLemma> custom({
-    i0.Expression<String>? workId,
+    i0.Expression<i2.Uint8List>? workId,
     i0.Expression<String>? lookupForm,
     i0.Expression<bool>? alsoLowercase,
     i0.Expression<String>? macronLookupForm,
@@ -4907,7 +4914,9 @@ class ScopedLookupLemmasCompanion
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
     if (workId.present) {
-      map['workId'] = i0.Variable<String>(workId.value);
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.ScopedLookupLemmas.$converterworkId.toSql(workId.value),
+      );
     }
     if (lookupForm.present) {
       map['lookupForm'] = i0.Variable<String>(lookupForm.value);
@@ -4945,9 +4954,9 @@ class ScopedLookupLemmasCompanion
   }
 }
 
-class WordFrequencyDrift extends i2.ModularAccessor {
+class WordFrequencyDrift extends i4.ModularAccessor {
   WordFrequencyDrift(i0.GeneratedDatabase db) : super(db);
-  i0.Selectable<i3.FormFrequencyRow> getFormFrequenciesDesc({
+  i0.Selectable<i5.FormFrequencyRow> getFormFrequenciesDesc({
     required List<String> workIds,
     required int limit,
     required int offset,
@@ -4960,11 +4969,14 @@ class WordFrequencyDrift extends i2.ModularAccessor {
       variables: [
         i0.Variable<int>(limit),
         i0.Variable<int>(offset),
-        for (var $ in workIds) i0.Variable<String>($),
+        for (var $ in workIds)
+          i0.Variable<i2.Uint8List>(
+            i1.ScopedFormLemmaFreq.$converterworkId.toSql($),
+          ),
       ],
       readsFrom: {scopedFormFreq, scopedFormLemmaFreq},
     ).map(
-      (i0.QueryRow row) => i3.FormFrequencyRow.fromFormSql(
+      (i0.QueryRow row) => i5.FormFrequencyRow.fromFormSql(
         form: row.read<String>('form'),
         occurrences: row.readNullable<int>('occurrences'),
         possibleLemmas: row.read<String>('possibleLemmas'),
@@ -4972,7 +4984,7 @@ class WordFrequencyDrift extends i2.ModularAccessor {
     );
   }
 
-  i0.Selectable<i3.FormFrequencyRow> getFormFrequenciesAsc({
+  i0.Selectable<i5.FormFrequencyRow> getFormFrequenciesAsc({
     required List<String> workIds,
     required int limit,
     required int offset,
@@ -4985,11 +4997,14 @@ class WordFrequencyDrift extends i2.ModularAccessor {
       variables: [
         i0.Variable<int>(limit),
         i0.Variable<int>(offset),
-        for (var $ in workIds) i0.Variable<String>($),
+        for (var $ in workIds)
+          i0.Variable<i2.Uint8List>(
+            i1.ScopedFormLemmaFreq.$converterworkId.toSql($),
+          ),
       ],
       readsFrom: {scopedFormFreq, scopedFormLemmaFreq},
     ).map(
-      (i0.QueryRow row) => i3.FormFrequencyRow.fromFormSql(
+      (i0.QueryRow row) => i5.FormFrequencyRow.fromFormSql(
         form: row.read<String>('form'),
         occurrences: row.readNullable<int>('occurrences'),
         possibleLemmas: row.read<String>('possibleLemmas'),
@@ -4997,7 +5012,7 @@ class WordFrequencyDrift extends i2.ModularAccessor {
     );
   }
 
-  i0.Selectable<i3.FormFrequencyRow> getMacronFormFrequenciesDesc({
+  i0.Selectable<i5.FormFrequencyRow> getMacronFormFrequenciesDesc({
     required List<String> workIds,
     required int limit,
     required int offset,
@@ -5010,11 +5025,14 @@ class WordFrequencyDrift extends i2.ModularAccessor {
       variables: [
         i0.Variable<int>(limit),
         i0.Variable<int>(offset),
-        for (var $ in workIds) i0.Variable<String>($),
+        for (var $ in workIds)
+          i0.Variable<i2.Uint8List>(
+            i1.ScopedFormLemmaFreq.$converterworkId.toSql($),
+          ),
       ],
       readsFrom: {scopedFormFreq, scopedFormLemmaFreq},
     ).map(
-      (i0.QueryRow row) => i3.FormFrequencyRow.fromMacronFormSql(
+      (i0.QueryRow row) => i5.FormFrequencyRow.fromMacronFormSql(
         macronForm: row.read<String>('macronForm'),
         form: row.readNullable<String>('form'),
         occurrences: row.readNullable<int>('occurrences'),
@@ -5023,7 +5041,7 @@ class WordFrequencyDrift extends i2.ModularAccessor {
     );
   }
 
-  i0.Selectable<i3.FormFrequencyRow> getMacronFormFrequenciesAsc({
+  i0.Selectable<i5.FormFrequencyRow> getMacronFormFrequenciesAsc({
     required List<String> workIds,
     required int limit,
     required int offset,
@@ -5036,11 +5054,14 @@ class WordFrequencyDrift extends i2.ModularAccessor {
       variables: [
         i0.Variable<int>(limit),
         i0.Variable<int>(offset),
-        for (var $ in workIds) i0.Variable<String>($),
+        for (var $ in workIds)
+          i0.Variable<i2.Uint8List>(
+            i1.ScopedFormLemmaFreq.$converterworkId.toSql($),
+          ),
       ],
       readsFrom: {scopedFormFreq, scopedFormLemmaFreq},
     ).map(
-      (i0.QueryRow row) => i3.FormFrequencyRow.fromMacronFormSql(
+      (i0.QueryRow row) => i5.FormFrequencyRow.fromMacronFormSql(
         macronForm: row.read<String>('macronForm'),
         form: row.readNullable<String>('form'),
         occurrences: row.readNullable<int>('occurrences'),
@@ -5049,7 +5070,7 @@ class WordFrequencyDrift extends i2.ModularAccessor {
     );
   }
 
-  i0.Selectable<i3.LemmaFrequencyRow> getLemmaFrequenciesDesc(
+  i0.Selectable<i5.LemmaFrequencyRow> getLemmaFrequenciesDesc(
     List<String> var1, {
     required int limit,
     required int offset,
@@ -5062,11 +5083,14 @@ class WordFrequencyDrift extends i2.ModularAccessor {
       variables: [
         i0.Variable<int>(limit),
         i0.Variable<int>(offset),
-        for (var $ in var1) i0.Variable<String>($),
+        for (var $ in var1)
+          i0.Variable<i2.Uint8List>(
+            i1.ScopedLemmaFreq.$converterworkId.toSql($),
+          ),
       ],
       readsFrom: {scopedLemmaFreq},
     ).map(
-      (i0.QueryRow row) => i3.LemmaFrequencyRow.fromLemmaSql(
+      (i0.QueryRow row) => i5.LemmaFrequencyRow.fromLemmaSql(
         dictionaryRef: row.read<String>('dictionaryRef'),
         sublemma: row.read<String>('sublemma'),
         possibleOccurrences: row.readNullable<int>('possibleOccurrences'),
@@ -5077,7 +5101,7 @@ class WordFrequencyDrift extends i2.ModularAccessor {
     );
   }
 
-  i0.Selectable<i3.LemmaFrequencyRow> getLemmaFrequenciesAsc(
+  i0.Selectable<i5.LemmaFrequencyRow> getLemmaFrequenciesAsc(
     List<String> var1, {
     required int limit,
     required int offset,
@@ -5090,11 +5114,14 @@ class WordFrequencyDrift extends i2.ModularAccessor {
       variables: [
         i0.Variable<int>(limit),
         i0.Variable<int>(offset),
-        for (var $ in var1) i0.Variable<String>($),
+        for (var $ in var1)
+          i0.Variable<i2.Uint8List>(
+            i1.ScopedLemmaFreq.$converterworkId.toSql($),
+          ),
       ],
       readsFrom: {scopedLemmaFreq},
     ).map(
-      (i0.QueryRow row) => i3.LemmaFrequencyRow.fromLemmaSql(
+      (i0.QueryRow row) => i5.LemmaFrequencyRow.fromLemmaSql(
         dictionaryRef: row.read<String>('dictionaryRef'),
         sublemma: row.read<String>('sublemma'),
         possibleOccurrences: row.readNullable<int>('possibleOccurrences'),
@@ -5105,16 +5132,21 @@ class WordFrequencyDrift extends i2.ModularAccessor {
     );
   }
 
-  i0.Selectable<i3.FrequencyCoverage> getFrequencyCoverage(List<String> var1) {
+  i0.Selectable<i5.FrequencyCoverage> getFrequencyCoverage(List<String> var1) {
     var $arrayStartIndex = 1;
     final expandedvar1 = $expandVar($arrayStartIndex, var1.length);
     $arrayStartIndex += var1.length;
     return customSelect(
       'SELECT SUM(totalTokens) AS totalTokens, SUM(noCandidateTokens) AS noCandidateTokens, SUM(singleCandidateTokens) AS singleCandidateTokens, SUM(multipleCandidateTokens) AS multipleCandidateTokens FROM ScopedFreqTotals WHERE workId IN ($expandedvar1)',
-      variables: [for (var $ in var1) i0.Variable<String>($)],
+      variables: [
+        for (var $ in var1)
+          i0.Variable<i2.Uint8List>(
+            i1.ScopedFreqTotals.$converterworkId.toSql($),
+          ),
+      ],
       readsFrom: {scopedFreqTotals},
     ).map(
-      (i0.QueryRow row) => i3.FrequencyCoverage(
+      (i0.QueryRow row) => i5.FrequencyCoverage(
         totalTokens: row.readNullable<int>('totalTokens'),
         noCandidateTokens: row.readNullable<int>('noCandidateTokens'),
         singleCandidateTokens: row.readNullable<int>('singleCandidateTokens'),
@@ -5131,7 +5163,12 @@ class WordFrequencyDrift extends i2.ModularAccessor {
     $arrayStartIndex += var1.length;
     return customSelect(
       'SELECT COUNT(DISTINCT form) AS totalForms FROM ScopedFormFreq WHERE workId IN ($expandedvar1)',
-      variables: [for (var $ in var1) i0.Variable<String>($)],
+      variables: [
+        for (var $ in var1)
+          i0.Variable<i2.Uint8List>(
+            i1.ScopedFormFreq.$converterworkId.toSql($),
+          ),
+      ],
       readsFrom: {scopedFormFreq},
     ).map((i0.QueryRow row) => row.read<int>('totalForms'));
   }
@@ -5142,7 +5179,12 @@ class WordFrequencyDrift extends i2.ModularAccessor {
     $arrayStartIndex += var1.length;
     return customSelect(
       'SELECT COUNT(DISTINCT macronForm) AS totalMacronForms FROM ScopedFormFreq WHERE workId IN ($expandedvar1)',
-      variables: [for (var $ in var1) i0.Variable<String>($)],
+      variables: [
+        for (var $ in var1)
+          i0.Variable<i2.Uint8List>(
+            i1.ScopedFormFreq.$converterworkId.toSql($),
+          ),
+      ],
       readsFrom: {scopedFormFreq},
     ).map((i0.QueryRow row) => row.read<int>('totalMacronForms'));
   }
@@ -5153,12 +5195,17 @@ class WordFrequencyDrift extends i2.ModularAccessor {
     $arrayStartIndex += var1.length;
     return customSelect(
       'SELECT COUNT(*) AS totalLemmas FROM (SELECT DISTINCT dictionaryRef, sublemma FROM ScopedLemmaFreq WHERE workId IN ($expandedvar1))',
-      variables: [for (var $ in var1) i0.Variable<String>($)],
+      variables: [
+        for (var $ in var1)
+          i0.Variable<i2.Uint8List>(
+            i1.ScopedLemmaFreq.$converterworkId.toSql($),
+          ),
+      ],
       readsFrom: {scopedLemmaFreq},
     ).map((i0.QueryRow row) => row.read<int>('totalLemmas'));
   }
 
-  i0.Selectable<i4.TextCoverageStep> getFormCoverageSteps({
+  i0.Selectable<i6.TextCoverageStep> getFormCoverageSteps({
     required List<String> workIds,
   }) {
     var $arrayStartIndex = 1;
@@ -5166,17 +5213,22 @@ class WordFrequencyDrift extends i2.ModularAccessor {
     $arrayStartIndex += workIds.length;
     return customSelect(
       'WITH Forms AS (SELECT SUM(occurrences) AS occurrences FROM ScopedFormFreq WHERE workId IN ($expandedworkIds) GROUP BY form), Steps AS (SELECT occurrences AS minOccurrences, SUM(occurrences) AS units FROM Forms GROUP BY occurrences) SELECT minOccurrences, SUM(units)OVER (ORDER BY minOccurrences DESC RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE NO OTHERS) AS coveredUnits FROM Steps ORDER BY minOccurrences DESC',
-      variables: [for (var $ in workIds) i0.Variable<String>($)],
+      variables: [
+        for (var $ in workIds)
+          i0.Variable<i2.Uint8List>(
+            i1.ScopedFormFreq.$converterworkId.toSql($),
+          ),
+      ],
       readsFrom: {scopedFormFreq},
     ).map(
-      (i0.QueryRow row) => i4.TextCoverageStep(
+      (i0.QueryRow row) => i6.TextCoverageStep(
         minOccurrences: row.readNullable<int>('minOccurrences'),
         coveredUnits: row.readNullable<int>('coveredUnits'),
       ),
     );
   }
 
-  i0.Selectable<i4.TextCoverageStep> getMacronFormCoverageSteps({
+  i0.Selectable<i6.TextCoverageStep> getMacronFormCoverageSteps({
     required List<String> workIds,
   }) {
     var $arrayStartIndex = 1;
@@ -5184,17 +5236,22 @@ class WordFrequencyDrift extends i2.ModularAccessor {
     $arrayStartIndex += workIds.length;
     return customSelect(
       'WITH Forms AS (SELECT SUM(occurrences) AS occurrences FROM ScopedFormFreq WHERE workId IN ($expandedworkIds) GROUP BY macronForm), Steps AS (SELECT occurrences AS minOccurrences, SUM(occurrences) AS units FROM Forms GROUP BY occurrences) SELECT minOccurrences, SUM(units)OVER (ORDER BY minOccurrences DESC RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE NO OTHERS) AS coveredUnits FROM Steps ORDER BY minOccurrences DESC',
-      variables: [for (var $ in workIds) i0.Variable<String>($)],
+      variables: [
+        for (var $ in workIds)
+          i0.Variable<i2.Uint8List>(
+            i1.ScopedFormFreq.$converterworkId.toSql($),
+          ),
+      ],
       readsFrom: {scopedFormFreq},
     ).map(
-      (i0.QueryRow row) => i4.TextCoverageStep(
+      (i0.QueryRow row) => i6.TextCoverageStep(
         minOccurrences: row.readNullable<int>('minOccurrences'),
         coveredUnits: row.readNullable<int>('coveredUnits'),
       ),
     );
   }
 
-  i0.Selectable<i4.TextCoverageStep> getAnyCandidateLemmaCoverageSteps({
+  i0.Selectable<i6.TextCoverageStep> getAnyCandidateLemmaCoverageSteps({
     required List<String> workIds,
   }) {
     var $arrayStartIndex = 1;
@@ -5202,17 +5259,22 @@ class WordFrequencyDrift extends i2.ModularAccessor {
     $arrayStartIndex += workIds.length;
     return customSelect(
       'WITH Lemmas AS (SELECT dictionaryRef, sublemma, SUM(possibleOccurrences) AS occurrences FROM ScopedLemmaFreq WHERE workId IN ($expandedworkIds) GROUP BY dictionaryRef, sublemma), LookupMaxCounts AS (SELECT ScopedLookupLemmas.workId, ScopedLookupLemmas.lookupForm, ScopedLookupLemmas.alsoLowercase, ScopedLookupLemmas.macronLookupForm, ScopedLookupLemmas.uncertaintyBitMask, MAX(Lemmas.occurrences) AS occurrences FROM ScopedLookupLemmas INNER JOIN Lemmas ON Lemmas.dictionaryRef = ScopedLookupLemmas.dictionaryRef AND Lemmas.sublemma = ScopedLookupLemmas.sublemma WHERE ScopedLookupLemmas.workId IN ($expandedworkIds) GROUP BY ScopedLookupLemmas.workId, ScopedLookupLemmas.lookupForm, ScopedLookupLemmas.alsoLowercase, ScopedLookupLemmas.macronLookupForm, ScopedLookupLemmas.uncertaintyBitMask), Steps AS (SELECT LookupMaxCounts.occurrences AS minOccurrences, SUM(ScopedLookupFreq.occurrences) AS units FROM LookupMaxCounts INNER JOIN ScopedLookupFreq ON ScopedLookupFreq.workId = LookupMaxCounts.workId AND ScopedLookupFreq.lookupForm = LookupMaxCounts.lookupForm AND ScopedLookupFreq.alsoLowercase = LookupMaxCounts.alsoLowercase AND ScopedLookupFreq.macronLookupForm = LookupMaxCounts.macronLookupForm AND ScopedLookupFreq.uncertaintyBitMask = LookupMaxCounts.uncertaintyBitMask GROUP BY LookupMaxCounts.occurrences) SELECT minOccurrences, SUM(units)OVER (ORDER BY minOccurrences DESC RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE NO OTHERS) AS coveredUnits FROM Steps ORDER BY minOccurrences DESC',
-      variables: [for (var $ in workIds) i0.Variable<String>($)],
+      variables: [
+        for (var $ in workIds)
+          i0.Variable<i2.Uint8List>(
+            i1.ScopedLookupLemmas.$converterworkId.toSql($),
+          ),
+      ],
       readsFrom: {scopedLemmaFreq, scopedLookupLemmas, scopedLookupFreq},
     ).map(
-      (i0.QueryRow row) => i4.TextCoverageStep(
+      (i0.QueryRow row) => i6.TextCoverageStep(
         minOccurrences: row.readNullable<int>('minOccurrences'),
         coveredUnits: row.readNullable<int>('coveredUnits'),
       ),
     );
   }
 
-  i0.Selectable<i4.TextCoverageStep> getAllCandidateLemmasCoverageSteps({
+  i0.Selectable<i6.TextCoverageStep> getAllCandidateLemmasCoverageSteps({
     required List<String> workIds,
   }) {
     var $arrayStartIndex = 1;
@@ -5220,17 +5282,22 @@ class WordFrequencyDrift extends i2.ModularAccessor {
     $arrayStartIndex += workIds.length;
     return customSelect(
       'WITH Lemmas AS (SELECT dictionaryRef, sublemma, SUM(possibleOccurrences) AS occurrences FROM ScopedLemmaFreq WHERE workId IN ($expandedworkIds) GROUP BY dictionaryRef, sublemma), LookupMinCounts AS (SELECT ScopedLookupLemmas.workId, ScopedLookupLemmas.lookupForm, ScopedLookupLemmas.alsoLowercase, ScopedLookupLemmas.macronLookupForm, ScopedLookupLemmas.uncertaintyBitMask, MIN(Lemmas.occurrences) AS occurrences FROM ScopedLookupLemmas INNER JOIN Lemmas ON Lemmas.dictionaryRef = ScopedLookupLemmas.dictionaryRef AND Lemmas.sublemma = ScopedLookupLemmas.sublemma WHERE ScopedLookupLemmas.workId IN ($expandedworkIds) GROUP BY ScopedLookupLemmas.workId, ScopedLookupLemmas.lookupForm, ScopedLookupLemmas.alsoLowercase, ScopedLookupLemmas.macronLookupForm, ScopedLookupLemmas.uncertaintyBitMask), Steps AS (SELECT LookupMinCounts.occurrences AS minOccurrences, SUM(ScopedLookupFreq.occurrences) AS units FROM LookupMinCounts INNER JOIN ScopedLookupFreq ON ScopedLookupFreq.workId = LookupMinCounts.workId AND ScopedLookupFreq.lookupForm = LookupMinCounts.lookupForm AND ScopedLookupFreq.alsoLowercase = LookupMinCounts.alsoLowercase AND ScopedLookupFreq.macronLookupForm = LookupMinCounts.macronLookupForm AND ScopedLookupFreq.uncertaintyBitMask = LookupMinCounts.uncertaintyBitMask GROUP BY LookupMinCounts.occurrences) SELECT minOccurrences, SUM(units)OVER (ORDER BY minOccurrences DESC RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE NO OTHERS) AS coveredUnits FROM Steps ORDER BY minOccurrences DESC',
-      variables: [for (var $ in workIds) i0.Variable<String>($)],
+      variables: [
+        for (var $ in workIds)
+          i0.Variable<i2.Uint8List>(
+            i1.ScopedLookupLemmas.$converterworkId.toSql($),
+          ),
+      ],
       readsFrom: {scopedLemmaFreq, scopedLookupLemmas, scopedLookupFreq},
     ).map(
-      (i0.QueryRow row) => i4.TextCoverageStep(
+      (i0.QueryRow row) => i6.TextCoverageStep(
         minOccurrences: row.readNullable<int>('minOccurrences'),
         coveredUnits: row.readNullable<int>('coveredUnits'),
       ),
     );
   }
 
-  i0.Selectable<i5.LookupCount> getLookupBestCounts({
+  i0.Selectable<i7.LookupCount> getLookupBestCounts({
     required List<String> workIds,
     required List<String> lookupForms,
   }) {
@@ -5245,12 +5312,15 @@ class WordFrequencyDrift extends i2.ModularAccessor {
     return customSelect(
       'WITH Candidates AS (SELECT DISTINCT lookupForm, alsoLowercase, macronLookupForm, uncertaintyBitMask, dictionaryRef, sublemma FROM ScopedLookupLemmas WHERE workId IN ($expandedworkIds) AND lookupForm IN ($expandedlookupForms)), Lemmas AS (SELECT dictionaryRef, sublemma, SUM(possibleOccurrences) AS occurrences FROM ScopedLemmaFreq WHERE workId IN ($expandedworkIds) AND (dictionaryRef, sublemma) IN (SELECT dictionaryRef, sublemma FROM Candidates) GROUP BY dictionaryRef, sublemma) SELECT Candidates.lookupForm, Candidates.alsoLowercase, Candidates.macronLookupForm, Candidates.uncertaintyBitMask, MAX(Lemmas.occurrences) AS occurrences FROM Candidates INNER JOIN Lemmas ON Lemmas.dictionaryRef = Candidates.dictionaryRef AND Lemmas.sublemma = Candidates.sublemma GROUP BY Candidates.lookupForm, Candidates.alsoLowercase, Candidates.macronLookupForm, Candidates.uncertaintyBitMask',
       variables: [
-        for (var $ in workIds) i0.Variable<String>($),
+        for (var $ in workIds)
+          i0.Variable<i2.Uint8List>(
+            i1.ScopedLemmaFreq.$converterworkId.toSql($),
+          ),
         for (var $ in lookupForms) i0.Variable<String>($),
       ],
       readsFrom: {scopedLookupLemmas, scopedLemmaFreq},
     ).map(
-      (i0.QueryRow row) => i5.LookupCount(
+      (i0.QueryRow row) => i7.LookupCount(
         lookupForm: row.read<String>('lookupForm'),
         alsoLowercase: row.read<bool>('alsoLowercase'),
         macronLookupForm: row.read<String>('macronLookupForm'),
@@ -5260,7 +5330,7 @@ class WordFrequencyDrift extends i2.ModularAccessor {
     );
   }
 
-  i0.Selectable<i6.FrequencyMorphCandidate> getFormMorphIdentities({
+  i0.Selectable<i8.FrequencyMorphCandidate> getFormMorphIdentities({
     required List<String> workIds,
     required String form,
   }) {
@@ -5271,11 +5341,14 @@ class WordFrequencyDrift extends i2.ModularAccessor {
       'SELECT DISTINCT form, morphForm, morphItem, dictionaryRef, sublemma FROM ResolvedFreqMorphForms WHERE workId IN ($expandedworkIds) AND form = ?1 ORDER BY morphForm, morphItem',
       variables: [
         i0.Variable<String>(form),
-        for (var $ in workIds) i0.Variable<String>($),
+        for (var $ in workIds)
+          i0.Variable<i2.Uint8List>(
+            i1.ResolvedFreqMorphForms.$converterworkId.toSql($),
+          ),
       ],
       readsFrom: {resolvedFreqMorphForms},
     ).map(
-      (i0.QueryRow row) => i6.FrequencyMorphCandidate(
+      (i0.QueryRow row) => i8.FrequencyMorphCandidate(
         form: row.read<String>('form'),
         morphForm: row.read<String>('morphForm'),
         morphItem: row.read<int>('morphItem'),
@@ -5285,7 +5358,7 @@ class WordFrequencyDrift extends i2.ModularAccessor {
     );
   }
 
-  i0.Selectable<i6.FrequencyMorphCandidate> getMacronFormMorphIdentities({
+  i0.Selectable<i8.FrequencyMorphCandidate> getMacronFormMorphIdentities({
     required List<String> workIds,
     required String form,
     required String macronForm,
@@ -5298,11 +5371,14 @@ class WordFrequencyDrift extends i2.ModularAccessor {
       variables: [
         i0.Variable<String>(form),
         i0.Variable<String>(macronForm),
-        for (var $ in workIds) i0.Variable<String>($),
+        for (var $ in workIds)
+          i0.Variable<i2.Uint8List>(
+            i1.ResolvedFreqMorphForms.$converterworkId.toSql($),
+          ),
       ],
       readsFrom: {resolvedFreqMorphForms},
     ).map(
-      (i0.QueryRow row) => i6.FrequencyMorphCandidate(
+      (i0.QueryRow row) => i8.FrequencyMorphCandidate(
         form: row.read<String>('form'),
         morphForm: row.read<String>('morphForm'),
         morphItem: row.read<int>('morphItem'),
@@ -5312,7 +5388,7 @@ class WordFrequencyDrift extends i2.ModularAccessor {
     );
   }
 
-  i0.Selectable<i6.FrequencyMorphCandidate> getLemmaMorphIdentities({
+  i0.Selectable<i8.FrequencyMorphCandidate> getLemmaMorphIdentities({
     required List<String> workIds,
     required String dictionaryRef,
     required String sublemma,
@@ -5325,11 +5401,14 @@ class WordFrequencyDrift extends i2.ModularAccessor {
       variables: [
         i0.Variable<String>(dictionaryRef),
         i0.Variable<String>(sublemma),
-        for (var $ in workIds) i0.Variable<String>($),
+        for (var $ in workIds)
+          i0.Variable<i2.Uint8List>(
+            i1.ResolvedFreqMorphForms.$converterworkId.toSql($),
+          ),
       ],
       readsFrom: {resolvedFreqMorphForms},
     ).map(
-      (i0.QueryRow row) => i6.FrequencyMorphCandidate(
+      (i0.QueryRow row) => i8.FrequencyMorphCandidate(
         form: row.read<String>('form'),
         morphForm: row.read<String>('morphForm'),
         morphItem: row.read<int>('morphItem'),
@@ -5339,26 +5418,26 @@ class WordFrequencyDrift extends i2.ModularAccessor {
     );
   }
 
-  i1.ScopedFormFreq get scopedFormFreq => i2.ReadDatabaseContainer(
+  i1.ScopedFormFreq get scopedFormFreq => i4.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.ScopedFormFreq>('ScopedFormFreq');
-  i1.ScopedFormLemmaFreq get scopedFormLemmaFreq => i2.ReadDatabaseContainer(
+  i1.ScopedFormLemmaFreq get scopedFormLemmaFreq => i4.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.ScopedFormLemmaFreq>('ScopedFormLemmaFreq');
-  i1.ScopedLemmaFreq get scopedLemmaFreq => i2.ReadDatabaseContainer(
+  i1.ScopedLemmaFreq get scopedLemmaFreq => i4.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.ScopedLemmaFreq>('ScopedLemmaFreq');
-  i1.ScopedFreqTotals get scopedFreqTotals => i2.ReadDatabaseContainer(
+  i1.ScopedFreqTotals get scopedFreqTotals => i4.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.ScopedFreqTotals>('ScopedFreqTotals');
-  i1.ScopedLookupLemmas get scopedLookupLemmas => i2.ReadDatabaseContainer(
+  i1.ScopedLookupLemmas get scopedLookupLemmas => i4.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.ScopedLookupLemmas>('ScopedLookupLemmas');
-  i1.ScopedLookupFreq get scopedLookupFreq => i2.ReadDatabaseContainer(
+  i1.ScopedLookupFreq get scopedLookupFreq => i4.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.ScopedLookupFreq>('ScopedLookupFreq');
   i1.ResolvedFreqMorphForms get resolvedFreqMorphForms =>
-      i2.ReadDatabaseContainer(
+      i4.ReadDatabaseContainer(
         attachedDatabase,
       ).resultSet<i1.ResolvedFreqMorphForms>('ResolvedFreqMorphForms');
 }

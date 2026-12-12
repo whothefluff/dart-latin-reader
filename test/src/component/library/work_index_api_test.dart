@@ -107,12 +107,12 @@ void main() {
         '''
         INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx,
                                   wordIdx, macronizedWord, uncertaintyBitMask, isTitle )
-            VALUES ( ?, 0, 'DE', '1', 1, 0, 0, 'DĒ', 0, TRUE ),
-                   ( ?, 1, 'VI', '1', 1, 0, 1, 'VĪ', 0, TRUE ),
-                   ( ?, 2, ':', '1', 4, 0, NULL, ':', 0, TRUE ),
-                   ( ?, 3, 'LIBER', '1', 1, 0, 2, 'LIBER', 0, TRUE ),
-                   ( ?, 4, 'VI', '1', 3, 0, 3, 'VI', 0, TRUE ),
-                   ( ?, 5, 'Vis', '1.1', 1, 1, 0, 'Vīs', 0, FALSE )
+            VALUES ( unhex( ?, '-' ), 0, 'DE', '1', 1, 0, 0, 'DĒ', 0, TRUE ),
+                   ( unhex( ?, '-' ), 1, 'VI', '1', 1, 0, 1, 'VĪ', 0, TRUE ),
+                   ( unhex( ?, '-' ), 2, ':', '1', 4, 0, NULL, ':', 0, TRUE ),
+                   ( unhex( ?, '-' ), 3, 'LIBER', '1', 1, 0, 2, 'LIBER', 0, TRUE ),
+                   ( unhex( ?, '-' ), 4, 'VI', '1', 3, 0, 3, 'VI', 0, TRUE ),
+                   ( unhex( ?, '-' ), 5, 'Vis', '1.1', 1, 1, 0, 'Vīs', 0, FALSE )
         ''',
         List.filled(6, duties),
       );
@@ -120,9 +120,9 @@ void main() {
         '''
         INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex,
                                              toIndex, editionLabel )
-            VALUES ( ?, '00000000-0000-0000-0000-0000000000c1', 'BOOK', 0, '', NULL, 0, 5, '1' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c2', 'TITL', 0, 'DE VI: LIBER VI',
-                     '00000000-0000-0000-0000-0000000000c1', 0, 4, NULL )
+            VALUES ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 'BOOK', 0, '', NULL, 0, 5, '1' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c2', '-' ), 'TITL', 0, 'DE VI: LIBER VI',
+                     unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 0, 4, NULL )
         ''',
         [duties, duties],
       );
@@ -139,11 +139,11 @@ void main() {
         '''
         INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx,
                                   wordIdx, macronizedWord, uncertaintyBitMask, isTitle )
-            VALUES ( ?, 0, 'ECLOGA', '8', 1, 0, 0, 'ECLOGA', 0, TRUE ),
-                   ( ?, 1, 'Damon', '8', 1, 1, 0, 'Damon', 0, TRUE ),
-                   ( ?, 2, 'Nascere', '8.17', 1, 2, 0, 'Nascere', 0, FALSE ),
-                   ( ?, 3, 'Incipe', '8.21', 1, 3, 0, 'Incipe', 0, FALSE ),
-                   ( ?, 4, 'Pastorum', '9.1', 1, 4, 0, 'Pastorum', 0, FALSE )
+            VALUES ( unhex( ?, '-' ), 0, 'ECLOGA', '8', 1, 0, 0, 'ECLOGA', 0, TRUE ),
+                   ( unhex( ?, '-' ), 1, 'Damon', '8', 1, 1, 0, 'Damon', 0, TRUE ),
+                   ( unhex( ?, '-' ), 2, 'Nascere', '8.17', 1, 2, 0, 'Nascere', 0, FALSE ),
+                   ( unhex( ?, '-' ), 3, 'Incipe', '8.21', 1, 3, 0, 'Incipe', 0, FALSE ),
+                   ( unhex( ?, '-' ), 4, 'Pastorum', '9.1', 1, 4, 0, 'Pastorum', 0, FALSE )
         ''',
         List.filled(5, duties),
       );
@@ -151,22 +151,22 @@ void main() {
         '''
         INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex,
                                              toIndex, editionLabel )
-            VALUES ( ?, '00000000-0000-0000-0000-0000000000c1', 'POEM', 0, 'ECLOGA', NULL, 0, 3, '8' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c2', 'TITL', 0, 'ECLOGA',
-                     '00000000-0000-0000-0000-0000000000c1', 0, 0, NULL ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c3', 'SPCH', 0, 'Damon',
-                     '00000000-0000-0000-0000-0000000000c1', 1, 3, NULL ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c4', 'TITL', 0, 'Damon',
-                     '00000000-0000-0000-0000-0000000000c3', 1, 1, NULL ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c5', 'VERS', 0, 'Nascere',
-                     '00000000-0000-0000-0000-0000000000c3', 2, 2, '17' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c6', 'LGRP', 0, '',
-                     '00000000-0000-0000-0000-0000000000c3', 3, 3, NULL ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c7', 'VERS', 0, 'Incipe',
-                     '00000000-0000-0000-0000-0000000000c6', 3, 3, '21' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c8', 'POEM', 1, '', NULL, 4, 4, '9' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c9', 'VERS', 0, 'Pastorum',
-                     '00000000-0000-0000-0000-0000000000c8', 4, 4, '1' )
+            VALUES ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 'POEM', 0, 'ECLOGA', NULL, 0, 3, '8' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c2', '-' ), 'TITL', 0, 'ECLOGA',
+                     unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 0, 0, NULL ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c3', '-' ), 'SPCH', 0, 'Damon',
+                     unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 1, 3, NULL ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c4', '-' ), 'TITL', 0, 'Damon',
+                     unhex( '00000000-0000-0000-0000-0000000000c3', '-' ), 1, 1, NULL ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c5', '-' ), 'VERS', 0, 'Nascere',
+                     unhex( '00000000-0000-0000-0000-0000000000c3', '-' ), 2, 2, '17' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c6', '-' ), 'LGRP', 0, '',
+                     unhex( '00000000-0000-0000-0000-0000000000c3', '-' ), 3, 3, NULL ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c7', '-' ), 'VERS', 0, 'Incipe',
+                     unhex( '00000000-0000-0000-0000-0000000000c6', '-' ), 3, 3, '21' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c8', '-' ), 'POEM', 1, '', NULL, 4, 4, '9' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c9', '-' ), 'VERS', 0, 'Pastorum',
+                     unhex( '00000000-0000-0000-0000-0000000000c8', '-' ), 4, 4, '1' )
         ''',
         List.filled(9, duties),
       );
@@ -190,10 +190,10 @@ void main() {
         '''
         INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx,
                                   wordIdx, macronizedWord, uncertaintyBitMask, isTitle )
-            VALUES ( ?, 0, 'COMMENTARIUS', '1', 1, 0, 0, 'COMMENTARIUS', 0, TRUE ),
-                   ( ?, 1, 'Gallia', '1.1.1', 1, 1, 0, 'Gallia', 0, FALSE ),
-                   ( ?, 2, 'Hi', '1.1.2', 1, 2, 0, 'Hi', 0, FALSE ),
-                   ( ?, 3, 'Apud', '1.2.1', 1, 3, 0, 'Apud', 0, FALSE )
+            VALUES ( unhex( ?, '-' ), 0, 'COMMENTARIUS', '1', 1, 0, 0, 'COMMENTARIUS', 0, TRUE ),
+                   ( unhex( ?, '-' ), 1, 'Gallia', '1.1.1', 1, 1, 0, 'Gallia', 0, FALSE ),
+                   ( unhex( ?, '-' ), 2, 'Hi', '1.1.2', 1, 2, 0, 'Hi', 0, FALSE ),
+                   ( unhex( ?, '-' ), 3, 'Apud', '1.2.1', 1, 3, 0, 'Apud', 0, FALSE )
         ''',
         List.filled(4, duties),
       );
@@ -201,20 +201,20 @@ void main() {
         '''
         INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex,
                                              toIndex, editionLabel )
-            VALUES ( ?, '00000000-0000-0000-0000-0000000000c1', 'BOOK', 0, 'COMMENTARIUS', NULL, 0,
+            VALUES ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 'BOOK', 0, 'COMMENTARIUS', NULL, 0,
                      3, '1' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c2', 'TITL', 0, 'COMMENTARIUS',
-                     '00000000-0000-0000-0000-0000000000c1', 0, 0, NULL ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c3', 'CHAP', 0, '',
-                     '00000000-0000-0000-0000-0000000000c1', 1, 2, '1' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c4', 'SECT', 0, '',
-                     '00000000-0000-0000-0000-0000000000c3', 1, 1, '1' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c5', 'SECT', 1, '',
-                     '00000000-0000-0000-0000-0000000000c3', 2, 2, '2' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c6', 'CHAP', 1, '',
-                     '00000000-0000-0000-0000-0000000000c1', 3, 3, '2' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c7', 'SECT', 0, '',
-                     '00000000-0000-0000-0000-0000000000c6', 3, 3, '1' )
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c2', '-' ), 'TITL', 0, 'COMMENTARIUS',
+                     unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 0, 0, NULL ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c3', '-' ), 'CHAP', 0, '',
+                     unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 1, 2, '1' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c4', '-' ), 'SECT', 0, '',
+                     unhex( '00000000-0000-0000-0000-0000000000c3', '-' ), 1, 1, '1' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c5', '-' ), 'SECT', 1, '',
+                     unhex( '00000000-0000-0000-0000-0000000000c3', '-' ), 2, 2, '2' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c6', '-' ), 'CHAP', 1, '',
+                     unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 3, 3, '2' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c7', '-' ), 'SECT', 0, '',
+                     unhex( '00000000-0000-0000-0000-0000000000c6', '-' ), 3, 3, '1' )
         ''',
         List.filled(7, duties),
       );
@@ -238,8 +238,8 @@ void main() {
         '''
         INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx,
                                   wordIdx, macronizedWord, uncertaintyBitMask, isTitle )
-            VALUES ( ?, 0, 'Caesar', '1', 1, 0, 0, 'Caesar', 0, FALSE ),
-                   ( ?, 1, 'Legionibus', '2', 1, 1, 0, 'Legionibus', 0, FALSE )
+            VALUES ( unhex( ?, '-' ), 0, 'Caesar', '1', 1, 0, 0, 'Caesar', 0, FALSE ),
+                   ( unhex( ?, '-' ), 1, 'Legionibus', '2', 1, 1, 0, 'Legionibus', 0, FALSE )
         ''',
         [duties, duties],
       );
@@ -247,12 +247,12 @@ void main() {
         '''
         INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex,
                                              toIndex, editionLabel )
-            VALUES ( ?, '00000000-0000-0000-0000-0000000000c1', 'CHAP', 0, '', NULL, 0, 0, '1' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c2', 'PARA', 0, 'Caesar',
-                     '00000000-0000-0000-0000-0000000000c1', 0, 0, NULL ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c3', 'CHAP', 1, '', NULL, 1, 1, '2' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c4', 'PARA', 0, 'Legionibus',
-                     '00000000-0000-0000-0000-0000000000c3', 1, 1, NULL )
+            VALUES ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 'CHAP', 0, '', NULL, 0, 0, '1' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c2', '-' ), 'PARA', 0, 'Caesar',
+                     unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 0, 0, NULL ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c3', '-' ), 'CHAP', 1, '', NULL, 1, 1, '2' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c4', '-' ), 'PARA', 0, 'Legionibus',
+                     unhex( '00000000-0000-0000-0000-0000000000c3', '-' ), 1, 1, NULL )
         ''',
         List.filled(4, duties),
       );
@@ -276,8 +276,8 @@ void main() {
         '''
         INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx,
                                   wordIdx, macronizedWord, uncertaintyBitMask, isTitle )
-            VALUES ( ?, 0, 'Credo', '1', 1, 0, 0, 'Credo', 0, FALSE ),
-                   ( ?, 1, 'Quae', '2', 1, 1, 0, 'Quae', 0, FALSE )
+            VALUES ( unhex( ?, '-' ), 0, 'Credo', '1', 1, 0, 0, 'Credo', 0, FALSE ),
+                   ( unhex( ?, '-' ), 1, 'Quae', '2', 1, 1, 0, 'Quae', 0, FALSE )
         ''',
         [duties, duties],
       );
@@ -285,12 +285,12 @@ void main() {
         '''
         INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex,
                                              toIndex, editionLabel )
-            VALUES ( ?, '00000000-0000-0000-0000-0000000000c1', 'SECT', 0, '', NULL, 0, 0, '1' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c2', 'PARA', 0, 'Credo',
-                     '00000000-0000-0000-0000-0000000000c1', 0, 0, NULL ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c3', 'SECT', 1, '', NULL, 1, 1, '2' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c4', 'PARA', 0, 'Quae',
-                     '00000000-0000-0000-0000-0000000000c3', 1, 1, NULL )
+            VALUES ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 'SECT', 0, '', NULL, 0, 0, '1' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c2', '-' ), 'PARA', 0, 'Credo',
+                     unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 0, 0, NULL ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c3', '-' ), 'SECT', 1, '', NULL, 1, 1, '2' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c4', '-' ), 'PARA', 0, 'Quae',
+                     unhex( '00000000-0000-0000-0000-0000000000c3', '-' ), 1, 1, NULL )
         ''',
         List.filled(4, duties),
       );
@@ -314,9 +314,9 @@ void main() {
         '''
         INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx,
                                   wordIdx, macronizedWord, uncertaintyBitMask, isTitle )
-            VALUES ( ?, 0, 'Saepe', '1.1', 1, 0, 0, 'Saepe', 0, FALSE ),
-                   ( ?, 1, 'Ac', '1.2', 1, 1, 0, 'Ac', 0, FALSE ),
-                   ( ?, 2, 'Crotoniatae', '2.1', 1, 2, 0, 'Crotoniatae', 0, FALSE )
+            VALUES ( unhex( ?, '-' ), 0, 'Saepe', '1.1', 1, 0, 0, 'Saepe', 0, FALSE ),
+                   ( unhex( ?, '-' ), 1, 'Ac', '1.2', 1, 1, 0, 'Ac', 0, FALSE ),
+                   ( unhex( ?, '-' ), 2, 'Crotoniatae', '2.1', 1, 2, 0, 'Crotoniatae', 0, FALSE )
         ''',
         List.filled(3, duties),
       );
@@ -324,14 +324,14 @@ void main() {
         '''
         INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex,
                                              toIndex, editionLabel )
-            VALUES ( ?, '00000000-0000-0000-0000-0000000000c1', 'BOOK', 0, '', NULL, 0, 1, '1' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c2', 'SECT', 0, '',
-                     '00000000-0000-0000-0000-0000000000c1', 0, 0, '1' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c3', 'SECT', 1, '',
-                     '00000000-0000-0000-0000-0000000000c1', 1, 1, '2' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c4', 'BOOK', 1, '', NULL, 2, 2, '2' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c5', 'SECT', 0, '',
-                     '00000000-0000-0000-0000-0000000000c4', 2, 2, '1' )
+            VALUES ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 'BOOK', 0, '', NULL, 0, 1, '1' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c2', '-' ), 'SECT', 0, '',
+                     unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 0, 0, '1' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c3', '-' ), 'SECT', 1, '',
+                     unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 1, 1, '2' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c4', '-' ), 'BOOK', 1, '', NULL, 2, 2, '2' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c5', '-' ), 'SECT', 0, '',
+                     unhex( '00000000-0000-0000-0000-0000000000c4', '-' ), 2, 2, '1' )
         ''',
         List.filled(5, duties),
       );
@@ -352,8 +352,8 @@ void main() {
         '''
         INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx,
                                   wordIdx, macronizedWord, uncertaintyBitMask, isTitle )
-            VALUES ( ?, 0, 'Legerat', '1', 1, 0, 0, 'Legerat', 0, FALSE ),
-                   ( ?, 1, 'Ille', '2', 1, 1, 0, 'Ille', 0, FALSE )
+            VALUES ( unhex( ?, '-' ), 0, 'Legerat', '1', 1, 0, 0, 'Legerat', 0, FALSE ),
+                   ( unhex( ?, '-' ), 1, 'Ille', '2', 1, 1, 0, 'Ille', 0, FALSE )
         ''',
         [duties, duties],
       );
@@ -361,9 +361,9 @@ void main() {
         '''
         INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex,
                                              toIndex, editionLabel )
-            VALUES ( ?, '00000000-0000-0000-0000-0000000000c1', 'VERS', 0, 'Legerat', NULL, 0, 0,
+            VALUES ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 'VERS', 0, 'Legerat', NULL, 0, 0,
                      '1' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c2', 'VERS', 1, 'Ille', NULL, 1, 1, '2' )
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c2', '-' ), 'VERS', 1, 'Ille', NULL, 1, 1, '2' )
         ''',
         [duties, duties],
       );
@@ -378,10 +378,10 @@ void main() {
         '''
         INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx,
                                   wordIdx, macronizedWord, uncertaintyBitMask, isTitle )
-            VALUES ( ?, 0, 'Mercurius', '1', 1, 0, 0, 'Mercurius', 0, TRUE ),
-                   ( ?, 1, 'Ut', '1', 1, 1, 0, 'Ut', 0, FALSE ),
-                   ( ?, 2, 'Sosia', '153', 1, 2, 0, 'Sosia', 0, TRUE ),
-                   ( ?, 3, 'Qui', '153', 1, 3, 0, 'Qui', 0, FALSE )
+            VALUES ( unhex( ?, '-' ), 0, 'Mercurius', '1', 1, 0, 0, 'Mercurius', 0, TRUE ),
+                   ( unhex( ?, '-' ), 1, 'Ut', '1', 1, 1, 0, 'Ut', 0, FALSE ),
+                   ( unhex( ?, '-' ), 2, 'Sosia', '153', 1, 2, 0, 'Sosia', 0, TRUE ),
+                   ( unhex( ?, '-' ), 3, 'Qui', '153', 1, 3, 0, 'Qui', 0, FALSE )
         ''',
         List.filled(4, duties),
       );
@@ -389,25 +389,25 @@ void main() {
         '''
         INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex,
                                              toIndex, editionLabel )
-            VALUES ( ?, '00000000-0000-0000-0000-0000000000c1', 'PROL', 0, '', NULL, 0, 1,
+            VALUES ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 'PROL', 0, '', NULL, 0, 1,
                      'prologue' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c2', 'SCEN', 0, '',
-                     '00000000-0000-0000-0000-0000000000c1', 0, 1, 'pr' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c3', 'SPCH', 0, 'Mercurius',
-                     '00000000-0000-0000-0000-0000000000c2', 0, 1, NULL ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c4', 'TITL', 0, 'Mercurius',
-                     '00000000-0000-0000-0000-0000000000c3', 0, 0, NULL ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c5', 'VERS', 0, 'Ut',
-                     '00000000-0000-0000-0000-0000000000c3', 1, 1, '1' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c6', 'ACT', 0, '', NULL, 2, 3, '1' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c7', 'SCEN', 0, '',
-                     '00000000-0000-0000-0000-0000000000c6', 2, 3, '1' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c8', 'SPCH', 0, 'Sosia',
-                     '00000000-0000-0000-0000-0000000000c7', 2, 3, NULL ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c9', 'TITL', 0, 'Sosia',
-                     '00000000-0000-0000-0000-0000000000c8', 2, 2, NULL ),
-                   ( ?, '00000000-0000-0000-0000-0000000000ca', 'VERS', 0, 'Qui',
-                     '00000000-0000-0000-0000-0000000000c8', 3, 3, '153' )
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c2', '-' ), 'SCEN', 0, '',
+                     unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 0, 1, 'pr' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c3', '-' ), 'SPCH', 0, 'Mercurius',
+                     unhex( '00000000-0000-0000-0000-0000000000c2', '-' ), 0, 1, NULL ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c4', '-' ), 'TITL', 0, 'Mercurius',
+                     unhex( '00000000-0000-0000-0000-0000000000c3', '-' ), 0, 0, NULL ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c5', '-' ), 'VERS', 0, 'Ut',
+                     unhex( '00000000-0000-0000-0000-0000000000c3', '-' ), 1, 1, '1' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c6', '-' ), 'ACT', 0, '', NULL, 2, 3, '1' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c7', '-' ), 'SCEN', 0, '',
+                     unhex( '00000000-0000-0000-0000-0000000000c6', '-' ), 2, 3, '1' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c8', '-' ), 'SPCH', 0, 'Sosia',
+                     unhex( '00000000-0000-0000-0000-0000000000c7', '-' ), 2, 3, NULL ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c9', '-' ), 'TITL', 0, 'Sosia',
+                     unhex( '00000000-0000-0000-0000-0000000000c8', '-' ), 2, 2, NULL ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000ca', '-' ), 'VERS', 0, 'Qui',
+                     unhex( '00000000-0000-0000-0000-0000000000c8', '-' ), 3, 3, '153' )
         ''',
         List.filled(10, duties),
       );
@@ -432,11 +432,11 @@ void main() {
         '''
         INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx,
                                   wordIdx, macronizedWord, uncertaintyBitMask, isTitle )
-            VALUES ( ?, 0, 'Cicero', '1.9', 1, 0, 0, 'Cicero', 0, TRUE ),
-                   ( ?, 1, 'Bruto', '1.9', 1, 0, 1, 'Bruto', 0, TRUE ),
-                   ( ?, 2, 'fungerer', '1.9.1', 1, 1, 0, 'fungerer', 0, FALSE ),
-                   ( ?, 3, 'itaque', '1.9.2', 1, 2, 0, 'itaque', 0, FALSE ),
-                   ( ?, 4, 'Quod', '1.10.1', 1, 3, 0, 'Quod', 0, FALSE )
+            VALUES ( unhex( ?, '-' ), 0, 'Cicero', '1.9', 1, 0, 0, 'Cicero', 0, TRUE ),
+                   ( unhex( ?, '-' ), 1, 'Bruto', '1.9', 1, 0, 1, 'Bruto', 0, TRUE ),
+                   ( unhex( ?, '-' ), 2, 'fungerer', '1.9.1', 1, 1, 0, 'fungerer', 0, FALSE ),
+                   ( unhex( ?, '-' ), 3, 'itaque', '1.9.2', 1, 2, 0, 'itaque', 0, FALSE ),
+                   ( unhex( ?, '-' ), 4, 'Quod', '1.10.1', 1, 3, 0, 'Quod', 0, FALSE )
         ''',
         List.filled(5, duties),
       );
@@ -444,19 +444,19 @@ void main() {
         '''
         INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex,
                                              toIndex, editionLabel )
-            VALUES ( ?, '00000000-0000-0000-0000-0000000000c1', 'BOOK', 0, '', NULL, 0, 4, '1' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c2', 'LETT', 0, 'Cicero Bruto',
-                     '00000000-0000-0000-0000-0000000000c1', 0, 3, '9' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c3', 'TITL', 0, 'Cicero Bruto',
-                     '00000000-0000-0000-0000-0000000000c2', 0, 1, NULL ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c4', 'SECT', 0, '',
-                     '00000000-0000-0000-0000-0000000000c2', 2, 2, '1' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c5', 'SECT', 1, '',
-                     '00000000-0000-0000-0000-0000000000c2', 3, 3, '2' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c6', 'LETT', 1, '',
-                     '00000000-0000-0000-0000-0000000000c1', 4, 4, '10' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c7', 'SECT', 0, '',
-                     '00000000-0000-0000-0000-0000000000c6', 4, 4, '1' )
+            VALUES ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 'BOOK', 0, '', NULL, 0, 4, '1' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c2', '-' ), 'LETT', 0, 'Cicero Bruto',
+                     unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 0, 3, '9' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c3', '-' ), 'TITL', 0, 'Cicero Bruto',
+                     unhex( '00000000-0000-0000-0000-0000000000c2', '-' ), 0, 1, NULL ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c4', '-' ), 'SECT', 0, '',
+                     unhex( '00000000-0000-0000-0000-0000000000c2', '-' ), 2, 2, '1' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c5', '-' ), 'SECT', 1, '',
+                     unhex( '00000000-0000-0000-0000-0000000000c2', '-' ), 3, 3, '2' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c6', '-' ), 'LETT', 1, '',
+                     unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 4, 4, '10' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c7', '-' ), 'SECT', 0, '',
+                     unhex( '00000000-0000-0000-0000-0000000000c6', '-' ), 4, 4, '1' )
         ''',
         List.filled(7, duties),
       );
@@ -480,9 +480,9 @@ void main() {
         '''
         INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx,
                                   wordIdx, macronizedWord, uncertaintyBitMask, isTitle )
-            VALUES ( ?, 0, 'PHILIPPICA', '1', 1, 0, 0, 'PHILIPPICA', 0, TRUE ),
-                   ( ?, 1, 'Antequam', '1.1', 1, 1, 0, 'Antequam', 0, FALSE ),
-                   ( ?, 2, 'Quonam', '2.1', 1, 2, 0, 'Quonam', 0, FALSE )
+            VALUES ( unhex( ?, '-' ), 0, 'PHILIPPICA', '1', 1, 0, 0, 'PHILIPPICA', 0, TRUE ),
+                   ( unhex( ?, '-' ), 1, 'Antequam', '1.1', 1, 1, 0, 'Antequam', 0, FALSE ),
+                   ( unhex( ?, '-' ), 2, 'Quonam', '2.1', 1, 2, 0, 'Quonam', 0, FALSE )
         ''',
         List.filled(3, duties),
       );
@@ -490,15 +490,15 @@ void main() {
         '''
         INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex,
                                              toIndex, editionLabel )
-            VALUES ( ?, '00000000-0000-0000-0000-0000000000c1', 'ORAT', 0, 'PHILIPPICA', NULL, 0,
+            VALUES ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 'ORAT', 0, 'PHILIPPICA', NULL, 0,
                      1, '1' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c2', 'TITL', 0, 'PHILIPPICA',
-                     '00000000-0000-0000-0000-0000000000c1', 0, 0, NULL ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c3', 'SECT', 0, '',
-                     '00000000-0000-0000-0000-0000000000c1', 1, 1, '1' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c4', 'ORAT', 1, '', NULL, 2, 2, '2' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c5', 'SECT', 0, '',
-                     '00000000-0000-0000-0000-0000000000c4', 2, 2, '1' )
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c2', '-' ), 'TITL', 0, 'PHILIPPICA',
+                     unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 0, 0, NULL ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c3', '-' ), 'SECT', 0, '',
+                     unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 1, 1, '1' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c4', '-' ), 'ORAT', 1, '', NULL, 2, 2, '2' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c5', '-' ), 'SECT', 0, '',
+                     unhex( '00000000-0000-0000-0000-0000000000c4', '-' ), 2, 2, '1' )
         ''',
         List.filled(5, duties),
       );
@@ -523,8 +523,8 @@ void main() {
         '''
         INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx,
                                   wordIdx, macronizedWord, uncertaintyBitMask, isTitle )
-            VALUES ( ?, 0, 'Arma', '1.1.1', 1, 0, 0, 'Arma', 0, FALSE ),
-                   ( ?, 1, 'Musa', '2.1.1', 1, 1, 0, 'Musa', 0, FALSE )
+            VALUES ( unhex( ?, '-' ), 0, 'Arma', '1.1.1', 1, 0, 0, 'Arma', 0, FALSE ),
+                   ( unhex( ?, '-' ), 1, 'Musa', '2.1.1', 1, 1, 0, 'Musa', 0, FALSE )
         ''',
         [duties, duties],
       );
@@ -532,12 +532,12 @@ void main() {
         '''
         INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex,
                                              toIndex, editionLabel )
-            VALUES ( ?, '00000000-0000-0000-0000-0000000000c4', 'BOOK', 0, '', NULL, 0, 0, '1' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c3', 'POEM', 0, '',
-                     '00000000-0000-0000-0000-0000000000c4', 0, 0, '1' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c2', 'BOOK', 1, '', NULL, 1, 1, '2' ),
-                   ( ?, '00000000-0000-0000-0000-0000000000c1', 'POEM', 0, '',
-                     '00000000-0000-0000-0000-0000000000c2', 1, 1, '1' )
+            VALUES ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c4', '-' ), 'BOOK', 0, '', NULL, 0, 0, '1' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c3', '-' ), 'POEM', 0, '',
+                     unhex( '00000000-0000-0000-0000-0000000000c4', '-' ), 0, 0, '1' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c2', '-' ), 'BOOK', 1, '', NULL, 1, 1, '2' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 'POEM', 0, '',
+                     unhex( '00000000-0000-0000-0000-0000000000c2', '-' ), 1, 1, '1' )
         ''',
         List.filled(4, duties),
       );
