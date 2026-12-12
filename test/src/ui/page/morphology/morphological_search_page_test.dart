@@ -90,6 +90,8 @@ Future<void> _search(WidgetTester tester, String text) async {
   await tester.pumpAndSettle();
 }
 
+Finder get _retryButton => find.byType(TextButton);
+
 AnalysisKeys? _openedKeys(GoRouter router) =>
     switch (router.routerDelegate.currentConfiguration.uri.queryParameters['keys']) {
       final keys? => AnalysisKeys.fromJson(keys),
@@ -190,7 +192,7 @@ void main() {
 
       expect(find.byType(ListTile), findsNothing);
 
-      await tester.tap(find.widgetWithText(TextButton, 'Retry'));
+      await tester.tap(_retryButton);
       await tester.pumpAndSettle();
 
       expect(find.byType(ListTile), findsNWidgets(2));

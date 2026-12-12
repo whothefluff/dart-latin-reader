@@ -43,6 +43,8 @@ final EnrichedAnalysis _ciceroniani = _ofCicero(
 );
 final Finder _entrysInflection = find.textContaining('ōnis, m.');
 
+Finder get _dictionaryButton => find.byType(ActionChip);
+
 /// Stands in for the dictionary entry that the card opens
 class _OpenedEntry extends StatelessWidget {
   const _OpenedEntry(
@@ -130,7 +132,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('View in Dictionary'));
+      await tester.tap(_dictionaryButton);
       await tester.pumpAndSettle();
 
       expect(find.byType(SnackBar), findsOneWidget);
@@ -151,7 +153,7 @@ void main() {
     testWidgets('a sublemma opens its entry in the dictionary', (tester) async {
       await _pumpCard(tester, _ciceroniani);
 
-      await tester.tap(find.text('View in Dictionary'));
+      await tester.tap(_dictionaryButton);
       await tester.pumpAndSettle();
 
       expect(tester.widget<_OpenedEntry>(find.byType(_OpenedEntry)).entryKey, 'Cicero');

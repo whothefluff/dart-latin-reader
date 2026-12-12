@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/ui/widget/show_error.dart';
 import 'package:latin_reader/src/ui/widget/show_loading.dart';
 
+Finder get _retryButton => find.byType(TextButton);
+
 void main() {
   group('showError', () {
     testWidgets('Retry runs a failed dependency again, and the provider loads', (tester) async {
@@ -33,7 +35,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.widgetWithText(TextButton, 'Retry'));
+      await tester.tap(_retryButton);
       await tester.pumpAndSettle();
 
       final container = ProviderScope.containerOf(tester.element(find.byType(Consumer)));

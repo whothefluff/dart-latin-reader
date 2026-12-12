@@ -121,6 +121,8 @@ Finder _result(String entryKey) => find.descendant(
 Finder _browseButton(String entryKey) =>
     find.descendant(of: _result(entryKey), matching: find.byType(IconButton));
 
+Finder get _retryButton => find.byType(TextButton);
+
 ScrollPosition _position(WidgetTester tester) {
   final list = find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable));
   return tester.state<ScrollableState>(list).position;
@@ -282,7 +284,7 @@ void main() {
       await tester.tap(_browseButton('sum1'));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.widgetWithText(TextButton, 'Retry'));
+      await tester.tap(_retryButton);
       await tester.pumpAndSettle();
 
       expect(_rowTop(tester, 'entry39'), 0);

@@ -524,7 +524,7 @@ Future<void> _goBack(WidgetTester tester) async {
 Future<void> _read(WidgetTester tester, String work) async {
   await tester.tap(find.text(work));
   await _settle(tester);
-  await tester.tap(find.widgetWithText(FilledButton, 'Read'));
+  await tester.tap(find.byType(FilledButton));
   await _settle(tester);
 }
 
@@ -532,6 +532,7 @@ Future<void> _read(WidgetTester tester, String work) async {
 Future<void> _lookUp(WidgetTester tester, String word) async {
   await tester.longPressAt(_centerOf(tester, word));
   await tester.pumpAndSettle(kDoubleTapTimeout);
+  // The toolbar buttons share a widget type, and ContextMenuButtonItem takes no key.
   await tester.tap(find.text('Morph'));
   await _settle(tester);
 }
@@ -571,7 +572,7 @@ Future<void> _visitFromTheReaderMenu(WidgetTester tester, IconData icon, Type pa
 
 /// Opens the Lewis & Short entry of the morphology on screen.
 Future<void> _openTheEntry(WidgetTester tester) async {
-  await tester.tap(find.text('View in Dictionary'));
+  await tester.tap(find.byType(ActionChip));
   await _settle(tester);
 }
 
@@ -605,9 +606,9 @@ Future<void> _readTheFirstHitOf(WidgetTester tester, String form) async {
 
 /// Searches the concordance for [form].
 Future<void> _searchTheConcordance(WidgetTester tester, String form) async {
-  await tester.enterText(find.widgetWithText(TextField, 'Word form'), form);
+  await tester.enterText(find.byType(TextField), form);
   await _settle(tester);
-  await tester.tap(find.text('Search'));
+  await tester.tap(find.bySubtype<FilledButton>());
   await _settle(tester);
 }
 

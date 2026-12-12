@@ -43,14 +43,14 @@ Future<void> _pumpEditor(
   await tester.pumpAndSettle();
 }
 
+Finder get _formField => find.byType(TextField);
+
+Finder get _searchButton => find.bySubtype<FilledButton>();
+
 Future<void> _tapSearch(WidgetTester tester) async {
-  final search = find.ancestor(
-    of: find.text('Search'),
-    matching: find.bySubtype<ButtonStyleButton>(),
-  );
-  await tester.ensureVisible(search);
+  await tester.ensureVisible(_searchButton);
   await tester.pumpAndSettle();
-  await tester.tap(search);
+  await tester.tap(_searchButton);
 }
 
 void main() {
@@ -66,7 +66,7 @@ void main() {
     await _tapSearch(tester);
     expect(searched?.slots, [frequencyRow]);
 
-    await tester.enterText(find.widgetWithText(TextField, 'Word form'), 'uoluit');
+    await tester.enterText(_formField, 'uoluit');
     await tester.pump();
     await _tapSearch(tester);
     expect(searched?.slots, [const FormCriterion('uoluit', exactCase: true)]);
@@ -75,18 +75,13 @@ void main() {
   testWidgets('a form field takes one word, and Search waits until it has one', (tester) async {
     ConcordanceQuery? searched;
     await _pumpEditor(tester, null, (query) => searched = query);
-    final field = find.widgetWithText(TextField, 'Word form');
-    final search = find.ancestor(
-      of: find.text('Search'),
-      matching: find.bySubtype<ButtonStyleButton>(),
-    );
-    bool canSearch() => tester.widget<ButtonStyleButton>(search).enabled;
+    bool canSearch() => tester.widget<ButtonStyleButton>(_searchButton).enabled;
 
-    await tester.enterText(field, 'puellam videt');
+    await tester.enterText(_formField, 'puellam videt');
     await tester.pump();
     expect(canSearch(), isFalse);
 
-    await tester.enterText(field, 'puellam');
+    await tester.enterText(_formField, 'puellam');
     await tester.pump();
     expect(canSearch(), isTrue);
     await _tapSearch(tester);

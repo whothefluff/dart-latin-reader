@@ -177,7 +177,7 @@ void main() {
 
     await tester.tap(_firstTileIn(WorksPage));
     await _load(tester, WorkDetailsPage);
-    await tester.tap(find.widgetWithText(FilledButton, 'Read'));
+    await tester.tap(_readButton);
     await _load(tester, TextPage);
   });
 
@@ -239,6 +239,8 @@ Future<void> _launch(WidgetTester tester) async {
 /// Taps the navigation destination with [icon].
 Future<void> _openTab(WidgetTester tester, IconData icon) =>
     tester.tap(find.byIcon(icon).hitTestable());
+
+Finder get _readButton => find.byType(FilledButton);
 
 /// Finds the first list tile inside [list] that a tap reaches.
 Finder _firstTileIn(Type list) =>
