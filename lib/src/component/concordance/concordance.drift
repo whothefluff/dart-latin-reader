@@ -52,10 +52,9 @@ CREATE TABLE "ConcordanceWorkContents"(
     "sentenceIdx" INTEGER NOT NULL,
     "wordIdx" INTEGER,
     "enclitic" TEXT,
-    "expansion" TEXT,
+    "hasExpansion" BOOLEAN NOT NULL,
     "macronizedWord" TEXT NOT NULL,
     "isTitle" BOOLEAN NOT NULL,
-    "normForm" TEXT,
     "encliticHostForm" TEXT,
     "macronEncliticHostForm" TEXT,
     "lookupForm" TEXT,
@@ -240,10 +239,10 @@ getConcordanceGrammarValues WITH GrammarValueRow.fromSql: SELECT partOfSpeech,
 -- (both, or one to leave titles out or keep only them). :sortNeighbour is the word hits are
 -- sorted by, counted from the hit: 1 is the next one, -1 the previous one, 0 none (text order).
 --
--- A spelled word is found by lookupForm, by the enclitic, and as written with an enclitic
--- (populusque, by encliticHostForm). The macron columns only add macrons to the same
--- letters, so they can only narrow what the plain ones find. A lemma or grammar word is found by
--- its candidate analyses (ConcordanceCountableWordCandidateAnalyses).
+-- For populusque, lookupForm is populusque, encliticHostForm is populus and enclitic is que.
+-- The macron columns have the same letters, so matching macrons can only narrow the results.
+-- A lemma or grammar criterion matches a token through its candidate analyses
+-- (ConcordanceCountableWordCandidateAnalyses).
 --
 -- SQLite has no estimate for the IN subqueries, so it gets some help: MATERIALIZED works out
 -- each word's spellings and analyses once, the unary + keeps the first word from reading the
@@ -406,7 +405,7 @@ getConcordanceHits(:works AS TEXT, :phrase AS TEXT, :sortNeighbour AS INTEGER):
          -- The word :sortNeighbour words after the last one or before the first one, in the hit's
          -- sentence and on its side of a title's end
          Sorted AS ( SELECT Hits.*,
-                            ( SELECT LOWER( Neighbour.normForm )
+                            ( SELECT LOWER( Neighbour.word )
                                   FROM ConcordanceWorkContents AS Neighbour
                                   WHERE :sortNeighbour <> 0
                                         AND Neighbour.workId = Hits.workId
@@ -426,7 +425,7 @@ getConcordanceHits(:works AS TEXT, :phrase AS TEXT, :sortNeighbour AS INTEGER):
                Context.idx AS contextIdx,
                Context.word AS contextWord,
                Context.macronizedWord AS contextMacronizedWord,
-               Context.expansion IS NOT NULL AS contextHasExpansion,
+               Context.hasExpansion AS contextHasExpansion,
                Context.sourceReference AS contextReference
             FROM Page
             CROSS JOIN ConcordanceWorkContents AS Context

@@ -100,14 +100,21 @@ void main() {
   /// Rows of (form, frequency's count, tokens written that way with an enclitic)
   Future<List<(String, int, int)>> counted(String formColumn, String lookupColumn) async {
     final rows = await db.customSelect('''
-      SELECT Counted.$formColumn AS form,
-             SUM( Counted.occurrences ) AS occurrences,
-             ( SELECT COUNT( * )
-                   FROM WorkContents
-                   WHERE WorkContents.enclitic IS NOT NULL
-                         AND WorkContents.$lookupColumn = Counted.$formColumn ) AS written
-          FROM ScopedFormFreq AS Counted
-          GROUP BY Counted.$formColumn''').get();
+      WITH CountedForms AS ( SELECT $formColumn AS form,
+                                    SUM( occurrences ) AS occurrences
+                                FROM ScopedFormFreq
+                                GROUP BY $formColumn ),
+           FormsWithEnclitics AS ( SELECT $lookupColumn AS form,
+                                          COUNT( * ) AS occurrences
+                                      FROM WorkContents
+                                      WHERE enclitic IS NOT NULL
+                                      GROUP BY $lookupColumn )
+          SELECT CountedForms.form,
+                 CountedForms.occurrences,
+                 COALESCE( FormsWithEnclitics.occurrences, 0 ) AS written
+              FROM CountedForms
+              LEFT JOIN FormsWithEnclitics
+                  ON FormsWithEnclitics.form = CountedForms.form''').get();
     return rows
         .map(
           (row) => (
