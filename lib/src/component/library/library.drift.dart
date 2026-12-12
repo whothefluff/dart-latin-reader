@@ -5222,23 +5222,6 @@ class WorkContentsCompanion extends i0.UpdateCompanion<i1.WorkContent> {
   }
 }
 
-i0.Index get workContentsLookupForm => i0.Index(
-  'WorkContents_LookupForm',
-  'CREATE INDEX WorkContents_LookupForm ON WorkContents (lookupForm) WHERE lookupForm IS NOT NULL',
-);
-i0.Index get workContentsEncliticHost => i0.Index(
-  'WorkContents_EncliticHost',
-  'CREATE INDEX WorkContents_EncliticHost ON WorkContents (baseNormForm) WHERE enclitic IS NOT NULL',
-);
-i0.Index get workContentsEnclitic => i0.Index(
-  'WorkContents_Enclitic',
-  'CREATE INDEX WorkContents_Enclitic ON WorkContents (enclitic) WHERE enclitic IS NOT NULL',
-);
-i0.Index get workContentsWordPosition => i0.Index(
-  'WorkContents_WordPosition',
-  'CREATE INDEX WorkContents_WordPosition ON WorkContents (workId, sentenceIdx, wordIdx) WHERE wordIdx IS NOT NULL',
-);
-
 class WorkContentSubdivisions extends i0.Table
     with i0.TableInfo<WorkContentSubdivisions, i1.WorkContentSubdivision> {
   @override

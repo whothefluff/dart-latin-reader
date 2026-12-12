@@ -90,6 +90,12 @@ void main() {
     expect(await starts([const FormCriterion('populus'), const FormCriterion('que')]), isEmpty);
   });
 
+  test('with macrons on, a host is found by its own macrons', () async {
+    await token(db, 0, 'rosaque', macron: 'rosāque', enclitic: 'que');
+    expect(await starts([const FormCriterion('rosā')], macrons: true), [0]);
+    expect(await starts([const FormCriterion('rosa')], macrons: true), isEmpty);
+  });
+
   test('each word of a contraction is found by its whole word, and is shown with it', () async {
     await token(db, 0, 'locutu', macron: 'locūtu', expansion: 'locūtus');
     await token(db, 1, "'", type: 4);
@@ -137,6 +143,7 @@ void main() {
     for (var idx = 0; idx < 3; idx++) {
       await token(db, idx, 'et');
     }
+    await populateConcordanceTables(db);
     final page = await repository.getHits(
       ConcordanceQuery(
         slots: const [FormCriterion('et'), FormCriterion('et')],
@@ -395,6 +402,7 @@ void main() {
     for (var idx = 0; idx < 8; idx++) {
       await token(db, idx, 'rosa', macron: idx.isEven ? 'rosā' : 'rosa');
     }
+    await populateConcordanceTables(db);
     final query = ConcordanceQuery(slots: const [FormCriterion('rosā')], matchMacrons: true);
     final first = await repository.getHits(query, [work], 0, 2, SpellingsWithSemivowels.none);
     final second = await repository.getHits(
@@ -415,6 +423,7 @@ void main() {
   test('a selected work without an author is searched, and only it', () async {
     await token(db, 0, 'rosa');
     await token(db, 4, 'rosa', workId: otherWork);
+    await populateConcordanceTables(db);
     final library = await catalog.LibraryRepository(db.libraryDrift).getCatalog();
     final selected = ConcordanceQuery(
       slots: const [FormCriterion('rosa')],

@@ -8,7 +8,6 @@ import 'package:latin_reader/src/component/concordance/concordance_query.dart'
     as i3;
 import 'package:latin_reader/src/component/concordance/grammar_values_api.dart'
     as i4;
-import 'package:latin_reader/src/component/library/library.drift.dart' as i5;
 
 typedef $ConcordanceDetailsCreateCompanionBuilder =
     i1.ConcordanceDetailsCompanion Function({
@@ -747,6 +746,419 @@ typedef $ConcordanceResolvedLnsRefsProcessedTableManager =
         >,
       ),
       i1.ConcordanceResolvedLnsRef,
+      i0.PrefetchHooks Function()
+    >;
+typedef $ConcordanceWorkContentsCreateCompanionBuilder =
+    i1.ConcordanceWorkContentsCompanion Function({
+      required String workId,
+      required int idx,
+      required String word,
+      required String sourceReference,
+      required int sentenceIdx,
+      i0.Value<int?> wordIdx,
+      i0.Value<String?> enclitic,
+      i0.Value<String?> expansion,
+      required String macronizedWord,
+      required bool isTitle,
+      i0.Value<String?> normForm,
+      i0.Value<String?> encliticHostForm,
+      i0.Value<String?> macronEncliticHostForm,
+      i0.Value<String?> lookupForm,
+      i0.Value<String?> macronLookupForm,
+    });
+typedef $ConcordanceWorkContentsUpdateCompanionBuilder =
+    i1.ConcordanceWorkContentsCompanion Function({
+      i0.Value<String> workId,
+      i0.Value<int> idx,
+      i0.Value<String> word,
+      i0.Value<String> sourceReference,
+      i0.Value<int> sentenceIdx,
+      i0.Value<int?> wordIdx,
+      i0.Value<String?> enclitic,
+      i0.Value<String?> expansion,
+      i0.Value<String> macronizedWord,
+      i0.Value<bool> isTitle,
+      i0.Value<String?> normForm,
+      i0.Value<String?> encliticHostForm,
+      i0.Value<String?> macronEncliticHostForm,
+      i0.Value<String?> lookupForm,
+      i0.Value<String?> macronLookupForm,
+    });
+
+class $ConcordanceWorkContentsFilterComposer
+    extends i0.Composer<i0.GeneratedDatabase, i1.ConcordanceWorkContents> {
+  $ConcordanceWorkContentsFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  i0.ColumnFilters<String> get workId => $composableBuilder(
+    column: $table.workId,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<int> get idx => $composableBuilder(
+    column: $table.idx,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<String> get word => $composableBuilder(
+    column: $table.word,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<String> get sourceReference => $composableBuilder(
+    column: $table.sourceReference,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<int> get sentenceIdx => $composableBuilder(
+    column: $table.sentenceIdx,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<int> get wordIdx => $composableBuilder(
+    column: $table.wordIdx,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<String> get enclitic => $composableBuilder(
+    column: $table.enclitic,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<String> get expansion => $composableBuilder(
+    column: $table.expansion,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<String> get macronizedWord => $composableBuilder(
+    column: $table.macronizedWord,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<bool> get isTitle => $composableBuilder(
+    column: $table.isTitle,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<String> get normForm => $composableBuilder(
+    column: $table.normForm,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<String> get encliticHostForm => $composableBuilder(
+    column: $table.encliticHostForm,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<String> get macronEncliticHostForm => $composableBuilder(
+    column: $table.macronEncliticHostForm,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<String> get lookupForm => $composableBuilder(
+    column: $table.lookupForm,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<String> get macronLookupForm => $composableBuilder(
+    column: $table.macronLookupForm,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+}
+
+class $ConcordanceWorkContentsOrderingComposer
+    extends i0.Composer<i0.GeneratedDatabase, i1.ConcordanceWorkContents> {
+  $ConcordanceWorkContentsOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  i0.ColumnOrderings<String> get workId => $composableBuilder(
+    column: $table.workId,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<int> get idx => $composableBuilder(
+    column: $table.idx,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<String> get word => $composableBuilder(
+    column: $table.word,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<String> get sourceReference => $composableBuilder(
+    column: $table.sourceReference,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<int> get sentenceIdx => $composableBuilder(
+    column: $table.sentenceIdx,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<int> get wordIdx => $composableBuilder(
+    column: $table.wordIdx,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<String> get enclitic => $composableBuilder(
+    column: $table.enclitic,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<String> get expansion => $composableBuilder(
+    column: $table.expansion,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<String> get macronizedWord => $composableBuilder(
+    column: $table.macronizedWord,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<bool> get isTitle => $composableBuilder(
+    column: $table.isTitle,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<String> get normForm => $composableBuilder(
+    column: $table.normForm,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<String> get encliticHostForm => $composableBuilder(
+    column: $table.encliticHostForm,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<String> get macronEncliticHostForm => $composableBuilder(
+    column: $table.macronEncliticHostForm,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<String> get lookupForm => $composableBuilder(
+    column: $table.lookupForm,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<String> get macronLookupForm => $composableBuilder(
+    column: $table.macronLookupForm,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+}
+
+class $ConcordanceWorkContentsAnnotationComposer
+    extends i0.Composer<i0.GeneratedDatabase, i1.ConcordanceWorkContents> {
+  $ConcordanceWorkContentsAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  i0.GeneratedColumn<String> get workId =>
+      $composableBuilder(column: $table.workId, builder: (column) => column);
+
+  i0.GeneratedColumn<int> get idx =>
+      $composableBuilder(column: $table.idx, builder: (column) => column);
+
+  i0.GeneratedColumn<String> get word =>
+      $composableBuilder(column: $table.word, builder: (column) => column);
+
+  i0.GeneratedColumn<String> get sourceReference => $composableBuilder(
+    column: $table.sourceReference,
+    builder: (column) => column,
+  );
+
+  i0.GeneratedColumn<int> get sentenceIdx => $composableBuilder(
+    column: $table.sentenceIdx,
+    builder: (column) => column,
+  );
+
+  i0.GeneratedColumn<int> get wordIdx =>
+      $composableBuilder(column: $table.wordIdx, builder: (column) => column);
+
+  i0.GeneratedColumn<String> get enclitic =>
+      $composableBuilder(column: $table.enclitic, builder: (column) => column);
+
+  i0.GeneratedColumn<String> get expansion =>
+      $composableBuilder(column: $table.expansion, builder: (column) => column);
+
+  i0.GeneratedColumn<String> get macronizedWord => $composableBuilder(
+    column: $table.macronizedWord,
+    builder: (column) => column,
+  );
+
+  i0.GeneratedColumn<bool> get isTitle =>
+      $composableBuilder(column: $table.isTitle, builder: (column) => column);
+
+  i0.GeneratedColumn<String> get normForm =>
+      $composableBuilder(column: $table.normForm, builder: (column) => column);
+
+  i0.GeneratedColumn<String> get encliticHostForm => $composableBuilder(
+    column: $table.encliticHostForm,
+    builder: (column) => column,
+  );
+
+  i0.GeneratedColumn<String> get macronEncliticHostForm => $composableBuilder(
+    column: $table.macronEncliticHostForm,
+    builder: (column) => column,
+  );
+
+  i0.GeneratedColumn<String> get lookupForm => $composableBuilder(
+    column: $table.lookupForm,
+    builder: (column) => column,
+  );
+
+  i0.GeneratedColumn<String> get macronLookupForm => $composableBuilder(
+    column: $table.macronLookupForm,
+    builder: (column) => column,
+  );
+}
+
+class $ConcordanceWorkContentsTableManager
+    extends
+        i0.RootTableManager<
+          i0.GeneratedDatabase,
+          i1.ConcordanceWorkContents,
+          i1.ConcordanceWorkContent,
+          i1.$ConcordanceWorkContentsFilterComposer,
+          i1.$ConcordanceWorkContentsOrderingComposer,
+          i1.$ConcordanceWorkContentsAnnotationComposer,
+          $ConcordanceWorkContentsCreateCompanionBuilder,
+          $ConcordanceWorkContentsUpdateCompanionBuilder,
+          (
+            i1.ConcordanceWorkContent,
+            i0.BaseReferences<
+              i0.GeneratedDatabase,
+              i1.ConcordanceWorkContents,
+              i1.ConcordanceWorkContent
+            >,
+          ),
+          i1.ConcordanceWorkContent,
+          i0.PrefetchHooks Function()
+        > {
+  $ConcordanceWorkContentsTableManager(
+    i0.GeneratedDatabase db,
+    i1.ConcordanceWorkContents table,
+  ) : super(
+        i0.TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              i1.$ConcordanceWorkContentsFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => i1
+              .$ConcordanceWorkContentsOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              i1.$ConcordanceWorkContentsAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                i0.Value<String> workId = const i0.Value.absent(),
+                i0.Value<int> idx = const i0.Value.absent(),
+                i0.Value<String> word = const i0.Value.absent(),
+                i0.Value<String> sourceReference = const i0.Value.absent(),
+                i0.Value<int> sentenceIdx = const i0.Value.absent(),
+                i0.Value<int?> wordIdx = const i0.Value.absent(),
+                i0.Value<String?> enclitic = const i0.Value.absent(),
+                i0.Value<String?> expansion = const i0.Value.absent(),
+                i0.Value<String> macronizedWord = const i0.Value.absent(),
+                i0.Value<bool> isTitle = const i0.Value.absent(),
+                i0.Value<String?> normForm = const i0.Value.absent(),
+                i0.Value<String?> encliticHostForm = const i0.Value.absent(),
+                i0.Value<String?> macronEncliticHostForm =
+                    const i0.Value.absent(),
+                i0.Value<String?> lookupForm = const i0.Value.absent(),
+                i0.Value<String?> macronLookupForm = const i0.Value.absent(),
+              }) => i1.ConcordanceWorkContentsCompanion(
+                workId: workId,
+                idx: idx,
+                word: word,
+                sourceReference: sourceReference,
+                sentenceIdx: sentenceIdx,
+                wordIdx: wordIdx,
+                enclitic: enclitic,
+                expansion: expansion,
+                macronizedWord: macronizedWord,
+                isTitle: isTitle,
+                normForm: normForm,
+                encliticHostForm: encliticHostForm,
+                macronEncliticHostForm: macronEncliticHostForm,
+                lookupForm: lookupForm,
+                macronLookupForm: macronLookupForm,
+              ),
+          createCompanionCallback:
+              ({
+                required String workId,
+                required int idx,
+                required String word,
+                required String sourceReference,
+                required int sentenceIdx,
+                i0.Value<int?> wordIdx = const i0.Value.absent(),
+                i0.Value<String?> enclitic = const i0.Value.absent(),
+                i0.Value<String?> expansion = const i0.Value.absent(),
+                required String macronizedWord,
+                required bool isTitle,
+                i0.Value<String?> normForm = const i0.Value.absent(),
+                i0.Value<String?> encliticHostForm = const i0.Value.absent(),
+                i0.Value<String?> macronEncliticHostForm =
+                    const i0.Value.absent(),
+                i0.Value<String?> lookupForm = const i0.Value.absent(),
+                i0.Value<String?> macronLookupForm = const i0.Value.absent(),
+              }) => i1.ConcordanceWorkContentsCompanion.insert(
+                workId: workId,
+                idx: idx,
+                word: word,
+                sourceReference: sourceReference,
+                sentenceIdx: sentenceIdx,
+                wordIdx: wordIdx,
+                enclitic: enclitic,
+                expansion: expansion,
+                macronizedWord: macronizedWord,
+                isTitle: isTitle,
+                normForm: normForm,
+                encliticHostForm: encliticHostForm,
+                macronEncliticHostForm: macronEncliticHostForm,
+                lookupForm: lookupForm,
+                macronLookupForm: macronLookupForm,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $ConcordanceWorkContentsProcessedTableManager =
+    i0.ProcessedTableManager<
+      i0.GeneratedDatabase,
+      i1.ConcordanceWorkContents,
+      i1.ConcordanceWorkContent,
+      i1.$ConcordanceWorkContentsFilterComposer,
+      i1.$ConcordanceWorkContentsOrderingComposer,
+      i1.$ConcordanceWorkContentsAnnotationComposer,
+      $ConcordanceWorkContentsCreateCompanionBuilder,
+      $ConcordanceWorkContentsUpdateCompanionBuilder,
+      (
+        i1.ConcordanceWorkContent,
+        i0.BaseReferences<
+          i0.GeneratedDatabase,
+          i1.ConcordanceWorkContents,
+          i1.ConcordanceWorkContent
+        >,
+      ),
+      i1.ConcordanceWorkContent,
       i0.PrefetchHooks Function()
     >;
 typedef $ConcordanceCountableWordCandidateAnalysesCreateCompanionBuilder =
@@ -2560,6 +2972,935 @@ class ConcordanceResolvedLnsRefsCompanion
   }
 }
 
+class ConcordanceWorkContents extends i0.Table
+    with i0.TableInfo<ConcordanceWorkContents, i1.ConcordanceWorkContent> {
+  @override
+  final i0.GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  ConcordanceWorkContents(this.attachedDatabase, [this._alias]);
+  static const i0.VerificationMeta _workIdMeta = const i0.VerificationMeta(
+    'workId',
+  );
+  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
+    'workId',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL',
+  );
+  static const i0.VerificationMeta _idxMeta = const i0.VerificationMeta('idx');
+  late final i0.GeneratedColumn<int> idx = i0.GeneratedColumn<int>(
+    'idx',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.int,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL',
+  );
+  static const i0.VerificationMeta _wordMeta = const i0.VerificationMeta(
+    'word',
+  );
+  late final i0.GeneratedColumn<String> word = i0.GeneratedColumn<String>(
+    'word',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL',
+  );
+  static const i0.VerificationMeta _sourceReferenceMeta =
+      const i0.VerificationMeta('sourceReference');
+  late final i0.GeneratedColumn<String> sourceReference =
+      i0.GeneratedColumn<String>(
+        'sourceReference',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.string,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL',
+      );
+  static const i0.VerificationMeta _sentenceIdxMeta = const i0.VerificationMeta(
+    'sentenceIdx',
+  );
+  late final i0.GeneratedColumn<int> sentenceIdx = i0.GeneratedColumn<int>(
+    'sentenceIdx',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.int,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL',
+  );
+  static const i0.VerificationMeta _wordIdxMeta = const i0.VerificationMeta(
+    'wordIdx',
+  );
+  late final i0.GeneratedColumn<int> wordIdx = i0.GeneratedColumn<int>(
+    'wordIdx',
+    aliasedName,
+    true,
+    type: i0.DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: '',
+  );
+  static const i0.VerificationMeta _encliticMeta = const i0.VerificationMeta(
+    'enclitic',
+  );
+  late final i0.GeneratedColumn<String> enclitic = i0.GeneratedColumn<String>(
+    'enclitic',
+    aliasedName,
+    true,
+    type: i0.DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: '',
+  );
+  static const i0.VerificationMeta _expansionMeta = const i0.VerificationMeta(
+    'expansion',
+  );
+  late final i0.GeneratedColumn<String> expansion = i0.GeneratedColumn<String>(
+    'expansion',
+    aliasedName,
+    true,
+    type: i0.DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: '',
+  );
+  static const i0.VerificationMeta _macronizedWordMeta =
+      const i0.VerificationMeta('macronizedWord');
+  late final i0.GeneratedColumn<String> macronizedWord =
+      i0.GeneratedColumn<String>(
+        'macronizedWord',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.string,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL',
+      );
+  static const i0.VerificationMeta _isTitleMeta = const i0.VerificationMeta(
+    'isTitle',
+  );
+  late final i0.GeneratedColumn<bool> isTitle = i0.GeneratedColumn<bool>(
+    'isTitle',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.bool,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL',
+  );
+  static const i0.VerificationMeta _normFormMeta = const i0.VerificationMeta(
+    'normForm',
+  );
+  late final i0.GeneratedColumn<String> normForm = i0.GeneratedColumn<String>(
+    'normForm',
+    aliasedName,
+    true,
+    type: i0.DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: '',
+  );
+  static const i0.VerificationMeta _encliticHostFormMeta =
+      const i0.VerificationMeta('encliticHostForm');
+  late final i0.GeneratedColumn<String> encliticHostForm =
+      i0.GeneratedColumn<String>(
+        'encliticHostForm',
+        aliasedName,
+        true,
+        type: i0.DriftSqlType.string,
+        requiredDuringInsert: false,
+        $customConstraints: '',
+      );
+  static const i0.VerificationMeta _macronEncliticHostFormMeta =
+      const i0.VerificationMeta('macronEncliticHostForm');
+  late final i0.GeneratedColumn<String> macronEncliticHostForm =
+      i0.GeneratedColumn<String>(
+        'macronEncliticHostForm',
+        aliasedName,
+        true,
+        type: i0.DriftSqlType.string,
+        requiredDuringInsert: false,
+        $customConstraints: '',
+      );
+  static const i0.VerificationMeta _lookupFormMeta = const i0.VerificationMeta(
+    'lookupForm',
+  );
+  late final i0.GeneratedColumn<String> lookupForm = i0.GeneratedColumn<String>(
+    'lookupForm',
+    aliasedName,
+    true,
+    type: i0.DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: '',
+  );
+  static const i0.VerificationMeta _macronLookupFormMeta =
+      const i0.VerificationMeta('macronLookupForm');
+  late final i0.GeneratedColumn<String> macronLookupForm =
+      i0.GeneratedColumn<String>(
+        'macronLookupForm',
+        aliasedName,
+        true,
+        type: i0.DriftSqlType.string,
+        requiredDuringInsert: false,
+        $customConstraints: '',
+      );
+  @override
+  List<i0.GeneratedColumn> get $columns => [
+    workId,
+    idx,
+    word,
+    sourceReference,
+    sentenceIdx,
+    wordIdx,
+    enclitic,
+    expansion,
+    macronizedWord,
+    isTitle,
+    normForm,
+    encliticHostForm,
+    macronEncliticHostForm,
+    lookupForm,
+    macronLookupForm,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'ConcordanceWorkContents';
+  @override
+  i0.VerificationContext validateIntegrity(
+    i0.Insertable<i1.ConcordanceWorkContent> instance, {
+    bool isInserting = false,
+  }) {
+    final context = i0.VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('workId')) {
+      context.handle(
+        _workIdMeta,
+        workId.isAcceptableOrUnknown(data['workId']!, _workIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_workIdMeta);
+    }
+    if (data.containsKey('idx')) {
+      context.handle(
+        _idxMeta,
+        idx.isAcceptableOrUnknown(data['idx']!, _idxMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_idxMeta);
+    }
+    if (data.containsKey('word')) {
+      context.handle(
+        _wordMeta,
+        word.isAcceptableOrUnknown(data['word']!, _wordMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_wordMeta);
+    }
+    if (data.containsKey('sourceReference')) {
+      context.handle(
+        _sourceReferenceMeta,
+        sourceReference.isAcceptableOrUnknown(
+          data['sourceReference']!,
+          _sourceReferenceMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceReferenceMeta);
+    }
+    if (data.containsKey('sentenceIdx')) {
+      context.handle(
+        _sentenceIdxMeta,
+        sentenceIdx.isAcceptableOrUnknown(
+          data['sentenceIdx']!,
+          _sentenceIdxMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_sentenceIdxMeta);
+    }
+    if (data.containsKey('wordIdx')) {
+      context.handle(
+        _wordIdxMeta,
+        wordIdx.isAcceptableOrUnknown(data['wordIdx']!, _wordIdxMeta),
+      );
+    }
+    if (data.containsKey('enclitic')) {
+      context.handle(
+        _encliticMeta,
+        enclitic.isAcceptableOrUnknown(data['enclitic']!, _encliticMeta),
+      );
+    }
+    if (data.containsKey('expansion')) {
+      context.handle(
+        _expansionMeta,
+        expansion.isAcceptableOrUnknown(data['expansion']!, _expansionMeta),
+      );
+    }
+    if (data.containsKey('macronizedWord')) {
+      context.handle(
+        _macronizedWordMeta,
+        macronizedWord.isAcceptableOrUnknown(
+          data['macronizedWord']!,
+          _macronizedWordMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_macronizedWordMeta);
+    }
+    if (data.containsKey('isTitle')) {
+      context.handle(
+        _isTitleMeta,
+        isTitle.isAcceptableOrUnknown(data['isTitle']!, _isTitleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_isTitleMeta);
+    }
+    if (data.containsKey('normForm')) {
+      context.handle(
+        _normFormMeta,
+        normForm.isAcceptableOrUnknown(data['normForm']!, _normFormMeta),
+      );
+    }
+    if (data.containsKey('encliticHostForm')) {
+      context.handle(
+        _encliticHostFormMeta,
+        encliticHostForm.isAcceptableOrUnknown(
+          data['encliticHostForm']!,
+          _encliticHostFormMeta,
+        ),
+      );
+    }
+    if (data.containsKey('macronEncliticHostForm')) {
+      context.handle(
+        _macronEncliticHostFormMeta,
+        macronEncliticHostForm.isAcceptableOrUnknown(
+          data['macronEncliticHostForm']!,
+          _macronEncliticHostFormMeta,
+        ),
+      );
+    }
+    if (data.containsKey('lookupForm')) {
+      context.handle(
+        _lookupFormMeta,
+        lookupForm.isAcceptableOrUnknown(data['lookupForm']!, _lookupFormMeta),
+      );
+    }
+    if (data.containsKey('macronLookupForm')) {
+      context.handle(
+        _macronLookupFormMeta,
+        macronLookupForm.isAcceptableOrUnknown(
+          data['macronLookupForm']!,
+          _macronLookupFormMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<i0.GeneratedColumn> get $primaryKey => {workId, idx};
+  @override
+  i1.ConcordanceWorkContent map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return i1.ConcordanceWorkContent(
+      workId: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.string,
+        data['${effectivePrefix}workId'],
+      )!,
+      idx: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.int,
+        data['${effectivePrefix}idx'],
+      )!,
+      word: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.string,
+        data['${effectivePrefix}word'],
+      )!,
+      sourceReference: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.string,
+        data['${effectivePrefix}sourceReference'],
+      )!,
+      sentenceIdx: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.int,
+        data['${effectivePrefix}sentenceIdx'],
+      )!,
+      wordIdx: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.int,
+        data['${effectivePrefix}wordIdx'],
+      ),
+      enclitic: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.string,
+        data['${effectivePrefix}enclitic'],
+      ),
+      expansion: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.string,
+        data['${effectivePrefix}expansion'],
+      ),
+      macronizedWord: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.string,
+        data['${effectivePrefix}macronizedWord'],
+      )!,
+      isTitle: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.bool,
+        data['${effectivePrefix}isTitle'],
+      )!,
+      normForm: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.string,
+        data['${effectivePrefix}normForm'],
+      ),
+      encliticHostForm: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.string,
+        data['${effectivePrefix}encliticHostForm'],
+      ),
+      macronEncliticHostForm: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.string,
+        data['${effectivePrefix}macronEncliticHostForm'],
+      ),
+      lookupForm: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.string,
+        data['${effectivePrefix}lookupForm'],
+      ),
+      macronLookupForm: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.string,
+        data['${effectivePrefix}macronLookupForm'],
+      ),
+    );
+  }
+
+  @override
+  ConcordanceWorkContents createAlias(String alias) {
+    return ConcordanceWorkContents(attachedDatabase, alias);
+  }
+
+  @override
+  bool get withoutRowId => true;
+  @override
+  bool get isStrict => true;
+  @override
+  List<String> get customConstraints => const ['PRIMARY KEY(workId, idx)'];
+  @override
+  bool get dontWriteConstraints => true;
+}
+
+class ConcordanceWorkContent extends i0.DataClass
+    implements i0.Insertable<i1.ConcordanceWorkContent> {
+  final String workId;
+  final int idx;
+  final String word;
+  final String sourceReference;
+  final int sentenceIdx;
+  final int? wordIdx;
+  final String? enclitic;
+  final String? expansion;
+  final String macronizedWord;
+  final bool isTitle;
+  final String? normForm;
+  final String? encliticHostForm;
+  final String? macronEncliticHostForm;
+  final String? lookupForm;
+  final String? macronLookupForm;
+  const ConcordanceWorkContent({
+    required this.workId,
+    required this.idx,
+    required this.word,
+    required this.sourceReference,
+    required this.sentenceIdx,
+    this.wordIdx,
+    this.enclitic,
+    this.expansion,
+    required this.macronizedWord,
+    required this.isTitle,
+    this.normForm,
+    this.encliticHostForm,
+    this.macronEncliticHostForm,
+    this.lookupForm,
+    this.macronLookupForm,
+  });
+  @override
+  Map<String, i0.Expression> toColumns(bool nullToAbsent) {
+    final map = <String, i0.Expression>{};
+    map['workId'] = i0.Variable<String>(workId);
+    map['idx'] = i0.Variable<int>(idx);
+    map['word'] = i0.Variable<String>(word);
+    map['sourceReference'] = i0.Variable<String>(sourceReference);
+    map['sentenceIdx'] = i0.Variable<int>(sentenceIdx);
+    if (!nullToAbsent || wordIdx != null) {
+      map['wordIdx'] = i0.Variable<int>(wordIdx);
+    }
+    if (!nullToAbsent || enclitic != null) {
+      map['enclitic'] = i0.Variable<String>(enclitic);
+    }
+    if (!nullToAbsent || expansion != null) {
+      map['expansion'] = i0.Variable<String>(expansion);
+    }
+    map['macronizedWord'] = i0.Variable<String>(macronizedWord);
+    map['isTitle'] = i0.Variable<bool>(isTitle);
+    if (!nullToAbsent || normForm != null) {
+      map['normForm'] = i0.Variable<String>(normForm);
+    }
+    if (!nullToAbsent || encliticHostForm != null) {
+      map['encliticHostForm'] = i0.Variable<String>(encliticHostForm);
+    }
+    if (!nullToAbsent || macronEncliticHostForm != null) {
+      map['macronEncliticHostForm'] = i0.Variable<String>(
+        macronEncliticHostForm,
+      );
+    }
+    if (!nullToAbsent || lookupForm != null) {
+      map['lookupForm'] = i0.Variable<String>(lookupForm);
+    }
+    if (!nullToAbsent || macronLookupForm != null) {
+      map['macronLookupForm'] = i0.Variable<String>(macronLookupForm);
+    }
+    return map;
+  }
+
+  i1.ConcordanceWorkContentsCompanion toCompanion(bool nullToAbsent) {
+    return i1.ConcordanceWorkContentsCompanion(
+      workId: i0.Value(workId),
+      idx: i0.Value(idx),
+      word: i0.Value(word),
+      sourceReference: i0.Value(sourceReference),
+      sentenceIdx: i0.Value(sentenceIdx),
+      wordIdx: wordIdx == null && nullToAbsent
+          ? const i0.Value.absent()
+          : i0.Value(wordIdx),
+      enclitic: enclitic == null && nullToAbsent
+          ? const i0.Value.absent()
+          : i0.Value(enclitic),
+      expansion: expansion == null && nullToAbsent
+          ? const i0.Value.absent()
+          : i0.Value(expansion),
+      macronizedWord: i0.Value(macronizedWord),
+      isTitle: i0.Value(isTitle),
+      normForm: normForm == null && nullToAbsent
+          ? const i0.Value.absent()
+          : i0.Value(normForm),
+      encliticHostForm: encliticHostForm == null && nullToAbsent
+          ? const i0.Value.absent()
+          : i0.Value(encliticHostForm),
+      macronEncliticHostForm: macronEncliticHostForm == null && nullToAbsent
+          ? const i0.Value.absent()
+          : i0.Value(macronEncliticHostForm),
+      lookupForm: lookupForm == null && nullToAbsent
+          ? const i0.Value.absent()
+          : i0.Value(lookupForm),
+      macronLookupForm: macronLookupForm == null && nullToAbsent
+          ? const i0.Value.absent()
+          : i0.Value(macronLookupForm),
+    );
+  }
+
+  factory ConcordanceWorkContent.fromJson(
+    Map<String, dynamic> json, {
+    i0.ValueSerializer? serializer,
+  }) {
+    serializer ??= i0.driftRuntimeOptions.defaultSerializer;
+    return ConcordanceWorkContent(
+      workId: serializer.fromJson<String>(json['workId']),
+      idx: serializer.fromJson<int>(json['idx']),
+      word: serializer.fromJson<String>(json['word']),
+      sourceReference: serializer.fromJson<String>(json['sourceReference']),
+      sentenceIdx: serializer.fromJson<int>(json['sentenceIdx']),
+      wordIdx: serializer.fromJson<int?>(json['wordIdx']),
+      enclitic: serializer.fromJson<String?>(json['enclitic']),
+      expansion: serializer.fromJson<String?>(json['expansion']),
+      macronizedWord: serializer.fromJson<String>(json['macronizedWord']),
+      isTitle: serializer.fromJson<bool>(json['isTitle']),
+      normForm: serializer.fromJson<String?>(json['normForm']),
+      encliticHostForm: serializer.fromJson<String?>(json['encliticHostForm']),
+      macronEncliticHostForm: serializer.fromJson<String?>(
+        json['macronEncliticHostForm'],
+      ),
+      lookupForm: serializer.fromJson<String?>(json['lookupForm']),
+      macronLookupForm: serializer.fromJson<String?>(json['macronLookupForm']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({i0.ValueSerializer? serializer}) {
+    serializer ??= i0.driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'workId': serializer.toJson<String>(workId),
+      'idx': serializer.toJson<int>(idx),
+      'word': serializer.toJson<String>(word),
+      'sourceReference': serializer.toJson<String>(sourceReference),
+      'sentenceIdx': serializer.toJson<int>(sentenceIdx),
+      'wordIdx': serializer.toJson<int?>(wordIdx),
+      'enclitic': serializer.toJson<String?>(enclitic),
+      'expansion': serializer.toJson<String?>(expansion),
+      'macronizedWord': serializer.toJson<String>(macronizedWord),
+      'isTitle': serializer.toJson<bool>(isTitle),
+      'normForm': serializer.toJson<String?>(normForm),
+      'encliticHostForm': serializer.toJson<String?>(encliticHostForm),
+      'macronEncliticHostForm': serializer.toJson<String?>(
+        macronEncliticHostForm,
+      ),
+      'lookupForm': serializer.toJson<String?>(lookupForm),
+      'macronLookupForm': serializer.toJson<String?>(macronLookupForm),
+    };
+  }
+
+  i1.ConcordanceWorkContent copyWith({
+    String? workId,
+    int? idx,
+    String? word,
+    String? sourceReference,
+    int? sentenceIdx,
+    i0.Value<int?> wordIdx = const i0.Value.absent(),
+    i0.Value<String?> enclitic = const i0.Value.absent(),
+    i0.Value<String?> expansion = const i0.Value.absent(),
+    String? macronizedWord,
+    bool? isTitle,
+    i0.Value<String?> normForm = const i0.Value.absent(),
+    i0.Value<String?> encliticHostForm = const i0.Value.absent(),
+    i0.Value<String?> macronEncliticHostForm = const i0.Value.absent(),
+    i0.Value<String?> lookupForm = const i0.Value.absent(),
+    i0.Value<String?> macronLookupForm = const i0.Value.absent(),
+  }) => i1.ConcordanceWorkContent(
+    workId: workId ?? this.workId,
+    idx: idx ?? this.idx,
+    word: word ?? this.word,
+    sourceReference: sourceReference ?? this.sourceReference,
+    sentenceIdx: sentenceIdx ?? this.sentenceIdx,
+    wordIdx: wordIdx.present ? wordIdx.value : this.wordIdx,
+    enclitic: enclitic.present ? enclitic.value : this.enclitic,
+    expansion: expansion.present ? expansion.value : this.expansion,
+    macronizedWord: macronizedWord ?? this.macronizedWord,
+    isTitle: isTitle ?? this.isTitle,
+    normForm: normForm.present ? normForm.value : this.normForm,
+    encliticHostForm: encliticHostForm.present
+        ? encliticHostForm.value
+        : this.encliticHostForm,
+    macronEncliticHostForm: macronEncliticHostForm.present
+        ? macronEncliticHostForm.value
+        : this.macronEncliticHostForm,
+    lookupForm: lookupForm.present ? lookupForm.value : this.lookupForm,
+    macronLookupForm: macronLookupForm.present
+        ? macronLookupForm.value
+        : this.macronLookupForm,
+  );
+  ConcordanceWorkContent copyWithCompanion(
+    i1.ConcordanceWorkContentsCompanion data,
+  ) {
+    return ConcordanceWorkContent(
+      workId: data.workId.present ? data.workId.value : this.workId,
+      idx: data.idx.present ? data.idx.value : this.idx,
+      word: data.word.present ? data.word.value : this.word,
+      sourceReference: data.sourceReference.present
+          ? data.sourceReference.value
+          : this.sourceReference,
+      sentenceIdx: data.sentenceIdx.present
+          ? data.sentenceIdx.value
+          : this.sentenceIdx,
+      wordIdx: data.wordIdx.present ? data.wordIdx.value : this.wordIdx,
+      enclitic: data.enclitic.present ? data.enclitic.value : this.enclitic,
+      expansion: data.expansion.present ? data.expansion.value : this.expansion,
+      macronizedWord: data.macronizedWord.present
+          ? data.macronizedWord.value
+          : this.macronizedWord,
+      isTitle: data.isTitle.present ? data.isTitle.value : this.isTitle,
+      normForm: data.normForm.present ? data.normForm.value : this.normForm,
+      encliticHostForm: data.encliticHostForm.present
+          ? data.encliticHostForm.value
+          : this.encliticHostForm,
+      macronEncliticHostForm: data.macronEncliticHostForm.present
+          ? data.macronEncliticHostForm.value
+          : this.macronEncliticHostForm,
+      lookupForm: data.lookupForm.present
+          ? data.lookupForm.value
+          : this.lookupForm,
+      macronLookupForm: data.macronLookupForm.present
+          ? data.macronLookupForm.value
+          : this.macronLookupForm,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ConcordanceWorkContent(')
+          ..write('workId: $workId, ')
+          ..write('idx: $idx, ')
+          ..write('word: $word, ')
+          ..write('sourceReference: $sourceReference, ')
+          ..write('sentenceIdx: $sentenceIdx, ')
+          ..write('wordIdx: $wordIdx, ')
+          ..write('enclitic: $enclitic, ')
+          ..write('expansion: $expansion, ')
+          ..write('macronizedWord: $macronizedWord, ')
+          ..write('isTitle: $isTitle, ')
+          ..write('normForm: $normForm, ')
+          ..write('encliticHostForm: $encliticHostForm, ')
+          ..write('macronEncliticHostForm: $macronEncliticHostForm, ')
+          ..write('lookupForm: $lookupForm, ')
+          ..write('macronLookupForm: $macronLookupForm')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    workId,
+    idx,
+    word,
+    sourceReference,
+    sentenceIdx,
+    wordIdx,
+    enclitic,
+    expansion,
+    macronizedWord,
+    isTitle,
+    normForm,
+    encliticHostForm,
+    macronEncliticHostForm,
+    lookupForm,
+    macronLookupForm,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is i1.ConcordanceWorkContent &&
+          other.workId == this.workId &&
+          other.idx == this.idx &&
+          other.word == this.word &&
+          other.sourceReference == this.sourceReference &&
+          other.sentenceIdx == this.sentenceIdx &&
+          other.wordIdx == this.wordIdx &&
+          other.enclitic == this.enclitic &&
+          other.expansion == this.expansion &&
+          other.macronizedWord == this.macronizedWord &&
+          other.isTitle == this.isTitle &&
+          other.normForm == this.normForm &&
+          other.encliticHostForm == this.encliticHostForm &&
+          other.macronEncliticHostForm == this.macronEncliticHostForm &&
+          other.lookupForm == this.lookupForm &&
+          other.macronLookupForm == this.macronLookupForm);
+}
+
+class ConcordanceWorkContentsCompanion
+    extends i0.UpdateCompanion<i1.ConcordanceWorkContent> {
+  final i0.Value<String> workId;
+  final i0.Value<int> idx;
+  final i0.Value<String> word;
+  final i0.Value<String> sourceReference;
+  final i0.Value<int> sentenceIdx;
+  final i0.Value<int?> wordIdx;
+  final i0.Value<String?> enclitic;
+  final i0.Value<String?> expansion;
+  final i0.Value<String> macronizedWord;
+  final i0.Value<bool> isTitle;
+  final i0.Value<String?> normForm;
+  final i0.Value<String?> encliticHostForm;
+  final i0.Value<String?> macronEncliticHostForm;
+  final i0.Value<String?> lookupForm;
+  final i0.Value<String?> macronLookupForm;
+  const ConcordanceWorkContentsCompanion({
+    this.workId = const i0.Value.absent(),
+    this.idx = const i0.Value.absent(),
+    this.word = const i0.Value.absent(),
+    this.sourceReference = const i0.Value.absent(),
+    this.sentenceIdx = const i0.Value.absent(),
+    this.wordIdx = const i0.Value.absent(),
+    this.enclitic = const i0.Value.absent(),
+    this.expansion = const i0.Value.absent(),
+    this.macronizedWord = const i0.Value.absent(),
+    this.isTitle = const i0.Value.absent(),
+    this.normForm = const i0.Value.absent(),
+    this.encliticHostForm = const i0.Value.absent(),
+    this.macronEncliticHostForm = const i0.Value.absent(),
+    this.lookupForm = const i0.Value.absent(),
+    this.macronLookupForm = const i0.Value.absent(),
+  });
+  ConcordanceWorkContentsCompanion.insert({
+    required String workId,
+    required int idx,
+    required String word,
+    required String sourceReference,
+    required int sentenceIdx,
+    this.wordIdx = const i0.Value.absent(),
+    this.enclitic = const i0.Value.absent(),
+    this.expansion = const i0.Value.absent(),
+    required String macronizedWord,
+    required bool isTitle,
+    this.normForm = const i0.Value.absent(),
+    this.encliticHostForm = const i0.Value.absent(),
+    this.macronEncliticHostForm = const i0.Value.absent(),
+    this.lookupForm = const i0.Value.absent(),
+    this.macronLookupForm = const i0.Value.absent(),
+  }) : workId = i0.Value(workId),
+       idx = i0.Value(idx),
+       word = i0.Value(word),
+       sourceReference = i0.Value(sourceReference),
+       sentenceIdx = i0.Value(sentenceIdx),
+       macronizedWord = i0.Value(macronizedWord),
+       isTitle = i0.Value(isTitle);
+  static i0.Insertable<i1.ConcordanceWorkContent> custom({
+    i0.Expression<String>? workId,
+    i0.Expression<int>? idx,
+    i0.Expression<String>? word,
+    i0.Expression<String>? sourceReference,
+    i0.Expression<int>? sentenceIdx,
+    i0.Expression<int>? wordIdx,
+    i0.Expression<String>? enclitic,
+    i0.Expression<String>? expansion,
+    i0.Expression<String>? macronizedWord,
+    i0.Expression<bool>? isTitle,
+    i0.Expression<String>? normForm,
+    i0.Expression<String>? encliticHostForm,
+    i0.Expression<String>? macronEncliticHostForm,
+    i0.Expression<String>? lookupForm,
+    i0.Expression<String>? macronLookupForm,
+  }) {
+    return i0.RawValuesInsertable({
+      if (workId != null) 'workId': workId,
+      if (idx != null) 'idx': idx,
+      if (word != null) 'word': word,
+      if (sourceReference != null) 'sourceReference': sourceReference,
+      if (sentenceIdx != null) 'sentenceIdx': sentenceIdx,
+      if (wordIdx != null) 'wordIdx': wordIdx,
+      if (enclitic != null) 'enclitic': enclitic,
+      if (expansion != null) 'expansion': expansion,
+      if (macronizedWord != null) 'macronizedWord': macronizedWord,
+      if (isTitle != null) 'isTitle': isTitle,
+      if (normForm != null) 'normForm': normForm,
+      if (encliticHostForm != null) 'encliticHostForm': encliticHostForm,
+      if (macronEncliticHostForm != null)
+        'macronEncliticHostForm': macronEncliticHostForm,
+      if (lookupForm != null) 'lookupForm': lookupForm,
+      if (macronLookupForm != null) 'macronLookupForm': macronLookupForm,
+    });
+  }
+
+  i1.ConcordanceWorkContentsCompanion copyWith({
+    i0.Value<String>? workId,
+    i0.Value<int>? idx,
+    i0.Value<String>? word,
+    i0.Value<String>? sourceReference,
+    i0.Value<int>? sentenceIdx,
+    i0.Value<int?>? wordIdx,
+    i0.Value<String?>? enclitic,
+    i0.Value<String?>? expansion,
+    i0.Value<String>? macronizedWord,
+    i0.Value<bool>? isTitle,
+    i0.Value<String?>? normForm,
+    i0.Value<String?>? encliticHostForm,
+    i0.Value<String?>? macronEncliticHostForm,
+    i0.Value<String?>? lookupForm,
+    i0.Value<String?>? macronLookupForm,
+  }) {
+    return i1.ConcordanceWorkContentsCompanion(
+      workId: workId ?? this.workId,
+      idx: idx ?? this.idx,
+      word: word ?? this.word,
+      sourceReference: sourceReference ?? this.sourceReference,
+      sentenceIdx: sentenceIdx ?? this.sentenceIdx,
+      wordIdx: wordIdx ?? this.wordIdx,
+      enclitic: enclitic ?? this.enclitic,
+      expansion: expansion ?? this.expansion,
+      macronizedWord: macronizedWord ?? this.macronizedWord,
+      isTitle: isTitle ?? this.isTitle,
+      normForm: normForm ?? this.normForm,
+      encliticHostForm: encliticHostForm ?? this.encliticHostForm,
+      macronEncliticHostForm:
+          macronEncliticHostForm ?? this.macronEncliticHostForm,
+      lookupForm: lookupForm ?? this.lookupForm,
+      macronLookupForm: macronLookupForm ?? this.macronLookupForm,
+    );
+  }
+
+  @override
+  Map<String, i0.Expression> toColumns(bool nullToAbsent) {
+    final map = <String, i0.Expression>{};
+    if (workId.present) {
+      map['workId'] = i0.Variable<String>(workId.value);
+    }
+    if (idx.present) {
+      map['idx'] = i0.Variable<int>(idx.value);
+    }
+    if (word.present) {
+      map['word'] = i0.Variable<String>(word.value);
+    }
+    if (sourceReference.present) {
+      map['sourceReference'] = i0.Variable<String>(sourceReference.value);
+    }
+    if (sentenceIdx.present) {
+      map['sentenceIdx'] = i0.Variable<int>(sentenceIdx.value);
+    }
+    if (wordIdx.present) {
+      map['wordIdx'] = i0.Variable<int>(wordIdx.value);
+    }
+    if (enclitic.present) {
+      map['enclitic'] = i0.Variable<String>(enclitic.value);
+    }
+    if (expansion.present) {
+      map['expansion'] = i0.Variable<String>(expansion.value);
+    }
+    if (macronizedWord.present) {
+      map['macronizedWord'] = i0.Variable<String>(macronizedWord.value);
+    }
+    if (isTitle.present) {
+      map['isTitle'] = i0.Variable<bool>(isTitle.value);
+    }
+    if (normForm.present) {
+      map['normForm'] = i0.Variable<String>(normForm.value);
+    }
+    if (encliticHostForm.present) {
+      map['encliticHostForm'] = i0.Variable<String>(encliticHostForm.value);
+    }
+    if (macronEncliticHostForm.present) {
+      map['macronEncliticHostForm'] = i0.Variable<String>(
+        macronEncliticHostForm.value,
+      );
+    }
+    if (lookupForm.present) {
+      map['lookupForm'] = i0.Variable<String>(lookupForm.value);
+    }
+    if (macronLookupForm.present) {
+      map['macronLookupForm'] = i0.Variable<String>(macronLookupForm.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ConcordanceWorkContentsCompanion(')
+          ..write('workId: $workId, ')
+          ..write('idx: $idx, ')
+          ..write('word: $word, ')
+          ..write('sourceReference: $sourceReference, ')
+          ..write('sentenceIdx: $sentenceIdx, ')
+          ..write('wordIdx: $wordIdx, ')
+          ..write('enclitic: $enclitic, ')
+          ..write('expansion: $expansion, ')
+          ..write('macronizedWord: $macronizedWord, ')
+          ..write('isTitle: $isTitle, ')
+          ..write('normForm: $normForm, ')
+          ..write('encliticHostForm: $encliticHostForm, ')
+          ..write('macronEncliticHostForm: $macronEncliticHostForm, ')
+          ..write('lookupForm: $lookupForm, ')
+          ..write('macronLookupForm: $macronLookupForm')
+          ..write(')'))
+        .toString();
+  }
+}
+
+i0.Index get concordanceWorkContentsLookupForm => i0.Index(
+  'ConcordanceWorkContents_LookupForm',
+  'CREATE INDEX ConcordanceWorkContents_LookupForm ON ConcordanceWorkContents (lookupForm) WHERE lookupForm IS NOT NULL',
+);
+i0.Index get concordanceWorkContentsEncliticHostForm => i0.Index(
+  'ConcordanceWorkContents_EncliticHostForm',
+  'CREATE INDEX ConcordanceWorkContents_EncliticHostForm ON ConcordanceWorkContents (encliticHostForm) WHERE encliticHostForm IS NOT NULL',
+);
+i0.Index get concordanceWorkContentsEnclitic => i0.Index(
+  'ConcordanceWorkContents_Enclitic',
+  'CREATE INDEX ConcordanceWorkContents_Enclitic ON ConcordanceWorkContents (enclitic) WHERE enclitic IS NOT NULL',
+);
+i0.Index get concordanceWorkContentsWordPosition => i0.Index(
+  'ConcordanceWorkContents_WordPosition',
+  'CREATE INDEX ConcordanceWorkContents_WordPosition ON ConcordanceWorkContents (workId, sentenceIdx, wordIdx) WHERE wordIdx IS NOT NULL',
+);
+
 class ConcordanceCountableWordCandidateAnalyses extends i0.Table
     with
         i0.TableInfo<
@@ -3949,7 +5290,7 @@ class ConcordanceDrift extends i2.ModularAccessor {
     );
     $arrayStartIndex += isTitleValues.length;
     return customSelect(
-      'WITH WorkOrder AS (SELECT CAST(Work."key" AS INTEGER) AS position, Work.value AS workId FROM json_each(?1)AS Work), Criteria AS MATERIALIZED (SELECT CAST(Word."key" AS INTEGER) + 1 AS slot, IFNULL(json_extract(Word.value, \'\$.distance\'), 1000000) AS distance, CAST(json_extract(Word.value, \'\$.spellings\') AS TEXT) AS spellings, CAST(json_extract(Word.value, \'\$.macronSpellings\') AS TEXT) AS macronSpellings, CAST(json_extract(Word.value, \'\$.dictionaryRefs\') AS TEXT) AS dictionaryRefs, CAST(json_extract(Word.value, \'\$.sublemma\') AS TEXT) AS sublemma, CAST(json_extract(Word.value, \'\$.partOfSpeech\') AS TEXT) AS partOfSpeech, CAST(json_extract(Word.value, \'\$.gramCase\') AS TEXT) AS gramCase, CAST(json_extract(Word.value, \'\$.number\') AS TEXT) AS number, CAST(json_extract(Word.value, \'\$.gender\') AS TEXT) AS gender, CAST(json_extract(Word.value, \'\$.declension\') AS TEXT) AS declension, CAST(json_extract(Word.value, \'\$.person\') AS TEXT) AS person, CAST(json_extract(Word.value, \'\$.verbForm\') AS TEXT) AS verbForm, CAST(json_extract(Word.value, \'\$.tense\') AS TEXT) AS tense, CAST(json_extract(Word.value, \'\$.voice\') AS TEXT) AS voice FROM json_each(?2)AS Word), Spellings AS MATERIALIZED (SELECT Criteria.slot, Spelling.value AS form FROM Criteria,json_each(Criteria.spellings)AS Spelling), MacronSpellings AS MATERIALIZED (SELECT Criteria.slot, Spelling.value AS form FROM Criteria,json_each(Criteria.macronSpellings)AS Spelling), LemmaRefs AS MATERIALIZED (SELECT Criteria.slot, Ref.value AS dictionaryRef FROM Criteria,json_each(Criteria.dictionaryRefs)AS Ref), Analysed AS MATERIALIZED (SELECT Criteria.slot, Analyses.form, Analyses.item FROM Criteria CROSS JOIN "concordance.AnalysesWithOptionalInflections" AS Analyses WHERE Criteria.spellings IS NULL AND(Criteria.dictionaryRefs IS NULL OR(Analyses.dictionaryRef IN (SELECT dictionaryRef FROM LemmaRefs WHERE LemmaRefs.slot = Criteria.slot) AND Analyses.sublemma = Criteria.sublemma))AND(Criteria.partOfSpeech IS NULL OR Analyses.partOfSpeech = Criteria.partOfSpeech)AND(Criteria.gramCase IS NULL OR instr(\'/\' || Analyses.gramCase || \'/\', \'/\' || Criteria.gramCase || \'/\') > 0)AND(Criteria.number IS NULL OR instr(\'/\' || Analyses.number || \'/\', \'/\' || Criteria.number || \'/\') > 0)AND(Criteria.gender IS NULL OR instr(\'/\' || Analyses.gender || \'/\', \'/\' || Criteria.gender || \'/\') > 0)AND(Criteria.declension IS NULL OR Analyses.declension = Criteria.declension)AND(Criteria.person IS NULL OR instr(\'/\' || Analyses.person || \'/\', \'/\' || Criteria.person || \'/\') > 0)AND(Criteria.verbForm IS NULL OR instr(\'/\' || Analyses.verbForm || \'/\', \'/\' || Criteria.verbForm || \'/\') > 0)AND(Criteria.tense IS NULL OR instr(\'/\' || Analyses.tense || \'/\', \'/\' || Criteria.tense || \'/\') > 0)AND(Criteria.voice IS NULL OR instr(\'/\' || Analyses.voice || \'/\', \'/\' || Criteria.voice || \'/\') > 0)), Slot1Matches AS (SELECT WorkOrder.position, Spelled.workId, Spelled.idx FROM WorkOrder CROSS JOIN WorkContents AS Spelled WHERE Spelled.workId = WorkOrder.workId AND +Spelled.idx BETWEEN ?3 AND ?4 AND(Spelled.lookupForm IN (SELECT form FROM Spellings WHERE slot = 1) OR Spelled.enclitic IN (SELECT form FROM Spellings WHERE slot = 1) OR(Spelled.enclitic IS NOT NULL AND Spelled.baseNormForm IN (SELECT form FROM Spellings WHERE slot = 1)))AND(NOT EXISTS (SELECT * FROM MacronSpellings WHERE slot = 1) OR Spelled.macronLookupForm IN (SELECT form FROM MacronSpellings WHERE slot = 1) OR Spelled.enclitic IN (SELECT form FROM MacronSpellings WHERE slot = 1) OR(Spelled.enclitic IS NOT NULL AND Spelled.macronBaseNormForm IN (SELECT form FROM MacronSpellings WHERE slot = 1)))UNION SELECT WorkOrder.position, Candidate.workId, Candidate.idx FROM WorkOrder CROSS JOIN Analysed CROSS JOIN ConcordanceCountableWordCandidateAnalyses AS Candidate WHERE Analysed.slot = 1 AND Candidate.form = Analysed.form AND Candidate.item = Analysed.item AND Candidate.workId = WorkOrder.workId AND Candidate.idx BETWEEN ?3 AND ?4), Hits AS (SELECT Slot1Matches.position, t1.workId, t1.sentenceIdx, t1.sourceReference AS reference, t1.isTitle, t1.idx AS firstIdx, COALESCE(t3.idx, t2.idx, t1.idx) AS lastIdx, t1.wordIdx AS firstWordIdx, COALESCE(t3.wordIdx, t2.wordIdx, t1.wordIdx) AS lastWordIdx, t1.idx AS slot1Idx, t2.idx AS slot2Idx, t3.idx AS slot3Idx FROM Slot1Matches CROSS JOIN WorkContents AS t1 LEFT OUTER JOIN WorkContents AS t2 ON EXISTS (SELECT * FROM Criteria WHERE slot = 2) AND t2.workId = t1.workId AND t2.sentenceIdx = t1.sentenceIdx AND t2.isTitle = t1.isTitle AND t2.wordIdx BETWEEN t1.wordIdx + 1 AND t1.wordIdx + (SELECT distance FROM Criteria WHERE slot = 2) AND t2.idx BETWEEN ?3 AND ?4 AND(t2.lookupForm IN (SELECT form FROM Spellings WHERE slot = 2) OR t2.enclitic IN (SELECT form FROM Spellings WHERE slot = 2) OR(t2.enclitic IS NOT NULL AND t2.baseNormForm IN (SELECT form FROM Spellings WHERE slot = 2))OR EXISTS (SELECT * FROM ConcordanceCountableWordCandidateAnalyses AS Candidate WHERE Candidate.workId = t2.workId AND Candidate.idx = t2.idx AND (+Candidate.form, Candidate.item) IN (SELECT form, item FROM Analysed WHERE slot = 2)))AND(NOT EXISTS (SELECT * FROM MacronSpellings WHERE slot = 2) OR t2.macronLookupForm IN (SELECT form FROM MacronSpellings WHERE slot = 2) OR t2.enclitic IN (SELECT form FROM MacronSpellings WHERE slot = 2) OR(t2.enclitic IS NOT NULL AND t2.macronBaseNormForm IN (SELECT form FROM MacronSpellings WHERE slot = 2)))LEFT OUTER JOIN WorkContents AS t3 ON EXISTS (SELECT * FROM Criteria WHERE slot = 3) AND t3.workId = t2.workId AND t3.sentenceIdx = t2.sentenceIdx AND t3.isTitle = t2.isTitle AND t3.wordIdx BETWEEN t2.wordIdx + 1 AND t2.wordIdx + (SELECT distance FROM Criteria WHERE slot = 3) AND t3.idx BETWEEN ?3 AND ?4 AND(t3.lookupForm IN (SELECT form FROM Spellings WHERE slot = 3) OR t3.enclitic IN (SELECT form FROM Spellings WHERE slot = 3) OR(t3.enclitic IS NOT NULL AND t3.baseNormForm IN (SELECT form FROM Spellings WHERE slot = 3))OR EXISTS (SELECT * FROM ConcordanceCountableWordCandidateAnalyses AS Candidate WHERE Candidate.workId = t3.workId AND Candidate.idx = t3.idx AND (+Candidate.form, Candidate.item) IN (SELECT form, item FROM Analysed WHERE slot = 3)))AND(NOT EXISTS (SELECT * FROM MacronSpellings WHERE slot = 3) OR t3.macronLookupForm IN (SELECT form FROM MacronSpellings WHERE slot = 3) OR t3.enclitic IN (SELECT form FROM MacronSpellings WHERE slot = 3) OR(t3.enclitic IS NOT NULL AND t3.macronBaseNormForm IN (SELECT form FROM MacronSpellings WHERE slot = 3)))WHERE t1.workId = Slot1Matches.workId AND t1.idx = Slot1Matches.idx AND t1.isTitle IN ($expandedisTitleValues) AND(t2.idx IS NOT NULL OR NOT EXISTS (SELECT * FROM Criteria WHERE slot = 2))AND(t3.idx IS NOT NULL OR NOT EXISTS (SELECT * FROM Criteria WHERE slot = 3))), Sorted AS (SELECT Hits.*, (SELECT LOWER(Neighbour.normForm) FROM WorkContents AS Neighbour WHERE ?5 <> 0 AND Neighbour.workId = Hits.workId AND Neighbour.sentenceIdx = Hits.sentenceIdx AND Neighbour.isTitle = Hits.isTitle AND Neighbour.wordIdx = ?5 + IIF(?5 > 0, Hits.lastWordIdx, Hits.firstWordIdx)) AS sortKey FROM Hits), Page AS (SELECT Sorted.*, COUNT(*)OVER (RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE NO OTHERS) AS totalHits FROM Sorted ORDER BY Sorted.sortKey IS NULL, Sorted.sortKey, Sorted.position, Sorted.firstIdx, Sorted.lastIdx, Sorted.slot2Idx, Sorted.slot3Idx LIMIT ?6 OFFSET ?7) SELECT Page.*, Context.idx AS contextIdx, Context.word AS contextWord, Context.macronizedWord AS contextMacronizedWord, Context.expansion IS NOT NULL AS contextHasExpansion, Context.sourceReference AS contextReference FROM Page CROSS JOIN WorkContents AS Context WHERE Context.workId = Page.workId AND Context.idx BETWEEN Page.firstIdx - 12 AND Page.lastIdx + 12 ORDER BY Page.sortKey IS NULL, Page.sortKey, Page.position, Page.firstIdx, Page.lastIdx, Page.slot2Idx, Page.slot3Idx, Context.idx',
+      'WITH WorkOrder AS (SELECT CAST(Work."key" AS INTEGER) AS position, Work.value AS workId FROM json_each(?1)AS Work), Criteria AS MATERIALIZED (SELECT CAST(Word."key" AS INTEGER) + 1 AS slot, IFNULL(json_extract(Word.value, \'\$.distance\'), 1000000) AS distance, CAST(json_extract(Word.value, \'\$.spellings\') AS TEXT) AS spellings, CAST(json_extract(Word.value, \'\$.macronSpellings\') AS TEXT) AS macronSpellings, CAST(json_extract(Word.value, \'\$.dictionaryRefs\') AS TEXT) AS dictionaryRefs, CAST(json_extract(Word.value, \'\$.sublemma\') AS TEXT) AS sublemma, CAST(json_extract(Word.value, \'\$.partOfSpeech\') AS TEXT) AS partOfSpeech, CAST(json_extract(Word.value, \'\$.gramCase\') AS TEXT) AS gramCase, CAST(json_extract(Word.value, \'\$.number\') AS TEXT) AS number, CAST(json_extract(Word.value, \'\$.gender\') AS TEXT) AS gender, CAST(json_extract(Word.value, \'\$.declension\') AS TEXT) AS declension, CAST(json_extract(Word.value, \'\$.person\') AS TEXT) AS person, CAST(json_extract(Word.value, \'\$.verbForm\') AS TEXT) AS verbForm, CAST(json_extract(Word.value, \'\$.tense\') AS TEXT) AS tense, CAST(json_extract(Word.value, \'\$.voice\') AS TEXT) AS voice FROM json_each(?2)AS Word), Spellings AS MATERIALIZED (SELECT Criteria.slot, Spelling.value AS form FROM Criteria,json_each(Criteria.spellings)AS Spelling), MacronSpellings AS MATERIALIZED (SELECT Criteria.slot, Spelling.value AS form FROM Criteria,json_each(Criteria.macronSpellings)AS Spelling), LemmaRefs AS MATERIALIZED (SELECT Criteria.slot, Ref.value AS dictionaryRef FROM Criteria,json_each(Criteria.dictionaryRefs)AS Ref), Analysed AS MATERIALIZED (SELECT Criteria.slot, Analyses.form, Analyses.item FROM Criteria CROSS JOIN "concordance.AnalysesWithOptionalInflections" AS Analyses WHERE Criteria.spellings IS NULL AND(Criteria.dictionaryRefs IS NULL OR(Analyses.dictionaryRef IN (SELECT dictionaryRef FROM LemmaRefs WHERE LemmaRefs.slot = Criteria.slot) AND Analyses.sublemma = Criteria.sublemma))AND(Criteria.partOfSpeech IS NULL OR Analyses.partOfSpeech = Criteria.partOfSpeech)AND(Criteria.gramCase IS NULL OR instr(\'/\' || Analyses.gramCase || \'/\', \'/\' || Criteria.gramCase || \'/\') > 0)AND(Criteria.number IS NULL OR instr(\'/\' || Analyses.number || \'/\', \'/\' || Criteria.number || \'/\') > 0)AND(Criteria.gender IS NULL OR instr(\'/\' || Analyses.gender || \'/\', \'/\' || Criteria.gender || \'/\') > 0)AND(Criteria.declension IS NULL OR Analyses.declension = Criteria.declension)AND(Criteria.person IS NULL OR instr(\'/\' || Analyses.person || \'/\', \'/\' || Criteria.person || \'/\') > 0)AND(Criteria.verbForm IS NULL OR instr(\'/\' || Analyses.verbForm || \'/\', \'/\' || Criteria.verbForm || \'/\') > 0)AND(Criteria.tense IS NULL OR instr(\'/\' || Analyses.tense || \'/\', \'/\' || Criteria.tense || \'/\') > 0)AND(Criteria.voice IS NULL OR instr(\'/\' || Analyses.voice || \'/\', \'/\' || Criteria.voice || \'/\') > 0)), Slot1Matches AS (SELECT WorkOrder.position, Spelled.workId, Spelled.idx FROM WorkOrder CROSS JOIN ConcordanceWorkContents AS Spelled WHERE Spelled.workId = WorkOrder.workId AND +Spelled.idx BETWEEN ?3 AND ?4 AND(Spelled.lookupForm IN (SELECT form FROM Spellings WHERE slot = 1) OR Spelled.enclitic IN (SELECT form FROM Spellings WHERE slot = 1) OR Spelled.encliticHostForm IN (SELECT form FROM Spellings WHERE slot = 1))AND(NOT EXISTS (SELECT * FROM MacronSpellings WHERE slot = 1) OR Spelled.macronLookupForm IN (SELECT form FROM MacronSpellings WHERE slot = 1) OR Spelled.enclitic IN (SELECT form FROM MacronSpellings WHERE slot = 1) OR Spelled.macronEncliticHostForm IN (SELECT form FROM MacronSpellings WHERE slot = 1))UNION SELECT WorkOrder.position, Candidate.workId, Candidate.idx FROM WorkOrder CROSS JOIN Analysed CROSS JOIN ConcordanceCountableWordCandidateAnalyses AS Candidate WHERE Analysed.slot = 1 AND Candidate.form = Analysed.form AND Candidate.item = Analysed.item AND Candidate.workId = WorkOrder.workId AND Candidate.idx BETWEEN ?3 AND ?4), Hits AS (SELECT Slot1Matches.position, t1.workId, t1.sentenceIdx, t1.sourceReference AS reference, t1.isTitle, t1.idx AS firstIdx, COALESCE(t3.idx, t2.idx, t1.idx) AS lastIdx, t1.wordIdx AS firstWordIdx, COALESCE(t3.wordIdx, t2.wordIdx, t1.wordIdx) AS lastWordIdx, t1.idx AS slot1Idx, t2.idx AS slot2Idx, t3.idx AS slot3Idx FROM Slot1Matches CROSS JOIN ConcordanceWorkContents AS t1 LEFT OUTER JOIN ConcordanceWorkContents AS t2 ON EXISTS (SELECT * FROM Criteria WHERE slot = 2) AND t2.workId = t1.workId AND t2.sentenceIdx = t1.sentenceIdx AND t2.isTitle = t1.isTitle AND t2.wordIdx BETWEEN t1.wordIdx + 1 AND t1.wordIdx + (SELECT distance FROM Criteria WHERE slot = 2) AND t2.idx BETWEEN ?3 AND ?4 AND(t2.lookupForm IN (SELECT form FROM Spellings WHERE slot = 2) OR t2.enclitic IN (SELECT form FROM Spellings WHERE slot = 2) OR t2.encliticHostForm IN (SELECT form FROM Spellings WHERE slot = 2) OR EXISTS (SELECT * FROM ConcordanceCountableWordCandidateAnalyses AS Candidate WHERE Candidate.workId = t2.workId AND Candidate.idx = t2.idx AND (+Candidate.form, Candidate.item) IN (SELECT form, item FROM Analysed WHERE slot = 2)))AND(NOT EXISTS (SELECT * FROM MacronSpellings WHERE slot = 2) OR t2.macronLookupForm IN (SELECT form FROM MacronSpellings WHERE slot = 2) OR t2.enclitic IN (SELECT form FROM MacronSpellings WHERE slot = 2) OR t2.macronEncliticHostForm IN (SELECT form FROM MacronSpellings WHERE slot = 2))LEFT OUTER JOIN ConcordanceWorkContents AS t3 ON EXISTS (SELECT * FROM Criteria WHERE slot = 3) AND t3.workId = t2.workId AND t3.sentenceIdx = t2.sentenceIdx AND t3.isTitle = t2.isTitle AND t3.wordIdx BETWEEN t2.wordIdx + 1 AND t2.wordIdx + (SELECT distance FROM Criteria WHERE slot = 3) AND t3.idx BETWEEN ?3 AND ?4 AND(t3.lookupForm IN (SELECT form FROM Spellings WHERE slot = 3) OR t3.enclitic IN (SELECT form FROM Spellings WHERE slot = 3) OR t3.encliticHostForm IN (SELECT form FROM Spellings WHERE slot = 3) OR EXISTS (SELECT * FROM ConcordanceCountableWordCandidateAnalyses AS Candidate WHERE Candidate.workId = t3.workId AND Candidate.idx = t3.idx AND (+Candidate.form, Candidate.item) IN (SELECT form, item FROM Analysed WHERE slot = 3)))AND(NOT EXISTS (SELECT * FROM MacronSpellings WHERE slot = 3) OR t3.macronLookupForm IN (SELECT form FROM MacronSpellings WHERE slot = 3) OR t3.enclitic IN (SELECT form FROM MacronSpellings WHERE slot = 3) OR t3.macronEncliticHostForm IN (SELECT form FROM MacronSpellings WHERE slot = 3))WHERE t1.workId = Slot1Matches.workId AND t1.idx = Slot1Matches.idx AND t1.isTitle IN ($expandedisTitleValues) AND(t2.idx IS NOT NULL OR NOT EXISTS (SELECT * FROM Criteria WHERE slot = 2))AND(t3.idx IS NOT NULL OR NOT EXISTS (SELECT * FROM Criteria WHERE slot = 3))), Sorted AS (SELECT Hits.*, (SELECT LOWER(Neighbour.normForm) FROM ConcordanceWorkContents AS Neighbour WHERE ?5 <> 0 AND Neighbour.workId = Hits.workId AND Neighbour.sentenceIdx = Hits.sentenceIdx AND Neighbour.isTitle = Hits.isTitle AND Neighbour.wordIdx = ?5 + IIF(?5 > 0, Hits.lastWordIdx, Hits.firstWordIdx)) AS sortKey FROM Hits), Page AS (SELECT Sorted.*, COUNT(*)OVER (RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE NO OTHERS) AS totalHits FROM Sorted ORDER BY Sorted.sortKey IS NULL, Sorted.sortKey, Sorted.position, Sorted.firstIdx, Sorted.lastIdx, Sorted.slot2Idx, Sorted.slot3Idx LIMIT ?6 OFFSET ?7) SELECT Page.*, Context.idx AS contextIdx, Context.word AS contextWord, Context.macronizedWord AS contextMacronizedWord, Context.expansion IS NOT NULL AS contextHasExpansion, Context.sourceReference AS contextReference FROM Page CROSS JOIN ConcordanceWorkContents AS Context WHERE Context.workId = Page.workId AND Context.idx BETWEEN Page.firstIdx - 12 AND Page.lastIdx + 12 ORDER BY Page.sortKey IS NULL, Page.sortKey, Page.position, Page.firstIdx, Page.lastIdx, Page.slot2Idx, Page.slot3Idx, Context.idx',
       variables: [
         i0.Variable<String>(works),
         i0.Variable<String>(phrase),
@@ -3961,7 +5302,7 @@ class ConcordanceDrift extends i2.ModularAccessor {
         for (var $ in isTitleValues) i0.Variable<bool>($),
       ],
       readsFrom: {
-        workContents,
+        concordanceWorkContents,
         concordanceCountableWordCandidateAnalyses,
         concordanceDetails,
         concordanceDetailInflections,
@@ -4025,9 +5366,10 @@ class ConcordanceDrift extends i2.ModularAccessor {
       ).resultSet<i1.ConcordanceAnalysesWithOptionalInflections>(
         'concordance.AnalysesWithOptionalInflections',
       );
-  i5.WorkContents get workContents => i2.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i5.WorkContents>('WorkContents');
+  i1.ConcordanceWorkContents get concordanceWorkContents =>
+      i2.ReadDatabaseContainer(
+        attachedDatabase,
+      ).resultSet<i1.ConcordanceWorkContents>('ConcordanceWorkContents');
   i1.ConcordanceCountableWordCandidateAnalyses
   get concordanceCountableWordCandidateAnalyses =>
       i2.ReadDatabaseContainer(
@@ -4035,7 +5377,6 @@ class ConcordanceDrift extends i2.ModularAccessor {
       ).resultSet<i1.ConcordanceCountableWordCandidateAnalyses>(
         'ConcordanceCountableWordCandidateAnalyses',
       );
-  i5.LibraryDrift get libraryDrift => this.accessor(i5.LibraryDrift.new);
 }
 
 class GetConcordanceHitsResult {
