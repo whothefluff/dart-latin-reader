@@ -28,7 +28,7 @@ class FrequencyCorpus {
   Future<void> addWork(String id, {String name = 'A work'}) => db.customStatement(
     '''
     INSERT INTO Works( id, name, about, uvLowercase, uvCapitals, ijLowercase, ijCapitals )
-        VALUES ( ?, ?, '', 'uv', 'UV', 'i', 'I' )
+        VALUES ( unhex( ?, '-' ), ?, '', 'uv', 'UV', 'i', 'I' )
     ''',
     [id, name],
   );
@@ -49,7 +49,7 @@ class FrequencyCorpus {
         INSERT INTO WorkContents( workId, idx, word, sourceReference, properNounState, tokenType,
                                   sentenceIdx, wordIdx, enclitic, expansion, macronizedWord,
                                   uncertaintyBitMask )
-            VALUES ( ?, ?, ?, '1', ?, ?, 0, ?, ?, ?, ?, ? )
+            VALUES ( unhex( ?, '-' ), ?, ?, '1', ?, ?, 0, ?, ?, ?, ?, ? )
         ''',
         [
           workId,
@@ -99,14 +99,14 @@ class FrequencyCorpus {
     await db.customStatement(
       '''
       INSERT OR IGNORE INTO Dictionaries( id, name, language, publisher, publicationDate )
-          VALUES ( ?, 'Lewis & Short', 'Latin', '', '1879-01-01' )
+          VALUES ( unhex( ?, '-' ), 'Lewis & Short', 'Latin', '', '1879-01-01' )
       ''',
       [lewisAndShort],
     );
     await db.customStatement(
       '''
       INSERT OR IGNORE INTO DictionaryEntries( dictionary, key, idx )
-          SELECT ?, ?, COUNT( * ) FROM DictionaryEntries
+          SELECT unhex( ?, '-' ), ?, COUNT( * ) FROM DictionaryEntries
       ''',
       [lewisAndShort, entryKey],
     );

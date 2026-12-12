@@ -6,9 +6,10 @@ import 'package:latin_reader/src/component/library/subdivision_type.dart';
 import 'package:latin_reader/src/component/library/work_contents_api.dart';
 import 'package:latin_reader/src/component/library/work_details_api.dart';
 import 'package:latin_reader/src/component/library/work_index_api.dart';
+import 'package:latin_reader/src/external/uuid_converter.dart';
 
 CREATE TABLE "Authors"(
-    "id" TEXT NOT NULL CHECK( id LIKE '________-____-____-____-____________' ),
+    "id" BLOB NOT NULL MAPPED BY `const UuidConverter()` CHECK( LENGTH( id ) = 16 ),
     "name" TEXT NOT NULL,
     "about" TEXT NOT NULL,
     --TODO: add check with length range so that it always looks ok from the page
@@ -19,7 +20,7 @@ STRICT,
 WITHOUT ROWID;
 
 CREATE TABLE "AuthorAbbreviations"(
-    "authorId" TEXT NOT NULL,
+    "authorId" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
     "id" INTEGER NOT NULL CHECK( id >= 0 ),
     "val" TEXT NOT NULL CHECK( val LIKE '%.' ),
     PRIMARY KEY( authorId, id ),
@@ -29,7 +30,7 @@ STRICT,
 WITHOUT ROWID;
 
 CREATE TABLE "Works"(
-    "id" TEXT NOT NULL CHECK( id LIKE '________-____-____-____-____________' ),
+    "id" BLOB NOT NULL MAPPED BY `const UuidConverter()` CHECK( LENGTH( id ) = 16 ),
     "name" TEXT NOT NULL,
     "about" TEXT NOT NULL,
     "uvLowercase" TEXT NOT NULL MAPPED BY `const SemivowelsConverter('u', 'v')` CHECK( uvLowercase IN ('uv', 'u', 'v') ),
@@ -42,7 +43,7 @@ STRICT,
 WITHOUT ROWID;
 
 CREATE TABLE "WorkAbbreviations"(
-    "workId" TEXT NOT NULL,
+    "workId" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
     "id" INTEGER NOT NULL CHECK( id >= 0 ),
     "val" TEXT NOT NULL CHECK( val LIKE '%.' ),
     PRIMARY KEY( workId, id ),
@@ -52,7 +53,7 @@ STRICT,
 WITHOUT ROWID;
 
 CREATE TABLE "WorkContents"(
-    "workId" TEXT NOT NULL,
+    "workId" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
     "idx" INTEGER NOT NULL CHECK( idx >= 0 ),
     "word" TEXT NOT NULL,
     "sourceReference" TEXT NOT NULL CHECK( LENGTH( TRIM( sourceReference ) ) > 0 ),
@@ -184,12 +185,12 @@ STRICT,
 WITHOUT ROWID;
 
 CREATE TABLE "WorkContentSubdivisions"(
-    "workId" TEXT NOT NULL,
-    "node" TEXT NOT NULL CHECK( node LIKE '________-____-____-____-____________' ),
+    "workId" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
+    "node" BLOB NOT NULL MAPPED BY `const UuidConverter()` CHECK( LENGTH( node ) = 16 ),
     "typ" TEXT NOT NULL MAPPED BY `const SubdivisionTypeConverter()` CHECK( typ IN ('VERS','BOOK','POEM','PROL','EPIL','CHAP','SECT','ACT','SCEN','LETT','ORAT','LGRP','SPCH','TITL','PARA') ),
     "cnt" INTEGER NOT NULL CHECK( cnt >= 0 ),
     "name" TEXT NOT NULL,
-    "parent" TEXT CHECK( parent IS NULL OR parent LIKE '________-____-____-____-____________' ),
+    "parent" BLOB MAPPED BY `const UuidConverter()` CHECK( parent IS NULL OR LENGTH( parent ) = 16 ),
     "fromIndex" INTEGER NOT NULL CHECK( fromIndex >= 0 ),
     "toIndex" INTEGER NOT NULL,
     "editionLabel" TEXT, -- the subdivision's TEI n, preserved as text
@@ -216,7 +217,7 @@ CREATE UNIQUE INDEX "WorkContentSubdivisions_Title"
     WHERE typ = 'TITL';
 
 CREATE TABLE "WorkContentSupplementary"(
-    "workId" TEXT NOT NULL,
+    "workId" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
     "typ" TEXT NOT NULL CHECK( typ IN ('NOTE','GAP','ABBR','LANG','REND','WORK','DATE','BIBL') ),
     "cnt" INTEGER NOT NULL CHECK( cnt >= 0 ),
     "fromIndex" INTEGER NOT NULL CHECK( fromIndex >= 0 ),
@@ -238,7 +239,7 @@ STRICT,
 WITHOUT ROWID;
 
 CREATE TABLE "WorkMacronizations"(
-    "workId" TEXT NOT NULL,
+    "workId" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
     "idx" INTEGER NOT NULL,
     "macronizedWord" TEXT NOT NULL,
     "uncertaintyBitMask" INTEGER NOT NULL, -- Bit N is 1 if the Nth character is uncertain (unknown words have all bits set to 1)
@@ -249,8 +250,8 @@ STRICT,
 WITHOUT ROWID;
 
 CREATE TABLE "AuthorsAndWorks"(
-    "authorId" TEXT NOT NULL,
-    "workId" TEXT NOT NULL,
+    "authorId" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
+    "workId" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
     PRIMARY KEY( authorId, workId ),
     FOREIGN KEY( authorId ) REFERENCES Authors( id ),
     FOREIGN KEY( workId ) REFERENCES Works( id )

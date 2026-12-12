@@ -47,16 +47,16 @@ Future<AppDb> _quotations() async {
     '''
     INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx, wordIdx,
                               macronizedWord, uncertaintyBitMask, isTitle )
-        VALUES ( ?, 0, 'Arma', '1', 1, 0, 0, 'Arma', 0, FALSE ),
-               ( ?, 1, 'cano', '1', 1, 0, 1, 'cano', 0, FALSE ),
-               ( ?, 2, 'inquit', '1', 1, 0, 2, 'inquit', 0, FALSE ),
-               ( ?, 3, 'Vergilius', '1', 1, 0, 3, 'Vergilius', 0, FALSE ),
-               ( ?, 4, 'Tum', '1', 1, 1, 0, 'Tum', 0, FALSE ),
-               ( ?, 5, 'ille', '1', 1, 1, 1, 'ille', 0, FALSE ),
-               ( ?, 6, 'arma', '1', 1, 1, 2, 'arma', 0, FALSE ),
-               ( ?, 7, 'cano', '1', 1, 1, 3, 'cano', 0, FALSE ),
-               ( ?, 8, 'dixit', '1', 1, 1, 4, 'dixit', 0, FALSE ),
-               ( ?, 9, 'Haec', '1', 1, 2, 0, 'Haec', 0, FALSE )
+        VALUES ( unhex( ?, '-' ), 0, 'Arma', '1', 1, 0, 0, 'Arma', 0, FALSE ),
+               ( unhex( ?, '-' ), 1, 'cano', '1', 1, 0, 1, 'cano', 0, FALSE ),
+               ( unhex( ?, '-' ), 2, 'inquit', '1', 1, 0, 2, 'inquit', 0, FALSE ),
+               ( unhex( ?, '-' ), 3, 'Vergilius', '1', 1, 0, 3, 'Vergilius', 0, FALSE ),
+               ( unhex( ?, '-' ), 4, 'Tum', '1', 1, 1, 0, 'Tum', 0, FALSE ),
+               ( unhex( ?, '-' ), 5, 'ille', '1', 1, 1, 1, 'ille', 0, FALSE ),
+               ( unhex( ?, '-' ), 6, 'arma', '1', 1, 1, 2, 'arma', 0, FALSE ),
+               ( unhex( ?, '-' ), 7, 'cano', '1', 1, 1, 3, 'cano', 0, FALSE ),
+               ( unhex( ?, '-' ), 8, 'dixit', '1', 1, 1, 4, 'dixit', 0, FALSE ),
+               ( unhex( ?, '-' ), 9, 'Haec', '1', 1, 2, 0, 'Haec', 0, FALSE )
     ''',
     List.filled(10, fables),
   );
@@ -64,26 +64,26 @@ Future<AppDb> _quotations() async {
     '''
     INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex, toIndex,
                                          editionLabel )
-        VALUES ( ?, '00000000-0000-0000-0000-0000000000e1', 'SECT', 0, '', NULL, 0, 9, '1' ),
-               ( ?, '00000000-0000-0000-0000-0000000000e2', 'PARA', 0,
-                 'Arma cano inquit Vergilius', '00000000-0000-0000-0000-0000000000e1', 0, 3,
+        VALUES ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000e1', '-' ), 'SECT', 0, '', NULL, 0, 9, '1' ),
+               ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000e2', '-' ), 'PARA', 0,
+                 'Arma cano inquit Vergilius', unhex( '00000000-0000-0000-0000-0000000000e1', '-' ), 0, 3,
                  NULL ),
-               ( ?, '00000000-0000-0000-0000-0000000000e3', 'VERS', 0, 'Arma cano',
-                 '00000000-0000-0000-0000-0000000000e2', 0, 1, NULL ),
-               ( ?, '00000000-0000-0000-0000-0000000000e4', 'PARA', 0,
-                 'Tum ille arma cano dixit', '00000000-0000-0000-0000-0000000000e1', 4, 8,
+               ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000e3', '-' ), 'VERS', 0, 'Arma cano',
+                 unhex( '00000000-0000-0000-0000-0000000000e2', '-' ), 0, 1, NULL ),
+               ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000e4', '-' ), 'PARA', 0,
+                 'Tum ille arma cano dixit', unhex( '00000000-0000-0000-0000-0000000000e1', '-' ), 4, 8,
                  NULL ),
-               ( ?, '00000000-0000-0000-0000-0000000000e5', 'VERS', 0, 'arma cano',
-                 '00000000-0000-0000-0000-0000000000e4', 6, 7, NULL ),
-               ( ?, '00000000-0000-0000-0000-0000000000e6', 'PARA', 0, 'Haec',
-                 '00000000-0000-0000-0000-0000000000e1', 9, 9, NULL )
+               ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000e5', '-' ), 'VERS', 0, 'arma cano',
+                 unhex( '00000000-0000-0000-0000-0000000000e4', '-' ), 6, 7, NULL ),
+               ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000e6', '-' ), 'PARA', 0, 'Haec',
+                 unhex( '00000000-0000-0000-0000-0000000000e1', '-' ), 9, 9, NULL )
     ''',
     List.filled(6, fables),
   );
   await db.customStatement(
     '''
     INSERT INTO WorkContentSupplementary( workId, typ, cnt, fromIndex, toIndex, val )
-        VALUES ( ?, 'REND', 0, 4, 8, 'blockquote' )
+        VALUES ( unhex( ?, '-' ), 'REND', 0, 4, 8, 'blockquote' )
     ''',
     [fables],
   );
@@ -98,12 +98,12 @@ Future<AppDb> _dialogue() async {
     '''
     INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx, wordIdx,
                               macronizedWord, uncertaintyBitMask, isTitle )
-        VALUES ( ?, 0, 'Ait', '62', 1, 0, 0, 'Ait', 0, FALSE ),
-               ( ?, 1, '.', '62', 4, 0, NULL, '.', 0, FALSE ),
-               ( ?, 2, 'L.', '62', 2, 1, 0, 'L.', 0, TRUE ),
-               ( ?, 3, 'Video', '62', 1, 2, 0, 'Video', 0, FALSE ),
-               ( ?, 4, 'S.', '62', 2, 3, 0, 'S.', 0, TRUE ),
-               ( ?, 5, 'Quid', '62', 1, 4, 0, 'Quid', 0, FALSE )
+        VALUES ( unhex( ?, '-' ), 0, 'Ait', '62', 1, 0, 0, 'Ait', 0, FALSE ),
+               ( unhex( ?, '-' ), 1, '.', '62', 4, 0, NULL, '.', 0, FALSE ),
+               ( unhex( ?, '-' ), 2, 'L.', '62', 2, 1, 0, 'L.', 0, TRUE ),
+               ( unhex( ?, '-' ), 3, 'Video', '62', 1, 2, 0, 'Video', 0, FALSE ),
+               ( unhex( ?, '-' ), 4, 'S.', '62', 2, 3, 0, 'S.', 0, TRUE ),
+               ( unhex( ?, '-' ), 5, 'Quid', '62', 1, 4, 0, 'Quid', 0, FALSE )
     ''',
     List.filled(6, fables),
   );
@@ -111,21 +111,21 @@ Future<AppDb> _dialogue() async {
     '''
     INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex, toIndex,
                                          editionLabel )
-        VALUES ( ?, '00000000-0000-0000-0000-0000000000f1', 'SECT', 0, '', NULL, 0, 5, '62' ),
-               ( ?, '00000000-0000-0000-0000-0000000000f2', 'PARA', 0, 'Ait.',
-                 '00000000-0000-0000-0000-0000000000f1', 0, 1, NULL ),
-               ( ?, '00000000-0000-0000-0000-0000000000f3', 'SPCH', 0, 'L.',
-                 '00000000-0000-0000-0000-0000000000f1', 2, 3, NULL ),
-               ( ?, '00000000-0000-0000-0000-0000000000f4', 'TITL', 0, 'L.',
-                 '00000000-0000-0000-0000-0000000000f3', 2, 2, NULL ),
-               ( ?, '00000000-0000-0000-0000-0000000000f5', 'PARA', 0, 'Video',
-                 '00000000-0000-0000-0000-0000000000f3', 3, 3, NULL ),
-               ( ?, '00000000-0000-0000-0000-0000000000f6', 'SPCH', 1, 'S.',
-                 '00000000-0000-0000-0000-0000000000f1', 4, 5, NULL ),
-               ( ?, '00000000-0000-0000-0000-0000000000f7', 'TITL', 0, 'S.',
-                 '00000000-0000-0000-0000-0000000000f6', 4, 4, NULL ),
-               ( ?, '00000000-0000-0000-0000-0000000000f8', 'PARA', 0, 'Quid',
-                 '00000000-0000-0000-0000-0000000000f6', 5, 5, NULL )
+        VALUES ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000f1', '-' ), 'SECT', 0, '', NULL, 0, 5, '62' ),
+               ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000f2', '-' ), 'PARA', 0, 'Ait.',
+                 unhex( '00000000-0000-0000-0000-0000000000f1', '-' ), 0, 1, NULL ),
+               ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000f3', '-' ), 'SPCH', 0, 'L.',
+                 unhex( '00000000-0000-0000-0000-0000000000f1', '-' ), 2, 3, NULL ),
+               ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000f4', '-' ), 'TITL', 0, 'L.',
+                 unhex( '00000000-0000-0000-0000-0000000000f3', '-' ), 2, 2, NULL ),
+               ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000f5', '-' ), 'PARA', 0, 'Video',
+                 unhex( '00000000-0000-0000-0000-0000000000f3', '-' ), 3, 3, NULL ),
+               ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000f6', '-' ), 'SPCH', 1, 'S.',
+                 unhex( '00000000-0000-0000-0000-0000000000f1', '-' ), 4, 5, NULL ),
+               ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000f7', '-' ), 'TITL', 0, 'S.',
+                 unhex( '00000000-0000-0000-0000-0000000000f6', '-' ), 4, 4, NULL ),
+               ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000f8', '-' ), 'PARA', 0, 'Quid',
+                 unhex( '00000000-0000-0000-0000-0000000000f6', '-' ), 5, 5, NULL )
     ''',
     List.filled(8, fables),
   );

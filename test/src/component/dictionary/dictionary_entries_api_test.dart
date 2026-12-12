@@ -50,23 +50,26 @@ Future<AppDb> _dictionariesWith(
 }) async {
   final db = _EmptyDb();
   addTearDown(db.close);
-  await db.customStatement('INSERT INTO Dictionaries VALUES (?, ?, ?, ?, ?), (?, ?, ?, ?, ?)', [
-    _lewisAndShort,
-    'Lewis & Short',
-    'EN',
-    '',
-    '1879-07-01',
-    _other,
-    'Other',
-    'EN',
-    '',
-    '1900-01-01',
-  ]);
+  await db.customStatement(
+    "INSERT INTO Dictionaries VALUES (unhex( ?, '-' ), ?, ?, ?, ?), (unhex( ?, '-' ), ?, ?, ?, ?)",
+    [
+      _lewisAndShort,
+      'Lewis & Short',
+      'EN',
+      '',
+      '1879-07-01',
+      _other,
+      'Other',
+      'EN',
+      '',
+      '1900-01-01',
+    ],
+  );
   await Future.wait(
     entryKeys.entries.expand(
       (dict) => dict.value.indexed.map(
         (entry) => db.customStatement(
-          'INSERT INTO DictionaryEntries( dictionary, key, idx ) VALUES ( ?, ?, ? )',
+          "INSERT INTO DictionaryEntries( dictionary, key, idx ) VALUES ( unhex( ?, '-' ), ?, ? )",
           [dict.key, entry.$2, entry.$1],
         ),
       ),
@@ -79,7 +82,7 @@ Future<AppDb> _dictionariesWith(
         (i) => db.customStatement(
           '''
           INSERT INTO DictEntrySenses( dictionary, entryKey, lvl, prettyLevel, content )
-              VALUES ( ?, ?, ?, '', '' )
+              VALUES ( unhex( ?, '-' ), ?, ?, '', '' )
           ''',
           [_lewisAndShort, entry.key, (i + 1).toString().padLeft(3, '0')],
         ),

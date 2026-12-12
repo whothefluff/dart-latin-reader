@@ -25,34 +25,38 @@ Future<AppDb> smallLibrary() async {
   addTearDown(db.close);
   await db.customStatement(
     '''
-    INSERT INTO Authors( id, name, about, image ) VALUES ( ?, 'Phaedrus', '', x'00' ),
-                                                         ( ?, 'Cicero', '', x'00' )
+    INSERT INTO Authors( id, name, about, image ) VALUES ( unhex( ?, '-' ), 'Phaedrus', '', x'00' ),
+                                                         ( unhex( ?, '-' ), 'Cicero', '', x'00' )
     ''',
     [phaedrus, cicero],
   );
   await db.customStatement(
     '''
-    INSERT INTO AuthorAbbreviations( authorId, id, val ) VALUES ( ?, 0, 'Phaedr.' ),
-                                                                ( ?, 1, 'Phaed.' ),
-                                                                ( ?, 0, 'Cic.' )
+    INSERT INTO AuthorAbbreviations( authorId, id, val ) VALUES ( unhex( ?, '-' ), 0, 'Phaedr.' ),
+                                                                ( unhex( ?, '-' ), 1, 'Phaed.' ),
+                                                                ( unhex( ?, '-' ), 0, 'Cic.' )
     ''',
     [phaedrus, phaedrus, cicero],
   );
   await db.customStatement(
     '''
     INSERT INTO Works( id, name, about, uvLowercase, uvCapitals, ijLowercase, ijCapitals )
-        VALUES ( ?, 'Fabulae Aesopiae', '', 'u', 'V', 'ij', 'J' ),
-               ( ?, 'De officiis', '', 'uv', 'UV', 'i', 'I' ),
-               ( ?, 'Carmina', '', 'uv', 'UV', 'ij', 'IJ' )
+        VALUES ( unhex( ?, '-' ), 'Fabulae Aesopiae', '', 'u', 'V', 'ij', 'J' ),
+               ( unhex( ?, '-' ), 'De officiis', '', 'uv', 'UV', 'i', 'I' ),
+               ( unhex( ?, '-' ), 'Carmina', '', 'uv', 'UV', 'ij', 'IJ' )
     ''',
     [fables, duties, anonymous],
   );
   await db.customStatement(
-    "INSERT INTO WorkAbbreviations( workId, id, val ) VALUES ( ?, 0, 'Off.' )",
+    "INSERT INTO WorkAbbreviations( workId, id, val ) VALUES ( unhex( ?, '-' ), 0, 'Off.' )",
     [duties],
   );
   await db.customStatement(
-    'INSERT INTO AuthorsAndWorks( authorId, workId ) VALUES ( ?, ? ), ( ?, ? ), ( ?, ? )',
+    '''
+    INSERT INTO AuthorsAndWorks( authorId, workId ) VALUES ( unhex( ?, '-' ), unhex( ?, '-' ) ),
+                                                           ( unhex( ?, '-' ), unhex( ?, '-' ) ),
+                                                           ( unhex( ?, '-' ), unhex( ?, '-' ) )
+    ''',
     [phaedrus, fables, cicero, duties, phaedrus, duties],
   );
   return db;

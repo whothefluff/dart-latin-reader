@@ -3,11 +3,13 @@
 import 'package:drift/drift.dart' as i0;
 import 'package:latin_reader/src/component/concordance/concordance.drift.dart'
     as i1;
-import 'package:drift/internal/modular.dart' as i2;
+import 'dart:typed_data' as i2;
+import 'package:latin_reader/src/external/uuid_converter.dart' as i3;
+import 'package:drift/internal/modular.dart' as i4;
 import 'package:latin_reader/src/component/concordance/concordance_query.dart'
-    as i3;
+    as i5;
 import 'package:latin_reader/src/component/concordance/grammar_values_api.dart'
-    as i4;
+    as i6;
 
 typedef $ConcordanceDetailsCreateCompanionBuilder =
     i1.ConcordanceDetailsCompanion Function({
@@ -792,10 +794,11 @@ class $ConcordanceWorkContentsFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnFilters<String> get workId => $composableBuilder(
-    column: $table.workId,
-    builder: (column) => i0.ColumnFilters(column),
-  );
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List> get workId =>
+      $composableBuilder(
+        column: $table.workId,
+        builder: (column) => i0.ColumnWithTypeConverterFilters(column),
+      );
 
   i0.ColumnFilters<int> get idx => $composableBuilder(
     column: $table.idx,
@@ -872,7 +875,7 @@ class $ConcordanceWorkContentsOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnOrderings<String> get workId => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get workId => $composableBuilder(
     column: $table.workId,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -952,7 +955,7 @@ class $ConcordanceWorkContentsAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.GeneratedColumn<String> get workId =>
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get workId =>
       $composableBuilder(column: $table.workId, builder: (column) => column);
 
   i0.GeneratedColumn<int> get idx =>
@@ -1174,10 +1177,11 @@ class $ConcordanceCountableWordCandidateAnalysesFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnFilters<String> get workId => $composableBuilder(
-    column: $table.workId,
-    builder: (column) => i0.ColumnFilters(column),
-  );
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List> get workId =>
+      $composableBuilder(
+        column: $table.workId,
+        builder: (column) => i0.ColumnWithTypeConverterFilters(column),
+      );
 
   i0.ColumnFilters<int> get idx => $composableBuilder(
     column: $table.idx,
@@ -1213,7 +1217,7 @@ class $ConcordanceCountableWordCandidateAnalysesOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnOrderings<String> get workId => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get workId => $composableBuilder(
     column: $table.workId,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -1252,7 +1256,7 @@ class $ConcordanceCountableWordCandidateAnalysesAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.GeneratedColumn<String> get workId =>
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get workId =>
       $composableBuilder(column: $table.workId, builder: (column) => column);
 
   i0.GeneratedColumn<int> get idx =>
@@ -2961,17 +2965,15 @@ class ConcordanceWorkContents extends i0.Table
   final i0.GeneratedDatabase attachedDatabase;
   final String? _alias;
   ConcordanceWorkContents(this.attachedDatabase, [this._alias]);
-  static const i0.VerificationMeta _workIdMeta = const i0.VerificationMeta(
-    'workId',
-  );
-  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
-    'workId',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL',
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL',
+      ).withConverter<String>(i1.ConcordanceWorkContents.$converterworkId);
   static const i0.VerificationMeta _idxMeta = const i0.VerificationMeta('idx');
   late final i0.GeneratedColumn<int> idx = i0.GeneratedColumn<int>(
     'idx',
@@ -3141,14 +3143,6 @@ class ConcordanceWorkContents extends i0.Table
   }) {
     final context = i0.VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('workId')) {
-      context.handle(
-        _workIdMeta,
-        workId.isAcceptableOrUnknown(data['workId']!, _workIdMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_workIdMeta);
-    }
     if (data.containsKey('idx')) {
       context.handle(
         _idxMeta,
@@ -3274,10 +3268,12 @@ class ConcordanceWorkContents extends i0.Table
   }) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.ConcordanceWorkContent(
-      workId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}workId'],
-      )!,
+      workId: i1.ConcordanceWorkContents.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
+      ),
       idx: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.int,
         data['${effectivePrefix}idx'],
@@ -3338,6 +3334,8 @@ class ConcordanceWorkContents extends i0.Table
     return ConcordanceWorkContents(attachedDatabase, alias);
   }
 
+  static i0.TypeConverter<String, i2.Uint8List> $converterworkId =
+      const i3.UuidConverter();
   @override
   bool get withoutRowId => true;
   @override
@@ -3383,7 +3381,11 @@ class ConcordanceWorkContent extends i0.DataClass
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
-    map['workId'] = i0.Variable<String>(workId);
+    {
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.ConcordanceWorkContents.$converterworkId.toSql(workId),
+      );
+    }
     map['idx'] = i0.Variable<int>(idx);
     map['word'] = i0.Variable<String>(word);
     map['sourceReference'] = i0.Variable<String>(sourceReference);
@@ -3680,7 +3682,7 @@ class ConcordanceWorkContentsCompanion
        macronizedWord = i0.Value(macronizedWord),
        isTitle = i0.Value(isTitle);
   static i0.Insertable<i1.ConcordanceWorkContent> custom({
-    i0.Expression<String>? workId,
+    i0.Expression<i2.Uint8List>? workId,
     i0.Expression<int>? idx,
     i0.Expression<String>? word,
     i0.Expression<String>? sourceReference,
@@ -3753,7 +3755,9 @@ class ConcordanceWorkContentsCompanion
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
     if (workId.present) {
-      map['workId'] = i0.Variable<String>(workId.value);
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.ConcordanceWorkContents.$converterworkId.toSql(workId.value),
+      );
     }
     if (idx.present) {
       map['idx'] = i0.Variable<int>(idx.value);
@@ -3851,17 +3855,17 @@ class ConcordanceCountableWordCandidateAnalyses extends i0.Table
     this.attachedDatabase, [
     this._alias,
   ]);
-  static const i0.VerificationMeta _workIdMeta = const i0.VerificationMeta(
-    'workId',
-  );
-  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
-    'workId',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL',
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL',
+      ).withConverter<String>(
+        i1.ConcordanceCountableWordCandidateAnalyses.$converterworkId,
+      );
   static const i0.VerificationMeta _idxMeta = const i0.VerificationMeta('idx');
   late final i0.GeneratedColumn<int> idx = i0.GeneratedColumn<int>(
     'idx',
@@ -3923,14 +3927,6 @@ class ConcordanceCountableWordCandidateAnalyses extends i0.Table
   }) {
     final context = i0.VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('workId')) {
-      context.handle(
-        _workIdMeta,
-        workId.isAcceptableOrUnknown(data['workId']!, _workIdMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_workIdMeta);
-    }
     if (data.containsKey('idx')) {
       context.handle(
         _idxMeta,
@@ -3984,10 +3980,13 @@ class ConcordanceCountableWordCandidateAnalyses extends i0.Table
   }) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.ConcordanceCountableWordCandidateAnalyse(
-      workId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}workId'],
-      )!,
+      workId: i1.ConcordanceCountableWordCandidateAnalyses.$converterworkId
+          .fromSql(
+            attachedDatabase.typeMapping.read(
+              i0.DriftSqlType.blob,
+              data['${effectivePrefix}workId'],
+            )!,
+          ),
       idx: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.int,
         data['${effectivePrefix}idx'],
@@ -4012,6 +4011,8 @@ class ConcordanceCountableWordCandidateAnalyses extends i0.Table
     return ConcordanceCountableWordCandidateAnalyses(attachedDatabase, alias);
   }
 
+  static i0.TypeConverter<String, i2.Uint8List> $converterworkId =
+      const i3.UuidConverter();
   @override
   bool get withoutRowId => true;
   @override
@@ -4044,7 +4045,13 @@ class ConcordanceCountableWordCandidateAnalyse extends i0.DataClass
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
-    map['workId'] = i0.Variable<String>(workId);
+    {
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.ConcordanceCountableWordCandidateAnalyses.$converterworkId.toSql(
+          workId,
+        ),
+      );
+    }
     map['idx'] = i0.Variable<int>(idx);
     map['componentOrdinal'] = i0.Variable<int>(componentOrdinal);
     map['form'] = i0.Variable<String>(form);
@@ -4167,7 +4174,7 @@ class ConcordanceCountableWordCandidateAnalysesCompanion
        form = i0.Value(form),
        item = i0.Value(item);
   static i0.Insertable<i1.ConcordanceCountableWordCandidateAnalyse> custom({
-    i0.Expression<String>? workId,
+    i0.Expression<i2.Uint8List>? workId,
     i0.Expression<int>? idx,
     i0.Expression<int>? componentOrdinal,
     i0.Expression<String>? form,
@@ -4202,7 +4209,11 @@ class ConcordanceCountableWordCandidateAnalysesCompanion
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
     if (workId.present) {
-      map['workId'] = i0.Variable<String>(workId.value);
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.ConcordanceCountableWordCandidateAnalyses.$converterworkId.toSql(
+          workId.value,
+        ),
+      );
     }
     if (idx.present) {
       map['idx'] = i0.Variable<int>(idx.value);
@@ -5157,7 +5168,7 @@ class ConcordanceGrammarValues
   Set<String> get readTables => const {'ConcordanceDetailInflections'};
 }
 
-class ConcordanceDrift extends i2.ModularAccessor {
+class ConcordanceDrift extends i4.ModularAccessor {
   ConcordanceDrift(i0.GeneratedDatabase db) : super(db);
   i0.Selectable<String> getConcordanceSpellingsWithSemivowelsOf({
     required List<String> spellingsInVowelLetters,
@@ -5177,7 +5188,7 @@ class ConcordanceDrift extends i2.ModularAccessor {
     ).map((i0.QueryRow row) => row.read<String>('spelling'));
   }
 
-  i0.Selectable<i3.LemmaChoice> searchConcordanceLemmasStartingWith({
+  i0.Selectable<i5.LemmaChoice> searchConcordanceLemmasStartingWith({
     required String prefix,
     required int limit,
   }) {
@@ -5186,7 +5197,7 @@ class ConcordanceDrift extends i2.ModularAccessor {
       variables: [i0.Variable<String>(prefix), i0.Variable<int>(limit)],
       readsFrom: {concordanceDetails, concordanceResolvedLnsRefs},
     ).map(
-      (i0.QueryRow row) => i3.LemmaChoice.fromSql(
+      (i0.QueryRow row) => i5.LemmaChoice.fromSql(
         entryRef: row.read<String>('entryRef'),
         dictionaryRefs: row.read<String>('dictionaryRefs'),
         sublemma: row.read<String>('sublemma'),
@@ -5196,13 +5207,13 @@ class ConcordanceDrift extends i2.ModularAccessor {
     );
   }
 
-  i0.Selectable<i4.GrammarValueRow> getConcordanceGrammarValues() {
+  i0.Selectable<i6.GrammarValueRow> getConcordanceGrammarValues() {
     return customSelect(
       'SELECT partOfSpeech, feature, value FROM "concordance.GrammarValues" ORDER BY partOfSpeech, feature, value',
       variables: [],
       readsFrom: {concordanceDetailInflections},
     ).map(
-      (i0.QueryRow row) => i4.GrammarValueRow.fromSql(
+      (i0.QueryRow row) => i6.GrammarValueRow.fromSql(
         partOfSpeech: row.read<String>('partOfSpeech'),
         feature: row.read<String>('feature'),
         value: row.read<String>('value'),
@@ -5227,7 +5238,7 @@ class ConcordanceDrift extends i2.ModularAccessor {
     );
     $arrayStartIndex += isTitleValues.length;
     return customSelect(
-      'WITH WorkOrder AS (SELECT CAST(Work."key" AS INTEGER) AS position, Work.value AS workId FROM json_each(?1)AS Work), Criteria AS MATERIALIZED (SELECT CAST(Word."key" AS INTEGER) + 1 AS slot, IFNULL(json_extract(Word.value, \'\$.distance\'), 1000000) AS distance, CAST(json_extract(Word.value, \'\$.spellings\') AS TEXT) AS spellings, CAST(json_extract(Word.value, \'\$.macronSpellings\') AS TEXT) AS macronSpellings, CAST(json_extract(Word.value, \'\$.dictionaryRefs\') AS TEXT) AS dictionaryRefs, CAST(json_extract(Word.value, \'\$.sublemma\') AS TEXT) AS sublemma, CAST(json_extract(Word.value, \'\$.partOfSpeech\') AS TEXT) AS partOfSpeech, CAST(json_extract(Word.value, \'\$.gramCase\') AS TEXT) AS gramCase, CAST(json_extract(Word.value, \'\$.number\') AS TEXT) AS number, CAST(json_extract(Word.value, \'\$.gender\') AS TEXT) AS gender, CAST(json_extract(Word.value, \'\$.declension\') AS TEXT) AS declension, CAST(json_extract(Word.value, \'\$.person\') AS TEXT) AS person, CAST(json_extract(Word.value, \'\$.verbForm\') AS TEXT) AS verbForm, CAST(json_extract(Word.value, \'\$.tense\') AS TEXT) AS tense, CAST(json_extract(Word.value, \'\$.voice\') AS TEXT) AS voice FROM json_each(?2)AS Word), Spellings AS MATERIALIZED (SELECT Criteria.slot, Spelling.value AS form FROM Criteria,json_each(Criteria.spellings)AS Spelling), MacronSpellings AS MATERIALIZED (SELECT Criteria.slot, Spelling.value AS form FROM Criteria,json_each(Criteria.macronSpellings)AS Spelling), LemmaRefs AS MATERIALIZED (SELECT Criteria.slot, Ref.value AS dictionaryRef FROM Criteria,json_each(Criteria.dictionaryRefs)AS Ref), Analysed AS MATERIALIZED (SELECT Criteria.slot, Analyses.form, Analyses.item FROM Criteria CROSS JOIN "concordance.AnalysesWithOptionalInflections" AS Analyses WHERE Criteria.spellings IS NULL AND(Criteria.dictionaryRefs IS NULL OR(Analyses.dictionaryRef IN (SELECT dictionaryRef FROM LemmaRefs WHERE LemmaRefs.slot = Criteria.slot) AND Analyses.sublemma = Criteria.sublemma))AND(Criteria.partOfSpeech IS NULL OR Analyses.partOfSpeech = Criteria.partOfSpeech)AND(Criteria.gramCase IS NULL OR instr(\'/\' || Analyses.gramCase || \'/\', \'/\' || Criteria.gramCase || \'/\') > 0)AND(Criteria.number IS NULL OR instr(\'/\' || Analyses.number || \'/\', \'/\' || Criteria.number || \'/\') > 0)AND(Criteria.gender IS NULL OR instr(\'/\' || Analyses.gender || \'/\', \'/\' || Criteria.gender || \'/\') > 0)AND(Criteria.declension IS NULL OR Analyses.declension = Criteria.declension)AND(Criteria.person IS NULL OR instr(\'/\' || Analyses.person || \'/\', \'/\' || Criteria.person || \'/\') > 0)AND(Criteria.verbForm IS NULL OR instr(\'/\' || Analyses.verbForm || \'/\', \'/\' || Criteria.verbForm || \'/\') > 0)AND(Criteria.tense IS NULL OR instr(\'/\' || Analyses.tense || \'/\', \'/\' || Criteria.tense || \'/\') > 0)AND(Criteria.voice IS NULL OR instr(\'/\' || Analyses.voice || \'/\', \'/\' || Criteria.voice || \'/\') > 0)), Slot1Matches AS (SELECT WorkOrder.position, Spelled.workId, Spelled.idx FROM WorkOrder CROSS JOIN ConcordanceWorkContents AS Spelled WHERE Spelled.workId = WorkOrder.workId AND +Spelled.idx BETWEEN ?3 AND ?4 AND(Spelled.lookupForm IN (SELECT form FROM Spellings WHERE slot = 1) OR Spelled.enclitic IN (SELECT form FROM Spellings WHERE slot = 1) OR Spelled.encliticHostForm IN (SELECT form FROM Spellings WHERE slot = 1))AND(NOT EXISTS (SELECT * FROM MacronSpellings WHERE slot = 1) OR Spelled.macronLookupForm IN (SELECT form FROM MacronSpellings WHERE slot = 1) OR Spelled.enclitic IN (SELECT form FROM MacronSpellings WHERE slot = 1) OR Spelled.macronEncliticHostForm IN (SELECT form FROM MacronSpellings WHERE slot = 1))UNION SELECT WorkOrder.position, Candidate.workId, Candidate.idx FROM WorkOrder CROSS JOIN Analysed CROSS JOIN ConcordanceCountableWordCandidateAnalyses AS Candidate WHERE Analysed.slot = 1 AND Candidate.form = Analysed.form AND Candidate.item = Analysed.item AND Candidate.workId = WorkOrder.workId AND Candidate.idx BETWEEN ?3 AND ?4), Hits AS (SELECT Slot1Matches.position, t1.workId, t1.sentenceIdx, t1.sourceReference AS reference, t1.isTitle, t1.idx AS firstIdx, COALESCE(t3.idx, t2.idx, t1.idx) AS lastIdx, t1.wordIdx AS firstWordIdx, COALESCE(t3.wordIdx, t2.wordIdx, t1.wordIdx) AS lastWordIdx, t1.idx AS slot1Idx, t2.idx AS slot2Idx, t3.idx AS slot3Idx FROM Slot1Matches CROSS JOIN ConcordanceWorkContents AS t1 LEFT OUTER JOIN ConcordanceWorkContents AS t2 ON EXISTS (SELECT * FROM Criteria WHERE slot = 2) AND t2.workId = t1.workId AND t2.sentenceIdx = t1.sentenceIdx AND t2.isTitle = t1.isTitle AND t2.wordIdx BETWEEN t1.wordIdx + 1 AND t1.wordIdx + (SELECT distance FROM Criteria WHERE slot = 2) AND t2.idx BETWEEN ?3 AND ?4 AND(t2.lookupForm IN (SELECT form FROM Spellings WHERE slot = 2) OR t2.enclitic IN (SELECT form FROM Spellings WHERE slot = 2) OR t2.encliticHostForm IN (SELECT form FROM Spellings WHERE slot = 2) OR EXISTS (SELECT * FROM ConcordanceCountableWordCandidateAnalyses AS Candidate WHERE Candidate.workId = t2.workId AND Candidate.idx = t2.idx AND (+Candidate.form, Candidate.item) IN (SELECT form, item FROM Analysed WHERE slot = 2)))AND(NOT EXISTS (SELECT * FROM MacronSpellings WHERE slot = 2) OR t2.macronLookupForm IN (SELECT form FROM MacronSpellings WHERE slot = 2) OR t2.enclitic IN (SELECT form FROM MacronSpellings WHERE slot = 2) OR t2.macronEncliticHostForm IN (SELECT form FROM MacronSpellings WHERE slot = 2))LEFT OUTER JOIN ConcordanceWorkContents AS t3 ON EXISTS (SELECT * FROM Criteria WHERE slot = 3) AND t3.workId = t2.workId AND t3.sentenceIdx = t2.sentenceIdx AND t3.isTitle = t2.isTitle AND t3.wordIdx BETWEEN t2.wordIdx + 1 AND t2.wordIdx + (SELECT distance FROM Criteria WHERE slot = 3) AND t3.idx BETWEEN ?3 AND ?4 AND(t3.lookupForm IN (SELECT form FROM Spellings WHERE slot = 3) OR t3.enclitic IN (SELECT form FROM Spellings WHERE slot = 3) OR t3.encliticHostForm IN (SELECT form FROM Spellings WHERE slot = 3) OR EXISTS (SELECT * FROM ConcordanceCountableWordCandidateAnalyses AS Candidate WHERE Candidate.workId = t3.workId AND Candidate.idx = t3.idx AND (+Candidate.form, Candidate.item) IN (SELECT form, item FROM Analysed WHERE slot = 3)))AND(NOT EXISTS (SELECT * FROM MacronSpellings WHERE slot = 3) OR t3.macronLookupForm IN (SELECT form FROM MacronSpellings WHERE slot = 3) OR t3.enclitic IN (SELECT form FROM MacronSpellings WHERE slot = 3) OR t3.macronEncliticHostForm IN (SELECT form FROM MacronSpellings WHERE slot = 3))WHERE t1.workId = Slot1Matches.workId AND t1.idx = Slot1Matches.idx AND t1.isTitle IN ($expandedisTitleValues) AND(t2.idx IS NOT NULL OR NOT EXISTS (SELECT * FROM Criteria WHERE slot = 2))AND(t3.idx IS NOT NULL OR NOT EXISTS (SELECT * FROM Criteria WHERE slot = 3))), Sorted AS (SELECT Hits.*, (SELECT LOWER(Neighbour.word) FROM ConcordanceWorkContents AS Neighbour WHERE ?5 <> 0 AND Neighbour.workId = Hits.workId AND Neighbour.sentenceIdx = Hits.sentenceIdx AND Neighbour.isTitle = Hits.isTitle AND Neighbour.wordIdx = ?5 + IIF(?5 > 0, Hits.lastWordIdx, Hits.firstWordIdx)) AS sortKey FROM Hits), Page AS (SELECT Sorted.*, COUNT(*)OVER (RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE NO OTHERS) AS totalHits FROM Sorted ORDER BY Sorted.sortKey IS NULL, Sorted.sortKey, Sorted.position, Sorted.firstIdx, Sorted.lastIdx, Sorted.slot2Idx, Sorted.slot3Idx LIMIT ?6 OFFSET ?7) SELECT Page.*, Context.idx AS contextIdx, Context.word AS contextWord, Context.macronizedWord AS contextMacronizedWord, Context.hasExpansion AS contextHasExpansion, Context.sourceReference AS contextReference FROM Page CROSS JOIN ConcordanceWorkContents AS Context WHERE Context.workId = Page.workId AND Context.idx BETWEEN Page.firstIdx - 12 AND Page.lastIdx + 12 ORDER BY Page.sortKey IS NULL, Page.sortKey, Page.position, Page.firstIdx, Page.lastIdx, Page.slot2Idx, Page.slot3Idx, Context.idx',
+      'WITH WorkOrder AS (SELECT CAST(Work."key" AS INTEGER) AS position, unhex(Work.value, \'-\') AS workId FROM json_each(?1)AS Work), Criteria AS MATERIALIZED (SELECT CAST(Word."key" AS INTEGER) + 1 AS slot, IFNULL(json_extract(Word.value, \'\$.distance\'), 1000000) AS distance, CAST(json_extract(Word.value, \'\$.spellings\') AS TEXT) AS spellings, CAST(json_extract(Word.value, \'\$.macronSpellings\') AS TEXT) AS macronSpellings, CAST(json_extract(Word.value, \'\$.dictionaryRefs\') AS TEXT) AS dictionaryRefs, CAST(json_extract(Word.value, \'\$.sublemma\') AS TEXT) AS sublemma, CAST(json_extract(Word.value, \'\$.partOfSpeech\') AS TEXT) AS partOfSpeech, CAST(json_extract(Word.value, \'\$.gramCase\') AS TEXT) AS gramCase, CAST(json_extract(Word.value, \'\$.number\') AS TEXT) AS number, CAST(json_extract(Word.value, \'\$.gender\') AS TEXT) AS gender, CAST(json_extract(Word.value, \'\$.declension\') AS TEXT) AS declension, CAST(json_extract(Word.value, \'\$.person\') AS TEXT) AS person, CAST(json_extract(Word.value, \'\$.verbForm\') AS TEXT) AS verbForm, CAST(json_extract(Word.value, \'\$.tense\') AS TEXT) AS tense, CAST(json_extract(Word.value, \'\$.voice\') AS TEXT) AS voice FROM json_each(?2)AS Word), Spellings AS MATERIALIZED (SELECT Criteria.slot, Spelling.value AS form FROM Criteria,json_each(Criteria.spellings)AS Spelling), MacronSpellings AS MATERIALIZED (SELECT Criteria.slot, Spelling.value AS form FROM Criteria,json_each(Criteria.macronSpellings)AS Spelling), LemmaRefs AS MATERIALIZED (SELECT Criteria.slot, Ref.value AS dictionaryRef FROM Criteria,json_each(Criteria.dictionaryRefs)AS Ref), Analysed AS MATERIALIZED (SELECT Criteria.slot, Analyses.form, Analyses.item FROM Criteria CROSS JOIN "concordance.AnalysesWithOptionalInflections" AS Analyses WHERE Criteria.spellings IS NULL AND(Criteria.dictionaryRefs IS NULL OR(Analyses.dictionaryRef IN (SELECT dictionaryRef FROM LemmaRefs WHERE LemmaRefs.slot = Criteria.slot) AND Analyses.sublemma = Criteria.sublemma))AND(Criteria.partOfSpeech IS NULL OR Analyses.partOfSpeech = Criteria.partOfSpeech)AND(Criteria.gramCase IS NULL OR instr(\'/\' || Analyses.gramCase || \'/\', \'/\' || Criteria.gramCase || \'/\') > 0)AND(Criteria.number IS NULL OR instr(\'/\' || Analyses.number || \'/\', \'/\' || Criteria.number || \'/\') > 0)AND(Criteria.gender IS NULL OR instr(\'/\' || Analyses.gender || \'/\', \'/\' || Criteria.gender || \'/\') > 0)AND(Criteria.declension IS NULL OR Analyses.declension = Criteria.declension)AND(Criteria.person IS NULL OR instr(\'/\' || Analyses.person || \'/\', \'/\' || Criteria.person || \'/\') > 0)AND(Criteria.verbForm IS NULL OR instr(\'/\' || Analyses.verbForm || \'/\', \'/\' || Criteria.verbForm || \'/\') > 0)AND(Criteria.tense IS NULL OR instr(\'/\' || Analyses.tense || \'/\', \'/\' || Criteria.tense || \'/\') > 0)AND(Criteria.voice IS NULL OR instr(\'/\' || Analyses.voice || \'/\', \'/\' || Criteria.voice || \'/\') > 0)), Slot1Matches AS (SELECT WorkOrder.position, Spelled.workId, Spelled.idx FROM WorkOrder CROSS JOIN ConcordanceWorkContents AS Spelled WHERE Spelled.workId = WorkOrder.workId AND +Spelled.idx BETWEEN ?3 AND ?4 AND(Spelled.lookupForm IN (SELECT form FROM Spellings WHERE slot = 1) OR Spelled.enclitic IN (SELECT form FROM Spellings WHERE slot = 1) OR Spelled.encliticHostForm IN (SELECT form FROM Spellings WHERE slot = 1))AND(NOT EXISTS (SELECT * FROM MacronSpellings WHERE slot = 1) OR Spelled.macronLookupForm IN (SELECT form FROM MacronSpellings WHERE slot = 1) OR Spelled.enclitic IN (SELECT form FROM MacronSpellings WHERE slot = 1) OR Spelled.macronEncliticHostForm IN (SELECT form FROM MacronSpellings WHERE slot = 1))UNION SELECT WorkOrder.position, Candidate.workId, Candidate.idx FROM WorkOrder CROSS JOIN Analysed CROSS JOIN ConcordanceCountableWordCandidateAnalyses AS Candidate WHERE Analysed.slot = 1 AND Candidate.form = Analysed.form AND Candidate.item = Analysed.item AND Candidate.workId = WorkOrder.workId AND Candidate.idx BETWEEN ?3 AND ?4), Hits AS (SELECT Slot1Matches.position, t1.workId, t1.sentenceIdx, t1.sourceReference AS reference, t1.isTitle, t1.idx AS firstIdx, COALESCE(t3.idx, t2.idx, t1.idx) AS lastIdx, t1.wordIdx AS firstWordIdx, COALESCE(t3.wordIdx, t2.wordIdx, t1.wordIdx) AS lastWordIdx, t1.idx AS slot1Idx, t2.idx AS slot2Idx, t3.idx AS slot3Idx FROM Slot1Matches CROSS JOIN ConcordanceWorkContents AS t1 LEFT OUTER JOIN ConcordanceWorkContents AS t2 ON EXISTS (SELECT * FROM Criteria WHERE slot = 2) AND t2.workId = t1.workId AND t2.sentenceIdx = t1.sentenceIdx AND t2.isTitle = t1.isTitle AND t2.wordIdx BETWEEN t1.wordIdx + 1 AND t1.wordIdx + (SELECT distance FROM Criteria WHERE slot = 2) AND t2.idx BETWEEN ?3 AND ?4 AND(t2.lookupForm IN (SELECT form FROM Spellings WHERE slot = 2) OR t2.enclitic IN (SELECT form FROM Spellings WHERE slot = 2) OR t2.encliticHostForm IN (SELECT form FROM Spellings WHERE slot = 2) OR EXISTS (SELECT * FROM ConcordanceCountableWordCandidateAnalyses AS Candidate WHERE Candidate.workId = t2.workId AND Candidate.idx = t2.idx AND (+Candidate.form, Candidate.item) IN (SELECT form, item FROM Analysed WHERE slot = 2)))AND(NOT EXISTS (SELECT * FROM MacronSpellings WHERE slot = 2) OR t2.macronLookupForm IN (SELECT form FROM MacronSpellings WHERE slot = 2) OR t2.enclitic IN (SELECT form FROM MacronSpellings WHERE slot = 2) OR t2.macronEncliticHostForm IN (SELECT form FROM MacronSpellings WHERE slot = 2))LEFT OUTER JOIN ConcordanceWorkContents AS t3 ON EXISTS (SELECT * FROM Criteria WHERE slot = 3) AND t3.workId = t2.workId AND t3.sentenceIdx = t2.sentenceIdx AND t3.isTitle = t2.isTitle AND t3.wordIdx BETWEEN t2.wordIdx + 1 AND t2.wordIdx + (SELECT distance FROM Criteria WHERE slot = 3) AND t3.idx BETWEEN ?3 AND ?4 AND(t3.lookupForm IN (SELECT form FROM Spellings WHERE slot = 3) OR t3.enclitic IN (SELECT form FROM Spellings WHERE slot = 3) OR t3.encliticHostForm IN (SELECT form FROM Spellings WHERE slot = 3) OR EXISTS (SELECT * FROM ConcordanceCountableWordCandidateAnalyses AS Candidate WHERE Candidate.workId = t3.workId AND Candidate.idx = t3.idx AND (+Candidate.form, Candidate.item) IN (SELECT form, item FROM Analysed WHERE slot = 3)))AND(NOT EXISTS (SELECT * FROM MacronSpellings WHERE slot = 3) OR t3.macronLookupForm IN (SELECT form FROM MacronSpellings WHERE slot = 3) OR t3.enclitic IN (SELECT form FROM MacronSpellings WHERE slot = 3) OR t3.macronEncliticHostForm IN (SELECT form FROM MacronSpellings WHERE slot = 3))WHERE t1.workId = Slot1Matches.workId AND t1.idx = Slot1Matches.idx AND t1.isTitle IN ($expandedisTitleValues) AND(t2.idx IS NOT NULL OR NOT EXISTS (SELECT * FROM Criteria WHERE slot = 2))AND(t3.idx IS NOT NULL OR NOT EXISTS (SELECT * FROM Criteria WHERE slot = 3))), Sorted AS (SELECT Hits.*, (SELECT LOWER(Neighbour.word) FROM ConcordanceWorkContents AS Neighbour WHERE ?5 <> 0 AND Neighbour.workId = Hits.workId AND Neighbour.sentenceIdx = Hits.sentenceIdx AND Neighbour.isTitle = Hits.isTitle AND Neighbour.wordIdx = ?5 + IIF(?5 > 0, Hits.lastWordIdx, Hits.firstWordIdx)) AS sortKey FROM Hits), Page AS (SELECT Sorted.*, COUNT(*)OVER (RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE NO OTHERS) AS totalHits FROM Sorted ORDER BY Sorted.sortKey IS NULL, Sorted.sortKey, Sorted.position, Sorted.firstIdx, Sorted.lastIdx, Sorted.slot2Idx, Sorted.slot3Idx LIMIT ?6 OFFSET ?7) SELECT Page.*, Context.idx AS contextIdx, Context.word AS contextWord, Context.macronizedWord AS contextMacronizedWord, Context.hasExpansion AS contextHasExpansion, Context.sourceReference AS contextReference FROM Page CROSS JOIN ConcordanceWorkContents AS Context WHERE Context.workId = Page.workId AND Context.idx BETWEEN Page.firstIdx - 12 AND Page.lastIdx + 12 ORDER BY Page.sortKey IS NULL, Page.sortKey, Page.position, Page.firstIdx, Page.lastIdx, Page.slot2Idx, Page.slot3Idx, Context.idx',
       variables: [
         i0.Variable<String>(works),
         i0.Variable<String>(phrase),
@@ -5247,7 +5258,9 @@ class ConcordanceDrift extends i2.ModularAccessor {
     ).map(
       (i0.QueryRow row) => GetConcordanceHitsResult(
         position: row.read<int>('position'),
-        workId: row.read<String>('workId'),
+        workId: i1.ConcordanceWorkContents.$converterworkId.fromSql(
+          row.read<i2.Uint8List>('workId'),
+        ),
         sentenceIdx: row.read<int>('sentenceIdx'),
         reference: row.read<String>('reference'),
         isTitle: row.read<bool>('isTitle'),
@@ -5271,45 +5284,45 @@ class ConcordanceDrift extends i2.ModularAccessor {
 
   i1.ConcordanceSpellingsWithSemivowels
   get concordanceSpellingsWithSemivowels =>
-      i2.ReadDatabaseContainer(
+      i4.ReadDatabaseContainer(
         attachedDatabase,
       ).resultSet<i1.ConcordanceSpellingsWithSemivowels>(
         'ConcordanceSpellingsWithSemivowels',
       );
-  i1.ConcordanceLemmas get concordanceLemmas => i2.ReadDatabaseContainer(
+  i1.ConcordanceLemmas get concordanceLemmas => i4.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.ConcordanceLemmas>('concordance.Lemmas');
-  i1.ConcordanceDetails get concordanceDetails => i2.ReadDatabaseContainer(
+  i1.ConcordanceDetails get concordanceDetails => i4.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.ConcordanceDetails>('ConcordanceDetails');
   i1.ConcordanceResolvedLnsRefs get concordanceResolvedLnsRefs =>
-      i2.ReadDatabaseContainer(
+      i4.ReadDatabaseContainer(
         attachedDatabase,
       ).resultSet<i1.ConcordanceResolvedLnsRefs>('ConcordanceResolvedLnsRefs');
   i1.ConcordanceGrammarValues get concordanceGrammarValues =>
-      i2.ReadDatabaseContainer(
+      i4.ReadDatabaseContainer(
         attachedDatabase,
       ).resultSet<i1.ConcordanceGrammarValues>('concordance.GrammarValues');
   i1.ConcordanceDetailInflections get concordanceDetailInflections =>
-      i2.ReadDatabaseContainer(
+      i4.ReadDatabaseContainer(
         attachedDatabase,
       ).resultSet<i1.ConcordanceDetailInflections>(
         'ConcordanceDetailInflections',
       );
   i1.ConcordanceAnalysesWithOptionalInflections
   get concordanceAnalysesWithOptionalInflections =>
-      i2.ReadDatabaseContainer(
+      i4.ReadDatabaseContainer(
         attachedDatabase,
       ).resultSet<i1.ConcordanceAnalysesWithOptionalInflections>(
         'concordance.AnalysesWithOptionalInflections',
       );
   i1.ConcordanceWorkContents get concordanceWorkContents =>
-      i2.ReadDatabaseContainer(
+      i4.ReadDatabaseContainer(
         attachedDatabase,
       ).resultSet<i1.ConcordanceWorkContents>('ConcordanceWorkContents');
   i1.ConcordanceCountableWordCandidateAnalyses
   get concordanceCountableWordCandidateAnalyses =>
-      i2.ReadDatabaseContainer(
+      i4.ReadDatabaseContainer(
         attachedDatabase,
       ).resultSet<i1.ConcordanceCountableWordCandidateAnalyses>(
         'ConcordanceCountableWordCandidateAnalyses',

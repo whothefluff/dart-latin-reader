@@ -52,7 +52,19 @@ class DictionaryRepository implements IDictionaryRepository {
   Future<DictionaryEntries> getEntriesOf(String dictionary) async {
     log.fine('reading all entries of dictionary "$dictionary" from db');
     final dbData = await _db.dictionaryDrift.getDictionaryEntries(dictionary).get();
-    return DictionaryEntries(dbData);
+    return DictionaryEntries(
+      dbData
+          .map(
+            (row) => Entry(
+              dictionary: dictionary, //saves decoding a UUID for each row
+              key: row.key,
+              inflection: row.inflection,
+              partOfSpeech: row.partOfSpeech,
+              numberOfSenses: row.numberOfSenses,
+            ),
+          )
+          .toList(),
+    );
   }
 
   @override

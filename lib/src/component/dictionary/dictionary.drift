@@ -1,9 +1,10 @@
 import 'package:latin_reader/src/component/dictionary/dictionaries_api.dart';
 import 'package:latin_reader/src/component/dictionary/dictionary_entries_api.dart';
 import 'package:latin_reader/src/component/dictionary/dictionary_entry_senses_api.dart';
+import 'package:latin_reader/src/external/uuid_converter.dart';
 
 CREATE TABLE "Dictionaries" (
-    "id" TEXT NOT NULL CHECK( id LIKE '________-____-____-____-____________' ),
+    "id" BLOB NOT NULL MAPPED BY `const UuidConverter()` CHECK( LENGTH( id ) = 16 ),
     "name" TEXT NOT NULL,
     "language" TEXT NOT NULL,
     "publisher" TEXT NOT NULL,
@@ -14,7 +15,7 @@ STRICT,
 WITHOUT ROWID;
 
 CREATE TABLE "DictionaryEntries" (
-    "dictionary" TEXT NOT NULL,
+    "dictionary" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
     "key" TEXT NOT NULL, -- headword + homograph disambiguation number
     "partOfSpeech" TEXT,
     "inflection" TEXT,
@@ -27,7 +28,7 @@ STRICT,
 WITHOUT ROWID;
 
 CREATE TABLE "DictionaryAlphabets" (
-    "dictionary" TEXT NOT NULL,
+    "dictionary" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
     "letter" TEXT NOT NULL,
     "firstEntryIndex" INTEGER NOT NULL,
     PRIMARY KEY( dictionary, letter ),
@@ -38,7 +39,7 @@ STRICT,
 WITHOUT ROWID;
 
 CREATE TABLE "DictEntrySenses" (
-    "dictionary" TEXT NOT NULL,
+    "dictionary" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
     "entryKey" TEXT NOT NULL,
     "lvl" TEXT NOT NULL CHECK( lvl REGEXP '^\d{3}(\.\d{3})*$' ),
     "prettyLevel" TEXT NOT NULL,
@@ -50,7 +51,7 @@ STRICT,
 WITHOUT ROWID;
 
 CREATE TABLE "DictEntrySenseQuotes" (
-    "dictionary" TEXT NOT NULL,
+    "dictionary" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
     "entryKey" TEXT NOT NULL,
     "lvl" TEXT NOT NULL,
     "seq" INTEGER NOT NULL CHECK( seq >= 0 ),
@@ -109,7 +110,8 @@ CREATE VIEW "dictionary.DictionaryEntries" AS
         FROM DictionaryEntries
         ORDER BY DictionaryEntries.dictionary, DictionaryEntries.idx;
 
-getDictionaryEntries WITH Entry: SELECT * FROM "dictionary.DictionaryEntries" WHERE dictionary = ?;
+-- 'key' is quoted because otherwise drift takes it for the keyword KEY
+getDictionaryEntries: SELECT "key", inflection, partOfSpeech, numberOfSenses FROM "dictionary.DictionaryEntries" WHERE dictionary = ?;
 
 getDictionaryAlphabetLetterPosition: SELECT firstEntryIndex FROM "DictionaryAlphabets" WHERE dictionary = ? AND letter = ? LIMIT 1;
 

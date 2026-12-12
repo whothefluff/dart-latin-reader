@@ -3,17 +3,18 @@
 import 'package:drift/drift.dart' as i0;
 import 'package:latin_reader/src/component/library/library.drift.dart' as i1;
 import 'dart:typed_data' as i2;
+import 'package:latin_reader/src/external/uuid_converter.dart' as i3;
 import 'package:latin_reader/src/component/library/semivowel_orthography.dart'
-    as i3;
-import 'package:latin_reader/src/component/library/proper_noun_state.dart'
     as i4;
-import 'package:latin_reader/src/component/library/subdivision_type.dart' as i5;
-import 'package:drift/internal/modular.dart' as i6;
-import 'package:latin_reader/src/component/library/authors_api.dart' as i7;
-import 'package:latin_reader/src/component/library/work_details_api.dart' as i8;
+import 'package:latin_reader/src/component/library/proper_noun_state.dart'
+    as i5;
+import 'package:latin_reader/src/component/library/subdivision_type.dart' as i6;
+import 'package:drift/internal/modular.dart' as i7;
+import 'package:latin_reader/src/component/library/authors_api.dart' as i8;
+import 'package:latin_reader/src/component/library/work_details_api.dart' as i9;
 import 'package:latin_reader/src/component/library/work_contents_api.dart'
-    as i9;
-import 'package:latin_reader/src/component/library/work_index_api.dart' as i10;
+    as i10;
+import 'package:latin_reader/src/component/library/work_index_api.dart' as i11;
 
 typedef $AuthorsCreateCompanionBuilder =
     i1.AuthorsCompanion Function({
@@ -39,10 +40,11 @@ class $AuthorsFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnFilters<String> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => i0.ColumnFilters(column),
-  );
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List> get id =>
+      $composableBuilder(
+        column: $table.id,
+        builder: (column) => i0.ColumnWithTypeConverterFilters(column),
+      );
 
   i0.ColumnFilters<String> get name => $composableBuilder(
     column: $table.name,
@@ -69,7 +71,7 @@ class $AuthorsOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnOrderings<String> get id => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -99,7 +101,7 @@ class $AuthorsAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.GeneratedColumn<String> get id =>
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
   i0.GeneratedColumn<String> get name =>
@@ -212,9 +214,10 @@ class $AuthorAbbreviationsFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnFilters<String> get authorId => $composableBuilder(
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List>
+  get authorId => $composableBuilder(
     column: $table.authorId,
-    builder: (column) => i0.ColumnFilters(column),
+    builder: (column) => i0.ColumnWithTypeConverterFilters(column),
   );
 
   i0.ColumnFilters<int> get id => $composableBuilder(
@@ -237,7 +240,7 @@ class $AuthorAbbreviationsOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnOrderings<String> get authorId => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get authorId => $composableBuilder(
     column: $table.authorId,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -262,7 +265,7 @@ class $AuthorAbbreviationsAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.GeneratedColumn<String> get authorId =>
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get authorId =>
       $composableBuilder(column: $table.authorId, builder: (column) => column);
 
   i0.GeneratedColumn<int> get id =>
@@ -361,20 +364,20 @@ typedef $WorksCreateCompanionBuilder =
       required String id,
       required String name,
       required String about,
-      required i3.SemivowelForm uvLowercase,
-      required i3.SemivowelForm uvCapitals,
-      required i3.SemivowelForm ijLowercase,
-      required i3.SemivowelForm ijCapitals,
+      required i4.SemivowelForm uvLowercase,
+      required i4.SemivowelForm uvCapitals,
+      required i4.SemivowelForm ijLowercase,
+      required i4.SemivowelForm ijCapitals,
     });
 typedef $WorksUpdateCompanionBuilder =
     i1.WorksCompanion Function({
       i0.Value<String> id,
       i0.Value<String> name,
       i0.Value<String> about,
-      i0.Value<i3.SemivowelForm> uvLowercase,
-      i0.Value<i3.SemivowelForm> uvCapitals,
-      i0.Value<i3.SemivowelForm> ijLowercase,
-      i0.Value<i3.SemivowelForm> ijCapitals,
+      i0.Value<i4.SemivowelForm> uvLowercase,
+      i0.Value<i4.SemivowelForm> uvCapitals,
+      i0.Value<i4.SemivowelForm> ijLowercase,
+      i0.Value<i4.SemivowelForm> ijCapitals,
     });
 
 class $WorksFilterComposer extends i0.Composer<i0.GeneratedDatabase, i1.Works> {
@@ -385,10 +388,11 @@ class $WorksFilterComposer extends i0.Composer<i0.GeneratedDatabase, i1.Works> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnFilters<String> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => i0.ColumnFilters(column),
-  );
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List> get id =>
+      $composableBuilder(
+        column: $table.id,
+        builder: (column) => i0.ColumnWithTypeConverterFilters(column),
+      );
 
   i0.ColumnFilters<String> get name => $composableBuilder(
     column: $table.name,
@@ -400,25 +404,25 @@ class $WorksFilterComposer extends i0.Composer<i0.GeneratedDatabase, i1.Works> {
     builder: (column) => i0.ColumnFilters(column),
   );
 
-  i0.ColumnWithTypeConverterFilters<i3.SemivowelForm, i3.SemivowelForm, String>
+  i0.ColumnWithTypeConverterFilters<i4.SemivowelForm, i4.SemivowelForm, String>
   get uvLowercase => $composableBuilder(
     column: $table.uvLowercase,
     builder: (column) => i0.ColumnWithTypeConverterFilters(column),
   );
 
-  i0.ColumnWithTypeConverterFilters<i3.SemivowelForm, i3.SemivowelForm, String>
+  i0.ColumnWithTypeConverterFilters<i4.SemivowelForm, i4.SemivowelForm, String>
   get uvCapitals => $composableBuilder(
     column: $table.uvCapitals,
     builder: (column) => i0.ColumnWithTypeConverterFilters(column),
   );
 
-  i0.ColumnWithTypeConverterFilters<i3.SemivowelForm, i3.SemivowelForm, String>
+  i0.ColumnWithTypeConverterFilters<i4.SemivowelForm, i4.SemivowelForm, String>
   get ijLowercase => $composableBuilder(
     column: $table.ijLowercase,
     builder: (column) => i0.ColumnWithTypeConverterFilters(column),
   );
 
-  i0.ColumnWithTypeConverterFilters<i3.SemivowelForm, i3.SemivowelForm, String>
+  i0.ColumnWithTypeConverterFilters<i4.SemivowelForm, i4.SemivowelForm, String>
   get ijCapitals => $composableBuilder(
     column: $table.ijCapitals,
     builder: (column) => i0.ColumnWithTypeConverterFilters(column),
@@ -434,7 +438,7 @@ class $WorksOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnOrderings<String> get id => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -479,7 +483,7 @@ class $WorksAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.GeneratedColumn<String> get id =>
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
   i0.GeneratedColumn<String> get name =>
@@ -488,25 +492,25 @@ class $WorksAnnotationComposer
   i0.GeneratedColumn<String> get about =>
       $composableBuilder(column: $table.about, builder: (column) => column);
 
-  i0.GeneratedColumnWithTypeConverter<i3.SemivowelForm, String>
+  i0.GeneratedColumnWithTypeConverter<i4.SemivowelForm, String>
   get uvLowercase => $composableBuilder(
     column: $table.uvLowercase,
     builder: (column) => column,
   );
 
-  i0.GeneratedColumnWithTypeConverter<i3.SemivowelForm, String>
+  i0.GeneratedColumnWithTypeConverter<i4.SemivowelForm, String>
   get uvCapitals => $composableBuilder(
     column: $table.uvCapitals,
     builder: (column) => column,
   );
 
-  i0.GeneratedColumnWithTypeConverter<i3.SemivowelForm, String>
+  i0.GeneratedColumnWithTypeConverter<i4.SemivowelForm, String>
   get ijLowercase => $composableBuilder(
     column: $table.ijLowercase,
     builder: (column) => column,
   );
 
-  i0.GeneratedColumnWithTypeConverter<i3.SemivowelForm, String>
+  i0.GeneratedColumnWithTypeConverter<i4.SemivowelForm, String>
   get ijCapitals => $composableBuilder(
     column: $table.ijCapitals,
     builder: (column) => column,
@@ -544,12 +548,12 @@ class $WorksTableManager
                 i0.Value<String> id = const i0.Value.absent(),
                 i0.Value<String> name = const i0.Value.absent(),
                 i0.Value<String> about = const i0.Value.absent(),
-                i0.Value<i3.SemivowelForm> uvLowercase =
+                i0.Value<i4.SemivowelForm> uvLowercase =
                     const i0.Value.absent(),
-                i0.Value<i3.SemivowelForm> uvCapitals = const i0.Value.absent(),
-                i0.Value<i3.SemivowelForm> ijLowercase =
+                i0.Value<i4.SemivowelForm> uvCapitals = const i0.Value.absent(),
+                i0.Value<i4.SemivowelForm> ijLowercase =
                     const i0.Value.absent(),
-                i0.Value<i3.SemivowelForm> ijCapitals = const i0.Value.absent(),
+                i0.Value<i4.SemivowelForm> ijCapitals = const i0.Value.absent(),
               }) => i1.WorksCompanion(
                 id: id,
                 name: name,
@@ -564,10 +568,10 @@ class $WorksTableManager
                 required String id,
                 required String name,
                 required String about,
-                required i3.SemivowelForm uvLowercase,
-                required i3.SemivowelForm uvCapitals,
-                required i3.SemivowelForm ijLowercase,
-                required i3.SemivowelForm ijCapitals,
+                required i4.SemivowelForm uvLowercase,
+                required i4.SemivowelForm uvCapitals,
+                required i4.SemivowelForm ijLowercase,
+                required i4.SemivowelForm ijCapitals,
               }) => i1.WorksCompanion.insert(
                 id: id,
                 name: name,
@@ -621,10 +625,11 @@ class $WorkAbbreviationsFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnFilters<String> get workId => $composableBuilder(
-    column: $table.workId,
-    builder: (column) => i0.ColumnFilters(column),
-  );
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List> get workId =>
+      $composableBuilder(
+        column: $table.workId,
+        builder: (column) => i0.ColumnWithTypeConverterFilters(column),
+      );
 
   i0.ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
@@ -646,7 +651,7 @@ class $WorkAbbreviationsOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnOrderings<String> get workId => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get workId => $composableBuilder(
     column: $table.workId,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -671,7 +676,7 @@ class $WorkAbbreviationsAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.GeneratedColumn<String> get workId =>
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get workId =>
       $composableBuilder(column: $table.workId, builder: (column) => column);
 
   i0.GeneratedColumn<int> get id =>
@@ -771,7 +776,7 @@ typedef $WorkContentsCreateCompanionBuilder =
       required int idx,
       required String word,
       required String sourceReference,
-      i0.Value<i4.ProperNounState?> properNounState,
+      i0.Value<i5.ProperNounState?> properNounState,
       required int tokenType,
       required int sentenceIdx,
       i0.Value<int?> wordIdx,
@@ -792,7 +797,7 @@ typedef $WorkContentsUpdateCompanionBuilder =
       i0.Value<int> idx,
       i0.Value<String> word,
       i0.Value<String> sourceReference,
-      i0.Value<i4.ProperNounState?> properNounState,
+      i0.Value<i5.ProperNounState?> properNounState,
       i0.Value<int> tokenType,
       i0.Value<int> sentenceIdx,
       i0.Value<int?> wordIdx,
@@ -817,10 +822,11 @@ class $WorkContentsFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnFilters<String> get workId => $composableBuilder(
-    column: $table.workId,
-    builder: (column) => i0.ColumnFilters(column),
-  );
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List> get workId =>
+      $composableBuilder(
+        column: $table.workId,
+        builder: (column) => i0.ColumnWithTypeConverterFilters(column),
+      );
 
   i0.ColumnFilters<int> get idx => $composableBuilder(
     column: $table.idx,
@@ -838,8 +844,8 @@ class $WorkContentsFilterComposer
   );
 
   i0.ColumnWithTypeConverterFilters<
-    i4.ProperNounState?,
-    i4.ProperNounState,
+    i5.ProperNounState?,
+    i5.ProperNounState,
     int
   >
   get properNounState => $composableBuilder(
@@ -977,7 +983,7 @@ class $WorkContentsOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnOrderings<String> get workId => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get workId => $composableBuilder(
     column: $table.workId,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -1132,7 +1138,7 @@ class $WorkContentsAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.GeneratedColumn<String> get workId =>
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get workId =>
       $composableBuilder(column: $table.workId, builder: (column) => column);
 
   i0.GeneratedColumn<int> get idx =>
@@ -1146,7 +1152,7 @@ class $WorkContentsAnnotationComposer
     builder: (column) => column,
   );
 
-  i0.GeneratedColumnWithTypeConverter<i4.ProperNounState?, int>
+  i0.GeneratedColumnWithTypeConverter<i5.ProperNounState?, int>
   get properNounState => $composableBuilder(
     column: $table.properNounState,
     builder: (column) => column,
@@ -1300,7 +1306,7 @@ class $WorkContentsTableManager
                 i0.Value<int> idx = const i0.Value.absent(),
                 i0.Value<String> word = const i0.Value.absent(),
                 i0.Value<String> sourceReference = const i0.Value.absent(),
-                i0.Value<i4.ProperNounState?> properNounState =
+                i0.Value<i5.ProperNounState?> properNounState =
                     const i0.Value.absent(),
                 i0.Value<int> tokenType = const i0.Value.absent(),
                 i0.Value<int> sentenceIdx = const i0.Value.absent(),
@@ -1341,7 +1347,7 @@ class $WorkContentsTableManager
                 required int idx,
                 required String word,
                 required String sourceReference,
-                i0.Value<i4.ProperNounState?> properNounState =
+                i0.Value<i5.ProperNounState?> properNounState =
                     const i0.Value.absent(),
                 required int tokenType,
                 required int sentenceIdx,
@@ -1409,7 +1415,7 @@ typedef $WorkContentSubdivisionsCreateCompanionBuilder =
     i1.WorkContentSubdivisionsCompanion Function({
       required String workId,
       required String node,
-      required i5.SubdivisionType typ,
+      required i6.SubdivisionType typ,
       required int cnt,
       required String name,
       i0.Value<String?> parent,
@@ -1421,7 +1427,7 @@ typedef $WorkContentSubdivisionsUpdateCompanionBuilder =
     i1.WorkContentSubdivisionsCompanion Function({
       i0.Value<String> workId,
       i0.Value<String> node,
-      i0.Value<i5.SubdivisionType> typ,
+      i0.Value<i6.SubdivisionType> typ,
       i0.Value<int> cnt,
       i0.Value<String> name,
       i0.Value<String?> parent,
@@ -1439,19 +1445,21 @@ class $WorkContentSubdivisionsFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnFilters<String> get workId => $composableBuilder(
-    column: $table.workId,
-    builder: (column) => i0.ColumnFilters(column),
-  );
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List> get workId =>
+      $composableBuilder(
+        column: $table.workId,
+        builder: (column) => i0.ColumnWithTypeConverterFilters(column),
+      );
 
-  i0.ColumnFilters<String> get node => $composableBuilder(
-    column: $table.node,
-    builder: (column) => i0.ColumnFilters(column),
-  );
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List> get node =>
+      $composableBuilder(
+        column: $table.node,
+        builder: (column) => i0.ColumnWithTypeConverterFilters(column),
+      );
 
   i0.ColumnWithTypeConverterFilters<
-    i5.SubdivisionType,
-    i5.SubdivisionType,
+    i6.SubdivisionType,
+    i6.SubdivisionType,
     String
   >
   get typ => $composableBuilder(
@@ -1469,10 +1477,11 @@ class $WorkContentSubdivisionsFilterComposer
     builder: (column) => i0.ColumnFilters(column),
   );
 
-  i0.ColumnFilters<String> get parent => $composableBuilder(
-    column: $table.parent,
-    builder: (column) => i0.ColumnFilters(column),
-  );
+  i0.ColumnWithTypeConverterFilters<String?, String, i2.Uint8List> get parent =>
+      $composableBuilder(
+        column: $table.parent,
+        builder: (column) => i0.ColumnWithTypeConverterFilters(column),
+      );
 
   i0.ColumnFilters<int> get fromIndex => $composableBuilder(
     column: $table.fromIndex,
@@ -1499,12 +1508,12 @@ class $WorkContentSubdivisionsOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnOrderings<String> get workId => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get workId => $composableBuilder(
     column: $table.workId,
     builder: (column) => i0.ColumnOrderings(column),
   );
 
-  i0.ColumnOrderings<String> get node => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get node => $composableBuilder(
     column: $table.node,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -1524,7 +1533,7 @@ class $WorkContentSubdivisionsOrderingComposer
     builder: (column) => i0.ColumnOrderings(column),
   );
 
-  i0.ColumnOrderings<String> get parent => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get parent => $composableBuilder(
     column: $table.parent,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -1554,13 +1563,13 @@ class $WorkContentSubdivisionsAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.GeneratedColumn<String> get workId =>
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get workId =>
       $composableBuilder(column: $table.workId, builder: (column) => column);
 
-  i0.GeneratedColumn<String> get node =>
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get node =>
       $composableBuilder(column: $table.node, builder: (column) => column);
 
-  i0.GeneratedColumnWithTypeConverter<i5.SubdivisionType, String> get typ =>
+  i0.GeneratedColumnWithTypeConverter<i6.SubdivisionType, String> get typ =>
       $composableBuilder(column: $table.typ, builder: (column) => column);
 
   i0.GeneratedColumn<int> get cnt =>
@@ -1569,7 +1578,7 @@ class $WorkContentSubdivisionsAnnotationComposer
   i0.GeneratedColumn<String> get name =>
       $composableBuilder(column: $table.name, builder: (column) => column);
 
-  i0.GeneratedColumn<String> get parent =>
+  i0.GeneratedColumnWithTypeConverter<String?, i2.Uint8List> get parent =>
       $composableBuilder(column: $table.parent, builder: (column) => column);
 
   i0.GeneratedColumn<int> get fromIndex =>
@@ -1626,7 +1635,7 @@ class $WorkContentSubdivisionsTableManager
               ({
                 i0.Value<String> workId = const i0.Value.absent(),
                 i0.Value<String> node = const i0.Value.absent(),
-                i0.Value<i5.SubdivisionType> typ = const i0.Value.absent(),
+                i0.Value<i6.SubdivisionType> typ = const i0.Value.absent(),
                 i0.Value<int> cnt = const i0.Value.absent(),
                 i0.Value<String> name = const i0.Value.absent(),
                 i0.Value<String?> parent = const i0.Value.absent(),
@@ -1648,7 +1657,7 @@ class $WorkContentSubdivisionsTableManager
               ({
                 required String workId,
                 required String node,
-                required i5.SubdivisionType typ,
+                required i6.SubdivisionType typ,
                 required int cnt,
                 required String name,
                 i0.Value<String?> parent = const i0.Value.absent(),
@@ -1723,10 +1732,11 @@ class $WorkContentSupplementaryFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnFilters<String> get workId => $composableBuilder(
-    column: $table.workId,
-    builder: (column) => i0.ColumnFilters(column),
-  );
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List> get workId =>
+      $composableBuilder(
+        column: $table.workId,
+        builder: (column) => i0.ColumnWithTypeConverterFilters(column),
+      );
 
   i0.ColumnFilters<String> get typ => $composableBuilder(
     column: $table.typ,
@@ -1763,7 +1773,7 @@ class $WorkContentSupplementaryOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnOrderings<String> get workId => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get workId => $composableBuilder(
     column: $table.workId,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -1803,7 +1813,7 @@ class $WorkContentSupplementaryAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.GeneratedColumn<String> get workId =>
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get workId =>
       $composableBuilder(column: $table.workId, builder: (column) => column);
 
   i0.GeneratedColumn<String> get typ =>
@@ -2101,10 +2111,11 @@ class $WorkMacronizationsFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnFilters<String> get workId => $composableBuilder(
-    column: $table.workId,
-    builder: (column) => i0.ColumnFilters(column),
-  );
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List> get workId =>
+      $composableBuilder(
+        column: $table.workId,
+        builder: (column) => i0.ColumnWithTypeConverterFilters(column),
+      );
 
   i0.ColumnFilters<int> get idx => $composableBuilder(
     column: $table.idx,
@@ -2131,7 +2142,7 @@ class $WorkMacronizationsOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnOrderings<String> get workId => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get workId => $composableBuilder(
     column: $table.workId,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -2161,7 +2172,7 @@ class $WorkMacronizationsAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.GeneratedColumn<String> get workId =>
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get workId =>
       $composableBuilder(column: $table.workId, builder: (column) => column);
 
   i0.GeneratedColumn<int> get idx =>
@@ -2286,15 +2297,17 @@ class $AuthorsAndWorksFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnFilters<String> get authorId => $composableBuilder(
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List>
+  get authorId => $composableBuilder(
     column: $table.authorId,
-    builder: (column) => i0.ColumnFilters(column),
+    builder: (column) => i0.ColumnWithTypeConverterFilters(column),
   );
 
-  i0.ColumnFilters<String> get workId => $composableBuilder(
-    column: $table.workId,
-    builder: (column) => i0.ColumnFilters(column),
-  );
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List> get workId =>
+      $composableBuilder(
+        column: $table.workId,
+        builder: (column) => i0.ColumnWithTypeConverterFilters(column),
+      );
 }
 
 class $AuthorsAndWorksOrderingComposer
@@ -2306,12 +2319,12 @@ class $AuthorsAndWorksOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnOrderings<String> get authorId => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get authorId => $composableBuilder(
     column: $table.authorId,
     builder: (column) => i0.ColumnOrderings(column),
   );
 
-  i0.ColumnOrderings<String> get workId => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get workId => $composableBuilder(
     column: $table.workId,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -2326,10 +2339,10 @@ class $AuthorsAndWorksAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.GeneratedColumn<String> get authorId =>
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get authorId =>
       $composableBuilder(column: $table.authorId, builder: (column) => column);
 
-  i0.GeneratedColumn<String> get workId =>
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get workId =>
       $composableBuilder(column: $table.workId, builder: (column) => column);
 }
 
@@ -2417,16 +2430,15 @@ class Authors extends i0.Table with i0.TableInfo<Authors, i1.Author> {
   final i0.GeneratedDatabase attachedDatabase;
   final String? _alias;
   Authors(this.attachedDatabase, [this._alias]);
-  static const i0.VerificationMeta _idMeta = const i0.VerificationMeta('id');
-  late final i0.GeneratedColumn<String> id = i0.GeneratedColumn<String>(
-    'id',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: true,
-    $customConstraints:
-        'NOT NULL CHECK (id LIKE \'________-____-____-____-____________\')',
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> id =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'id',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL CHECK (LENGTH(id) = 16)',
+      ).withConverter<String>(i1.Authors.$converterid);
   static const i0.VerificationMeta _nameMeta = const i0.VerificationMeta(
     'name',
   );
@@ -2475,11 +2487,6 @@ class Authors extends i0.Table with i0.TableInfo<Authors, i1.Author> {
   }) {
     final context = i0.VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('id')) {
-      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
-    } else if (isInserting) {
-      context.missing(_idMeta);
-    }
     if (data.containsKey('name')) {
       context.handle(
         _nameMeta,
@@ -2513,10 +2520,12 @@ class Authors extends i0.Table with i0.TableInfo<Authors, i1.Author> {
   i1.Author map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.Author(
-      id: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}id'],
-      )!,
+      id: i1.Authors.$converterid.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}id'],
+        )!,
+      ),
       name: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}name'],
@@ -2537,6 +2546,8 @@ class Authors extends i0.Table with i0.TableInfo<Authors, i1.Author> {
     return Authors(attachedDatabase, alias);
   }
 
+  static i0.TypeConverter<String, i2.Uint8List> $converterid =
+      const i3.UuidConverter();
   @override
   bool get withoutRowId => true;
   @override
@@ -2563,7 +2574,9 @@ class Author extends i0.DataClass implements i0.Insertable<i1.Author> {
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
-    map['id'] = i0.Variable<String>(id);
+    {
+      map['id'] = i0.Variable<i2.Uint8List>(i1.Authors.$converterid.toSql(id));
+    }
     map['name'] = i0.Variable<String>(name);
     map['about'] = i0.Variable<String>(about);
     map['image'] = i0.Variable<i2.Uint8List>(image);
@@ -2667,7 +2680,7 @@ class AuthorsCompanion extends i0.UpdateCompanion<i1.Author> {
        about = i0.Value(about),
        image = i0.Value(image);
   static i0.Insertable<i1.Author> custom({
-    i0.Expression<String>? id,
+    i0.Expression<i2.Uint8List>? id,
     i0.Expression<String>? name,
     i0.Expression<String>? about,
     i0.Expression<i2.Uint8List>? image,
@@ -2698,7 +2711,9 @@ class AuthorsCompanion extends i0.UpdateCompanion<i1.Author> {
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
     if (id.present) {
-      map['id'] = i0.Variable<String>(id.value);
+      map['id'] = i0.Variable<i2.Uint8List>(
+        i1.Authors.$converterid.toSql(id.value),
+      );
     }
     if (name.present) {
       map['name'] = i0.Variable<String>(name.value);
@@ -2730,17 +2745,15 @@ class AuthorAbbreviations extends i0.Table
   final i0.GeneratedDatabase attachedDatabase;
   final String? _alias;
   AuthorAbbreviations(this.attachedDatabase, [this._alias]);
-  static const i0.VerificationMeta _authorIdMeta = const i0.VerificationMeta(
-    'authorId',
-  );
-  late final i0.GeneratedColumn<String> authorId = i0.GeneratedColumn<String>(
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List>
+  authorId = i0.GeneratedColumn<i2.Uint8List>(
     'authorId',
     aliasedName,
     false,
-    type: i0.DriftSqlType.string,
+    type: i0.DriftSqlType.blob,
     requiredDuringInsert: true,
     $customConstraints: 'NOT NULL',
-  );
+  ).withConverter<String>(i1.AuthorAbbreviations.$converterauthorId);
   static const i0.VerificationMeta _idMeta = const i0.VerificationMeta('id');
   late final i0.GeneratedColumn<int> id = i0.GeneratedColumn<int>(
     'id',
@@ -2773,14 +2786,6 @@ class AuthorAbbreviations extends i0.Table
   }) {
     final context = i0.VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('authorId')) {
-      context.handle(
-        _authorIdMeta,
-        authorId.isAcceptableOrUnknown(data['authorId']!, _authorIdMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_authorIdMeta);
-    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
@@ -2803,10 +2808,12 @@ class AuthorAbbreviations extends i0.Table
   i1.AuthorAbbreviation map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.AuthorAbbreviation(
-      authorId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}authorId'],
-      )!,
+      authorId: i1.AuthorAbbreviations.$converterauthorId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}authorId'],
+        )!,
+      ),
       id: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.int,
         data['${effectivePrefix}id'],
@@ -2823,6 +2830,8 @@ class AuthorAbbreviations extends i0.Table
     return AuthorAbbreviations(attachedDatabase, alias);
   }
 
+  static i0.TypeConverter<String, i2.Uint8List> $converterauthorId =
+      const i3.UuidConverter();
   @override
   bool get withoutRowId => true;
   @override
@@ -2849,7 +2858,11 @@ class AuthorAbbreviation extends i0.DataClass
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
-    map['authorId'] = i0.Variable<String>(authorId);
+    {
+      map['authorId'] = i0.Variable<i2.Uint8List>(
+        i1.AuthorAbbreviations.$converterauthorId.toSql(authorId),
+      );
+    }
     map['id'] = i0.Variable<int>(id);
     map['val'] = i0.Variable<String>(val);
     return map;
@@ -2937,7 +2950,7 @@ class AuthorAbbreviationsCompanion
        id = i0.Value(id),
        val = i0.Value(val);
   static i0.Insertable<i1.AuthorAbbreviation> custom({
-    i0.Expression<String>? authorId,
+    i0.Expression<i2.Uint8List>? authorId,
     i0.Expression<int>? id,
     i0.Expression<String>? val,
   }) {
@@ -2964,7 +2977,9 @@ class AuthorAbbreviationsCompanion
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
     if (authorId.present) {
-      map['authorId'] = i0.Variable<String>(authorId.value);
+      map['authorId'] = i0.Variable<i2.Uint8List>(
+        i1.AuthorAbbreviations.$converterauthorId.toSql(authorId.value),
+      );
     }
     if (id.present) {
       map['id'] = i0.Variable<int>(id.value);
@@ -2991,16 +3006,15 @@ class Works extends i0.Table with i0.TableInfo<Works, i1.Work> {
   final i0.GeneratedDatabase attachedDatabase;
   final String? _alias;
   Works(this.attachedDatabase, [this._alias]);
-  static const i0.VerificationMeta _idMeta = const i0.VerificationMeta('id');
-  late final i0.GeneratedColumn<String> id = i0.GeneratedColumn<String>(
-    'id',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: true,
-    $customConstraints:
-        'NOT NULL CHECK (id LIKE \'________-____-____-____-____________\')',
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> id =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'id',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL CHECK (LENGTH(id) = 16)',
+      ).withConverter<String>(i1.Works.$converterid);
   static const i0.VerificationMeta _nameMeta = const i0.VerificationMeta(
     'name',
   );
@@ -3023,7 +3037,7 @@ class Works extends i0.Table with i0.TableInfo<Works, i1.Work> {
     requiredDuringInsert: true,
     $customConstraints: 'NOT NULL',
   );
-  late final i0.GeneratedColumnWithTypeConverter<i3.SemivowelForm, String>
+  late final i0.GeneratedColumnWithTypeConverter<i4.SemivowelForm, String>
   uvLowercase = i0.GeneratedColumn<String>(
     'uvLowercase',
     aliasedName,
@@ -3032,8 +3046,8 @@ class Works extends i0.Table with i0.TableInfo<Works, i1.Work> {
     requiredDuringInsert: true,
     $customConstraints:
         'NOT NULL CHECK (uvLowercase IN (\'uv\', \'u\', \'v\'))',
-  ).withConverter<i3.SemivowelForm>(i1.Works.$converteruvLowercase);
-  late final i0.GeneratedColumnWithTypeConverter<i3.SemivowelForm, String>
+  ).withConverter<i4.SemivowelForm>(i1.Works.$converteruvLowercase);
+  late final i0.GeneratedColumnWithTypeConverter<i4.SemivowelForm, String>
   uvCapitals = i0.GeneratedColumn<String>(
     'uvCapitals',
     aliasedName,
@@ -3041,8 +3055,8 @@ class Works extends i0.Table with i0.TableInfo<Works, i1.Work> {
     type: i0.DriftSqlType.string,
     requiredDuringInsert: true,
     $customConstraints: 'NOT NULL CHECK (uvCapitals IN (\'UV\', \'U\', \'V\'))',
-  ).withConverter<i3.SemivowelForm>(i1.Works.$converteruvCapitals);
-  late final i0.GeneratedColumnWithTypeConverter<i3.SemivowelForm, String>
+  ).withConverter<i4.SemivowelForm>(i1.Works.$converteruvCapitals);
+  late final i0.GeneratedColumnWithTypeConverter<i4.SemivowelForm, String>
   ijLowercase = i0.GeneratedColumn<String>(
     'ijLowercase',
     aliasedName,
@@ -3051,8 +3065,8 @@ class Works extends i0.Table with i0.TableInfo<Works, i1.Work> {
     requiredDuringInsert: true,
     $customConstraints:
         'NOT NULL CHECK (ijLowercase IN (\'ij\', \'i\', \'j\'))',
-  ).withConverter<i3.SemivowelForm>(i1.Works.$converterijLowercase);
-  late final i0.GeneratedColumnWithTypeConverter<i3.SemivowelForm, String>
+  ).withConverter<i4.SemivowelForm>(i1.Works.$converterijLowercase);
+  late final i0.GeneratedColumnWithTypeConverter<i4.SemivowelForm, String>
   ijCapitals = i0.GeneratedColumn<String>(
     'ijCapitals',
     aliasedName,
@@ -3060,7 +3074,7 @@ class Works extends i0.Table with i0.TableInfo<Works, i1.Work> {
     type: i0.DriftSqlType.string,
     requiredDuringInsert: true,
     $customConstraints: 'NOT NULL CHECK (ijCapitals IN (\'IJ\', \'I\', \'J\'))',
-  ).withConverter<i3.SemivowelForm>(i1.Works.$converterijCapitals);
+  ).withConverter<i4.SemivowelForm>(i1.Works.$converterijCapitals);
   @override
   List<i0.GeneratedColumn> get $columns => [
     id,
@@ -3083,11 +3097,6 @@ class Works extends i0.Table with i0.TableInfo<Works, i1.Work> {
   }) {
     final context = i0.VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('id')) {
-      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
-    } else if (isInserting) {
-      context.missing(_idMeta);
-    }
     if (data.containsKey('name')) {
       context.handle(
         _nameMeta,
@@ -3113,10 +3122,12 @@ class Works extends i0.Table with i0.TableInfo<Works, i1.Work> {
   i1.Work map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.Work(
-      id: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}id'],
-      )!,
+      id: i1.Works.$converterid.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}id'],
+        )!,
+      ),
       name: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}name'],
@@ -3157,14 +3168,16 @@ class Works extends i0.Table with i0.TableInfo<Works, i1.Work> {
     return Works(attachedDatabase, alias);
   }
 
-  static i0.TypeConverter<i3.SemivowelForm, String> $converteruvLowercase =
-      const i3.SemivowelsConverter('u', 'v');
-  static i0.TypeConverter<i3.SemivowelForm, String> $converteruvCapitals =
-      const i3.SemivowelsConverter('U', 'V');
-  static i0.TypeConverter<i3.SemivowelForm, String> $converterijLowercase =
-      const i3.SemivowelsConverter('i', 'j');
-  static i0.TypeConverter<i3.SemivowelForm, String> $converterijCapitals =
-      const i3.SemivowelsConverter('I', 'J');
+  static i0.TypeConverter<String, i2.Uint8List> $converterid =
+      const i3.UuidConverter();
+  static i0.TypeConverter<i4.SemivowelForm, String> $converteruvLowercase =
+      const i4.SemivowelsConverter('u', 'v');
+  static i0.TypeConverter<i4.SemivowelForm, String> $converteruvCapitals =
+      const i4.SemivowelsConverter('U', 'V');
+  static i0.TypeConverter<i4.SemivowelForm, String> $converterijLowercase =
+      const i4.SemivowelsConverter('i', 'j');
+  static i0.TypeConverter<i4.SemivowelForm, String> $converterijCapitals =
+      const i4.SemivowelsConverter('I', 'J');
   @override
   bool get withoutRowId => true;
   @override
@@ -3179,10 +3192,10 @@ class Work extends i0.DataClass implements i0.Insertable<i1.Work> {
   final String id;
   final String name;
   final String about;
-  final i3.SemivowelForm uvLowercase;
-  final i3.SemivowelForm uvCapitals;
-  final i3.SemivowelForm ijLowercase;
-  final i3.SemivowelForm ijCapitals;
+  final i4.SemivowelForm uvLowercase;
+  final i4.SemivowelForm uvCapitals;
+  final i4.SemivowelForm ijLowercase;
+  final i4.SemivowelForm ijCapitals;
   const Work({
     required this.id,
     required this.name,
@@ -3195,7 +3208,9 @@ class Work extends i0.DataClass implements i0.Insertable<i1.Work> {
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
-    map['id'] = i0.Variable<String>(id);
+    {
+      map['id'] = i0.Variable<i2.Uint8List>(i1.Works.$converterid.toSql(id));
+    }
     map['name'] = i0.Variable<String>(name);
     map['about'] = i0.Variable<String>(about);
     {
@@ -3242,10 +3257,10 @@ class Work extends i0.DataClass implements i0.Insertable<i1.Work> {
       id: serializer.fromJson<String>(json['id']),
       name: serializer.fromJson<String>(json['name']),
       about: serializer.fromJson<String>(json['about']),
-      uvLowercase: serializer.fromJson<i3.SemivowelForm>(json['uvLowercase']),
-      uvCapitals: serializer.fromJson<i3.SemivowelForm>(json['uvCapitals']),
-      ijLowercase: serializer.fromJson<i3.SemivowelForm>(json['ijLowercase']),
-      ijCapitals: serializer.fromJson<i3.SemivowelForm>(json['ijCapitals']),
+      uvLowercase: serializer.fromJson<i4.SemivowelForm>(json['uvLowercase']),
+      uvCapitals: serializer.fromJson<i4.SemivowelForm>(json['uvCapitals']),
+      ijLowercase: serializer.fromJson<i4.SemivowelForm>(json['ijLowercase']),
+      ijCapitals: serializer.fromJson<i4.SemivowelForm>(json['ijCapitals']),
     );
   }
   @override
@@ -3255,10 +3270,10 @@ class Work extends i0.DataClass implements i0.Insertable<i1.Work> {
       'id': serializer.toJson<String>(id),
       'name': serializer.toJson<String>(name),
       'about': serializer.toJson<String>(about),
-      'uvLowercase': serializer.toJson<i3.SemivowelForm>(uvLowercase),
-      'uvCapitals': serializer.toJson<i3.SemivowelForm>(uvCapitals),
-      'ijLowercase': serializer.toJson<i3.SemivowelForm>(ijLowercase),
-      'ijCapitals': serializer.toJson<i3.SemivowelForm>(ijCapitals),
+      'uvLowercase': serializer.toJson<i4.SemivowelForm>(uvLowercase),
+      'uvCapitals': serializer.toJson<i4.SemivowelForm>(uvCapitals),
+      'ijLowercase': serializer.toJson<i4.SemivowelForm>(ijLowercase),
+      'ijCapitals': serializer.toJson<i4.SemivowelForm>(ijCapitals),
     };
   }
 
@@ -3266,10 +3281,10 @@ class Work extends i0.DataClass implements i0.Insertable<i1.Work> {
     String? id,
     String? name,
     String? about,
-    i3.SemivowelForm? uvLowercase,
-    i3.SemivowelForm? uvCapitals,
-    i3.SemivowelForm? ijLowercase,
-    i3.SemivowelForm? ijCapitals,
+    i4.SemivowelForm? uvLowercase,
+    i4.SemivowelForm? uvCapitals,
+    i4.SemivowelForm? ijLowercase,
+    i4.SemivowelForm? ijCapitals,
   }) => i1.Work(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -3340,10 +3355,10 @@ class WorksCompanion extends i0.UpdateCompanion<i1.Work> {
   final i0.Value<String> id;
   final i0.Value<String> name;
   final i0.Value<String> about;
-  final i0.Value<i3.SemivowelForm> uvLowercase;
-  final i0.Value<i3.SemivowelForm> uvCapitals;
-  final i0.Value<i3.SemivowelForm> ijLowercase;
-  final i0.Value<i3.SemivowelForm> ijCapitals;
+  final i0.Value<i4.SemivowelForm> uvLowercase;
+  final i0.Value<i4.SemivowelForm> uvCapitals;
+  final i0.Value<i4.SemivowelForm> ijLowercase;
+  final i0.Value<i4.SemivowelForm> ijCapitals;
   const WorksCompanion({
     this.id = const i0.Value.absent(),
     this.name = const i0.Value.absent(),
@@ -3357,10 +3372,10 @@ class WorksCompanion extends i0.UpdateCompanion<i1.Work> {
     required String id,
     required String name,
     required String about,
-    required i3.SemivowelForm uvLowercase,
-    required i3.SemivowelForm uvCapitals,
-    required i3.SemivowelForm ijLowercase,
-    required i3.SemivowelForm ijCapitals,
+    required i4.SemivowelForm uvLowercase,
+    required i4.SemivowelForm uvCapitals,
+    required i4.SemivowelForm ijLowercase,
+    required i4.SemivowelForm ijCapitals,
   }) : id = i0.Value(id),
        name = i0.Value(name),
        about = i0.Value(about),
@@ -3369,7 +3384,7 @@ class WorksCompanion extends i0.UpdateCompanion<i1.Work> {
        ijLowercase = i0.Value(ijLowercase),
        ijCapitals = i0.Value(ijCapitals);
   static i0.Insertable<i1.Work> custom({
-    i0.Expression<String>? id,
+    i0.Expression<i2.Uint8List>? id,
     i0.Expression<String>? name,
     i0.Expression<String>? about,
     i0.Expression<String>? uvLowercase,
@@ -3392,10 +3407,10 @@ class WorksCompanion extends i0.UpdateCompanion<i1.Work> {
     i0.Value<String>? id,
     i0.Value<String>? name,
     i0.Value<String>? about,
-    i0.Value<i3.SemivowelForm>? uvLowercase,
-    i0.Value<i3.SemivowelForm>? uvCapitals,
-    i0.Value<i3.SemivowelForm>? ijLowercase,
-    i0.Value<i3.SemivowelForm>? ijCapitals,
+    i0.Value<i4.SemivowelForm>? uvLowercase,
+    i0.Value<i4.SemivowelForm>? uvCapitals,
+    i0.Value<i4.SemivowelForm>? ijLowercase,
+    i0.Value<i4.SemivowelForm>? ijCapitals,
   }) {
     return i1.WorksCompanion(
       id: id ?? this.id,
@@ -3412,7 +3427,9 @@ class WorksCompanion extends i0.UpdateCompanion<i1.Work> {
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
     if (id.present) {
-      map['id'] = i0.Variable<String>(id.value);
+      map['id'] = i0.Variable<i2.Uint8List>(
+        i1.Works.$converterid.toSql(id.value),
+      );
     }
     if (name.present) {
       map['name'] = i0.Variable<String>(name.value);
@@ -3464,17 +3481,15 @@ class WorkAbbreviations extends i0.Table
   final i0.GeneratedDatabase attachedDatabase;
   final String? _alias;
   WorkAbbreviations(this.attachedDatabase, [this._alias]);
-  static const i0.VerificationMeta _workIdMeta = const i0.VerificationMeta(
-    'workId',
-  );
-  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
-    'workId',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL',
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL',
+      ).withConverter<String>(i1.WorkAbbreviations.$converterworkId);
   static const i0.VerificationMeta _idMeta = const i0.VerificationMeta('id');
   late final i0.GeneratedColumn<int> id = i0.GeneratedColumn<int>(
     'id',
@@ -3507,14 +3522,6 @@ class WorkAbbreviations extends i0.Table
   }) {
     final context = i0.VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('workId')) {
-      context.handle(
-        _workIdMeta,
-        workId.isAcceptableOrUnknown(data['workId']!, _workIdMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_workIdMeta);
-    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
@@ -3537,10 +3544,12 @@ class WorkAbbreviations extends i0.Table
   i1.WorkAbbreviation map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.WorkAbbreviation(
-      workId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}workId'],
-      )!,
+      workId: i1.WorkAbbreviations.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
+      ),
       id: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.int,
         data['${effectivePrefix}id'],
@@ -3557,6 +3566,8 @@ class WorkAbbreviations extends i0.Table
     return WorkAbbreviations(attachedDatabase, alias);
   }
 
+  static i0.TypeConverter<String, i2.Uint8List> $converterworkId =
+      const i3.UuidConverter();
   @override
   bool get withoutRowId => true;
   @override
@@ -3583,7 +3594,11 @@ class WorkAbbreviation extends i0.DataClass
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
-    map['workId'] = i0.Variable<String>(workId);
+    {
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.WorkAbbreviations.$converterworkId.toSql(workId),
+      );
+    }
     map['id'] = i0.Variable<int>(id);
     map['val'] = i0.Variable<String>(val);
     return map;
@@ -3671,7 +3686,7 @@ class WorkAbbreviationsCompanion
        id = i0.Value(id),
        val = i0.Value(val);
   static i0.Insertable<i1.WorkAbbreviation> custom({
-    i0.Expression<String>? workId,
+    i0.Expression<i2.Uint8List>? workId,
     i0.Expression<int>? id,
     i0.Expression<String>? val,
   }) {
@@ -3698,7 +3713,9 @@ class WorkAbbreviationsCompanion
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
     if (workId.present) {
-      map['workId'] = i0.Variable<String>(workId.value);
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.WorkAbbreviations.$converterworkId.toSql(workId.value),
+      );
     }
     if (id.present) {
       map['id'] = i0.Variable<int>(id.value);
@@ -3726,17 +3743,15 @@ class WorkContents extends i0.Table
   final i0.GeneratedDatabase attachedDatabase;
   final String? _alias;
   WorkContents(this.attachedDatabase, [this._alias]);
-  static const i0.VerificationMeta _workIdMeta = const i0.VerificationMeta(
-    'workId',
-  );
-  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
-    'workId',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL',
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL',
+      ).withConverter<String>(i1.WorkContents.$converterworkId);
   static const i0.VerificationMeta _idxMeta = const i0.VerificationMeta('idx');
   late final i0.GeneratedColumn<int> idx = i0.GeneratedColumn<int>(
     'idx',
@@ -3769,7 +3784,7 @@ class WorkContents extends i0.Table
         $customConstraints:
             'NOT NULL CHECK (LENGTH(TRIM(sourceReference)) > 0)',
       );
-  late final i0.GeneratedColumnWithTypeConverter<i4.ProperNounState?, int>
+  late final i0.GeneratedColumnWithTypeConverter<i5.ProperNounState?, int>
   properNounState =
       i0.GeneratedColumn<int>(
         'properNounState',
@@ -3778,7 +3793,7 @@ class WorkContents extends i0.Table
         type: i0.DriftSqlType.int,
         requiredDuringInsert: false,
         $customConstraints: 'CHECK (properNounState IN (0, 1, 2))',
-      ).withConverter<i4.ProperNounState?>(
+      ).withConverter<i5.ProperNounState?>(
         i1.WorkContents.$converterproperNounStaten,
       );
   static const i0.VerificationMeta _tokenTypeMeta = const i0.VerificationMeta(
@@ -4169,14 +4184,6 @@ class WorkContents extends i0.Table
   }) {
     final context = i0.VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('workId')) {
-      context.handle(
-        _workIdMeta,
-        workId.isAcceptableOrUnknown(data['workId']!, _workIdMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_workIdMeta);
-    }
     if (data.containsKey('idx')) {
       context.handle(
         _idxMeta,
@@ -4413,10 +4420,12 @@ class WorkContents extends i0.Table
   i1.WorkContent map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.WorkContent(
-      workId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}workId'],
-      )!,
+      workId: i1.WorkContents.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
+      ),
       idx: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.int,
         data['${effectivePrefix}idx'],
@@ -4539,9 +4548,11 @@ class WorkContents extends i0.Table
     return WorkContents(attachedDatabase, alias);
   }
 
-  static i0.TypeConverter<i4.ProperNounState, int> $converterproperNounState =
-      const i4.ProperNounStateConverter();
-  static i0.TypeConverter<i4.ProperNounState?, int?>
+  static i0.TypeConverter<String, i2.Uint8List> $converterworkId =
+      const i3.UuidConverter();
+  static i0.TypeConverter<i5.ProperNounState, int> $converterproperNounState =
+      const i5.ProperNounStateConverter();
+  static i0.TypeConverter<i5.ProperNounState?, int?>
   $converterproperNounStaten = i0.NullAwareTypeConverter.wrap(
     $converterproperNounState,
   );
@@ -4573,7 +4584,7 @@ class WorkContent extends i0.DataClass
   final int idx;
   final String word;
   final String sourceReference;
-  final i4.ProperNounState? properNounState;
+  final i5.ProperNounState? properNounState;
 
   ///NULL = unknown, 0 = no, 1 = yes, 2 = either/both
   final int tokenType;
@@ -4655,7 +4666,11 @@ class WorkContent extends i0.DataClass
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
-    map['workId'] = i0.Variable<String>(workId);
+    {
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.WorkContents.$converterworkId.toSql(workId),
+      );
+    }
     map['idx'] = i0.Variable<int>(idx);
     map['word'] = i0.Variable<String>(word);
     map['sourceReference'] = i0.Variable<String>(sourceReference);
@@ -4727,7 +4742,7 @@ class WorkContent extends i0.DataClass
       idx: serializer.fromJson<int>(json['idx']),
       word: serializer.fromJson<String>(json['word']),
       sourceReference: serializer.fromJson<String>(json['sourceReference']),
-      properNounState: serializer.fromJson<i4.ProperNounState?>(
+      properNounState: serializer.fromJson<i5.ProperNounState?>(
         json['properNounState'],
       ),
       tokenType: serializer.fromJson<int>(json['tokenType']),
@@ -4772,7 +4787,7 @@ class WorkContent extends i0.DataClass
       'idx': serializer.toJson<int>(idx),
       'word': serializer.toJson<String>(word),
       'sourceReference': serializer.toJson<String>(sourceReference),
-      'properNounState': serializer.toJson<i4.ProperNounState?>(
+      'properNounState': serializer.toJson<i5.ProperNounState?>(
         properNounState,
       ),
       'tokenType': serializer.toJson<int>(tokenType),
@@ -4809,7 +4824,7 @@ class WorkContent extends i0.DataClass
     int? idx,
     String? word,
     String? sourceReference,
-    i0.Value<i4.ProperNounState?> properNounState = const i0.Value.absent(),
+    i0.Value<i5.ProperNounState?> properNounState = const i0.Value.absent(),
     int? tokenType,
     int? sentenceIdx,
     i0.Value<int?> wordIdx = const i0.Value.absent(),
@@ -4989,7 +5004,7 @@ class WorkContentsCompanion extends i0.UpdateCompanion<i1.WorkContent> {
   final i0.Value<int> idx;
   final i0.Value<String> word;
   final i0.Value<String> sourceReference;
-  final i0.Value<i4.ProperNounState?> properNounState;
+  final i0.Value<i5.ProperNounState?> properNounState;
   final i0.Value<int> tokenType;
   final i0.Value<int> sentenceIdx;
   final i0.Value<int?> wordIdx;
@@ -5051,7 +5066,7 @@ class WorkContentsCompanion extends i0.UpdateCompanion<i1.WorkContent> {
        macronizedWord = i0.Value(macronizedWord),
        uncertaintyBitMask = i0.Value(uncertaintyBitMask);
   static i0.Insertable<i1.WorkContent> custom({
-    i0.Expression<String>? workId,
+    i0.Expression<i2.Uint8List>? workId,
     i0.Expression<int>? idx,
     i0.Expression<String>? word,
     i0.Expression<String>? sourceReference,
@@ -5097,7 +5112,7 @@ class WorkContentsCompanion extends i0.UpdateCompanion<i1.WorkContent> {
     i0.Value<int>? idx,
     i0.Value<String>? word,
     i0.Value<String>? sourceReference,
-    i0.Value<i4.ProperNounState?>? properNounState,
+    i0.Value<i5.ProperNounState?>? properNounState,
     i0.Value<int>? tokenType,
     i0.Value<int>? sentenceIdx,
     i0.Value<int?>? wordIdx,
@@ -5138,7 +5153,9 @@ class WorkContentsCompanion extends i0.UpdateCompanion<i1.WorkContent> {
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
     if (workId.present) {
-      map['workId'] = i0.Variable<String>(workId.value);
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.WorkContents.$converterworkId.toSql(workId.value),
+      );
     }
     if (idx.present) {
       map['idx'] = i0.Variable<int>(idx.value);
@@ -5228,30 +5245,25 @@ class WorkContentSubdivisions extends i0.Table
   final i0.GeneratedDatabase attachedDatabase;
   final String? _alias;
   WorkContentSubdivisions(this.attachedDatabase, [this._alias]);
-  static const i0.VerificationMeta _workIdMeta = const i0.VerificationMeta(
-    'workId',
-  );
-  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
-    'workId',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL',
-  );
-  static const i0.VerificationMeta _nodeMeta = const i0.VerificationMeta(
-    'node',
-  );
-  late final i0.GeneratedColumn<String> node = i0.GeneratedColumn<String>(
-    'node',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: true,
-    $customConstraints:
-        'NOT NULL CHECK (node LIKE \'________-____-____-____-____________\')',
-  );
-  late final i0.GeneratedColumnWithTypeConverter<i5.SubdivisionType, String>
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL',
+      ).withConverter<String>(i1.WorkContentSubdivisions.$converterworkId);
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> node =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'node',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL CHECK (LENGTH(node) = 16)',
+      ).withConverter<String>(i1.WorkContentSubdivisions.$converternode);
+  late final i0.GeneratedColumnWithTypeConverter<i6.SubdivisionType, String>
   typ = i0.GeneratedColumn<String>(
     'typ',
     aliasedName,
@@ -5260,7 +5272,7 @@ class WorkContentSubdivisions extends i0.Table
     requiredDuringInsert: true,
     $customConstraints:
         'NOT NULL CHECK (typ IN (\'VERS\', \'BOOK\', \'POEM\', \'PROL\', \'EPIL\', \'CHAP\', \'SECT\', \'ACT\', \'SCEN\', \'LETT\', \'ORAT\', \'LGRP\', \'SPCH\', \'TITL\', \'PARA\'))',
-  ).withConverter<i5.SubdivisionType>(i1.WorkContentSubdivisions.$convertertyp);
+  ).withConverter<i6.SubdivisionType>(i1.WorkContentSubdivisions.$convertertyp);
   static const i0.VerificationMeta _cntMeta = const i0.VerificationMeta('cnt');
   late final i0.GeneratedColumn<int> cnt = i0.GeneratedColumn<int>(
     'cnt',
@@ -5281,18 +5293,15 @@ class WorkContentSubdivisions extends i0.Table
     requiredDuringInsert: true,
     $customConstraints: 'NOT NULL',
   );
-  static const i0.VerificationMeta _parentMeta = const i0.VerificationMeta(
-    'parent',
-  );
-  late final i0.GeneratedColumn<String> parent = i0.GeneratedColumn<String>(
-    'parent',
-    aliasedName,
-    true,
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: false,
-    $customConstraints:
-        'CHECK (parent IS NULL OR parent LIKE \'________-____-____-____-____________\')',
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String?, i2.Uint8List> parent =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'parent',
+        aliasedName,
+        true,
+        type: i0.DriftSqlType.blob,
+        requiredDuringInsert: false,
+        $customConstraints: 'CHECK (parent IS NULL OR LENGTH(parent) = 16)',
+      ).withConverter<String?>(i1.WorkContentSubdivisions.$converterparentn);
   static const i0.VerificationMeta _fromIndexMeta = const i0.VerificationMeta(
     'fromIndex',
   );
@@ -5350,22 +5359,6 @@ class WorkContentSubdivisions extends i0.Table
   }) {
     final context = i0.VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('workId')) {
-      context.handle(
-        _workIdMeta,
-        workId.isAcceptableOrUnknown(data['workId']!, _workIdMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_workIdMeta);
-    }
-    if (data.containsKey('node')) {
-      context.handle(
-        _nodeMeta,
-        node.isAcceptableOrUnknown(data['node']!, _nodeMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_nodeMeta);
-    }
     if (data.containsKey('cnt')) {
       context.handle(
         _cntMeta,
@@ -5381,12 +5374,6 @@ class WorkContentSubdivisions extends i0.Table
       );
     } else if (isInserting) {
       context.missing(_nameMeta);
-    }
-    if (data.containsKey('parent')) {
-      context.handle(
-        _parentMeta,
-        parent.isAcceptableOrUnknown(data['parent']!, _parentMeta),
-      );
     }
     if (data.containsKey('fromIndex')) {
       context.handle(
@@ -5425,14 +5412,18 @@ class WorkContentSubdivisions extends i0.Table
   }) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.WorkContentSubdivision(
-      workId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}workId'],
-      )!,
-      node: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}node'],
-      )!,
+      workId: i1.WorkContentSubdivisions.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
+      ),
+      node: i1.WorkContentSubdivisions.$converternode.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}node'],
+        )!,
+      ),
       typ: i1.WorkContentSubdivisions.$convertertyp.fromSql(
         attachedDatabase.typeMapping.read(
           i0.DriftSqlType.string,
@@ -5447,9 +5438,11 @@ class WorkContentSubdivisions extends i0.Table
         i0.DriftSqlType.string,
         data['${effectivePrefix}name'],
       )!,
-      parent: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}parent'],
+      parent: i1.WorkContentSubdivisions.$converterparentn.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}parent'],
+        ),
       ),
       fromIndex: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.int,
@@ -5471,8 +5464,16 @@ class WorkContentSubdivisions extends i0.Table
     return WorkContentSubdivisions(attachedDatabase, alias);
   }
 
-  static i0.TypeConverter<i5.SubdivisionType, String> $convertertyp =
-      const i5.SubdivisionTypeConverter();
+  static i0.TypeConverter<String, i2.Uint8List> $converterworkId =
+      const i3.UuidConverter();
+  static i0.TypeConverter<String, i2.Uint8List> $converternode =
+      const i3.UuidConverter();
+  static i0.TypeConverter<i6.SubdivisionType, String> $convertertyp =
+      const i6.SubdivisionTypeConverter();
+  static i0.TypeConverter<String, i2.Uint8List> $converterparent =
+      const i3.UuidConverter();
+  static i0.TypeConverter<String?, i2.Uint8List?> $converterparentn =
+      i0.NullAwareTypeConverter.wrap($converterparent);
   @override
   bool get withoutRowId => true;
   @override
@@ -5497,7 +5498,7 @@ class WorkContentSubdivision extends i0.DataClass
     implements i0.Insertable<i1.WorkContentSubdivision> {
   final String workId;
   final String node;
-  final i5.SubdivisionType typ;
+  final i6.SubdivisionType typ;
   final int cnt;
   final String name;
   final String? parent;
@@ -5518,8 +5519,16 @@ class WorkContentSubdivision extends i0.DataClass
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
-    map['workId'] = i0.Variable<String>(workId);
-    map['node'] = i0.Variable<String>(node);
+    {
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.WorkContentSubdivisions.$converterworkId.toSql(workId),
+      );
+    }
+    {
+      map['node'] = i0.Variable<i2.Uint8List>(
+        i1.WorkContentSubdivisions.$converternode.toSql(node),
+      );
+    }
     {
       map['typ'] = i0.Variable<String>(
         i1.WorkContentSubdivisions.$convertertyp.toSql(typ),
@@ -5528,7 +5537,9 @@ class WorkContentSubdivision extends i0.DataClass
     map['cnt'] = i0.Variable<int>(cnt);
     map['name'] = i0.Variable<String>(name);
     if (!nullToAbsent || parent != null) {
-      map['parent'] = i0.Variable<String>(parent);
+      map['parent'] = i0.Variable<i2.Uint8List>(
+        i1.WorkContentSubdivisions.$converterparentn.toSql(parent),
+      );
     }
     map['fromIndex'] = i0.Variable<int>(fromIndex);
     map['toIndex'] = i0.Variable<int>(toIndex);
@@ -5564,7 +5575,7 @@ class WorkContentSubdivision extends i0.DataClass
     return WorkContentSubdivision(
       workId: serializer.fromJson<String>(json['workId']),
       node: serializer.fromJson<String>(json['node']),
-      typ: serializer.fromJson<i5.SubdivisionType>(json['typ']),
+      typ: serializer.fromJson<i6.SubdivisionType>(json['typ']),
       cnt: serializer.fromJson<int>(json['cnt']),
       name: serializer.fromJson<String>(json['name']),
       parent: serializer.fromJson<String?>(json['parent']),
@@ -5579,7 +5590,7 @@ class WorkContentSubdivision extends i0.DataClass
     return <String, dynamic>{
       'workId': serializer.toJson<String>(workId),
       'node': serializer.toJson<String>(node),
-      'typ': serializer.toJson<i5.SubdivisionType>(typ),
+      'typ': serializer.toJson<i6.SubdivisionType>(typ),
       'cnt': serializer.toJson<int>(cnt),
       'name': serializer.toJson<String>(name),
       'parent': serializer.toJson<String?>(parent),
@@ -5592,7 +5603,7 @@ class WorkContentSubdivision extends i0.DataClass
   i1.WorkContentSubdivision copyWith({
     String? workId,
     String? node,
-    i5.SubdivisionType? typ,
+    i6.SubdivisionType? typ,
     int? cnt,
     String? name,
     i0.Value<String?> parent = const i0.Value.absent(),
@@ -5675,7 +5686,7 @@ class WorkContentSubdivisionsCompanion
     extends i0.UpdateCompanion<i1.WorkContentSubdivision> {
   final i0.Value<String> workId;
   final i0.Value<String> node;
-  final i0.Value<i5.SubdivisionType> typ;
+  final i0.Value<i6.SubdivisionType> typ;
   final i0.Value<int> cnt;
   final i0.Value<String> name;
   final i0.Value<String?> parent;
@@ -5696,7 +5707,7 @@ class WorkContentSubdivisionsCompanion
   WorkContentSubdivisionsCompanion.insert({
     required String workId,
     required String node,
-    required i5.SubdivisionType typ,
+    required i6.SubdivisionType typ,
     required int cnt,
     required String name,
     this.parent = const i0.Value.absent(),
@@ -5711,12 +5722,12 @@ class WorkContentSubdivisionsCompanion
        fromIndex = i0.Value(fromIndex),
        toIndex = i0.Value(toIndex);
   static i0.Insertable<i1.WorkContentSubdivision> custom({
-    i0.Expression<String>? workId,
-    i0.Expression<String>? node,
+    i0.Expression<i2.Uint8List>? workId,
+    i0.Expression<i2.Uint8List>? node,
     i0.Expression<String>? typ,
     i0.Expression<int>? cnt,
     i0.Expression<String>? name,
-    i0.Expression<String>? parent,
+    i0.Expression<i2.Uint8List>? parent,
     i0.Expression<int>? fromIndex,
     i0.Expression<int>? toIndex,
     i0.Expression<String>? editionLabel,
@@ -5737,7 +5748,7 @@ class WorkContentSubdivisionsCompanion
   i1.WorkContentSubdivisionsCompanion copyWith({
     i0.Value<String>? workId,
     i0.Value<String>? node,
-    i0.Value<i5.SubdivisionType>? typ,
+    i0.Value<i6.SubdivisionType>? typ,
     i0.Value<int>? cnt,
     i0.Value<String>? name,
     i0.Value<String?>? parent,
@@ -5762,10 +5773,14 @@ class WorkContentSubdivisionsCompanion
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
     if (workId.present) {
-      map['workId'] = i0.Variable<String>(workId.value);
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.WorkContentSubdivisions.$converterworkId.toSql(workId.value),
+      );
     }
     if (node.present) {
-      map['node'] = i0.Variable<String>(node.value);
+      map['node'] = i0.Variable<i2.Uint8List>(
+        i1.WorkContentSubdivisions.$converternode.toSql(node.value),
+      );
     }
     if (typ.present) {
       map['typ'] = i0.Variable<String>(
@@ -5779,7 +5794,9 @@ class WorkContentSubdivisionsCompanion
       map['name'] = i0.Variable<String>(name.value);
     }
     if (parent.present) {
-      map['parent'] = i0.Variable<String>(parent.value);
+      map['parent'] = i0.Variable<i2.Uint8List>(
+        i1.WorkContentSubdivisions.$converterparentn.toSql(parent.value),
+      );
     }
     if (fromIndex.present) {
       map['fromIndex'] = i0.Variable<int>(fromIndex.value);
@@ -5829,17 +5846,15 @@ class WorkContentSupplementary extends i0.Table
   final i0.GeneratedDatabase attachedDatabase;
   final String? _alias;
   WorkContentSupplementary(this.attachedDatabase, [this._alias]);
-  static const i0.VerificationMeta _workIdMeta = const i0.VerificationMeta(
-    'workId',
-  );
-  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
-    'workId',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL',
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL',
+      ).withConverter<String>(i1.WorkContentSupplementary.$converterworkId);
   static const i0.VerificationMeta _typMeta = const i0.VerificationMeta('typ');
   late final i0.GeneratedColumn<String> typ = i0.GeneratedColumn<String>(
     'typ',
@@ -5911,14 +5926,6 @@ class WorkContentSupplementary extends i0.Table
   }) {
     final context = i0.VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('workId')) {
-      context.handle(
-        _workIdMeta,
-        workId.isAcceptableOrUnknown(data['workId']!, _workIdMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_workIdMeta);
-    }
     if (data.containsKey('typ')) {
       context.handle(
         _typMeta,
@@ -5971,10 +5978,12 @@ class WorkContentSupplementary extends i0.Table
   }) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.WorkContentSupplementaryData(
-      workId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}workId'],
-      )!,
+      workId: i1.WorkContentSupplementary.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
+      ),
       typ: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}typ'],
@@ -6003,6 +6012,8 @@ class WorkContentSupplementary extends i0.Table
     return WorkContentSupplementary(attachedDatabase, alias);
   }
 
+  static i0.TypeConverter<String, i2.Uint8List> $converterworkId =
+      const i3.UuidConverter();
   @override
   bool get withoutRowId => true;
   @override
@@ -6036,7 +6047,11 @@ class WorkContentSupplementaryData extends i0.DataClass
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
-    map['workId'] = i0.Variable<String>(workId);
+    {
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.WorkContentSupplementary.$converterworkId.toSql(workId),
+      );
+    }
     map['typ'] = i0.Variable<String>(typ);
     map['cnt'] = i0.Variable<int>(cnt);
     map['fromIndex'] = i0.Variable<int>(fromIndex);
@@ -6168,7 +6183,7 @@ class WorkContentSupplementaryCompanion
        toIndex = i0.Value(toIndex),
        val = i0.Value(val);
   static i0.Insertable<i1.WorkContentSupplementaryData> custom({
-    i0.Expression<String>? workId,
+    i0.Expression<i2.Uint8List>? workId,
     i0.Expression<String>? typ,
     i0.Expression<int>? cnt,
     i0.Expression<int>? fromIndex,
@@ -6207,7 +6222,9 @@ class WorkContentSupplementaryCompanion
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
     if (workId.present) {
-      map['workId'] = i0.Variable<String>(workId.value);
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.WorkContentSupplementary.$converterworkId.toSql(workId.value),
+      );
     }
     if (typ.present) {
       map['typ'] = i0.Variable<String>(typ.value);
@@ -6480,17 +6497,15 @@ class WorkMacronizations extends i0.Table
   final i0.GeneratedDatabase attachedDatabase;
   final String? _alias;
   WorkMacronizations(this.attachedDatabase, [this._alias]);
-  static const i0.VerificationMeta _workIdMeta = const i0.VerificationMeta(
-    'workId',
-  );
-  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
-    'workId',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL',
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL',
+      ).withConverter<String>(i1.WorkMacronizations.$converterworkId);
   static const i0.VerificationMeta _idxMeta = const i0.VerificationMeta('idx');
   late final i0.GeneratedColumn<int> idx = i0.GeneratedColumn<int>(
     'idx',
@@ -6541,14 +6556,6 @@ class WorkMacronizations extends i0.Table
   }) {
     final context = i0.VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('workId')) {
-      context.handle(
-        _workIdMeta,
-        workId.isAcceptableOrUnknown(data['workId']!, _workIdMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_workIdMeta);
-    }
     if (data.containsKey('idx')) {
       context.handle(
         _idxMeta,
@@ -6588,10 +6595,12 @@ class WorkMacronizations extends i0.Table
   i1.WorkMacronization map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.WorkMacronization(
-      workId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}workId'],
-      )!,
+      workId: i1.WorkMacronizations.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
+      ),
       idx: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.int,
         data['${effectivePrefix}idx'],
@@ -6612,6 +6621,8 @@ class WorkMacronizations extends i0.Table
     return WorkMacronizations(attachedDatabase, alias);
   }
 
+  static i0.TypeConverter<String, i2.Uint8List> $converterworkId =
+      const i3.UuidConverter();
   @override
   bool get withoutRowId => true;
   @override
@@ -6640,7 +6651,11 @@ class WorkMacronization extends i0.DataClass
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
-    map['workId'] = i0.Variable<String>(workId);
+    {
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.WorkMacronizations.$converterworkId.toSql(workId),
+      );
+    }
     map['idx'] = i0.Variable<int>(idx);
     map['macronizedWord'] = i0.Variable<String>(macronizedWord);
     map['uncertaintyBitMask'] = i0.Variable<int>(uncertaintyBitMask);
@@ -6749,7 +6764,7 @@ class WorkMacronizationsCompanion
        macronizedWord = i0.Value(macronizedWord),
        uncertaintyBitMask = i0.Value(uncertaintyBitMask);
   static i0.Insertable<i1.WorkMacronization> custom({
-    i0.Expression<String>? workId,
+    i0.Expression<i2.Uint8List>? workId,
     i0.Expression<int>? idx,
     i0.Expression<String>? macronizedWord,
     i0.Expression<int>? uncertaintyBitMask,
@@ -6780,7 +6795,9 @@ class WorkMacronizationsCompanion
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
     if (workId.present) {
-      map['workId'] = i0.Variable<String>(workId.value);
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.WorkMacronizations.$converterworkId.toSql(workId.value),
+      );
     }
     if (idx.present) {
       map['idx'] = i0.Variable<int>(idx.value);
@@ -6812,28 +6829,24 @@ class AuthorsAndWorks extends i0.Table
   final i0.GeneratedDatabase attachedDatabase;
   final String? _alias;
   AuthorsAndWorks(this.attachedDatabase, [this._alias]);
-  static const i0.VerificationMeta _authorIdMeta = const i0.VerificationMeta(
-    'authorId',
-  );
-  late final i0.GeneratedColumn<String> authorId = i0.GeneratedColumn<String>(
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List>
+  authorId = i0.GeneratedColumn<i2.Uint8List>(
     'authorId',
     aliasedName,
     false,
-    type: i0.DriftSqlType.string,
+    type: i0.DriftSqlType.blob,
     requiredDuringInsert: true,
     $customConstraints: 'NOT NULL',
-  );
-  static const i0.VerificationMeta _workIdMeta = const i0.VerificationMeta(
-    'workId',
-  );
-  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
-    'workId',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL',
-  );
+  ).withConverter<String>(i1.AuthorsAndWorks.$converterauthorId);
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL',
+      ).withConverter<String>(i1.AuthorsAndWorks.$converterworkId);
   @override
   List<i0.GeneratedColumn> get $columns => [authorId, workId];
   @override
@@ -6842,45 +6855,23 @@ class AuthorsAndWorks extends i0.Table
   String get actualTableName => $name;
   static const String $name = 'AuthorsAndWorks';
   @override
-  i0.VerificationContext validateIntegrity(
-    i0.Insertable<i1.AuthorsAndWork> instance, {
-    bool isInserting = false,
-  }) {
-    final context = i0.VerificationContext();
-    final data = instance.toColumns(true);
-    if (data.containsKey('authorId')) {
-      context.handle(
-        _authorIdMeta,
-        authorId.isAcceptableOrUnknown(data['authorId']!, _authorIdMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_authorIdMeta);
-    }
-    if (data.containsKey('workId')) {
-      context.handle(
-        _workIdMeta,
-        workId.isAcceptableOrUnknown(data['workId']!, _workIdMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_workIdMeta);
-    }
-    return context;
-  }
-
-  @override
   Set<i0.GeneratedColumn> get $primaryKey => {authorId, workId};
   @override
   i1.AuthorsAndWork map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.AuthorsAndWork(
-      authorId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}authorId'],
-      )!,
-      workId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}workId'],
-      )!,
+      authorId: i1.AuthorsAndWorks.$converterauthorId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}authorId'],
+        )!,
+      ),
+      workId: i1.AuthorsAndWorks.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
+      ),
     );
   }
 
@@ -6889,6 +6880,10 @@ class AuthorsAndWorks extends i0.Table
     return AuthorsAndWorks(attachedDatabase, alias);
   }
 
+  static i0.TypeConverter<String, i2.Uint8List> $converterauthorId =
+      const i3.UuidConverter();
+  static i0.TypeConverter<String, i2.Uint8List> $converterworkId =
+      const i3.UuidConverter();
   @override
   bool get withoutRowId => true;
   @override
@@ -6911,8 +6906,16 @@ class AuthorsAndWork extends i0.DataClass
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
-    map['authorId'] = i0.Variable<String>(authorId);
-    map['workId'] = i0.Variable<String>(workId);
+    {
+      map['authorId'] = i0.Variable<i2.Uint8List>(
+        i1.AuthorsAndWorks.$converterauthorId.toSql(authorId),
+      );
+    }
+    {
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.AuthorsAndWorks.$converterworkId.toSql(workId),
+      );
+    }
     return map;
   }
 
@@ -6986,8 +6989,8 @@ class AuthorsAndWorksCompanion extends i0.UpdateCompanion<i1.AuthorsAndWork> {
   }) : authorId = i0.Value(authorId),
        workId = i0.Value(workId);
   static i0.Insertable<i1.AuthorsAndWork> custom({
-    i0.Expression<String>? authorId,
-    i0.Expression<String>? workId,
+    i0.Expression<i2.Uint8List>? authorId,
+    i0.Expression<i2.Uint8List>? workId,
   }) {
     return i0.RawValuesInsertable({
       if (authorId != null) 'authorId': authorId,
@@ -7009,10 +7012,14 @@ class AuthorsAndWorksCompanion extends i0.UpdateCompanion<i1.AuthorsAndWork> {
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
     if (authorId.present) {
-      map['authorId'] = i0.Variable<String>(authorId.value);
+      map['authorId'] = i0.Variable<i2.Uint8List>(
+        i1.AuthorsAndWorks.$converterauthorId.toSql(authorId.value),
+      );
     }
     if (workId.present) {
-      map['workId'] = i0.Variable<String>(workId.value);
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.AuthorsAndWorks.$converterworkId.toSql(workId.value),
+      );
     }
     return map;
   }
@@ -7136,10 +7143,12 @@ class LibraryStagingResolvedMacronizations
   }) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.LibraryStagingResolvedMacronization(
-      workId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}workId'],
-      )!,
+      workId: i1.WorkContents.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
+      ),
       idx: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.int,
         data['${effectivePrefix}idx'],
@@ -7155,12 +7164,13 @@ class LibraryStagingResolvedMacronizations
     );
   }
 
-  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
-    'workId',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+      ).withConverter<String>(i1.WorkContents.$converterworkId);
   late final i0.GeneratedColumn<int> idx = i0.GeneratedColumn<int>(
     'idx',
     aliasedName,
@@ -7199,7 +7209,7 @@ class LibraryStagingResolvedMacronizations
 class LibraryWorkContentSubdivisionsHierarchyData extends i0.DataClass {
   final String workId;
   final String node;
-  final i5.SubdivisionType typ;
+  final i6.SubdivisionType typ;
   final int cnt;
   final String name;
   final String? parent;
@@ -7229,7 +7239,7 @@ class LibraryWorkContentSubdivisionsHierarchyData extends i0.DataClass {
     return LibraryWorkContentSubdivisionsHierarchyData(
       workId: serializer.fromJson<String>(json['workId']),
       node: serializer.fromJson<String>(json['node']),
-      typ: serializer.fromJson<i5.SubdivisionType>(json['typ']),
+      typ: serializer.fromJson<i6.SubdivisionType>(json['typ']),
       cnt: serializer.fromJson<int>(json['cnt']),
       name: serializer.fromJson<String>(json['name']),
       parent: serializer.fromJson<String?>(json['parent']),
@@ -7246,7 +7256,7 @@ class LibraryWorkContentSubdivisionsHierarchyData extends i0.DataClass {
     return <String, dynamic>{
       'workId': serializer.toJson<String>(workId),
       'node': serializer.toJson<String>(node),
-      'typ': serializer.toJson<i5.SubdivisionType>(typ),
+      'typ': serializer.toJson<i6.SubdivisionType>(typ),
       'cnt': serializer.toJson<int>(cnt),
       'name': serializer.toJson<String>(name),
       'parent': serializer.toJson<String?>(parent),
@@ -7261,7 +7271,7 @@ class LibraryWorkContentSubdivisionsHierarchyData extends i0.DataClass {
   i1.LibraryWorkContentSubdivisionsHierarchyData copyWith({
     String? workId,
     String? node,
-    i5.SubdivisionType? typ,
+    i6.SubdivisionType? typ,
     int? cnt,
     String? name,
     i0.Value<String?> parent = const i0.Value.absent(),
@@ -7375,14 +7385,18 @@ class LibraryWorkContentSubdivisionsHierarchy
   }) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.LibraryWorkContentSubdivisionsHierarchyData(
-      workId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}workId'],
-      )!,
-      node: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}node'],
-      )!,
+      workId: i1.WorkContentSubdivisions.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
+      ),
+      node: i1.WorkContentSubdivisions.$converternode.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}node'],
+        )!,
+      ),
       typ: i1.WorkContentSubdivisions.$convertertyp.fromSql(
         attachedDatabase.typeMapping.read(
           i0.DriftSqlType.string,
@@ -7397,9 +7411,11 @@ class LibraryWorkContentSubdivisionsHierarchy
         i0.DriftSqlType.string,
         data['${effectivePrefix}name'],
       )!,
-      parent: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}parent'],
+      parent: i1.WorkContentSubdivisions.$converterparentn.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}parent'],
+        ),
       ),
       fromIndex: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.int,
@@ -7417,32 +7433,36 @@ class LibraryWorkContentSubdivisionsHierarchy
         i0.DriftSqlType.int,
         data['${effectivePrefix}depth'],
       )!,
-      piece: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}piece'],
+      piece: i0.NullAwareTypeConverter.wrap(const i3.UuidConverter()).fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}piece'],
+        ),
       ),
     );
   }
 
-  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
-    'workId',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-  );
-  late final i0.GeneratedColumn<String> node = i0.GeneratedColumn<String>(
-    'node',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-  );
-  late final i0.GeneratedColumnWithTypeConverter<i5.SubdivisionType, String>
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+      ).withConverter<String>(i1.WorkContentSubdivisions.$converterworkId);
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> node =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'node',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+      ).withConverter<String>(i1.WorkContentSubdivisions.$converternode);
+  late final i0.GeneratedColumnWithTypeConverter<i6.SubdivisionType, String>
   typ = i0.GeneratedColumn<String>(
     'typ',
     aliasedName,
     false,
     type: i0.DriftSqlType.string,
-  ).withConverter<i5.SubdivisionType>(i1.WorkContentSubdivisions.$convertertyp);
+  ).withConverter<i6.SubdivisionType>(i1.WorkContentSubdivisions.$convertertyp);
   late final i0.GeneratedColumn<int> cnt = i0.GeneratedColumn<int>(
     'cnt',
     aliasedName,
@@ -7455,12 +7475,13 @@ class LibraryWorkContentSubdivisionsHierarchy
     false,
     type: i0.DriftSqlType.string,
   );
-  late final i0.GeneratedColumn<String> parent = i0.GeneratedColumn<String>(
-    'parent',
-    aliasedName,
-    true,
-    type: i0.DriftSqlType.string,
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String?, i2.Uint8List> parent =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'parent',
+        aliasedName,
+        true,
+        type: i0.DriftSqlType.blob,
+      ).withConverter<String?>(i1.WorkContentSubdivisions.$converterparentn);
   late final i0.GeneratedColumn<int> fromIndex = i0.GeneratedColumn<int>(
     'fromIndex',
     aliasedName,
@@ -7486,12 +7507,15 @@ class LibraryWorkContentSubdivisionsHierarchy
     false,
     type: i0.DriftSqlType.int,
   );
-  late final i0.GeneratedColumn<String> piece = i0.GeneratedColumn<String>(
-    'piece',
-    aliasedName,
-    true,
-    type: i0.DriftSqlType.string,
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String?, i2.Uint8List> piece =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'piece',
+        aliasedName,
+        true,
+        type: i0.DriftSqlType.blob,
+      ).withConverter<String?>(
+        i0.NullAwareTypeConverter.wrap(const i3.UuidConverter()),
+      );
   @override
   LibraryWorkContentSubdivisionsHierarchy createAlias(String alias) {
     return LibraryWorkContentSubdivisionsHierarchy(attachedDatabase, alias);
@@ -7626,10 +7650,12 @@ class LibraryAuthors extends i0.ViewInfo<i1.LibraryAuthors, i1.LibraryAuthor>
   i1.LibraryAuthor map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.LibraryAuthor(
-      id: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}id'],
-      )!,
+      id: i1.Authors.$converterid.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}id'],
+        )!,
+      ),
       name: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}name'],
@@ -7653,12 +7679,13 @@ class LibraryAuthors extends i0.ViewInfo<i1.LibraryAuthors, i1.LibraryAuthor>
     );
   }
 
-  late final i0.GeneratedColumn<String> id = i0.GeneratedColumn<String>(
-    'id',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> id =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'id',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+      ).withConverter<String>(i1.Authors.$converterid);
   late final i0.GeneratedColumn<String> name = i0.GeneratedColumn<String>(
     'name',
     aliasedName,
@@ -7838,10 +7865,12 @@ class LibraryAuthorDetails
   i1.LibraryAuthorDetail map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.LibraryAuthorDetail(
-      id: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}id'],
-      )!,
+      id: i1.Authors.$converterid.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}id'],
+        )!,
+      ),
       name: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}name'],
@@ -7854,10 +7883,12 @@ class LibraryAuthorDetails
         i0.DriftSqlType.blob,
         data['${effectivePrefix}image'],
       )!,
-      workId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}workId'],
-      )!,
+      workId: i1.AuthorsAndWorks.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
+      ),
       workName: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}workName'],
@@ -7869,12 +7900,13 @@ class LibraryAuthorDetails
     );
   }
 
-  late final i0.GeneratedColumn<String> id = i0.GeneratedColumn<String>(
-    'id',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> id =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'id',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+      ).withConverter<String>(i1.Authors.$converterid);
   late final i0.GeneratedColumn<String> name = i0.GeneratedColumn<String>(
     'name',
     aliasedName,
@@ -7894,12 +7926,13 @@ class LibraryAuthorDetails
         false,
         type: i0.DriftSqlType.blob,
       );
-  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
-    'workId',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+      ).withConverter<String>(i1.AuthorsAndWorks.$converterworkId);
   late final i0.GeneratedColumn<String> workName = i0.GeneratedColumn<String>(
     'workName',
     aliasedName,
@@ -7932,10 +7965,10 @@ class LibraryWorkDetail extends i0.DataClass {
   final String id;
   final String name;
   final String about;
-  final i3.SemivowelForm uvLowercase;
-  final i3.SemivowelForm uvCapitals;
-  final i3.SemivowelForm ijLowercase;
-  final i3.SemivowelForm ijCapitals;
+  final i4.SemivowelForm uvLowercase;
+  final i4.SemivowelForm uvCapitals;
+  final i4.SemivowelForm ijLowercase;
+  final i4.SemivowelForm ijCapitals;
   final int numberOfWords;
   final int lastIndex;
   final String? authorId;
@@ -7962,10 +7995,10 @@ class LibraryWorkDetail extends i0.DataClass {
       id: serializer.fromJson<String>(json['id']),
       name: serializer.fromJson<String>(json['name']),
       about: serializer.fromJson<String>(json['about']),
-      uvLowercase: serializer.fromJson<i3.SemivowelForm>(json['uvLowercase']),
-      uvCapitals: serializer.fromJson<i3.SemivowelForm>(json['uvCapitals']),
-      ijLowercase: serializer.fromJson<i3.SemivowelForm>(json['ijLowercase']),
-      ijCapitals: serializer.fromJson<i3.SemivowelForm>(json['ijCapitals']),
+      uvLowercase: serializer.fromJson<i4.SemivowelForm>(json['uvLowercase']),
+      uvCapitals: serializer.fromJson<i4.SemivowelForm>(json['uvCapitals']),
+      ijLowercase: serializer.fromJson<i4.SemivowelForm>(json['ijLowercase']),
+      ijCapitals: serializer.fromJson<i4.SemivowelForm>(json['ijCapitals']),
       numberOfWords: serializer.fromJson<int>(json['numberOfWords']),
       lastIndex: serializer.fromJson<int>(json['lastIndex']),
       authorId: serializer.fromJson<String?>(json['authorId']),
@@ -7979,10 +8012,10 @@ class LibraryWorkDetail extends i0.DataClass {
       'id': serializer.toJson<String>(id),
       'name': serializer.toJson<String>(name),
       'about': serializer.toJson<String>(about),
-      'uvLowercase': serializer.toJson<i3.SemivowelForm>(uvLowercase),
-      'uvCapitals': serializer.toJson<i3.SemivowelForm>(uvCapitals),
-      'ijLowercase': serializer.toJson<i3.SemivowelForm>(ijLowercase),
-      'ijCapitals': serializer.toJson<i3.SemivowelForm>(ijCapitals),
+      'uvLowercase': serializer.toJson<i4.SemivowelForm>(uvLowercase),
+      'uvCapitals': serializer.toJson<i4.SemivowelForm>(uvCapitals),
+      'ijLowercase': serializer.toJson<i4.SemivowelForm>(ijLowercase),
+      'ijCapitals': serializer.toJson<i4.SemivowelForm>(ijCapitals),
       'numberOfWords': serializer.toJson<int>(numberOfWords),
       'lastIndex': serializer.toJson<int>(lastIndex),
       'authorId': serializer.toJson<String?>(authorId),
@@ -7994,10 +8027,10 @@ class LibraryWorkDetail extends i0.DataClass {
     String? id,
     String? name,
     String? about,
-    i3.SemivowelForm? uvLowercase,
-    i3.SemivowelForm? uvCapitals,
-    i3.SemivowelForm? ijLowercase,
-    i3.SemivowelForm? ijCapitals,
+    i4.SemivowelForm? uvLowercase,
+    i4.SemivowelForm? uvCapitals,
+    i4.SemivowelForm? ijLowercase,
+    i4.SemivowelForm? ijCapitals,
     int? numberOfWords,
     int? lastIndex,
     i0.Value<String?> authorId = const i0.Value.absent(),
@@ -8100,10 +8133,12 @@ class LibraryWorkDetails
   i1.LibraryWorkDetail map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.LibraryWorkDetail(
-      id: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}id'],
-      )!,
+      id: i1.Works.$converterid.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}id'],
+        )!,
+      ),
       name: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}name'],
@@ -8144,10 +8179,13 @@ class LibraryWorkDetails
         i0.DriftSqlType.int,
         data['${effectivePrefix}lastIndex'],
       )!,
-      authorId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}authorId'],
-      ),
+      authorId: i0.NullAwareTypeConverter.wrap(const i3.UuidConverter())
+          .fromSql(
+            attachedDatabase.typeMapping.read(
+              i0.DriftSqlType.blob,
+              data['${effectivePrefix}authorId'],
+            ),
+          ),
       authorName: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}authorName'],
@@ -8155,12 +8193,13 @@ class LibraryWorkDetails
     );
   }
 
-  late final i0.GeneratedColumn<String> id = i0.GeneratedColumn<String>(
-    'id',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> id =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'id',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+      ).withConverter<String>(i1.Works.$converterid);
   late final i0.GeneratedColumn<String> name = i0.GeneratedColumn<String>(
     'name',
     aliasedName,
@@ -8173,34 +8212,34 @@ class LibraryWorkDetails
     false,
     type: i0.DriftSqlType.string,
   );
-  late final i0.GeneratedColumnWithTypeConverter<i3.SemivowelForm, String>
+  late final i0.GeneratedColumnWithTypeConverter<i4.SemivowelForm, String>
   uvLowercase = i0.GeneratedColumn<String>(
     'uvLowercase',
     aliasedName,
     false,
     type: i0.DriftSqlType.string,
-  ).withConverter<i3.SemivowelForm>(i1.Works.$converteruvLowercase);
-  late final i0.GeneratedColumnWithTypeConverter<i3.SemivowelForm, String>
+  ).withConverter<i4.SemivowelForm>(i1.Works.$converteruvLowercase);
+  late final i0.GeneratedColumnWithTypeConverter<i4.SemivowelForm, String>
   uvCapitals = i0.GeneratedColumn<String>(
     'uvCapitals',
     aliasedName,
     false,
     type: i0.DriftSqlType.string,
-  ).withConverter<i3.SemivowelForm>(i1.Works.$converteruvCapitals);
-  late final i0.GeneratedColumnWithTypeConverter<i3.SemivowelForm, String>
+  ).withConverter<i4.SemivowelForm>(i1.Works.$converteruvCapitals);
+  late final i0.GeneratedColumnWithTypeConverter<i4.SemivowelForm, String>
   ijLowercase = i0.GeneratedColumn<String>(
     'ijLowercase',
     aliasedName,
     false,
     type: i0.DriftSqlType.string,
-  ).withConverter<i3.SemivowelForm>(i1.Works.$converterijLowercase);
-  late final i0.GeneratedColumnWithTypeConverter<i3.SemivowelForm, String>
+  ).withConverter<i4.SemivowelForm>(i1.Works.$converterijLowercase);
+  late final i0.GeneratedColumnWithTypeConverter<i4.SemivowelForm, String>
   ijCapitals = i0.GeneratedColumn<String>(
     'ijCapitals',
     aliasedName,
     false,
     type: i0.DriftSqlType.string,
-  ).withConverter<i3.SemivowelForm>(i1.Works.$converterijCapitals);
+  ).withConverter<i4.SemivowelForm>(i1.Works.$converterijCapitals);
   late final i0.GeneratedColumn<int> numberOfWords = i0.GeneratedColumn<int>(
     'numberOfWords',
     aliasedName,
@@ -8213,12 +8252,16 @@ class LibraryWorkDetails
     false,
     type: i0.DriftSqlType.int,
   );
-  late final i0.GeneratedColumn<String> authorId = i0.GeneratedColumn<String>(
-    'authorId',
-    aliasedName,
-    true,
-    type: i0.DriftSqlType.string,
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String?, i2.Uint8List>
+  authorId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'authorId',
+        aliasedName,
+        true,
+        type: i0.DriftSqlType.blob,
+      ).withConverter<String?>(
+        i0.NullAwareTypeConverter.wrap(const i3.UuidConverter()),
+      );
   late final i0.GeneratedColumn<String> authorName = i0.GeneratedColumn<String>(
     'authorName',
     aliasedName,
@@ -8250,7 +8293,7 @@ class LibraryWorkContent extends i0.DataClass {
   final String macronizedWord;
   final int uncertaintyBitMask;
   final int ictusBitMask;
-  final i5.SubdivisionType typ;
+  final i6.SubdivisionType typ;
   final int depth;
   final String? piece;
   final String? editionLabel;
@@ -8258,7 +8301,7 @@ class LibraryWorkContent extends i0.DataClass {
   final String? lookupForm;
   final String? macronLookupForm;
   final String? baseNormForm;
-  final i4.ProperNounState? properNounState;
+  final i5.ProperNounState? properNounState;
   final String language;
   final bool isNumeral;
   final bool isLatin;
@@ -8304,7 +8347,7 @@ class LibraryWorkContent extends i0.DataClass {
       macronizedWord: serializer.fromJson<String>(json['macronizedWord']),
       uncertaintyBitMask: serializer.fromJson<int>(json['uncertaintyBitMask']),
       ictusBitMask: serializer.fromJson<int>(json['ictusBitMask']),
-      typ: serializer.fromJson<i5.SubdivisionType>(json['typ']),
+      typ: serializer.fromJson<i6.SubdivisionType>(json['typ']),
       depth: serializer.fromJson<int>(json['depth']),
       piece: serializer.fromJson<String?>(json['piece']),
       editionLabel: serializer.fromJson<String?>(json['editionLabel']),
@@ -8312,7 +8355,7 @@ class LibraryWorkContent extends i0.DataClass {
       lookupForm: serializer.fromJson<String?>(json['lookupForm']),
       macronLookupForm: serializer.fromJson<String?>(json['macronLookupForm']),
       baseNormForm: serializer.fromJson<String?>(json['baseNormForm']),
-      properNounState: serializer.fromJson<i4.ProperNounState?>(
+      properNounState: serializer.fromJson<i5.ProperNounState?>(
         json['properNounState'],
       ),
       language: serializer.fromJson<String>(json['language']),
@@ -8335,7 +8378,7 @@ class LibraryWorkContent extends i0.DataClass {
       'macronizedWord': serializer.toJson<String>(macronizedWord),
       'uncertaintyBitMask': serializer.toJson<int>(uncertaintyBitMask),
       'ictusBitMask': serializer.toJson<int>(ictusBitMask),
-      'typ': serializer.toJson<i5.SubdivisionType>(typ),
+      'typ': serializer.toJson<i6.SubdivisionType>(typ),
       'depth': serializer.toJson<int>(depth),
       'piece': serializer.toJson<String?>(piece),
       'editionLabel': serializer.toJson<String?>(editionLabel),
@@ -8343,7 +8386,7 @@ class LibraryWorkContent extends i0.DataClass {
       'lookupForm': serializer.toJson<String?>(lookupForm),
       'macronLookupForm': serializer.toJson<String?>(macronLookupForm),
       'baseNormForm': serializer.toJson<String?>(baseNormForm),
-      'properNounState': serializer.toJson<i4.ProperNounState?>(
+      'properNounState': serializer.toJson<i5.ProperNounState?>(
         properNounState,
       ),
       'language': serializer.toJson<String>(language),
@@ -8364,7 +8407,7 @@ class LibraryWorkContent extends i0.DataClass {
     String? macronizedWord,
     int? uncertaintyBitMask,
     int? ictusBitMask,
-    i5.SubdivisionType? typ,
+    i6.SubdivisionType? typ,
     int? depth,
     i0.Value<String?> piece = const i0.Value.absent(),
     i0.Value<String?> editionLabel = const i0.Value.absent(),
@@ -8372,7 +8415,7 @@ class LibraryWorkContent extends i0.DataClass {
     i0.Value<String?> lookupForm = const i0.Value.absent(),
     i0.Value<String?> macronLookupForm = const i0.Value.absent(),
     i0.Value<String?> baseNormForm = const i0.Value.absent(),
-    i0.Value<i4.ProperNounState?> properNounState = const i0.Value.absent(),
+    i0.Value<i5.ProperNounState?> properNounState = const i0.Value.absent(),
     String? language,
     bool? isNumeral,
     bool? isLatin,
@@ -8541,18 +8584,24 @@ class LibraryWorkContents
   i1.LibraryWorkContent map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.LibraryWorkContent(
-      workId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}workId'],
-      )!,
-      parent: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}parent'],
+      workId: i1.WorkContents.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
       ),
-      node: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}node'],
-      )!,
+      parent: i1.WorkContentSubdivisions.$converterparentn.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}parent'],
+        ),
+      ),
+      node: i1.WorkContentSubdivisions.$converternode.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}node'],
+        )!,
+      ),
       idx: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.int,
         data['${effectivePrefix}idx'],
@@ -8583,9 +8632,11 @@ class LibraryWorkContents
         i0.DriftSqlType.int,
         data['${effectivePrefix}depth'],
       )!,
-      piece: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}piece'],
+      piece: i0.NullAwareTypeConverter.wrap(const i3.UuidConverter()).fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}piece'],
+        ),
       ),
       editionLabel: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
@@ -8640,24 +8691,27 @@ class LibraryWorkContents
     );
   }
 
-  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
-    'workId',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-  );
-  late final i0.GeneratedColumn<String> parent = i0.GeneratedColumn<String>(
-    'parent',
-    aliasedName,
-    true,
-    type: i0.DriftSqlType.string,
-  );
-  late final i0.GeneratedColumn<String> node = i0.GeneratedColumn<String>(
-    'node',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+      ).withConverter<String>(i1.WorkContents.$converterworkId);
+  late final i0.GeneratedColumnWithTypeConverter<String?, i2.Uint8List> parent =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'parent',
+        aliasedName,
+        true,
+        type: i0.DriftSqlType.blob,
+      ).withConverter<String?>(i1.WorkContentSubdivisions.$converterparentn);
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> node =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'node',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+      ).withConverter<String>(i1.WorkContentSubdivisions.$converternode);
   late final i0.GeneratedColumn<int> idx = i0.GeneratedColumn<int>(
     'idx',
     aliasedName,
@@ -8690,25 +8744,28 @@ class LibraryWorkContents
     false,
     type: i0.DriftSqlType.int,
   );
-  late final i0.GeneratedColumnWithTypeConverter<i5.SubdivisionType, String>
+  late final i0.GeneratedColumnWithTypeConverter<i6.SubdivisionType, String>
   typ = i0.GeneratedColumn<String>(
     'typ',
     aliasedName,
     false,
     type: i0.DriftSqlType.string,
-  ).withConverter<i5.SubdivisionType>(i1.WorkContentSubdivisions.$convertertyp);
+  ).withConverter<i6.SubdivisionType>(i1.WorkContentSubdivisions.$convertertyp);
   late final i0.GeneratedColumn<int> depth = i0.GeneratedColumn<int>(
     'depth',
     aliasedName,
     false,
     type: i0.DriftSqlType.int,
   );
-  late final i0.GeneratedColumn<String> piece = i0.GeneratedColumn<String>(
-    'piece',
-    aliasedName,
-    true,
-    type: i0.DriftSqlType.string,
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String?, i2.Uint8List> piece =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'piece',
+        aliasedName,
+        true,
+        type: i0.DriftSqlType.blob,
+      ).withConverter<String?>(
+        i0.NullAwareTypeConverter.wrap(const i3.UuidConverter()),
+      );
   late final i0.GeneratedColumn<String> editionLabel =
       i0.GeneratedColumn<String>(
         'editionLabel',
@@ -8745,14 +8802,14 @@ class LibraryWorkContents
         true,
         type: i0.DriftSqlType.string,
       );
-  late final i0.GeneratedColumnWithTypeConverter<i4.ProperNounState?, int>
+  late final i0.GeneratedColumnWithTypeConverter<i5.ProperNounState?, int>
   properNounState =
       i0.GeneratedColumn<int>(
         'properNounState',
         aliasedName,
         true,
         type: i0.DriftSqlType.int,
-      ).withConverter<i4.ProperNounState?>(
+      ).withConverter<i5.ProperNounState?>(
         i1.WorkContents.$converterproperNounStaten,
       );
   late final i0.GeneratedColumn<String> language = i0.GeneratedColumn<String>(
@@ -8901,10 +8958,12 @@ class LibraryReadingStarts
   i1.LibraryReadingStart map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.LibraryReadingStart(
-      workId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}workId'],
-      )!,
+      workId: i1.WorkContents.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
+      ),
       idx: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.int,
         data['${effectivePrefix}idx'],
@@ -8916,12 +8975,13 @@ class LibraryReadingStarts
     );
   }
 
-  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
-    'workId',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+      ).withConverter<String>(i1.WorkContents.$converterworkId);
   late final i0.GeneratedColumn<int> idx = i0.GeneratedColumn<int>(
     'idx',
     aliasedName,
@@ -8953,7 +9013,7 @@ class LibraryWorkIndexe extends i0.DataClass {
   final String? parent;
   final String node;
   final int depth;
-  final i5.SubdivisionType typ;
+  final i6.SubdivisionType typ;
   final int cnt;
   final int fromIndex;
   final int toIndex;
@@ -8987,7 +9047,7 @@ class LibraryWorkIndexe extends i0.DataClass {
       parent: serializer.fromJson<String?>(json['parent']),
       node: serializer.fromJson<String>(json['node']),
       depth: serializer.fromJson<int>(json['depth']),
-      typ: serializer.fromJson<i5.SubdivisionType>(json['typ']),
+      typ: serializer.fromJson<i6.SubdivisionType>(json['typ']),
       cnt: serializer.fromJson<int>(json['cnt']),
       fromIndex: serializer.fromJson<int>(json['fromIndex']),
       toIndex: serializer.fromJson<int>(json['toIndex']),
@@ -9008,7 +9068,7 @@ class LibraryWorkIndexe extends i0.DataClass {
       'parent': serializer.toJson<String?>(parent),
       'node': serializer.toJson<String>(node),
       'depth': serializer.toJson<int>(depth),
-      'typ': serializer.toJson<i5.SubdivisionType>(typ),
+      'typ': serializer.toJson<i6.SubdivisionType>(typ),
       'cnt': serializer.toJson<int>(cnt),
       'fromIndex': serializer.toJson<int>(fromIndex),
       'toIndex': serializer.toJson<int>(toIndex),
@@ -9025,7 +9085,7 @@ class LibraryWorkIndexe extends i0.DataClass {
     i0.Value<String?> parent = const i0.Value.absent(),
     String? node,
     int? depth,
-    i5.SubdivisionType? typ,
+    i6.SubdivisionType? typ,
     int? cnt,
     int? fromIndex,
     int? toIndex,
@@ -9144,18 +9204,24 @@ class LibraryWorkIndexes
   i1.LibraryWorkIndexe map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.LibraryWorkIndexe(
-      workId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}workId'],
-      )!,
-      parent: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}parent'],
+      workId: i1.WorkContentSubdivisions.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
       ),
-      node: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}node'],
-      )!,
+      parent: i1.WorkContentSubdivisions.$converterparentn.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}parent'],
+        ),
+      ),
+      node: i1.WorkContentSubdivisions.$converternode.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}node'],
+        )!,
+      ),
       depth: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.int,
         data['${effectivePrefix}depth'],
@@ -9201,37 +9267,40 @@ class LibraryWorkIndexes
     );
   }
 
-  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
-    'workId',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-  );
-  late final i0.GeneratedColumn<String> parent = i0.GeneratedColumn<String>(
-    'parent',
-    aliasedName,
-    true,
-    type: i0.DriftSqlType.string,
-  );
-  late final i0.GeneratedColumn<String> node = i0.GeneratedColumn<String>(
-    'node',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+      ).withConverter<String>(i1.WorkContentSubdivisions.$converterworkId);
+  late final i0.GeneratedColumnWithTypeConverter<String?, i2.Uint8List> parent =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'parent',
+        aliasedName,
+        true,
+        type: i0.DriftSqlType.blob,
+      ).withConverter<String?>(i1.WorkContentSubdivisions.$converterparentn);
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> node =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'node',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+      ).withConverter<String>(i1.WorkContentSubdivisions.$converternode);
   late final i0.GeneratedColumn<int> depth = i0.GeneratedColumn<int>(
     'depth',
     aliasedName,
     false,
     type: i0.DriftSqlType.int,
   );
-  late final i0.GeneratedColumnWithTypeConverter<i5.SubdivisionType, String>
+  late final i0.GeneratedColumnWithTypeConverter<i6.SubdivisionType, String>
   typ = i0.GeneratedColumn<String>(
     'typ',
     aliasedName,
     false,
     type: i0.DriftSqlType.string,
-  ).withConverter<i5.SubdivisionType>(i1.WorkContentSubdivisions.$convertertyp);
+  ).withConverter<i6.SubdivisionType>(i1.WorkContentSubdivisions.$convertertyp);
   late final i0.GeneratedColumn<int> cnt = i0.GeneratedColumn<int>(
     'cnt',
     aliasedName,
@@ -9428,18 +9497,23 @@ class LibraryCatalog
   i1.LibraryCatalogData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.LibraryCatalogData(
-      workId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}workId'],
-      )!,
+      workId: i1.Works.$converterid.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
+      ),
       workName: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}workName'],
       )!,
-      authorId: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}authorId'],
-      ),
+      authorId: i0.NullAwareTypeConverter.wrap(const i3.UuidConverter())
+          .fromSql(
+            attachedDatabase.typeMapping.read(
+              i0.DriftSqlType.blob,
+              data['${effectivePrefix}authorId'],
+            ),
+          ),
       authorName: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}authorName'],
@@ -9455,24 +9529,29 @@ class LibraryCatalog
     );
   }
 
-  late final i0.GeneratedColumn<String> workId = i0.GeneratedColumn<String>(
-    'workId',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+      ).withConverter<String>(i1.Works.$converterid);
   late final i0.GeneratedColumn<String> workName = i0.GeneratedColumn<String>(
     'workName',
     aliasedName,
     false,
     type: i0.DriftSqlType.string,
   );
-  late final i0.GeneratedColumn<String> authorId = i0.GeneratedColumn<String>(
-    'authorId',
-    aliasedName,
-    true,
-    type: i0.DriftSqlType.string,
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String?, i2.Uint8List>
+  authorId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'authorId',
+        aliasedName,
+        true,
+        type: i0.DriftSqlType.blob,
+      ).withConverter<String?>(
+        i0.NullAwareTypeConverter.wrap(const i3.UuidConverter()),
+      );
   late final i0.GeneratedColumn<String> authorName = i0.GeneratedColumn<String>(
     'authorName',
     aliasedName,
@@ -9510,16 +9589,16 @@ class LibraryCatalog
   };
 }
 
-class LibraryDrift extends i6.ModularAccessor {
+class LibraryDrift extends i7.ModularAccessor {
   LibraryDrift(i0.GeneratedDatabase db) : super(db);
-  i0.Selectable<i7.Author> getLibraryAuthors() {
+  i0.Selectable<i8.Author> getLibraryAuthors() {
     return customSelect(
       'SELECT * FROM "library.Authors"',
       variables: [],
       readsFrom: {authorsAndWorks, authors, authorAbbreviations},
     ).map(
-      (i0.QueryRow row) => i7.Author.fromSql(
-        id: row.read<String>('id'),
+      (i0.QueryRow row) => i8.Author.fromSql(
+        id: i1.Authors.$converterid.fromSql(row.read<i2.Uint8List>('id')),
         name: row.read<String>('name'),
         about: row.read<String>('about'),
         image: row.read<i2.Uint8List>('image'),
@@ -9532,24 +9611,29 @@ class LibraryDrift extends i6.ModularAccessor {
   i0.Selectable<i1.LibraryAuthorDetail> getLibraryAuthorDetails(String var1) {
     return customSelect(
       'SELECT * FROM "library.AuthorDetails" WHERE id = ?1',
-      variables: [i0.Variable<String>(var1)],
+      variables: [
+        i0.Variable<i2.Uint8List>(i1.Authors.$converterid.toSql(var1)),
+      ],
       readsFrom: {authors, authorsAndWorks, works, workContents},
     ).asyncMap(libraryAuthorDetails.mapFromRow);
   }
 
-  i0.Selectable<i8.WorkDetails> getLibraryWorkDetails(String var1) {
+  i0.Selectable<i9.WorkDetails> getLibraryWorkDetails(String var1) {
     return customSelect(
       'SELECT * FROM "library.WorkDetails" WHERE id = ?1',
-      variables: [i0.Variable<String>(var1)],
+      variables: [i0.Variable<i2.Uint8List>(i1.Works.$converterid.toSql(var1))],
       readsFrom: {works, workContents, authorsAndWorks, authors},
     ).map(
-      (i0.QueryRow row) => i8.WorkDetails(
-        id: row.read<String>('id'),
+      (i0.QueryRow row) => i9.WorkDetails(
+        id: i1.Works.$converterid.fromSql(row.read<i2.Uint8List>('id')),
         name: row.read<String>('name'),
         about: row.read<String>('about'),
         lastIndex: row.read<int>('lastIndex'),
         numberOfWords: row.read<int>('numberOfWords'),
-        authorId: row.readNullable<String>('authorId'),
+        authorId: i0.NullAwareTypeConverter.wrapFromSql(
+          i1.AuthorsAndWorks.$converterauthorId,
+          row.readNullable<i2.Uint8List>('authorId'),
+        ),
         authorName: row.readNullable<String>('authorName'),
         uvLowercase: i1.Works.$converteruvLowercase.fromSql(
           row.read<String>('uvLowercase'),
@@ -9567,7 +9651,7 @@ class LibraryDrift extends i6.ModularAccessor {
     );
   }
 
-  i0.Selectable<i9.WorkContentsSegment> getLibraryWorkContentsPartial(
+  i0.Selectable<i10.WorkContentsSegment> getLibraryWorkContentsPartial(
     String var1,
     int var2,
     int var3,
@@ -9575,7 +9659,7 @@ class LibraryDrift extends i6.ModularAccessor {
     return customSelect(
       'SELECT * FROM "library.WorkContents" WHERE workId = ?1 AND idx BETWEEN ?2 AND ?3',
       variables: [
-        i0.Variable<String>(var1),
+        i0.Variable<i2.Uint8List>(i1.WorkContents.$converterworkId.toSql(var1)),
         i0.Variable<int>(var2),
         i0.Variable<int>(var3),
       ],
@@ -9585,10 +9669,17 @@ class LibraryDrift extends i6.ModularAccessor {
         workContentSubdivisions,
       },
     ).map(
-      (i0.QueryRow row) => i9.WorkContentsSegment(
-        workId: row.read<String>('workId'),
-        parent: row.readNullable<String>('parent'),
-        node: row.read<String>('node'),
+      (i0.QueryRow row) => i10.WorkContentsSegment(
+        workId: i1.WorkContents.$converterworkId.fromSql(
+          row.read<i2.Uint8List>('workId'),
+        ),
+        parent: i0.NullAwareTypeConverter.wrapFromSql(
+          i1.WorkContentSubdivisions.$converterparent,
+          row.readNullable<i2.Uint8List>('parent'),
+        ),
+        node: i1.WorkContentSubdivisions.$converternode.fromSql(
+          row.read<i2.Uint8List>('node'),
+        ),
         idx: row.read<int>('idx'),
         word: row.read<String>('word'),
         macronizedWord: row.read<String>('macronizedWord'),
@@ -9598,7 +9689,10 @@ class LibraryDrift extends i6.ModularAccessor {
           row.read<String>('typ'),
         ),
         depth: row.read<int>('depth'),
-        piece: row.readNullable<String>('piece'),
+        piece: i0.NullAwareTypeConverter.wrapFromSql(
+          i1.WorkContentSubdivisions.$converternode,
+          row.readNullable<i2.Uint8List>('piece'),
+        ),
         editionLabel: row.readNullable<String>('editionLabel'),
         startsNodeRow: row.read<bool>('startsNodeRow'),
         lookupForm: row.readNullable<String>('lookupForm'),
@@ -9624,21 +9718,37 @@ class LibraryDrift extends i6.ModularAccessor {
   }) {
     return customSelect(
       'SELECT startIdx FROM "library.ReadingStarts" WHERE workId = ?1 AND idx = ?2',
-      variables: [i0.Variable<String>(workId), i0.Variable<int>(idx)],
+      variables: [
+        i0.Variable<i2.Uint8List>(
+          i1.WorkContents.$converterworkId.toSql(workId),
+        ),
+        i0.Variable<int>(idx),
+      ],
       readsFrom: {workContents, workContentSubdivisions},
     ).map((i0.QueryRow row) => row.read<int>('startIdx'));
   }
 
-  i0.Selectable<i10.WorkIndexEntry> getLibraryWorkIndexes(String var1) {
+  i0.Selectable<i11.WorkIndexEntry> getLibraryWorkIndexes(String var1) {
     return customSelect(
       'SELECT * FROM "library.WorkIndexes" WHERE workId = ?1',
-      variables: [i0.Variable<String>(var1)],
+      variables: [
+        i0.Variable<i2.Uint8List>(
+          i1.WorkContentSubdivisions.$converterworkId.toSql(var1),
+        ),
+      ],
       readsFrom: {workContentSubdivisions, workContents},
     ).map(
-      (i0.QueryRow row) => i10.WorkIndexEntry.fromSql(
-        workId: row.read<String>('workId'),
-        node: row.read<String>('node'),
-        parent: row.readNullable<String>('parent'),
+      (i0.QueryRow row) => i11.WorkIndexEntry.fromSql(
+        workId: i1.WorkContentSubdivisions.$converterworkId.fromSql(
+          row.read<i2.Uint8List>('workId'),
+        ),
+        node: i1.WorkContentSubdivisions.$converternode.fromSql(
+          row.read<i2.Uint8List>('node'),
+        ),
+        parent: i0.NullAwareTypeConverter.wrapFromSql(
+          i1.WorkContentSubdivisions.$converterparent,
+          row.readNullable<i2.Uint8List>('parent'),
+        ),
         depth: row.read<int>('depth'),
         typ: i1.WorkContentSubdivisions.$convertertyp.fromSql(
           row.read<String>('typ'),
@@ -9669,50 +9779,50 @@ class LibraryDrift extends i6.ModularAccessor {
     ).asyncMap(libraryCatalog.mapFromRow);
   }
 
-  i1.LibraryAuthors get libraryAuthors => i6.ReadDatabaseContainer(
+  i1.LibraryAuthors get libraryAuthors => i7.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.LibraryAuthors>('library.Authors');
-  i1.AuthorsAndWorks get authorsAndWorks => i6.ReadDatabaseContainer(
+  i1.AuthorsAndWorks get authorsAndWorks => i7.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.AuthorsAndWorks>('AuthorsAndWorks');
-  i1.Authors get authors => i6.ReadDatabaseContainer(
+  i1.Authors get authors => i7.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.Authors>('Authors');
-  i1.AuthorAbbreviations get authorAbbreviations => i6.ReadDatabaseContainer(
+  i1.AuthorAbbreviations get authorAbbreviations => i7.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.AuthorAbbreviations>('AuthorAbbreviations');
-  i1.LibraryAuthorDetails get libraryAuthorDetails => i6.ReadDatabaseContainer(
+  i1.LibraryAuthorDetails get libraryAuthorDetails => i7.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.LibraryAuthorDetails>('library.AuthorDetails');
   i1.Works get works =>
-      i6.ReadDatabaseContainer(attachedDatabase).resultSet<i1.Works>('Works');
-  i1.WorkContents get workContents => i6.ReadDatabaseContainer(
+      i7.ReadDatabaseContainer(attachedDatabase).resultSet<i1.Works>('Works');
+  i1.WorkContents get workContents => i7.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.WorkContents>('WorkContents');
-  i1.LibraryWorkDetails get libraryWorkDetails => i6.ReadDatabaseContainer(
+  i1.LibraryWorkDetails get libraryWorkDetails => i7.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.LibraryWorkDetails>('library.WorkDetails');
-  i1.LibraryWorkContents get libraryWorkContents => i6.ReadDatabaseContainer(
+  i1.LibraryWorkContents get libraryWorkContents => i7.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.LibraryWorkContents>('library.WorkContents');
   i1.WorkContentSupplementary get workContentSupplementary =>
-      i6.ReadDatabaseContainer(
+      i7.ReadDatabaseContainer(
         attachedDatabase,
       ).resultSet<i1.WorkContentSupplementary>('WorkContentSupplementary');
   i1.WorkContentSubdivisions get workContentSubdivisions =>
-      i6.ReadDatabaseContainer(
+      i7.ReadDatabaseContainer(
         attachedDatabase,
       ).resultSet<i1.WorkContentSubdivisions>('WorkContentSubdivisions');
-  i1.LibraryReadingStarts get libraryReadingStarts => i6.ReadDatabaseContainer(
+  i1.LibraryReadingStarts get libraryReadingStarts => i7.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.LibraryReadingStarts>('library.ReadingStarts');
-  i1.LibraryWorkIndexes get libraryWorkIndexes => i6.ReadDatabaseContainer(
+  i1.LibraryWorkIndexes get libraryWorkIndexes => i7.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.LibraryWorkIndexes>('library.WorkIndexes');
-  i1.LibraryCatalog get libraryCatalog => i6.ReadDatabaseContainer(
+  i1.LibraryCatalog get libraryCatalog => i7.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.LibraryCatalog>('library.Catalog');
-  i1.WorkAbbreviations get workAbbreviations => i6.ReadDatabaseContainer(
+  i1.WorkAbbreviations get workAbbreviations => i7.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.WorkAbbreviations>('WorkAbbreviations');
 }

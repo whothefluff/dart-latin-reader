@@ -1,5 +1,6 @@
 import 'package:latin_reader/src/component/concordance/concordance_query.dart';
 import 'package:latin_reader/src/component/concordance/grammar_values_api.dart';
+import 'package:latin_reader/src/external/uuid_converter.dart';
 
 CREATE TABLE "ConcordanceDetails"(
     "form" TEXT NOT NULL,
@@ -45,7 +46,7 @@ STRICT,
 WITHOUT ROWID;
 
 CREATE TABLE "ConcordanceWorkContents"(
-    "workId" TEXT NOT NULL,
+    "workId" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
     "idx" INTEGER NOT NULL,
     "word" TEXT NOT NULL,
     "sourceReference" TEXT NOT NULL,
@@ -85,7 +86,7 @@ CREATE INDEX "ConcordanceWorkContents_WordPosition"
     WHERE wordIdx IS NOT NULL;
 
 CREATE TABLE "ConcordanceCountableWordCandidateAnalyses"(
-    "workId" TEXT NOT NULL,
+    "workId" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
     "idx" INTEGER NOT NULL,
     "componentOrdinal" INTEGER NOT NULL CHECK( componentOrdinal IN (0, 1) ), -- 0: lookup form; 1: enclitic
     "form" TEXT NOT NULL,
@@ -250,7 +251,7 @@ getConcordanceGrammarValues WITH GrammarValueRow.fromSql: SELECT partOfSpeech,
 -- leads, context is read for the page only).
 getConcordanceHits(:works AS TEXT, :phrase AS TEXT, :sortNeighbour AS INTEGER):
     WITH WorkOrder AS ( SELECT CAST( Work.key AS INTEGER ) AS position,
-                               Work.value AS workId
+                               unhex( Work.value, '-' ) AS workId
                             FROM json_each( :works ) AS Work ),
          Criteria AS MATERIALIZED ( SELECT CAST( Word.key AS INTEGER ) + 1 AS slot,
                                            IFNULL( json_extract( Word.value, '$.distance' ), 1000000 ) AS distance,

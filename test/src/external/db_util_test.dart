@@ -1,15 +1,17 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/external/database.dart';
 import 'package:latin_reader/src/external/db_util.dart' as util;
+import 'package:latin_reader/src/external/uuid_converter.dart';
 import 'package:path/path.dart' as p;
 
 const _carminaPrima = 'Carmina Prima';
 const _carminaAltera = 'Carmina Altera';
-const _fictorId = '00000000-0000-4000-8000-000000000011';
+final Uint8List _fictorId = const UuidConverter().toSql('00000000-0000-4000-8000-000000000011');
 
 /// The producer's aggregate of two works by one author, populated by the app's importer.
 void main() {
@@ -349,7 +351,7 @@ void main() {
       await rows('SELECT id, name, language, publisher, publicationDate FROM Dictionaries'),
       [
         [
-          'c26efadb-83e9-4183-9327-01542e489e14',
+          const UuidConverter().toSql('c26efadb-83e9-4183-9327-01542e489e14'),
           'Lewis & Short',
           'EN',
           'Harper and Brothers',

@@ -3,13 +3,15 @@
 import 'package:drift/drift.dart' as i0;
 import 'package:latin_reader/src/component/dictionary/dictionary.drift.dart'
     as i1;
-import 'package:drift/internal/modular.dart' as i2;
+import 'dart:typed_data' as i2;
+import 'package:latin_reader/src/external/uuid_converter.dart' as i3;
+import 'package:drift/internal/modular.dart' as i4;
 import 'package:latin_reader/src/component/dictionary/dictionaries_api.dart'
-    as i3;
-import 'package:latin_reader/src/component/dictionary/dictionary_entries_api.dart'
-    as i4;
-import 'package:latin_reader/src/component/dictionary/dictionary_entry_senses_api.dart'
     as i5;
+import 'package:latin_reader/src/component/dictionary/dictionary_entry_senses_api.dart'
+    as i6;
+import 'package:latin_reader/src/component/dictionary/dictionary_entries_api.dart'
+    as i7;
 
 typedef $DictionariesCreateCompanionBuilder =
     i1.DictionariesCompanion Function({
@@ -37,10 +39,11 @@ class $DictionariesFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnFilters<String> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => i0.ColumnFilters(column),
-  );
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List> get id =>
+      $composableBuilder(
+        column: $table.id,
+        builder: (column) => i0.ColumnWithTypeConverterFilters(column),
+      );
 
   i0.ColumnFilters<String> get name => $composableBuilder(
     column: $table.name,
@@ -72,7 +75,7 @@ class $DictionariesOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnOrderings<String> get id => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -107,7 +110,7 @@ class $DictionariesAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.GeneratedColumn<String> get id =>
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
   i0.GeneratedColumn<String> get name =>
@@ -237,9 +240,10 @@ class $DictionaryEntriesFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnFilters<String> get dictionary => $composableBuilder(
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List>
+  get dictionary => $composableBuilder(
     column: $table.dictionary,
-    builder: (column) => i0.ColumnFilters(column),
+    builder: (column) => i0.ColumnWithTypeConverterFilters(column),
   );
 
   i0.ColumnFilters<String> get key => $composableBuilder(
@@ -272,7 +276,7 @@ class $DictionaryEntriesOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnOrderings<String> get dictionary => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get dictionary => $composableBuilder(
     column: $table.dictionary,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -307,10 +311,11 @@ class $DictionaryEntriesAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.GeneratedColumn<String> get dictionary => $composableBuilder(
-    column: $table.dictionary,
-    builder: (column) => column,
-  );
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get dictionary =>
+      $composableBuilder(
+        column: $table.dictionary,
+        builder: (column) => column,
+      );
 
   i0.GeneratedColumn<String> get key =>
       $composableBuilder(column: $table.key, builder: (column) => column);
@@ -443,9 +448,10 @@ class $DictionaryAlphabetsFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnFilters<String> get dictionary => $composableBuilder(
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List>
+  get dictionary => $composableBuilder(
     column: $table.dictionary,
-    builder: (column) => i0.ColumnFilters(column),
+    builder: (column) => i0.ColumnWithTypeConverterFilters(column),
   );
 
   i0.ColumnFilters<String> get letter => $composableBuilder(
@@ -468,7 +474,7 @@ class $DictionaryAlphabetsOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnOrderings<String> get dictionary => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get dictionary => $composableBuilder(
     column: $table.dictionary,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -493,10 +499,11 @@ class $DictionaryAlphabetsAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.GeneratedColumn<String> get dictionary => $composableBuilder(
-    column: $table.dictionary,
-    builder: (column) => column,
-  );
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get dictionary =>
+      $composableBuilder(
+        column: $table.dictionary,
+        builder: (column) => column,
+      );
 
   i0.GeneratedColumn<String> get letter =>
       $composableBuilder(column: $table.letter, builder: (column) => column);
@@ -617,9 +624,10 @@ class $DictEntrySensesFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnFilters<String> get dictionary => $composableBuilder(
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List>
+  get dictionary => $composableBuilder(
     column: $table.dictionary,
-    builder: (column) => i0.ColumnFilters(column),
+    builder: (column) => i0.ColumnWithTypeConverterFilters(column),
   );
 
   i0.ColumnFilters<String> get entryKey => $composableBuilder(
@@ -652,7 +660,7 @@ class $DictEntrySensesOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnOrderings<String> get dictionary => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get dictionary => $composableBuilder(
     column: $table.dictionary,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -687,10 +695,11 @@ class $DictEntrySensesAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.GeneratedColumn<String> get dictionary => $composableBuilder(
-    column: $table.dictionary,
-    builder: (column) => column,
-  );
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get dictionary =>
+      $composableBuilder(
+        column: $table.dictionary,
+        builder: (column) => column,
+      );
 
   i0.GeneratedColumn<String> get entryKey =>
       $composableBuilder(column: $table.entryKey, builder: (column) => column);
@@ -827,9 +836,10 @@ class $DictEntrySenseQuotesFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnFilters<String> get dictionary => $composableBuilder(
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List>
+  get dictionary => $composableBuilder(
     column: $table.dictionary,
-    builder: (column) => i0.ColumnFilters(column),
+    builder: (column) => i0.ColumnWithTypeConverterFilters(column),
   );
 
   i0.ColumnFilters<String> get entryKey => $composableBuilder(
@@ -867,7 +877,7 @@ class $DictEntrySenseQuotesOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.ColumnOrderings<String> get dictionary => $composableBuilder(
+  i0.ColumnOrderings<i2.Uint8List> get dictionary => $composableBuilder(
     column: $table.dictionary,
     builder: (column) => i0.ColumnOrderings(column),
   );
@@ -907,10 +917,11 @@ class $DictEntrySenseQuotesAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  i0.GeneratedColumn<String> get dictionary => $composableBuilder(
-    column: $table.dictionary,
-    builder: (column) => column,
-  );
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get dictionary =>
+      $composableBuilder(
+        column: $table.dictionary,
+        builder: (column) => column,
+      );
 
   i0.GeneratedColumn<String> get entryKey =>
       $composableBuilder(column: $table.entryKey, builder: (column) => column);
@@ -1390,16 +1401,15 @@ class Dictionaries extends i0.Table
   final i0.GeneratedDatabase attachedDatabase;
   final String? _alias;
   Dictionaries(this.attachedDatabase, [this._alias]);
-  static const i0.VerificationMeta _idMeta = const i0.VerificationMeta('id');
-  late final i0.GeneratedColumn<String> id = i0.GeneratedColumn<String>(
-    'id',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: true,
-    $customConstraints:
-        'NOT NULL CHECK (id LIKE \'________-____-____-____-____________\')',
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> id =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'id',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL CHECK (LENGTH(id) = 16)',
+      ).withConverter<String>(i1.Dictionaries.$converterid);
   static const i0.VerificationMeta _nameMeta = const i0.VerificationMeta(
     'name',
   );
@@ -1464,11 +1474,6 @@ class Dictionaries extends i0.Table
   }) {
     final context = i0.VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('id')) {
-      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
-    } else if (isInserting) {
-      context.missing(_idMeta);
-    }
     if (data.containsKey('name')) {
       context.handle(
         _nameMeta,
@@ -1513,10 +1518,12 @@ class Dictionaries extends i0.Table
   i1.Dictionary map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.Dictionary(
-      id: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}id'],
-      )!,
+      id: i1.Dictionaries.$converterid.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}id'],
+        )!,
+      ),
       name: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}name'],
@@ -1541,6 +1548,8 @@ class Dictionaries extends i0.Table
     return Dictionaries(attachedDatabase, alias);
   }
 
+  static i0.TypeConverter<String, i2.Uint8List> $converterid =
+      const i3.UuidConverter();
   @override
   bool get withoutRowId => true;
   @override
@@ -1567,7 +1576,11 @@ class Dictionary extends i0.DataClass implements i0.Insertable<i1.Dictionary> {
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
-    map['id'] = i0.Variable<String>(id);
+    {
+      map['id'] = i0.Variable<i2.Uint8List>(
+        i1.Dictionaries.$converterid.toSql(id),
+      );
+    }
     map['name'] = i0.Variable<String>(name);
     map['language'] = i0.Variable<String>(language);
     map['publisher'] = i0.Variable<String>(publisher);
@@ -1686,7 +1699,7 @@ class DictionariesCompanion extends i0.UpdateCompanion<i1.Dictionary> {
        publisher = i0.Value(publisher),
        publicationDate = i0.Value(publicationDate);
   static i0.Insertable<i1.Dictionary> custom({
-    i0.Expression<String>? id,
+    i0.Expression<i2.Uint8List>? id,
     i0.Expression<String>? name,
     i0.Expression<String>? language,
     i0.Expression<String>? publisher,
@@ -1721,7 +1734,9 @@ class DictionariesCompanion extends i0.UpdateCompanion<i1.Dictionary> {
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
     if (id.present) {
-      map['id'] = i0.Variable<String>(id.value);
+      map['id'] = i0.Variable<i2.Uint8List>(
+        i1.Dictionaries.$converterid.toSql(id.value),
+      );
     }
     if (name.present) {
       map['name'] = i0.Variable<String>(name.value);
@@ -1757,17 +1772,15 @@ class DictionaryEntries extends i0.Table
   final i0.GeneratedDatabase attachedDatabase;
   final String? _alias;
   DictionaryEntries(this.attachedDatabase, [this._alias]);
-  static const i0.VerificationMeta _dictionaryMeta = const i0.VerificationMeta(
-    'dictionary',
-  );
-  late final i0.GeneratedColumn<String> dictionary = i0.GeneratedColumn<String>(
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List>
+  dictionary = i0.GeneratedColumn<i2.Uint8List>(
     'dictionary',
     aliasedName,
     false,
-    type: i0.DriftSqlType.string,
+    type: i0.DriftSqlType.blob,
     requiredDuringInsert: true,
     $customConstraints: 'NOT NULL',
-  );
+  ).withConverter<String>(i1.DictionaryEntries.$converterdictionary);
   static const i0.VerificationMeta _keyMeta = const i0.VerificationMeta('key');
   late final i0.GeneratedColumn<String> key = i0.GeneratedColumn<String>(
     'key',
@@ -1828,14 +1841,6 @@ class DictionaryEntries extends i0.Table
   }) {
     final context = i0.VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('dictionary')) {
-      context.handle(
-        _dictionaryMeta,
-        dictionary.isAcceptableOrUnknown(data['dictionary']!, _dictionaryMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_dictionaryMeta);
-    }
     if (data.containsKey('key')) {
       context.handle(
         _keyMeta,
@@ -1880,10 +1885,12 @@ class DictionaryEntries extends i0.Table
   i1.DictionaryEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.DictionaryEntry(
-      dictionary: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}dictionary'],
-      )!,
+      dictionary: i1.DictionaryEntries.$converterdictionary.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}dictionary'],
+        )!,
+      ),
       key: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}key'],
@@ -1908,6 +1915,8 @@ class DictionaryEntries extends i0.Table
     return DictionaryEntries(attachedDatabase, alias);
   }
 
+  static i0.TypeConverter<String, i2.Uint8List> $converterdictionary =
+      const i3.UuidConverter();
   @override
   bool get withoutRowId => true;
   @override
@@ -1941,7 +1950,11 @@ class DictionaryEntry extends i0.DataClass
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
-    map['dictionary'] = i0.Variable<String>(dictionary);
+    {
+      map['dictionary'] = i0.Variable<i2.Uint8List>(
+        i1.DictionaryEntries.$converterdictionary.toSql(dictionary),
+      );
+    }
     map['key'] = i0.Variable<String>(key);
     if (!nullToAbsent || partOfSpeech != null) {
       map['partOfSpeech'] = i0.Variable<String>(partOfSpeech);
@@ -2071,7 +2084,7 @@ class DictionaryEntriesCompanion
        key = i0.Value(key),
        idx = i0.Value(idx);
   static i0.Insertable<i1.DictionaryEntry> custom({
-    i0.Expression<String>? dictionary,
+    i0.Expression<i2.Uint8List>? dictionary,
     i0.Expression<String>? key,
     i0.Expression<String>? partOfSpeech,
     i0.Expression<String>? inflection,
@@ -2106,7 +2119,9 @@ class DictionaryEntriesCompanion
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
     if (dictionary.present) {
-      map['dictionary'] = i0.Variable<String>(dictionary.value);
+      map['dictionary'] = i0.Variable<i2.Uint8List>(
+        i1.DictionaryEntries.$converterdictionary.toSql(dictionary.value),
+      );
     }
     if (key.present) {
       map['key'] = i0.Variable<String>(key.value);
@@ -2142,17 +2157,15 @@ class DictionaryAlphabets extends i0.Table
   final i0.GeneratedDatabase attachedDatabase;
   final String? _alias;
   DictionaryAlphabets(this.attachedDatabase, [this._alias]);
-  static const i0.VerificationMeta _dictionaryMeta = const i0.VerificationMeta(
-    'dictionary',
-  );
-  late final i0.GeneratedColumn<String> dictionary = i0.GeneratedColumn<String>(
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List>
+  dictionary = i0.GeneratedColumn<i2.Uint8List>(
     'dictionary',
     aliasedName,
     false,
-    type: i0.DriftSqlType.string,
+    type: i0.DriftSqlType.blob,
     requiredDuringInsert: true,
     $customConstraints: 'NOT NULL',
-  );
+  ).withConverter<String>(i1.DictionaryAlphabets.$converterdictionary);
   static const i0.VerificationMeta _letterMeta = const i0.VerificationMeta(
     'letter',
   );
@@ -2192,14 +2205,6 @@ class DictionaryAlphabets extends i0.Table
   }) {
     final context = i0.VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('dictionary')) {
-      context.handle(
-        _dictionaryMeta,
-        dictionary.isAcceptableOrUnknown(data['dictionary']!, _dictionaryMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_dictionaryMeta);
-    }
     if (data.containsKey('letter')) {
       context.handle(
         _letterMeta,
@@ -2232,10 +2237,12 @@ class DictionaryAlphabets extends i0.Table
   i1.DictionaryAlphabet map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.DictionaryAlphabet(
-      dictionary: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}dictionary'],
-      )!,
+      dictionary: i1.DictionaryAlphabets.$converterdictionary.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}dictionary'],
+        )!,
+      ),
       letter: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}letter'],
@@ -2252,6 +2259,8 @@ class DictionaryAlphabets extends i0.Table
     return DictionaryAlphabets(attachedDatabase, alias);
   }
 
+  static i0.TypeConverter<String, i2.Uint8List> $converterdictionary =
+      const i3.UuidConverter();
   @override
   bool get withoutRowId => true;
   @override
@@ -2279,7 +2288,11 @@ class DictionaryAlphabet extends i0.DataClass
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
-    map['dictionary'] = i0.Variable<String>(dictionary);
+    {
+      map['dictionary'] = i0.Variable<i2.Uint8List>(
+        i1.DictionaryAlphabets.$converterdictionary.toSql(dictionary),
+      );
+    }
     map['letter'] = i0.Variable<String>(letter);
     map['firstEntryIndex'] = i0.Variable<int>(firstEntryIndex);
     return map;
@@ -2374,7 +2387,7 @@ class DictionaryAlphabetsCompanion
        letter = i0.Value(letter),
        firstEntryIndex = i0.Value(firstEntryIndex);
   static i0.Insertable<i1.DictionaryAlphabet> custom({
-    i0.Expression<String>? dictionary,
+    i0.Expression<i2.Uint8List>? dictionary,
     i0.Expression<String>? letter,
     i0.Expression<int>? firstEntryIndex,
   }) {
@@ -2401,7 +2414,9 @@ class DictionaryAlphabetsCompanion
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
     if (dictionary.present) {
-      map['dictionary'] = i0.Variable<String>(dictionary.value);
+      map['dictionary'] = i0.Variable<i2.Uint8List>(
+        i1.DictionaryAlphabets.$converterdictionary.toSql(dictionary.value),
+      );
     }
     if (letter.present) {
       map['letter'] = i0.Variable<String>(letter.value);
@@ -2429,17 +2444,15 @@ class DictEntrySenses extends i0.Table
   final i0.GeneratedDatabase attachedDatabase;
   final String? _alias;
   DictEntrySenses(this.attachedDatabase, [this._alias]);
-  static const i0.VerificationMeta _dictionaryMeta = const i0.VerificationMeta(
-    'dictionary',
-  );
-  late final i0.GeneratedColumn<String> dictionary = i0.GeneratedColumn<String>(
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List>
+  dictionary = i0.GeneratedColumn<i2.Uint8List>(
     'dictionary',
     aliasedName,
     false,
-    type: i0.DriftSqlType.string,
+    type: i0.DriftSqlType.blob,
     requiredDuringInsert: true,
     $customConstraints: 'NOT NULL',
-  );
+  ).withConverter<String>(i1.DictEntrySenses.$converterdictionary);
   static const i0.VerificationMeta _entryKeyMeta = const i0.VerificationMeta(
     'entryKey',
   );
@@ -2503,14 +2516,6 @@ class DictEntrySenses extends i0.Table
   }) {
     final context = i0.VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('dictionary')) {
-      context.handle(
-        _dictionaryMeta,
-        dictionary.isAcceptableOrUnknown(data['dictionary']!, _dictionaryMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_dictionaryMeta);
-    }
     if (data.containsKey('entryKey')) {
       context.handle(
         _entryKeyMeta,
@@ -2555,10 +2560,12 @@ class DictEntrySenses extends i0.Table
   i1.DictEntrySense map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.DictEntrySense(
-      dictionary: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}dictionary'],
-      )!,
+      dictionary: i1.DictEntrySenses.$converterdictionary.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}dictionary'],
+        )!,
+      ),
       entryKey: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}entryKey'],
@@ -2583,6 +2590,8 @@ class DictEntrySenses extends i0.Table
     return DictEntrySenses(attachedDatabase, alias);
   }
 
+  static i0.TypeConverter<String, i2.Uint8List> $converterdictionary =
+      const i3.UuidConverter();
   @override
   bool get withoutRowId => true;
   @override
@@ -2613,7 +2622,11 @@ class DictEntrySense extends i0.DataClass
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
-    map['dictionary'] = i0.Variable<String>(dictionary);
+    {
+      map['dictionary'] = i0.Variable<i2.Uint8List>(
+        i1.DictEntrySenses.$converterdictionary.toSql(dictionary),
+      );
+    }
     map['entryKey'] = i0.Variable<String>(entryKey);
     map['lvl'] = i0.Variable<String>(lvl);
     map['prettyLevel'] = i0.Variable<String>(prettyLevel);
@@ -2734,7 +2747,7 @@ class DictEntrySensesCompanion extends i0.UpdateCompanion<i1.DictEntrySense> {
        prettyLevel = i0.Value(prettyLevel),
        content = i0.Value(content);
   static i0.Insertable<i1.DictEntrySense> custom({
-    i0.Expression<String>? dictionary,
+    i0.Expression<i2.Uint8List>? dictionary,
     i0.Expression<String>? entryKey,
     i0.Expression<String>? lvl,
     i0.Expression<String>? prettyLevel,
@@ -2769,7 +2782,9 @@ class DictEntrySensesCompanion extends i0.UpdateCompanion<i1.DictEntrySense> {
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
     if (dictionary.present) {
-      map['dictionary'] = i0.Variable<String>(dictionary.value);
+      map['dictionary'] = i0.Variable<i2.Uint8List>(
+        i1.DictEntrySenses.$converterdictionary.toSql(dictionary.value),
+      );
     }
     if (entryKey.present) {
       map['entryKey'] = i0.Variable<String>(entryKey.value);
@@ -2805,17 +2820,15 @@ class DictEntrySenseQuotes extends i0.Table
   final i0.GeneratedDatabase attachedDatabase;
   final String? _alias;
   DictEntrySenseQuotes(this.attachedDatabase, [this._alias]);
-  static const i0.VerificationMeta _dictionaryMeta = const i0.VerificationMeta(
-    'dictionary',
-  );
-  late final i0.GeneratedColumn<String> dictionary = i0.GeneratedColumn<String>(
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List>
+  dictionary = i0.GeneratedColumn<i2.Uint8List>(
     'dictionary',
     aliasedName,
     false,
-    type: i0.DriftSqlType.string,
+    type: i0.DriftSqlType.blob,
     requiredDuringInsert: true,
     $customConstraints: 'NOT NULL',
-  );
+  ).withConverter<String>(i1.DictEntrySenseQuotes.$converterdictionary);
   static const i0.VerificationMeta _entryKeyMeta = const i0.VerificationMeta(
     'entryKey',
   );
@@ -2889,14 +2902,6 @@ class DictEntrySenseQuotes extends i0.Table
   }) {
     final context = i0.VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('dictionary')) {
-      context.handle(
-        _dictionaryMeta,
-        dictionary.isAcceptableOrUnknown(data['dictionary']!, _dictionaryMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_dictionaryMeta);
-    }
     if (data.containsKey('entryKey')) {
       context.handle(
         _entryKeyMeta,
@@ -2947,10 +2952,12 @@ class DictEntrySenseQuotes extends i0.Table
   i1.DictEntrySenseQuote map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.DictEntrySenseQuote(
-      dictionary: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}dictionary'],
-      )!,
+      dictionary: i1.DictEntrySenseQuotes.$converterdictionary.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}dictionary'],
+        )!,
+      ),
       entryKey: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}entryKey'],
@@ -2979,6 +2986,8 @@ class DictEntrySenseQuotes extends i0.Table
     return DictEntrySenseQuotes(attachedDatabase, alias);
   }
 
+  static i0.TypeConverter<String, i2.Uint8List> $converterdictionary =
+      const i3.UuidConverter();
   @override
   bool get withoutRowId => true;
   @override
@@ -3011,7 +3020,11 @@ class DictEntrySenseQuote extends i0.DataClass
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
-    map['dictionary'] = i0.Variable<String>(dictionary);
+    {
+      map['dictionary'] = i0.Variable<i2.Uint8List>(
+        i1.DictEntrySenseQuotes.$converterdictionary.toSql(dictionary),
+      );
+    }
     map['entryKey'] = i0.Variable<String>(entryKey);
     map['lvl'] = i0.Variable<String>(lvl);
     map['seq'] = i0.Variable<int>(seq);
@@ -3149,7 +3162,7 @@ class DictEntrySenseQuotesCompanion
        seq = i0.Value(seq),
        content = i0.Value(content);
   static i0.Insertable<i1.DictEntrySenseQuote> custom({
-    i0.Expression<String>? dictionary,
+    i0.Expression<i2.Uint8List>? dictionary,
     i0.Expression<String>? entryKey,
     i0.Expression<String>? lvl,
     i0.Expression<int>? seq,
@@ -3188,7 +3201,9 @@ class DictEntrySenseQuotesCompanion
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
     final map = <String, i0.Expression>{};
     if (dictionary.present) {
-      map['dictionary'] = i0.Variable<String>(dictionary.value);
+      map['dictionary'] = i0.Variable<i2.Uint8List>(
+        i1.DictEntrySenseQuotes.$converterdictionary.toSql(dictionary.value),
+      );
     }
     if (entryKey.present) {
       map['entryKey'] = i0.Variable<String>(entryKey.value);
@@ -3579,10 +3594,12 @@ class DictionaryDictionaries
   }) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.DictionaryDictionary(
-      id: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}id'],
-      )!,
+      id: i1.Dictionaries.$converterid.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}id'],
+        )!,
+      ),
       name: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}name'],
@@ -3606,12 +3623,13 @@ class DictionaryDictionaries
     );
   }
 
-  late final i0.GeneratedColumn<String> id = i0.GeneratedColumn<String>(
-    'id',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> id =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'id',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+      ).withConverter<String>(i1.Dictionaries.$converterid);
   late final i0.GeneratedColumn<String> name = i0.GeneratedColumn<String>(
     'name',
     aliasedName,
@@ -3783,10 +3801,12 @@ class DictionaryLewisAndShortDictionary
   }) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.DictionaryLewisAndShortDictionaryData(
-      id: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}id'],
-      )!,
+      id: i1.Dictionaries.$converterid.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}id'],
+        )!,
+      ),
       name: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}name'],
@@ -3810,12 +3830,13 @@ class DictionaryLewisAndShortDictionary
     );
   }
 
-  late final i0.GeneratedColumn<String> id = i0.GeneratedColumn<String>(
-    'id',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> id =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'id',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+      ).withConverter<String>(i1.Dictionaries.$converterid);
   late final i0.GeneratedColumn<String> name = i0.GeneratedColumn<String>(
     'name',
     aliasedName,
@@ -3987,10 +4008,12 @@ class DictionaryDictionaryEntries
   }) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return i1.DictionaryDictionaryEntry(
-      dictionary: attachedDatabase.typeMapping.read(
-        i0.DriftSqlType.string,
-        data['${effectivePrefix}dictionary'],
-      )!,
+      dictionary: i1.DictionaryEntries.$converterdictionary.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}dictionary'],
+        )!,
+      ),
       key: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
         data['${effectivePrefix}key'],
@@ -4014,12 +4037,13 @@ class DictionaryDictionaryEntries
     );
   }
 
-  late final i0.GeneratedColumn<String> dictionary = i0.GeneratedColumn<String>(
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List>
+  dictionary = i0.GeneratedColumn<i2.Uint8List>(
     'dictionary',
     aliasedName,
     false,
-    type: i0.DriftSqlType.string,
-  );
+    type: i0.DriftSqlType.blob,
+  ).withConverter<String>(i1.DictionaryEntries.$converterdictionary);
   late final i0.GeneratedColumn<String> key = i0.GeneratedColumn<String>(
     'key',
     aliasedName,
@@ -4584,7 +4608,7 @@ class DictionaryResolvedLnsRefs
   };
 }
 
-class DictionaryDrift extends i2.ModularAccessor {
+class DictionaryDrift extends i4.ModularAccessor {
   DictionaryDrift(i0.GeneratedDatabase db) : super(db);
   Future<int> fillDictionaryAlphabets() {
     return customInsert(
@@ -4594,14 +4618,14 @@ class DictionaryDrift extends i2.ModularAccessor {
     );
   }
 
-  i0.Selectable<i3.Dictionary> getDictionaries() {
+  i0.Selectable<i5.Dictionary> getDictionaries() {
     return customSelect(
       'SELECT id, name, language, publisher, CAST(publicationDate AS TEXT) AS publicationDate, numberOfEntries FROM "dictionary.Dictionaries"',
       variables: [],
       readsFrom: {dictionaries, dictionaryEntries},
     ).map(
-      (i0.QueryRow row) => i3.Dictionary(
-        id: row.read<String>('id'),
+      (i0.QueryRow row) => i5.Dictionary(
+        id: i1.Dictionaries.$converterid.fromSql(row.read<i2.Uint8List>('id')),
         name: row.read<String>('name'),
         language: row.read<String>('language'),
         publisher: row.read<String>('publisher'),
@@ -4611,14 +4635,14 @@ class DictionaryDrift extends i2.ModularAccessor {
     );
   }
 
-  i0.Selectable<i3.Dictionary> getLewisAndShortDictionary() {
+  i0.Selectable<i5.Dictionary> getLewisAndShortDictionary() {
     return customSelect(
       'SELECT * FROM "dictionary.LewisAndShortDictionary"',
       variables: [],
       readsFrom: {dictionaries, dictionaryEntries},
     ).map(
-      (i0.QueryRow row) => i3.Dictionary(
-        id: row.read<String>('id'),
+      (i0.QueryRow row) => i5.Dictionary(
+        id: i1.Dictionaries.$converterid.fromSql(row.read<i2.Uint8List>('id')),
         name: row.read<String>('name'),
         language: row.read<String>('language'),
         publisher: row.read<String>('publisher'),
@@ -4628,14 +4652,17 @@ class DictionaryDrift extends i2.ModularAccessor {
     );
   }
 
-  i0.Selectable<i4.Entry> getDictionaryEntries(String var1) {
+  i0.Selectable<GetDictionaryEntriesResult> getDictionaryEntries(String var1) {
     return customSelect(
-      'SELECT * FROM "dictionary.DictionaryEntries" WHERE dictionary = ?1',
-      variables: [i0.Variable<String>(var1)],
+      'SELECT "key", inflection, partOfSpeech, numberOfSenses FROM "dictionary.DictionaryEntries" WHERE dictionary = ?1',
+      variables: [
+        i0.Variable<i2.Uint8List>(
+          i1.DictionaryEntries.$converterdictionary.toSql(var1),
+        ),
+      ],
       readsFrom: {dictionaryEntries, dictEntrySenses},
     ).map(
-      (i0.QueryRow row) => i4.Entry(
-        dictionary: row.read<String>('dictionary'),
+      (i0.QueryRow row) => GetDictionaryEntriesResult(
         key: row.read<String>('key'),
         inflection: row.readNullable<String>('inflection'),
         partOfSpeech: row.readNullable<String>('partOfSpeech'),
@@ -4650,35 +4677,45 @@ class DictionaryDrift extends i2.ModularAccessor {
   ) {
     return customSelect(
       'SELECT firstEntryIndex FROM DictionaryAlphabets WHERE dictionary = ?1 AND letter = ?2 LIMIT 1',
-      variables: [i0.Variable<String>(var1), i0.Variable<String>(var2)],
+      variables: [
+        i0.Variable<i2.Uint8List>(
+          i1.DictionaryAlphabets.$converterdictionary.toSql(var1),
+        ),
+        i0.Variable<String>(var2),
+      ],
       readsFrom: {dictionaryAlphabets},
     ).map((i0.QueryRow row) => row.read<int>('firstEntryIndex'));
   }
 
-  i0.Selectable<i5.EntrySense> getDictionaryEntrySenses(
+  i0.Selectable<i6.EntrySense> getDictionaryEntrySenses(
     String var1,
     String var2,
   ) {
     return customSelect(
       'SELECT prettyLevel, content, Senses.dictionary AS "\$n_0", Senses.entryKey AS "\$n_1", Senses.lvl AS "\$n_2" FROM DictEntrySenses AS Senses WHERE dictionary = ?1 AND entryKey = ?2 ORDER BY dictionary, entryKey, lvl',
-      variables: [i0.Variable<String>(var1), i0.Variable<String>(var2)],
+      variables: [
+        i0.Variable<i2.Uint8List>(
+          i1.DictEntrySenses.$converterdictionary.toSql(var1),
+        ),
+        i0.Variable<String>(var2),
+      ],
       readsFrom: {dictEntrySenses, dictEntrySenseQuotes},
     ).asyncMap(
-      (i0.QueryRow row) async => i5.EntrySense(
+      (i0.QueryRow row) async => i6.EntrySense(
         prettyLevel: row.read<String>('prettyLevel'),
         content: row.read<String>('content'),
         quotes:
             await customSelect(
                   'SELECT seq, content, translation FROM DictEntrySenseQuotes WHERE dictionary = ?1 AND entryKey = ?2 AND lvl = ?3 ORDER BY dictionary, entryKey, lvl, seq',
                   variables: [
-                    i0.Variable<String>(row.read('\$n_0')),
+                    i0.Variable<i2.Uint8List>(row.read('\$n_0')),
                     i0.Variable<String>(row.read('\$n_1')),
                     i0.Variable<String>(row.read('\$n_2')),
                   ],
                   readsFrom: {dictEntrySenseQuotes, dictEntrySenses},
                 )
                 .map(
-                  (i0.QueryRow row) => i5.EntrySenseQuote(
+                  (i0.QueryRow row) => i6.EntrySenseQuote(
                     seq: row.read<int>('seq'),
                     content: row.read<String>('content'),
                     translation: row.readNullable<String>('translation'),
@@ -4697,21 +4734,28 @@ class DictionaryDrift extends i2.ModularAccessor {
     );
   }
 
-  i0.Selectable<i4.Entry> searchDictionaryEntriesWithFts({
+  i0.Selectable<i7.Entry> searchDictionaryEntriesWithFts({
     required String term,
     required String dictionary,
   }) {
     return customSelect(
       'SELECT Entries.* FROM SearchableDictionaryEntries AS Search INNER JOIN "dictionary.DictionaryEntries" AS Entries ON Search.dictionary = Entries.dictionary AND Search.idx = Entries.idx WHERE Search.headword MATCH ?1 AND Entries.dictionary = ?2 ORDER BY BM25(SearchableDictionaryEntries), Entries.dictionary, Entries.idx',
-      variables: [i0.Variable<String>(term), i0.Variable<String>(dictionary)],
+      variables: [
+        i0.Variable<String>(term),
+        i0.Variable<i2.Uint8List>(
+          i1.DictionaryEntries.$converterdictionary.toSql(dictionary),
+        ),
+      ],
       readsFrom: {
         searchableDictionaryEntries,
         dictionaryEntries,
         dictEntrySenses,
       },
     ).map(
-      (i0.QueryRow row) => i4.Entry(
-        dictionary: row.read<String>('dictionary'),
+      (i0.QueryRow row) => i7.Entry(
+        dictionary: i1.DictionaryEntries.$converterdictionary.fromSql(
+          row.read<i2.Uint8List>('dictionary'),
+        ),
         key: row.read<String>('key'),
         inflection: row.readNullable<String>('inflection'),
         partOfSpeech: row.readNullable<String>('partOfSpeech'),
@@ -4720,21 +4764,28 @@ class DictionaryDrift extends i2.ModularAccessor {
     );
   }
 
-  i0.Selectable<i4.Entry> searchDictionaryEntriesWithLike({
+  i0.Selectable<i7.Entry> searchDictionaryEntriesWithLike({
     required String term,
     required String dictionary,
   }) {
     return customSelect(
       'SELECT Entries.* FROM SearchableDictionaryEntries AS Search INNER JOIN "dictionary.DictionaryEntries" AS Entries ON Search.dictionary = Entries.dictionary AND Search.idx = Entries.idx WHERE Search.headword LIKE ?1 AND Entries.dictionary = ?2 ORDER BY Entries.dictionary, Entries.idx',
-      variables: [i0.Variable<String>(term), i0.Variable<String>(dictionary)],
+      variables: [
+        i0.Variable<String>(term),
+        i0.Variable<i2.Uint8List>(
+          i1.DictionaryEntries.$converterdictionary.toSql(dictionary),
+        ),
+      ],
       readsFrom: {
         searchableDictionaryEntries,
         dictionaryEntries,
         dictEntrySenses,
       },
     ).map(
-      (i0.QueryRow row) => i4.Entry(
-        dictionary: row.read<String>('dictionary'),
+      (i0.QueryRow row) => i7.Entry(
+        dictionary: i1.DictionaryEntries.$converterdictionary.fromSql(
+          row.read<i2.Uint8List>('dictionary'),
+        ),
         key: row.read<String>('key'),
         inflection: row.readNullable<String>('inflection'),
         partOfSpeech: row.readNullable<String>('partOfSpeech'),
@@ -4743,21 +4794,28 @@ class DictionaryDrift extends i2.ModularAccessor {
     );
   }
 
-  i0.Selectable<i4.Entry> searchDictionaryEntriesInVowelLettersWithFts({
+  i0.Selectable<i7.Entry> searchDictionaryEntriesInVowelLettersWithFts({
     required String term,
     required String dictionary,
   }) {
     return customSelect(
       'SELECT Entries.* FROM SearchableDictionaryEntries AS Search INNER JOIN "dictionary.DictionaryEntries" AS Entries ON Search.dictionary = Entries.dictionary AND Search.idx = Entries.idx WHERE Search.headwordInVowelLetters MATCH ?1 AND Entries.dictionary = ?2 ORDER BY BM25(SearchableDictionaryEntries), Entries.dictionary, Entries.idx',
-      variables: [i0.Variable<String>(term), i0.Variable<String>(dictionary)],
+      variables: [
+        i0.Variable<String>(term),
+        i0.Variable<i2.Uint8List>(
+          i1.DictionaryEntries.$converterdictionary.toSql(dictionary),
+        ),
+      ],
       readsFrom: {
         searchableDictionaryEntries,
         dictionaryEntries,
         dictEntrySenses,
       },
     ).map(
-      (i0.QueryRow row) => i4.Entry(
-        dictionary: row.read<String>('dictionary'),
+      (i0.QueryRow row) => i7.Entry(
+        dictionary: i1.DictionaryEntries.$converterdictionary.fromSql(
+          row.read<i2.Uint8List>('dictionary'),
+        ),
         key: row.read<String>('key'),
         inflection: row.readNullable<String>('inflection'),
         partOfSpeech: row.readNullable<String>('partOfSpeech'),
@@ -4766,21 +4824,28 @@ class DictionaryDrift extends i2.ModularAccessor {
     );
   }
 
-  i0.Selectable<i4.Entry> searchDictionaryEntriesInVowelLettersWithLike({
+  i0.Selectable<i7.Entry> searchDictionaryEntriesInVowelLettersWithLike({
     required String term,
     required String dictionary,
   }) {
     return customSelect(
       'SELECT Entries.* FROM SearchableDictionaryEntries AS Search INNER JOIN "dictionary.DictionaryEntries" AS Entries ON Search.dictionary = Entries.dictionary AND Search.idx = Entries.idx WHERE Search.headwordInVowelLetters LIKE ?1 AND Entries.dictionary = ?2 ORDER BY Entries.dictionary, Entries.idx',
-      variables: [i0.Variable<String>(term), i0.Variable<String>(dictionary)],
+      variables: [
+        i0.Variable<String>(term),
+        i0.Variable<i2.Uint8List>(
+          i1.DictionaryEntries.$converterdictionary.toSql(dictionary),
+        ),
+      ],
       readsFrom: {
         searchableDictionaryEntries,
         dictionaryEntries,
         dictEntrySenses,
       },
     ).map(
-      (i0.QueryRow row) => i4.Entry(
-        dictionary: row.read<String>('dictionary'),
+      (i0.QueryRow row) => i7.Entry(
+        dictionary: i1.DictionaryEntries.$converterdictionary.fromSql(
+          row.read<i2.Uint8List>('dictionary'),
+        ),
         key: row.read<String>('key'),
         inflection: row.readNullable<String>('inflection'),
         partOfSpeech: row.readNullable<String>('partOfSpeech'),
@@ -4802,48 +4867,61 @@ class DictionaryDrift extends i2.ModularAccessor {
     ).asyncMap(dictionaryResolvedLnsRefs.mapFromRow);
   }
 
-  i1.DictionaryAlphabets get dictionaryAlphabets => i2.ReadDatabaseContainer(
+  i1.DictionaryAlphabets get dictionaryAlphabets => i4.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.DictionaryAlphabets>('DictionaryAlphabets');
-  i1.DictionaryEntries get dictionaryEntries => i2.ReadDatabaseContainer(
+  i1.DictionaryEntries get dictionaryEntries => i4.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.DictionaryEntries>('DictionaryEntries');
   i1.DictionaryDictionaries get dictionaryDictionaries =>
-      i2.ReadDatabaseContainer(
+      i4.ReadDatabaseContainer(
         attachedDatabase,
       ).resultSet<i1.DictionaryDictionaries>('dictionary.Dictionaries');
-  i1.Dictionaries get dictionaries => i2.ReadDatabaseContainer(
+  i1.Dictionaries get dictionaries => i4.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.Dictionaries>('Dictionaries');
   i1.DictionaryLewisAndShortDictionary get dictionaryLewisAndShortDictionary =>
-      i2.ReadDatabaseContainer(
+      i4.ReadDatabaseContainer(
         attachedDatabase,
       ).resultSet<i1.DictionaryLewisAndShortDictionary>(
         'dictionary.LewisAndShortDictionary',
       );
   i1.DictionaryDictionaryEntries get dictionaryDictionaryEntries =>
-      i2.ReadDatabaseContainer(
+      i4.ReadDatabaseContainer(
         attachedDatabase,
       ).resultSet<i1.DictionaryDictionaryEntries>(
         'dictionary.DictionaryEntries',
       );
-  i1.DictEntrySenses get dictEntrySenses => i2.ReadDatabaseContainer(
+  i1.DictEntrySenses get dictEntrySenses => i4.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.DictEntrySenses>('DictEntrySenses');
-  i1.DictEntrySenseQuotes get dictEntrySenseQuotes => i2.ReadDatabaseContainer(
+  i1.DictEntrySenseQuotes get dictEntrySenseQuotes => i4.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.DictEntrySenseQuotes>('DictEntrySenseQuotes');
   i1.SearchableDictionaryEntries get searchableDictionaryEntries =>
-      i2.ReadDatabaseContainer(
+      i4.ReadDatabaseContainer(
         attachedDatabase,
       ).resultSet<i1.SearchableDictionaryEntries>(
         'SearchableDictionaryEntries',
       );
   i1.DictionaryResolvedLnsRefs get dictionaryResolvedLnsRefs =>
-      i2.ReadDatabaseContainer(
+      i4.ReadDatabaseContainer(
         attachedDatabase,
       ).resultSet<i1.DictionaryResolvedLnsRefs>('dictionary.ResolvedLnsRefs');
-  i1.LnsRefResolutions get lnsRefResolutions => i2.ReadDatabaseContainer(
+  i1.LnsRefResolutions get lnsRefResolutions => i4.ReadDatabaseContainer(
     attachedDatabase,
   ).resultSet<i1.LnsRefResolutions>('LnsRefResolutions');
+}
+
+class GetDictionaryEntriesResult {
+  final String key;
+  final String? inflection;
+  final String? partOfSpeech;
+  final int numberOfSenses;
+  GetDictionaryEntriesResult({
+    required this.key,
+    this.inflection,
+    this.partOfSpeech,
+    required this.numberOfSenses,
+  });
 }

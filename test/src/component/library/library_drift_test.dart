@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/external/database.dart';
+import 'package:latin_reader/src/external/uuid_converter.dart';
 import 'package:sqlite3/sqlite3.dart' show SqliteException;
 
 import 'library_fixture.dart';
@@ -38,7 +39,7 @@ Future<void> _addSubdivision(
   '''
   INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex, toIndex,
                                        editionLabel )
-      VALUES ( ?, ?, ?, 0, ?, ?, 0, 1, ? )
+      VALUES ( unhex( ?, '-' ), unhex( ?, '-' ), ?, 0, ?, unhex( ?, '-' ), 0, 1, ? )
   ''',
   [fables, node, typ, name, parent, editionLabel],
 );
@@ -52,8 +53,8 @@ void main() {
       '''
       INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx, wordIdx,
                                 macronizedWord, uncertaintyBitMask )
-          VALUES ( ?, 0, 'Damon', '8', 1, 0, 0, 'Damon', 0 ),
-                 ( ?, 1, 'Nascere', '8.17', 1, 1, 0, 'Nascere', 0 )
+          VALUES ( unhex( ?, '-' ), 0, 'Damon', '8', 1, 0, 0, 'Damon', 0 ),
+                 ( unhex( ?, '-' ), 1, 'Nascere', '8.17', 1, 1, 0, 'Nascere', 0 )
       ''',
       [fables, fables],
     );
@@ -67,7 +68,7 @@ void main() {
           '''
           INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx,
                                     wordIdx, expansion, macronizedWord, uncertaintyBitMask )
-              VALUES ( ?, 2, 'locutu', '8.18', 1, 2, 0, 'locūtus', 'locūtu', 0 )
+              VALUES ( unhex( ?, '-' ), 2, 'locutu', '8.18', 1, 2, 0, 'locūtus', 'locūtu', 0 )
           ''',
           [fables],
         );
@@ -77,7 +78,7 @@ void main() {
             '''
             INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx,
                                       wordIdx, expansion, macronizedWord, uncertaintyBitMask )
-                VALUES ( ?, 3, ?, '8.18', 4, 2, NULL, 'es', ?, 0 )
+                VALUES ( unhex( ?, '-' ), 3, ?, '8.18', 4, 2, NULL, 'es', ?, 0 )
             ''',
             [fables, "'", "'"],
           ),
@@ -92,11 +93,11 @@ void main() {
       await db.customStatement(
         '''
         INSERT INTO WorkContentSupplementary( workId, typ, cnt, fromIndex, toIndex, val )
-            VALUES ( ?, 'LANG', 0, 0, 0, 'grc' ),
-                   ( ?, 'REND', 0, 0, 1, 'blockquote' ),
-                   ( ?, 'WORK', 0, 1, 1, 'urn:cts:latinLit:phi0474.phi040.perseus-lat2' ),
-                   ( ?, 'DATE', 0, 0, 1, '-0065' ),
-                   ( ?, 'BIBL', 0, 1, 1, 'Eph. IV, 30.' )
+            VALUES ( unhex( ?, '-' ), 'LANG', 0, 0, 0, 'grc' ),
+                   ( unhex( ?, '-' ), 'REND', 0, 0, 1, 'blockquote' ),
+                   ( unhex( ?, '-' ), 'WORK', 0, 1, 1, 'urn:cts:latinLit:phi0474.phi040.perseus-lat2' ),
+                   ( unhex( ?, '-' ), 'DATE', 0, 0, 1, '-0065' ),
+                   ( unhex( ?, '-' ), 'BIBL', 0, 1, 1, 'Eph. IV, 30.' )
         ''',
         List.filled(5, fables),
       );
@@ -125,8 +126,8 @@ void main() {
           .get();
       expect(rows.map((row) => row.data.values.toList()), [
         ['POEM', null],
-        ['LGRP', _poem],
-        ['SPCH', _poem],
+        ['LGRP', const UuidConverter().toSql(_poem)],
+        ['SPCH', const UuidConverter().toSql(_poem)],
       ]);
     });
 
@@ -166,8 +167,8 @@ void main() {
           .get();
       expect(rows.map((row) => row.data.values.toList()), [
         ['BOOK', null],
-        ['CHAP', _book],
-        ['SECT', _chapter],
+        ['CHAP', const UuidConverter().toSql(_book)],
+        ['SECT', const UuidConverter().toSql(_chapter)],
       ]);
     });
 
@@ -205,8 +206,8 @@ void main() {
           .get();
       expect(rows.map((row) => row.data.values.toList()), [
         ['BOOK', null],
-        ['LETT', _book],
-        ['SECT', _letter],
+        ['LETT', const UuidConverter().toSql(_book)],
+        ['SECT', const UuidConverter().toSql(_letter)],
         ['LETT', null],
       ]);
     });

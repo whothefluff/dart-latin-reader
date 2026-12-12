@@ -20,7 +20,7 @@ void main() {
         '''
         INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx, wordIdx,
                                   macronizedWord, uncertaintyBitMask )
-            VALUES ( ?, 0, 'Quamquam', '1.1', 1, 0, 0, 'Quamquam', 0 )
+            VALUES ( unhex( ?, '-' ), 0, 'Quamquam', '1.1', 1, 0, 0, 'Quamquam', 0 )
         ''',
         [fables],
       );

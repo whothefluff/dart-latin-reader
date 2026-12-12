@@ -20,7 +20,7 @@ Future<AppDb> _paragraphQuotingAVerse() async {
     WITH RECURSIVE Tokens( idx ) AS ( SELECT 0 UNION ALL SELECT idx + 1 FROM Tokens WHERE idx < 40 )
     INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx, wordIdx,
                               macronizedWord, uncertaintyBitMask, isTitle )
-        SELECT ?, idx, 'verbum', '1', 1, idx >= 2, idx, 'verbum', 0, idx BETWEEN 1 AND 2
+        SELECT unhex( ?, '-' ), idx, 'verbum', '1', 1, idx >= 2, idx, 'verbum', 0, idx BETWEEN 1 AND 2
             FROM Tokens
     ''',
     [duties],
@@ -29,16 +29,16 @@ Future<AppDb> _paragraphQuotingAVerse() async {
     '''
     INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex, toIndex,
                                          editionLabel )
-        VALUES ( ?, '00000000-0000-0000-0000-0000000000e1', 'SECT', 0, '', NULL, 0, 0, '1' ),
-               ( ?, '00000000-0000-0000-0000-0000000000e2', 'PARA', 0, 'verbum',
-                 '00000000-0000-0000-0000-0000000000e1', 0, 0, NULL ),
-               ( ?, '00000000-0000-0000-0000-0000000000e3', 'SECT', 0, '', NULL, 1, 40, '2' ),
-               ( ?, '00000000-0000-0000-0000-0000000000e4', 'TITL', 0, 'verbum verbum',
-                 '00000000-0000-0000-0000-0000000000e3', 1, 2, NULL ),
-               ( ?, '00000000-0000-0000-0000-0000000000e5', 'PARA', 0, 'verbum',
-                 '00000000-0000-0000-0000-0000000000e3', 3, 40, NULL ),
-               ( ?, '00000000-0000-0000-0000-0000000000e6', 'VERS', 0, 'verbum verbum verbum',
-                 '00000000-0000-0000-0000-0000000000e5', 4, 6, NULL )
+        VALUES ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000e1', '-' ), 'SECT', 0, '', NULL, 0, 0, '1' ),
+               ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000e2', '-' ), 'PARA', 0, 'verbum',
+                 unhex( '00000000-0000-0000-0000-0000000000e1', '-' ), 0, 0, NULL ),
+               ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000e3', '-' ), 'SECT', 0, '', NULL, 1, 40, '2' ),
+               ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000e4', '-' ), 'TITL', 0, 'verbum verbum',
+                 unhex( '00000000-0000-0000-0000-0000000000e3', '-' ), 1, 2, NULL ),
+               ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000e5', '-' ), 'PARA', 0, 'verbum',
+                 unhex( '00000000-0000-0000-0000-0000000000e3', '-' ), 3, 40, NULL ),
+               ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000e6', '-' ), 'VERS', 0, 'verbum verbum verbum',
+                 unhex( '00000000-0000-0000-0000-0000000000e5', '-' ), 4, 6, NULL )
     ''',
     List.filled(6, duties),
   );

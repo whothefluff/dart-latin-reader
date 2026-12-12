@@ -63,7 +63,10 @@ void main() {
   });
 
   test('the lookup check catches a work whose lookups are missing', () async {
-    await corpus.db.customStatement('DELETE FROM ScopedLookupFreq WHERE workId = ?', [letters]);
+    await corpus.db.customStatement(
+      "DELETE FROM ScopedLookupFreq WHERE workId = unhex( ?, '-' )",
+      [letters],
+    );
 
     final violations = await _violationCount(corpus.db, _oracle('ScopedLookupFreq_MatchesTotals'));
 
