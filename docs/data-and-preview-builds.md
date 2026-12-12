@@ -112,7 +112,9 @@ Only runs on main update the pre-releases.
 
 Set in the branch ruleset for main. Require **Checks**, **Generated code**, **Database**, **Integration tests**, **Android / Build** and **Windows / Build**. Leave **Linux / Build**, **macOS / Build** and **iOS / Build** off: when they fail, the PR shows it, but they never block the merge.
 
-**Checks** and **Database** have to be on the list: when either fails, the platform builds are skipped, and GitHub counts a skipped required check as passed.
+**Checks**, **Generated code** and **Database** have to be on the list:
+when one of them fails, the platform builds are skipped,
+and GitHub counts a skipped required check as a pass.
 
 What makes them fail, besides analyze and tests:
 
