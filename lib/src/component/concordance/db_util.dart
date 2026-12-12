@@ -74,7 +74,7 @@ final operations = [
     },
     insert: (AppDb db) async {
       await db.customStatement('''
-        INSERT INTO ConcordanceWorkContents( workId, idx, word, sourceReference, sentenceIdx, wordIdx, enclitic, expansion, macronizedWord, isTitle, normForm, encliticHostForm, macronEncliticHostForm, lookupForm, macronLookupForm )
+        INSERT INTO ConcordanceWorkContents( workId, idx, word, sourceReference, sentenceIdx, wordIdx, enclitic, hasExpansion, macronizedWord, isTitle, encliticHostForm, macronEncliticHostForm, lookupForm, macronLookupForm )
             SELECT workId,
                    idx,
                    word,
@@ -82,10 +82,9 @@ final operations = [
                    sentenceIdx,
                    wordIdx,
                    enclitic,
-                   expansion,
+                   expansion IS NOT NULL,
                    macronizedWord,
                    isTitle,
-                   normForm,
                    CASE WHEN enclitic IS NOT NULL
                         THEN baseNormForm
                    END,
