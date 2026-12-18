@@ -218,7 +218,7 @@ CREATE UNIQUE INDEX "WorkContentSubdivisions_Title"
 
 CREATE TABLE "WorkContentSupplementary"(
     "workId" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
-    "typ" TEXT NOT NULL CHECK( typ IN ('NOTE','GAP','ABBR','LANG','REND','WORK','DATE','BIBL') ),
+    "typ" TEXT NOT NULL CHECK( typ IN ('NOTE','GAP','ABBR','LANG','REND','WORK','DATE','BIBL','EDIT','MLST') ),
     "cnt" INTEGER NOT NULL CHECK( cnt >= 0 ),
     "fromIndex" INTEGER NOT NULL CHECK( fromIndex >= 0 ),
     "toIndex" INTEGER NOT NULL,

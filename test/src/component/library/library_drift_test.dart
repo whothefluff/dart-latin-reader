@@ -89,7 +89,7 @@ void main() {
   });
 
   group('WorkContentSupplementary', () {
-    test('a row can give a language, an indent, a work, a date or a source', () async {
+    test('a row can give a language, indent, work, date, source, mark or milestone', () async {
       await db.customStatement(
         '''
         INSERT INTO WorkContentSupplementary( workId, typ, cnt, fromIndex, toIndex, val )
@@ -97,9 +97,11 @@ void main() {
                    ( unhex( ?, '-' ), 'REND', 0, 0, 1, 'blockquote' ),
                    ( unhex( ?, '-' ), 'WORK', 0, 1, 1, 'urn:cts:latinLit:phi0474.phi040.perseus-lat2' ),
                    ( unhex( ?, '-' ), 'DATE', 0, 0, 1, '-0065' ),
-                   ( unhex( ?, '-' ), 'BIBL', 0, 1, 1, 'Eph. IV, 30.' )
+                   ( unhex( ?, '-' ), 'BIBL', 0, 1, 1, 'Eph. IV, 30.' ),
+                   ( unhex( ?, '-' ), 'EDIT', 0, 0, 1, 'misprint Exempium' ),
+                   ( unhex( ?, '-' ), 'MLST', 0, 1, 1, 'section 2' )
         ''',
-        List.filled(5, fables),
+        List.filled(7, fables),
       );
 
       final rows = await db
@@ -108,7 +110,9 @@ void main() {
       expect(rows.map((row) => row.data.values.toList()), [
         ['BIBL', 'Eph. IV, 30.'],
         ['DATE', '-0065'],
+        ['EDIT', 'misprint Exempium'],
         ['LANG', 'grc'],
+        ['MLST', 'section 2'],
         ['REND', 'blockquote'],
         ['WORK', 'urn:cts:latinLit:phi0474.phi040.perseus-lat2'],
       ]);
