@@ -5863,7 +5863,7 @@ class WorkContentSupplementary extends i0.Table
     type: i0.DriftSqlType.string,
     requiredDuringInsert: true,
     $customConstraints:
-        'NOT NULL CHECK (typ IN (\'NOTE\', \'GAP\', \'ABBR\', \'LANG\', \'REND\', \'WORK\', \'DATE\', \'BIBL\'))',
+        'NOT NULL CHECK (typ IN (\'NOTE\', \'GAP\', \'ABBR\', \'LANG\', \'REND\', \'WORK\', \'DATE\', \'BIBL\', \'EDIT\', \'MLST\'))',
   );
   static const i0.VerificationMeta _cntMeta = const i0.VerificationMeta('cnt');
   late final i0.GeneratedColumn<int> cnt = i0.GeneratedColumn<int>(
