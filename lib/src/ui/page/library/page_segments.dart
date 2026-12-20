@@ -236,26 +236,31 @@ class PageSegments {
     return segment != null && shownText(segment) == selected ? segment : null;
   }
 
-  /// Returns the word whose full text is selected, or the two words of a selected contraction.
+  /// Returns the word whose full text is selected, an abbreviation selected with its period, or the
+  /// two words of a selected contraction.
   List<WorkContentsSegment> selectedWords(TextSelection selection) {
     final word = selectedSegment(selection);
-    return word != null ? [word] : _selectedContraction(selection);
+    return word != null ? [word] : _wordsSelectedOverSeveralSegments(selection);
   }
 
-  /// Returns the two words of a contraction such as locutu's when its full text is selected, or
-  /// none.
-  List<WorkContentsSegment> _selectedContraction(TextSelection selection) {
+  /// Returns an abbreviation such as L. when it's selected with its period, the two words of a
+  /// contraction such as locutu's when its full text is selected, or none.
+  List<WorkContentsSegment> _wordsSelectedOverSeveralSegments(TextSelection selection) {
     final selected = _selectedText(selection);
     final first = _firstSelected(selected, selection);
-    final contraction = _segments.skipWhile((segment) => segment != first).take(3).toList();
-    return switch (contraction) {
+    final fromTheFirst = _segments.skipWhile((segment) => segment != first).take(3).toList();
+    return switch (fromTheFirst) {
+      [final abbreviation, final period, ...]
+          when abbreviation.isAbbreviation &&
+              '${shownText(abbreviation)}${shownText(period)}' == selected =>
+        [abbreviation],
       [final word, final sign, final next]
           when isContractionApostrophe(
                 sign.word,
                 wordBeforeHasExpansion: word.hasExpansion,
                 wordAfterHasExpansion: next.hasExpansion,
               ) &&
-              contraction.map(shownText).join() == selected =>
+              fromTheFirst.map(shownText).join() == selected =>
         [word, next],
       _ => const [],
     };

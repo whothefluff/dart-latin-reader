@@ -8304,6 +8304,7 @@ class LibraryWorkContent extends i0.DataClass {
   final i5.ProperNounState? properNounState;
   final String language;
   final bool isNumeral;
+  final bool isAbbreviation;
   final bool isLatin;
   final bool hasExpansion;
   final bool isUnderBlockquote;
@@ -8328,6 +8329,7 @@ class LibraryWorkContent extends i0.DataClass {
     this.properNounState,
     required this.language,
     required this.isNumeral,
+    required this.isAbbreviation,
     required this.isLatin,
     required this.hasExpansion,
     required this.isUnderBlockquote,
@@ -8360,6 +8362,7 @@ class LibraryWorkContent extends i0.DataClass {
       ),
       language: serializer.fromJson<String>(json['language']),
       isNumeral: serializer.fromJson<bool>(json['isNumeral']),
+      isAbbreviation: serializer.fromJson<bool>(json['isAbbreviation']),
       isLatin: serializer.fromJson<bool>(json['isLatin']),
       hasExpansion: serializer.fromJson<bool>(json['hasExpansion']),
       isUnderBlockquote: serializer.fromJson<bool>(json['isUnderBlockquote']),
@@ -8391,6 +8394,7 @@ class LibraryWorkContent extends i0.DataClass {
       ),
       'language': serializer.toJson<String>(language),
       'isNumeral': serializer.toJson<bool>(isNumeral),
+      'isAbbreviation': serializer.toJson<bool>(isAbbreviation),
       'isLatin': serializer.toJson<bool>(isLatin),
       'hasExpansion': serializer.toJson<bool>(hasExpansion),
       'isUnderBlockquote': serializer.toJson<bool>(isUnderBlockquote),
@@ -8418,6 +8422,7 @@ class LibraryWorkContent extends i0.DataClass {
     i0.Value<i5.ProperNounState?> properNounState = const i0.Value.absent(),
     String? language,
     bool? isNumeral,
+    bool? isAbbreviation,
     bool? isLatin,
     bool? hasExpansion,
     bool? isUnderBlockquote,
@@ -8446,6 +8451,7 @@ class LibraryWorkContent extends i0.DataClass {
         : this.properNounState,
     language: language ?? this.language,
     isNumeral: isNumeral ?? this.isNumeral,
+    isAbbreviation: isAbbreviation ?? this.isAbbreviation,
     isLatin: isLatin ?? this.isLatin,
     hasExpansion: hasExpansion ?? this.hasExpansion,
     isUnderBlockquote: isUnderBlockquote ?? this.isUnderBlockquote,
@@ -8473,6 +8479,7 @@ class LibraryWorkContent extends i0.DataClass {
           ..write('properNounState: $properNounState, ')
           ..write('language: $language, ')
           ..write('isNumeral: $isNumeral, ')
+          ..write('isAbbreviation: $isAbbreviation, ')
           ..write('isLatin: $isLatin, ')
           ..write('hasExpansion: $hasExpansion, ')
           ..write('isUnderBlockquote: $isUnderBlockquote, ')
@@ -8502,6 +8509,7 @@ class LibraryWorkContent extends i0.DataClass {
     properNounState,
     language,
     isNumeral,
+    isAbbreviation,
     isLatin,
     hasExpansion,
     isUnderBlockquote,
@@ -8530,6 +8538,7 @@ class LibraryWorkContent extends i0.DataClass {
           other.properNounState == this.properNounState &&
           other.language == this.language &&
           other.isNumeral == this.isNumeral &&
+          other.isAbbreviation == this.isAbbreviation &&
           other.isLatin == this.isLatin &&
           other.hasExpansion == this.hasExpansion &&
           other.isUnderBlockquote == this.isUnderBlockquote &&
@@ -8564,6 +8573,7 @@ class LibraryWorkContents
     properNounState,
     language,
     isNumeral,
+    isAbbreviation,
     isLatin,
     hasExpansion,
     isUnderBlockquote,
@@ -8576,7 +8586,7 @@ class LibraryWorkContents
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
     i0.SqlDialect.sqlite:
-        'CREATE VIEW "library.WorkContents" AS WITH ClosestSubdivision AS (SELECT WorkContents.workId, WorkContents.idx, WorkContents.word, WorkContents.macronizedWord, WorkContents.uncertaintyBitMask, WorkContents.ictusBitMask, WorkContents.sourceReference, WorkContents.lookupForm, WorkContents.macronLookupForm, WorkContents.baseNormForm, WorkContents.properNounState, COALESCE(Languages.val, \'la\') AS language, WorkContents.tokenType = 3 AS isNumeral, WorkContents.expansion IS NOT NULL AS hasExpansion, Blockquotes.workId IS NOT NULL AS isUnderBlockquote, SubdivsHierarchy.node, SubdivsHierarchy.typ, SubdivsHierarchy.parent, SubdivsHierarchy.depth, SubdivsHierarchy.piece, SubdivsHierarchy.editionLabel, WorkContents.idx = SubdivsHierarchy.fromIndex AS startsNodeRow, ROW_NUMBER()OVER (PARTITION BY WorkContents.workId, WorkContents.idx ORDER BY SubdivsHierarchy.fromIndex DESC, SubdivsHierarchy.depth DESC, SubdivsHierarchy.toIndex ASC, SubdivsHierarchy.node RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE NO OTHERS) AS rn FROM WorkContents LEFT JOIN WorkContentSupplementary AS Languages ON WorkContents.workId = Languages.workId AND Languages.typ = \'LANG\' AND WorkContents.idx BETWEEN Languages.fromIndex AND Languages.toIndex LEFT JOIN WorkContentSupplementary AS Blockquotes ON WorkContents.workId = Blockquotes.workId AND Blockquotes.typ = \'REND\' AND Blockquotes.val = \'blockquote\' AND WorkContents.idx BETWEEN Blockquotes.fromIndex AND Blockquotes.toIndex INNER JOIN "library.WorkContentSubdivisionsHierarchy" AS SubdivsHierarchy ON WorkContents.workId = SubdivsHierarchy.workId AND WorkContents.idx BETWEEN SubdivsHierarchy.fromIndex AND SubdivsHierarchy.toIndex AND SubdivsHierarchy.typ <> \'TITL\') SELECT workId, parent, node, idx, word, macronizedWord, uncertaintyBitMask, ictusBitMask, typ, depth, piece, editionLabel, startsNodeRow, lookupForm, macronLookupForm, baseNormForm, properNounState, language, isNumeral, language = \'la\' AS isLatin, hasExpansion, isUnderBlockquote, sourceReference FROM ClosestSubdivision WHERE rn = 1 ORDER BY idx',
+        'CREATE VIEW "library.WorkContents" AS WITH ClosestSubdivision AS (SELECT WorkContents.workId, WorkContents.idx, WorkContents.word, WorkContents.macronizedWord, WorkContents.uncertaintyBitMask, WorkContents.ictusBitMask, WorkContents.sourceReference, WorkContents.lookupForm, WorkContents.macronLookupForm, WorkContents.baseNormForm, WorkContents.properNounState, COALESCE(Languages.val, \'la\') AS language, WorkContents.tokenType = 3 AS isNumeral, WorkContents.tokenType = 2 AS isAbbreviation, WorkContents.expansion IS NOT NULL AS hasExpansion, Blockquotes.workId IS NOT NULL AS isUnderBlockquote, SubdivsHierarchy.node, SubdivsHierarchy.typ, SubdivsHierarchy.parent, SubdivsHierarchy.depth, SubdivsHierarchy.piece, SubdivsHierarchy.editionLabel, WorkContents.idx = SubdivsHierarchy.fromIndex AS startsNodeRow, ROW_NUMBER()OVER (PARTITION BY WorkContents.workId, WorkContents.idx ORDER BY SubdivsHierarchy.fromIndex DESC, SubdivsHierarchy.depth DESC, SubdivsHierarchy.toIndex ASC, SubdivsHierarchy.node RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE NO OTHERS) AS rn FROM WorkContents LEFT JOIN WorkContentSupplementary AS Languages ON WorkContents.workId = Languages.workId AND Languages.typ = \'LANG\' AND WorkContents.idx BETWEEN Languages.fromIndex AND Languages.toIndex LEFT JOIN WorkContentSupplementary AS Blockquotes ON WorkContents.workId = Blockquotes.workId AND Blockquotes.typ = \'REND\' AND Blockquotes.val = \'blockquote\' AND WorkContents.idx BETWEEN Blockquotes.fromIndex AND Blockquotes.toIndex INNER JOIN "library.WorkContentSubdivisionsHierarchy" AS SubdivsHierarchy ON WorkContents.workId = SubdivsHierarchy.workId AND WorkContents.idx BETWEEN SubdivsHierarchy.fromIndex AND SubdivsHierarchy.toIndex AND SubdivsHierarchy.typ <> \'TITL\') SELECT workId, parent, node, idx, word, macronizedWord, uncertaintyBitMask, ictusBitMask, typ, depth, piece, editionLabel, startsNodeRow, lookupForm, macronLookupForm, baseNormForm, properNounState, language, isNumeral, isAbbreviation, language = \'la\' AS isLatin, hasExpansion, isUnderBlockquote, sourceReference FROM ClosestSubdivision WHERE rn = 1 ORDER BY idx',
   };
   @override
   LibraryWorkContents get asDslTable => this;
@@ -8671,6 +8681,10 @@ class LibraryWorkContents
       isNumeral: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.bool,
         data['${effectivePrefix}isNumeral'],
+      )!,
+      isAbbreviation: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.bool,
+        data['${effectivePrefix}isAbbreviation'],
       )!,
       isLatin: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.bool,
@@ -8825,6 +8839,15 @@ class LibraryWorkContents
     type: i0.DriftSqlType.bool,
     defaultConstraints: i0.GeneratedColumn.constraintIsAlways(
       'CHECK ("isNumeral" IN (0, 1))',
+    ),
+  );
+  late final i0.GeneratedColumn<bool> isAbbreviation = i0.GeneratedColumn<bool>(
+    'isAbbreviation',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.bool,
+    defaultConstraints: i0.GeneratedColumn.constraintIsAlways(
+      'CHECK ("isAbbreviation" IN (0, 1))',
     ),
   );
   late final i0.GeneratedColumn<bool> isLatin = i0.GeneratedColumn<bool>(
@@ -9704,6 +9727,7 @@ class LibraryDrift extends i7.ModularAccessor {
         ),
         language: row.read<String>('language'),
         isNumeral: row.read<bool>('isNumeral'),
+        isAbbreviation: row.read<bool>('isAbbreviation'),
         isLatin: row.read<bool>('isLatin'),
         hasExpansion: row.read<bool>('hasExpansion'),
         isUnderBlockquote: row.read<bool>('isUnderBlockquote'),
