@@ -11,6 +11,7 @@ WorkContentsSegment _segment(
   String? macronized,
   int ictusBitMask = 0,
   bool isNumeral = false,
+  bool isAbbreviation = false,
   String language = 'la',
   bool hasExpansion = false,
   String node = 'verse',
@@ -39,6 +40,7 @@ WorkContentsSegment _segment(
   properNounState: null,
   language: language,
   isNumeral: isNumeral,
+  isAbbreviation: isAbbreviation,
   isLatin: language == 'la',
   hasExpansion: hasExpansion,
   isUnderBlockquote: isUnderBlockquote,
@@ -96,6 +98,20 @@ PageSegments _contractionPage({required bool showMacrons}) => _pageOf(
     (_segment(25, 's'), before: '', after: ''),
   ],
   showMacrons: showMacrons,
+  showIctus: false,
+  semivowelOrthography: SemivowelOrthography.allVocalicConsonantal,
+);
+
+/// A verse with the abbreviation L. before a name, and the name before a period that ends the
+/// sentence.
+PageSegments _abbreviationPage() => _pageOf(
+  [
+    (_segment(30, 'L', isAbbreviation: true, hasExpansion: true), before: '\n', after: ''),
+    (_segment(31, '.'), before: '', after: ' '),
+    (_segment(32, 'Pisone'), before: '', after: ''),
+    (_segment(33, '.'), before: '', after: ''),
+  ],
+  showMacrons: false,
   showIctus: false,
   semivowelOrthography: SemivowelOrthography.allVocalicConsonantal,
 );
@@ -236,6 +252,20 @@ void main() {
       expect(page.selectedWords(_select(page, "locutu'")), isEmpty);
       expect(page.selectedWords(_select(page, "'s")), isEmpty);
       expect(page.selectedWords(_select(page, "talin's")), isEmpty);
+    });
+
+    test('a selected abbreviation is the one word, with or without its period', () {
+      final withL = _abbreviationPage();
+
+      expect(withL.selectedWords(_select(withL, 'L')).map((word) => word.idx), [30]);
+      expect(withL.selectedWords(_select(withL, 'L.')).map((word) => word.idx), [30]);
+    });
+
+    test('a word with its period, or an abbreviation with more than its period, is no word', () {
+      final withL = _abbreviationPage();
+
+      expect(withL.selectedWords(_select(withL, 'Pisone.')), isEmpty);
+      expect(withL.selectedWords(_select(withL, 'L. Pisone')), isEmpty);
     });
   });
 

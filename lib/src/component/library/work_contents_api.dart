@@ -109,6 +109,7 @@ class WorkContentsSegment {
     required this.properNounState,
     required this.language,
     required this.isNumeral,
+    required this.isAbbreviation,
     required this.isLatin,
     required this.hasExpansion,
     required this.isUnderBlockquote,
@@ -143,6 +144,7 @@ class WorkContentsSegment {
 
   final bool startsNodeRow;
   final bool isNumeral;
+  final bool isAbbreviation;
   final String language;
   final bool isLatin;
   final bool hasExpansion;

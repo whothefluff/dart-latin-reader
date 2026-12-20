@@ -200,6 +200,37 @@ void main() {
       );
     });
 
+    test('an abbreviation is one, and the period after it is none', () async {
+      final db = await smallLibrary();
+      await db.customStatement(
+        '''
+        INSERT INTO WorkContents( workId, idx, word, sourceReference, properNounState, tokenType,
+                                  sentenceIdx, wordIdx, expansion, macronizedWord,
+                                  uncertaintyBitMask, isTitle )
+            VALUES ( unhex( ?, '-' ), 0, 'L', '1', 1, 2, 0, 0, 'Lūciō', 'L', 0, FALSE ),
+                   ( unhex( ?, '-' ), 1, '.', '1', NULL, 4, 0, NULL, NULL, '.', 0, FALSE ),
+                   ( unhex( ?, '-' ), 2, 'Pisone', '1', 1, 1, 0, 1, NULL, 'Pīsōne', 0, FALSE )
+        ''',
+        List.filled(3, duties),
+      );
+      await db.customStatement(
+        '''
+        INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex,
+                                             toIndex, editionLabel )
+            VALUES ( unhex( ?, '-' ), unhex( '$_firstPoem', '-' ), 'POEM', 0, '', NULL, 0, 2, '1' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c2', '-' ), 'VERS', 0, 'L. Pisone',
+                     unhex( '$_firstPoem', '-' ), 0, 2, '1' )
+        ''',
+        List.filled(2, duties),
+      );
+      final contents = await _contents(db, duties, 0, 2);
+
+      expect(
+        contents.map((segment) => (segment.word, segment.isAbbreviation, segment.lookupForm)),
+        [('L', true, 'Lucio'), ('.', false, null), ('Pisone', false, 'Pisone')],
+      );
+    });
+
     test("a book's title belongs to no poem", () async {
       final db = await smallLibrary();
       await db.customStatement(
