@@ -26,6 +26,21 @@ enum _Layout {
   Rect bodyIn(Size size) => Rect.fromLTRB(left, 0, size.width, size.height - bottomInset);
 }
 
+/// Records the area of each clipped ink effect, such as a hover highlight.
+class _InkAreaRecorder extends TestRecordingCanvas {
+  //
+  final List<Rect> areas = [];
+  Offset _inkOrigin = Offset.zero;
+
+  @override
+  void translate(double dx, double dy) => _inkOrigin = Offset(dx, dy);
+
+  @override
+  void clipPath(Path path, {bool doAntiAlias = true}) =>
+      areas.add(path.getBounds().shift(_inkOrigin));
+  //
+}
+
 Finder get _rail => find.byType(NavigationRail);
 
 Finder get _bar => find.byType(NavigationBar);
@@ -57,19 +72,26 @@ void _expectSelection(String branchId) {
   );
 }
 
+Rect _indicatorArea(WidgetTester tester, _Layout layout, String branchId) => Rect.fromCenter(
+  center: tester.getCenter(_destinationIcon(branchId)),
+  width: layout == _Layout.bottom ? 64 : 56,
+  height: 32,
+);
+
+List<Rect> _inkAreas(WidgetTester tester, Finder navigation) {
+  final recorder = _InkAreaRecorder();
+  final context = TestRecordingPaintingContext(recorder);
+  tester.renderObject(navigation).paint(context, tester.getTopLeft(navigation));
+  context.dispose();
+  return recorder.areas;
+}
+
 void _expectIndicator(WidgetTester tester, _Layout layout, String branchId) {
   expect(_activeIndicator, findsOneWidget);
   final indicator = tester.widget<NavigationIndicator>(_activeIndicator);
   expect(indicator.animation.value, 1);
   expect(indicator.color?.a, isNot(0));
-  expect(
-    tester.getRect(_activeIndicator),
-    Rect.fromCenter(
-      center: tester.getCenter(_destinationIcon(branchId)),
-      width: layout == _Layout.bottom ? 64 : 56,
-      height: 32,
-    ),
-  );
+  expect(tester.getRect(_activeIndicator), _indicatorArea(tester, layout, branchId));
 }
 
 void _expectNavigation(_Layout layout) {
@@ -146,12 +168,38 @@ void _transition(_Layout from, _Layout to) {
   });
 }
 
+void _hover(_Layout layout) {
+  testWidgets(
+    'the ${layout.name} hover highlight has the area of an indicator',
+    (tester) async {
+      await openNavigation(tester, layout.window);
+      final navigation = layout == _Layout.bottom ? _bar : _rail;
+      final areasBeforeTheHover = _inkAreas(tester, navigation);
+
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      await mouse.addPointer(location: tester.getCenter(find.byKey(pageContent)));
+      await mouse.moveTo(tester.getCenter(_destinationIcon(morphAnalysisId)));
+      await tester.pumpAndSettle();
+      expect(
+        _inkAreas(tester, navigation).where((area) => !areasBeforeTheHover.contains(area)),
+        [rectMoreOrLessEquals(_indicatorArea(tester, layout, morphAnalysisId))],
+      );
+
+      await mouse.removePointer();
+      await tester.pumpAndSettle();
+    },
+    variant: TargetPlatformVariant.desktop(),
+  );
+}
+
 void main() {
   group('breakpoints', () {
     _breakpoint(_Layout.bottom, [390, 599.5]);
     _breakpoint(_Layout.compact, [600, 839.5]);
     _breakpoint(_Layout.extended, [840, 1199.5, 1200, 1599.5, 1600]);
   });
+
+  group('hovering', () => _Layout.values.forEach(_hover));
 
   group('resizing', () {
     _transition(_Layout.bottom, _Layout.compact);
