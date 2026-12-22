@@ -181,7 +181,7 @@ void main() {
     await _load(tester, TextPage);
   });
 
-  testWidgets('the first entry of the first dictionary opens', (tester) async {
+  testWidgets('the first dictionary entry survives a tab switch across layouts', (tester) async {
     await _launch(tester);
 
     await _openTab(tester, Icons.translate);
@@ -190,6 +190,25 @@ void main() {
     await _load(tester, DictionaryEntriesPage);
     await tester.tap(_firstTileIn(ScrollableEntries));
     await _load(tester, DictionaryEntryPage);
+    final entry = tester.widget<DictionaryEntryPage>(find.byType(DictionaryEntryPage));
+
+    addTearDown(tester.view.resetPhysicalSize);
+    await _resize(tester, 540, NavigationBar);
+    await _openTab(tester, Icons.auto_stories);
+    await _load(tester, WorksPage);
+    await _resize(tester, 720, NavigationRail);
+    expect(tester.widget<NavigationRail>(find.byType(NavigationRail)).extended, isFalse);
+    await _openTab(tester, Icons.translate);
+    await _load(tester, DictionaryEntryPage);
+    final reopened = tester.widget<DictionaryEntryPage>(find.byType(DictionaryEntryPage));
+    expect(reopened.dictionary, entry.dictionary);
+    expect(reopened.entryKey, entry.entryKey);
+
+    await _resize(tester, 960, NavigationRail);
+    expect(tester.widget<NavigationRail>(find.byType(NavigationRail)).extended, isTrue);
+    expect(find.byType(DictionaryEntryPage), findsOneWidget);
+    await _openTab(tester, Icons.translate);
+    await _load(tester, DictionariesPage);
   });
 
   testWidgets('the word frequency tab opens', (tester) async {
@@ -234,6 +253,12 @@ Future<void> _launch(WidgetTester tester) async {
     ),
   );
   await _load(tester, WorksPage);
+}
+
+Future<void> _resize(WidgetTester tester, double width, Type navigation) async {
+  tester.view.physicalSize = Size(width, 640) * tester.view.devicePixelRatio;
+  await tester.pump();
+  await _load(tester, navigation);
 }
 
 /// Taps the navigation destination with [icon].
