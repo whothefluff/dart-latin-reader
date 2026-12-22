@@ -322,34 +322,22 @@ class CustomAdaptiveScaffold extends StatefulWidget {
           child: SizedBox(
             // add room for SafeArea so it does not squeeze the rail's labels
             width: width + navigationRailStartInset(context),
-            height: MediaQuery.sizeOf(context).height,
-            child: LayoutBuilder(
-              builder: (BuildContext context, BoxConstraints constraints) {
-                return SingleChildScrollView(
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      minHeight: constraints.maxHeight,
-                    ),
-                    child: IntrinsicHeight(
-                      child: NavigationRail(
-                        labelType: labelType,
-                        leading: leading,
-                        trailing: trailing,
-                        onDestinationSelected: onDestinationSelected,
-                        groupAlignment: groupAlignment,
-                        backgroundColor: backgroundColor,
-                        extended: extended,
-                        selectedIndex: selectedIndex,
-                        selectedIconTheme: selectedIconTheme,
-                        unselectedIconTheme: unselectedIconTheme,
-                        selectedLabelTextStyle: selectedLabelTextStyle,
-                        unselectedLabelTextStyle: unSelectedLabelTextStyle,
-                        destinations: destinations,
-                      ),
-                    ),
-                  ),
-                );
-              },
+            height: MediaQuery.heightOf(context),
+            child: NavigationRail(
+              scrollable: true,
+              labelType: labelType,
+              leading: leading,
+              trailing: trailing,
+              onDestinationSelected: onDestinationSelected,
+              groupAlignment: groupAlignment,
+              backgroundColor: backgroundColor,
+              extended: extended,
+              selectedIndex: selectedIndex,
+              selectedIconTheme: selectedIconTheme,
+              unselectedIconTheme: unselectedIconTheme,
+              selectedLabelTextStyle: selectedLabelTextStyle,
+              unselectedLabelTextStyle: unSelectedLabelTextStyle,
+              destinations: destinations,
             ),
           ),
         );
