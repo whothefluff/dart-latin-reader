@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:latin_reader/src/ui/app.dart';
 import 'package:latin_reader/src/ui/router/config.dart';
 import 'package:latin_reader/src/ui/widget/custom_adaptive_scaffold.dart';
 
@@ -11,6 +12,19 @@ const _compact = Size(720, 500);
 const _extended = Size(960, 500);
 final _windows = TargetPlatformVariant.only(TargetPlatform.windows);
 
+/// The app's theme with every letter on whole pixels,
+/// because Windows and Linux blend a partly covered pixel into different colors.
+ThemeData _themeWithoutLetterSpacing() {
+  final theme = appTheme(null, Brightness.dark);
+  final textTheme = theme.textTheme;
+  return theme.copyWith(
+    textTheme: textTheme.copyWith(
+      bodyMedium: textTheme.bodyMedium!.copyWith(letterSpacing: 0),
+      labelMedium: textTheme.labelMedium!.copyWith(letterSpacing: 0),
+    ),
+  );
+}
+
 Future<void> _selectWithoutPointerInput(WidgetTester tester, String branchId) async {
   final scaffold = tester.widget<CustomAdaptiveScaffold>(find.byType(CustomAdaptiveScaffold));
   scaffold.onSelectedIndexChange!(mainBranches.indexWhere((branch) => branch.id == branchId));
@@ -19,7 +33,7 @@ Future<void> _selectWithoutPointerInput(WidgetTester tester, String branchId) as
 
 void _capture(String name, Size window, {required String hovered}) {
   testWidgets('the $name layout with a hovered and a selected destination', (tester) async {
-    await openNavigation(tester, window);
+    await openNavigation(tester, window, theme: _themeWithoutLetterSpacing());
     final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
     await mouse.addPointer(location: tester.getCenter(find.byKey(pageContent)));
     await mouse.moveTo(tester.getCenter(find.byWidget(destinationFor(hovered).icon)));
