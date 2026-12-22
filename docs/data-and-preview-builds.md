@@ -36,6 +36,18 @@ Local builds refill data but never change the tables in an existing `data.db`. D
 
 Your settings live elsewhere, so they survive. Builds from GitHub need nothing.
 
+## Navigation golden tests
+
+The **Checks** job compares the three navigation layouts with the PNGs in
+`test/src/ui/widget/goldens/adaptive_navigation/`.
+Each PNG has one hovered destination and one selected destination.
+The tests load no fonts, so Flutter's test font draws every label and icon as a square.
+`flutter test test/src/ui/widget/custom_adaptive_scaffold_golden_test.dart` runs the same comparison on any host.
+
+After a mismatch, the `navigation-golden-failures-<run number>` artifact has the reference, the new image
+and the differences.
+For an intentional change, run the same command with `--update-goldens`, and review the changed PNGs before the commit.
+
 ## Integration tests
 
 `integration_test/app_test.dart` launches the app and opens each tab: the first work at its first page, the first entry of the first dictionary, and the frequency, morphology and concordance tabs. A test fails on any severe log record (every failed provider writes one, so any error shown on a page counts) and on any framework error, such as an overflow.
