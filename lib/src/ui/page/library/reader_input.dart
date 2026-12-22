@@ -339,6 +339,27 @@ class _ReaderKeysAndWheelState extends State<ReaderKeysAndWheel> {
   /// Scroll events before this continue a flick that already turned a page
   Duration _flickEnd = Duration.zero;
 
+  final _focusScopeNode = FocusScopeNode(debugLabel: 'ReaderKeysAndWheel');
+
+  var _isTopPageOfOpenTab = true;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final wasTopPageOfOpenTab = _isTopPageOfOpenTab;
+    _isTopPageOfOpenTab = Visibility.of(context) && ModalRoute.isCurrentOf(context)!;
+    if (_isTopPageOfOpenTab && !wasTopPageOfOpenTab) {
+      // another tab can take the focus, and neither Flutter nor go_router gives it back
+      _focusScopeNode.requestFocus();
+    }
+  }
+
+  @override
+  void dispose() {
+    _focusScopeNode.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(context) => Listener(
     onPointerSignal: _onPointerSignal,
@@ -357,7 +378,7 @@ class _ReaderKeysAndWheelState extends State<ReaderKeysAndWheel> {
           const SingleActivator(LogicalKeyboardKey.space): widget.onNext,
         },
         // own scope under the shortcuts: focus lands here when the text unfocuses or is replaced
-        child: FocusScope(autofocus: true, child: widget.child),
+        child: FocusScope(node: _focusScopeNode, autofocus: true, child: widget.child),
       ),
     ),
   );

@@ -28,6 +28,7 @@ import 'package:latin_reader/src/ui/page/dictionary/dictionary_entries_page.dart
 import 'package:latin_reader/src/ui/page/dictionary/dictionary_entry_page.dart';
 import 'package:latin_reader/src/ui/page/library/text_page.dart';
 import 'package:latin_reader/src/ui/page/library/work_details_page.dart';
+import 'package:latin_reader/src/ui/page/library/work_index_sheet.dart';
 import 'package:latin_reader/src/ui/page/library/works_page.dart';
 import 'package:latin_reader/src/ui/page/morphology/common.dart';
 import 'package:latin_reader/src/ui/page/morphology/morphological_data_page.dart';
@@ -326,6 +327,21 @@ void main() {
       expect(find.byType(WorkDetailsPage), findsOneWidget);
     });
 
+    testWidgets("keeps the focus in the search field of the reader's contents", (tester) async {
+      await _launch(tester);
+      await _read(tester, 'Carmina Altera');
+      await _openTheReaderMenu(tester);
+      await tester.tap(_contentsButtonInTheReaderMenu);
+      await _settle(tester);
+      await tester.tap(find.byType(TextField));
+      await _settle(tester);
+      expect(_textFieldHasFocus(tester), isTrue);
+
+      await _resize(tester, 1100);
+
+      expect(_textFieldHasFocus(tester), isTrue);
+    });
+
     testWidgets('keeps the settings tab when General moves into or out of the rail', (
       tester,
     ) async {
@@ -509,6 +525,34 @@ void main() {
       expect(find.byType(NavigationRail), findsOneWidget);
     });
 
+    testWidgets('opens with Esc after the first visit to a tab', (tester) async {
+      await _launch(tester);
+      await _read(tester, 'Carmina Altera');
+      await _visitFromTheReaderMenu(tester, Icons.translate, DictionariesPage);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await _settle(tester);
+
+      expect(_contentsButtonInTheReaderMenu, findsOneWidget);
+    });
+
+    testWidgets('stays closed on Esc under a page over the reader, after a visit to another tab', (
+      tester,
+    ) async {
+      await _launch(tester);
+      await _read(tester, 'Carmina Altera');
+      await _lookUp(tester, _speculum);
+      await _openTheEntry(tester);
+      await _openTab(tester, Icons.translate);
+      await _openTab(tester, Icons.auto_stories);
+      expect(find.byType(DictionaryEntryPage), findsOneWidget);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await _settle(tester);
+
+      expect(_contentsButtonInTheReaderMenu, findsNothing);
+    });
+
     group('opens a tab where it was left', () {
       testWidgets('the library, from the reader at a concordance hit', (tester) async {
         await _launch(tester);
@@ -673,6 +717,15 @@ Finder get _generalSettingsTab => find.descendant(
 );
 
 Finder get _browseEntryButton => find.byIcon(Icons.list);
+
+Finder get _contentsButtonInTheReaderMenu => find.byIcon(workIndexIcon);
+
+bool _textFieldHasFocus(WidgetTester tester) => tester
+    .widget<EditableText>(
+      find.descendant(of: find.byType(TextField), matching: find.byType(EditableText)),
+    )
+    .focusNode
+    .hasFocus;
 
 Finder get _entrySearchField => find.byType(TextField).hitTestable();
 
