@@ -37,7 +37,7 @@ class SearchResults<T> extends ConsumerWidget {
 /// [SearchAnchor]'s own list takes finished tiles, so its builder would have to await the search:
 /// it then shows whichever call finishes last, even one for older text, and can't build them again
 /// for a Retry. Returning [SearchResults] right away avoids both, and this list lays them out
-/// lazily. Like [SearchAnchor]'s own list, it's padded at the bottom for the system bars.
+/// lazily. It's padded at the bottom for the system bars.
 Widget searchResultsView(Iterable<Widget> results) => Builder(
   builder: (context) => CustomScrollView(
     slivers: [
