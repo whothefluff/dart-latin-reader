@@ -495,6 +495,20 @@ void main() {
       await _visitFromTheReaderMenu(tester, Icons.manage_search, ConcordancePage);
     });
 
+    testWidgets('opens with Esc after a visit to a tab that was open before', (tester) async {
+      await _launch(tester);
+      await _openTab(tester, Icons.translate);
+      await _openTab(tester, Icons.auto_stories);
+      await _read(tester, 'Carmina Altera');
+      await _visitFromTheReaderMenu(tester, Icons.translate, DictionariesPage);
+      expect(find.byType(NavigationRail), findsNothing);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await _settle(tester);
+
+      expect(find.byType(NavigationRail), findsOneWidget);
+    });
+
     group('opens a tab where it was left', () {
       testWidgets('the library, from the reader at a concordance hit', (tester) async {
         await _launch(tester);
