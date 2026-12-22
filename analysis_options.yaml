@@ -130,6 +130,8 @@ linter:
     - one_member_abstracts
     - unnecessary_ignore
     - use_null_aware_elements
+    - switch_on_type
+    - unnecessary_unawaited
 #experimental
     - annotate_redeclares
     - avoid_futureor_void
