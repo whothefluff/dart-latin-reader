@@ -252,6 +252,23 @@ void main() {
   });
 
   group('resizing the window', () {
+    testWidgets('slides the page aside for the rail over one second', (tester) async {
+      await _launch(tester);
+      await _resize(tester, 560);
+      final page = find.byType(WorksPage);
+      const aboveTheBar = Rect.fromLTRB(0, 0, 720, 560);
+      const besideTheRail = Rect.fromLTRB(88, 0, 720, 640);
+
+      tester.view.physicalSize = const Size(720, 640);
+      await tester.pump();
+      expect(tester.getRect(page), aboveTheBar);
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(tester.getRect(page), Rect.lerp(aboveTheBar, besideTheRail, 0.5));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(tester.getRect(page), besideTheRail);
+      await _settle(tester);
+    });
+
     testWidgets('keeps the dictionary entry, search and list position across layouts', (
       tester,
     ) async {
@@ -446,6 +463,28 @@ void main() {
   });
 
   group("the reader's menu", () {
+    testWidgets('swaps its rail for the bottom bar in a narrower window', (tester) async {
+      await _launch(tester);
+      await _read(tester, 'Carmina Altera');
+      await _resize(tester, 720);
+      await _openTheReaderMenu(tester);
+      final appBar = find.byType(AppBar);
+      final rail = find.byType(NavigationRail);
+      expect(tester.getRect(rail), const Rect.fromLTRB(0, 0, 72, 640));
+      expect(tester.getTopLeft(appBar), tester.getTopRight(rail));
+      expect(tester.getTopRight(appBar), const Offset(720, 0));
+
+      await _resize(tester, 560);
+      expect(rail, findsNothing);
+      expect(tester.getRect(find.byType(NavigationBar)), const Rect.fromLTRB(0, 560, 560, 640));
+      expect(tester.getTopLeft(appBar), Offset.zero);
+      expect(tester.getTopRight(appBar), const Offset(560, 0));
+
+      await tester.tap(_inTheBar(dictionariesId));
+      await _settle(tester);
+      expect(find.byType(DictionariesPage), findsOneWidget);
+    });
+
     testWidgets('opens each tab, and the library brings the reader back', (tester) async {
       await _launch(tester);
       await _read(tester, 'Carmina Altera');
