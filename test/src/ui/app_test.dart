@@ -525,6 +525,20 @@ void main() {
       expect(find.byType(NavigationRail), findsOneWidget);
     });
 
+    testWidgets('stays closed on Esc in a tab that was open before', (tester) async {
+      await _launch(tester);
+      await _openTab(tester, Icons.translate);
+      await _openTab(tester, Icons.auto_stories);
+      await _read(tester, 'Carmina Altera');
+      await _openTabFromTheReaderMenu(tester, Icons.translate);
+      expect(find.byType(DictionariesPage), findsOneWidget);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await _settle(tester);
+
+      expect(_contentsButtonInTheReaderMenu, findsNothing);
+    });
+
     testWidgets('opens with Esc after the first visit to a tab', (tester) async {
       await _launch(tester);
       await _read(tester, 'Carmina Altera');
