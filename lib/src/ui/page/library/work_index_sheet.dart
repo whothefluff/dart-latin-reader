@@ -43,11 +43,8 @@ Future<WorkIndexEntry?> _showAsDialog(BuildContext context, Widget panel) =>
       builder: (_) => Dialog(
         insetPadding: const EdgeInsets.all(24),
         clipBehavior: Clip.antiAlias,
-        child: SizedBox(
-          width: 520,
-          height: 700,
-          child: panel,
-        ),
+        constraints: const BoxConstraints.tightFor(width: 520, height: 700),
+        child: panel,
       ),
     );
 

@@ -44,57 +44,54 @@ class _LibraryFilterDialogState extends State<LibraryFilterDialog> {
         ? widget.catalog.anonymousWorks
         : widget.catalog.anonymousWorks.where((w) => w.matches(q));
     return Dialog(
-      child: SizedBox(
-        width: 420,
-        height: 560,
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: TextField(
-                controller: _searchController,
-                decoration: const InputDecoration(
-                  prefixIcon: Icon(Icons.search),
-                  hintText: 'Filter authors or works',
-                ),
-                onChanged: (v) => setState(() => _query = v),
+      constraints: const BoxConstraints.tightFor(width: 420, height: 560),
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: TextField(
+              controller: _searchController,
+              decoration: const InputDecoration(
+                prefixIcon: Icon(Icons.search),
+                hintText: 'Filter authors or works',
               ),
+              onChanged: (v) => setState(() => _query = v),
             ),
-            Expanded(
-              child: ListView(
-                children: [
-                  ...authors.map(
-                    (author) => _AuthorNode(
-                      author: author,
-                      works: _visibleWorks(author, q),
-                      selection: _draft,
-                      onToggle: _toggle,
-                    ),
-                  ),
-                  if (anonymous.isNotEmpty)
-                    _AnonymousNode(
-                      works: anonymous.toList(),
-                      selection: _draft,
-                      onToggle: _toggle,
-                    ),
-                ],
-              ),
-            ),
-            OverflowBar(
-              alignment: MainAxisAlignment.spaceBetween,
+          ),
+          Expanded(
+            child: ListView(
               children: [
-                TextButton(
-                  onPressed: () => setState(() => _draft = const LibrarySelection.empty()),
-                  child: const Text('Clear'),
+                ...authors.map(
+                  (author) => _AuthorNode(
+                    author: author,
+                    works: _visibleWorks(author, q),
+                    selection: _draft,
+                    onToggle: _toggle,
+                  ),
                 ),
-                FilledButton(
-                  onPressed: () => Navigator.pop(context, _draft),
-                  child: const Text('Done'),
-                ),
+                if (anonymous.isNotEmpty)
+                  _AnonymousNode(
+                    works: anonymous.toList(),
+                    selection: _draft,
+                    onToggle: _toggle,
+                  ),
               ],
             ),
-          ],
-        ),
+          ),
+          OverflowBar(
+            alignment: MainAxisAlignment.spaceBetween,
+            children: [
+              TextButton(
+                onPressed: () => setState(() => _draft = const LibrarySelection.empty()),
+                child: const Text('Clear'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, _draft),
+                child: const Text('Done'),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
