@@ -42,6 +42,11 @@ Finder get _selectedDestination => find.byWidgetPredicate(
   description: 'the selected destination',
 );
 
+Finder get _activeIndicator => find.byWidgetPredicate(
+  (widget) => widget is NavigationIndicator && widget.animation.value > 0,
+  description: 'the active navigation indicator',
+);
+
 Finder _destinationIcon(String branchId) => find.byWidget(destinationFor(branchId).icon);
 
 void _expectSelection(String branchId) {
@@ -49,6 +54,21 @@ void _expectSelection(String branchId) {
   expect(
     find.descendant(of: _selectedDestination, matching: _destinationIcon(branchId)),
     findsOneWidget,
+  );
+}
+
+void _expectIndicator(WidgetTester tester, _Layout layout, String branchId) {
+  expect(_activeIndicator, findsOneWidget);
+  final indicator = tester.widget<NavigationIndicator>(_activeIndicator);
+  expect(indicator.animation.value, 1);
+  expect(indicator.color?.a, isNot(0));
+  expect(
+    tester.getRect(_activeIndicator),
+    Rect.fromCenter(
+      center: tester.getCenter(_destinationIcon(branchId)),
+      width: layout == _Layout.bottom ? 64 : 56,
+      height: 32,
+    ),
   );
 }
 
@@ -92,6 +112,7 @@ void _transition(_Layout from, _Layout to) {
     await tester.tap(_destinationIcon(dictionariesId));
     await tester.pumpAndSettle();
     _expectSelection(dictionariesId);
+    _expectIndicator(tester, from, dictionariesId);
 
     tester.view.physicalSize = to.window;
     await tester.pump();
@@ -120,6 +141,7 @@ void _transition(_Layout from, _Layout to) {
     await tester.pump(const Duration(milliseconds: 250));
     _expectLayout(tester, to, to.window);
     _expectSelection(dictionariesId);
+    _expectIndicator(tester, to, dictionariesId);
     expect(selections, [dictionariesId]);
   });
 }
