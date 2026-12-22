@@ -32,9 +32,15 @@ import 'package:latin_reader/src/ui/page/library/works_page.dart';
 import 'package:latin_reader/src/ui/page/morphology/common.dart';
 import 'package:latin_reader/src/ui/page/morphology/morphological_data_page.dart';
 import 'package:latin_reader/src/ui/page/morphology/morphological_search_page.dart';
+import 'package:latin_reader/src/ui/page/settings/dictionary_settings_page.dart';
+import 'package:latin_reader/src/ui/page/settings/general_settings_page.dart';
+import 'package:latin_reader/src/ui/page/settings/library_settings_page.dart';
 import 'package:latin_reader/src/ui/page/word_frequency/word_frequency_page.dart';
+import 'package:latin_reader/src/ui/router/config.dart';
 import 'package:logging/logging.dart';
 import 'package:path/path.dart' as p;
+
+import 'widget/adaptive_navigation_fixture.dart' show destinationFor;
 
 /// The CSV files of the two-work fixture.
 class _TwoWorksCsvFiles implements util.CsvSource {
@@ -242,6 +248,108 @@ void main() {
       await _openTab(tester, Icons.translate);
 
       expect(find.byType(DictionariesPage), findsOneWidget);
+    });
+  });
+
+  group('resizing the window', () {
+    testWidgets('keeps the dictionary entry, search and list position across layouts', (
+      tester,
+    ) async {
+      await _launch(tester);
+      await _resize(tester, 1280);
+      await _openTab(tester, Icons.translate);
+      await tester.tap(_firstTileIn(DictionariesPage));
+      await _settle(tester);
+      await tester.tap(find.byType(SearchBar));
+      await _settle(tester);
+      await tester.enterText(_entrySearchField, _speculum);
+      await _settle(tester);
+      await tester.tap(_browseEntryButton);
+      await _settle(tester);
+      final offset = _dictionaryOffset(tester);
+      expect(offset, greaterThan(0));
+      await tester.tap(_dictionaryRow(_speculum));
+      await _settle(tester);
+
+      await Future.forEach<double>([560, 720, 1280], (width) async {
+        await _resize(tester, width);
+        expect(
+          tester.widget<DictionaryEntryPage>(find.byType(DictionaryEntryPage)).entryKey,
+          _speculum,
+        );
+        expect(_selectedTab(dictionariesId), findsOneWidget);
+      });
+
+      await _goBack(tester);
+      expect(tester.widget<EditableText>(find.byType(EditableText)).controller.text, _speculum);
+      expect(_dictionaryOffset(tester), offset);
+      expect(_dictionaryRow(_speculum), findsOneWidget);
+    });
+
+    testWidgets('keeps navigation hidden in the reader and restores it on the work page', (
+      tester,
+    ) async {
+      await _launch(tester);
+      await _read(tester, 'Carmina Altera');
+
+      await Future.forEach<double>([560, 720, 1100, 560], (width) async {
+        await _resize(tester, width);
+        expect(find.byType(TextPage), findsOneWidget);
+        expect(find.byType(NavigationBar), findsNothing);
+        expect(find.byType(NavigationRail), findsNothing);
+      });
+
+      await _goBack(tester);
+      expect(find.byType(WorkDetailsPage), findsOneWidget);
+      await tester.tap(_inTheBar(dictionariesId));
+      await _settle(tester);
+      expect(find.byType(DictionariesPage), findsOneWidget);
+      await _resize(tester, 720);
+      await _openTab(tester, Icons.auto_stories);
+      expect(find.byType(WorkDetailsPage), findsOneWidget);
+    });
+
+    testWidgets('keeps the settings tab when General moves into or out of the rail', (
+      tester,
+    ) async {
+      await _launch(tester);
+      await tester.tap(_settingsButton);
+      await _settle(tester);
+      await _openTab(tester, Icons.auto_stories);
+      expect(find.byType(LibrarySettingsPage), findsOneWidget);
+
+      await _resize(tester, 560);
+      await tester.tap(_generalSettingsTab);
+      await _settle(tester);
+      expect(find.byType(GeneralSettingsPage), findsOneWidget);
+      final bar = find.byType(NavigationBar);
+      expect(NavigationBarTheme.of(tester.element(bar)).indicatorColor, Colors.transparent);
+      expect(
+        tester.widget<NavigationBar>(bar).labelBehavior,
+        NavigationDestinationLabelBehavior.alwaysHide,
+      );
+
+      await _resize(tester, 720);
+      expect(find.byType(GeneralSettingsPage), findsOneWidget);
+      await _openTab(tester, Icons.translate);
+      expect(find.byType(DictionarySettingsPage), findsOneWidget);
+      await tester.tap(_inTheRail(Icons.edit_note));
+      await _settle(tester);
+      expect(find.byType(DictionarySettingsPage), findsOneWidget);
+
+      await _resize(tester, 560);
+      expect(find.byType(DictionarySettingsPage), findsOneWidget);
+      expect(_selectedTab(dictionariesId), findsOneWidget);
+      expect(NavigationBarTheme.of(tester.element(bar)).indicatorColor, isNot(Colors.transparent));
+      expect(
+        tester.widget<NavigationBar>(bar).labelBehavior,
+        NavigationDestinationLabelBehavior.onlyShowSelected,
+      );
+      await tester.tap(_inTheBar(libraryId));
+      await _settle(tester);
+      expect(find.byType(LibrarySettingsPage), findsOneWidget);
+      await _resize(tester, 1280);
+      expect(find.byType(LibrarySettingsPage), findsOneWidget);
     });
   });
 
@@ -498,6 +606,48 @@ Future<void> _settle(WidgetTester tester) async {
 
 /// Returns [record]'s message, error and stack trace.
 String _describe(LogRecord record) => '${record.message}\n${record.error}\n${record.stackTrace}';
+
+Future<void> _resize(WidgetTester tester, double width) async {
+  tester.view.physicalSize = Size(width, 640);
+  await _settle(tester);
+}
+
+Finder get _settingsButton => find.byIcon(Icons.settings);
+
+Finder get _generalSettingsTab => find.descendant(
+  of: find.ancestor(of: find.byType(NavigationBar), matching: find.byType(Row)).first,
+  matching: find.byType(InkWell),
+);
+
+Finder get _browseEntryButton => find.byIcon(Icons.list);
+
+Finder get _entrySearchField => find.byType(TextField).hitTestable();
+
+Finder _dictionaryRow(String entryKey) => find
+    .descendant(
+      of: find.byType(ScrollableEntries),
+      matching: find.textContaining(entryKey),
+    )
+    .hitTestable();
+
+double _dictionaryOffset(WidgetTester tester) =>
+    tester.widget<ScrollableEntries>(find.byType(ScrollableEntries)).scrollController.offset;
+
+Finder _selectedTab(String branchId) => find.ancestor(
+  of: find.byWidget(destinationFor(branchId).icon).hitTestable(),
+  matching: find.byWidgetPredicate(
+    (widget) => widget is Semantics && (widget.properties.selected ?? false),
+  ),
+);
+
+Finder _inTheBar(String branchId) => find
+    .descendant(
+      of: find.byType(NavigationBar),
+      matching: find.byWidgetPredicate(
+        (widget) => widget is NavigationDestination && widget.icon == destinationFor(branchId).icon,
+      ),
+    )
+    .hitTestable();
 
 /// Opens the tab with [icon] from the navigation rail.
 Future<void> _openTab(WidgetTester tester, IconData icon) async {
