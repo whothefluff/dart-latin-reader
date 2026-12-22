@@ -53,33 +53,31 @@ class _QueryDialog extends StatelessWidget {
   @override
   Widget build(context) => Dialog(
     insetPadding: const EdgeInsets.all(24),
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 720),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(24, 16, 12, 0),
-            child: Row(
-              children: [
-                Expanded(child: Text(title, style: Theme.of(context).textTheme.titleLarge)),
-                IconButton(
-                  tooltip: 'Close',
-                  icon: const Icon(Icons.close),
-                  onPressed: () => Navigator.pop(context),
-                ),
-              ],
-            ),
+    constraints: const BoxConstraints(maxWidth: 720),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(24, 16, 12, 0),
+          child: Row(
+            children: [
+              Expanded(child: Text(title, style: Theme.of(context).textTheme.titleLarge)),
+              IconButton(
+                tooltip: 'Close',
+                icon: const Icon(Icons.close),
+                onPressed: () => Navigator.pop(context),
+              ),
+            ],
           ),
-          Flexible(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
-              child: child,
-            ),
+        ),
+        Flexible(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+            child: child,
           ),
-        ],
-      ),
+        ),
+      ],
     ),
   );
 
