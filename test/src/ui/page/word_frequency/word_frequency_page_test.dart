@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -247,6 +248,39 @@ void main() {
         expect(find.text('COVER.'), findsNothing);
         expect(_cell(_row('sum¹'), '33.3%'), findsOneWidget);
         expect(find.text('83.3%'), findsNothing);
+      });
+
+      testWidgets("a click opens a row under another row's tooltip", (tester) async {
+        _usePhone(tester);
+        await _pumpRoutedPage(
+          tester,
+          corpus.db,
+          _byLemma,
+          view: _anyCandidateView.copyWith(formTapAction: FormTapAction.openConcordance),
+        );
+        final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+        addTearDown(mouse.removePointer);
+        await mouse.addPointer(location: Offset.zero);
+        await mouse.moveTo(tester.getCenter(_row('sum¹')));
+        await tester.pump(const Duration(milliseconds: 500));
+        await tester.pumpAndSettle();
+        expect(_bothCoveragesOfSum, findsOneWidget);
+
+        final edo = tester.getCenter(_row('edo¹'));
+        await mouse.moveTo(edo);
+        await mouse.down(edo);
+        await mouse.up();
+        await tester.pumpAndSettle();
+
+        final query = ConcordanceQuery.fromJson(_opened(tester).uri.queryParameters['search']!);
+        expect(
+          query.slots.single,
+          isA<LemmaCriterion>().having(
+            (criterion) => criterion.lemma.dictionaryRefs,
+            'dictionaryRefs',
+            ['edo1'],
+          ),
+        );
       });
 
       for (final shown in NarrowLemmaCoverage.values) {
