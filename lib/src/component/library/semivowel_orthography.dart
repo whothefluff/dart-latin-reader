@@ -29,7 +29,8 @@ class SemivowelsConverter extends TypeConverter<SemivowelForm, String> {
 enum SemivowelForm {
   vocalicConsonantal,
   vocalic,
-  consonantal;
+  consonantal,
+  ;
 
   factory SemivowelForm.fromIndicator(String graphemes) => switch (graphemes.toLowerCase()) {
     'uv' || 'ij' => vocalicConsonantal,

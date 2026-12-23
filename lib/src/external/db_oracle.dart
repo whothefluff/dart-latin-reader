@@ -8,7 +8,8 @@ enum DbOracleSeverity {
   error(Level.SEVERE),
 
   /// For results that must be checked manually
-  warning(Level.WARNING);
+  warning(Level.WARNING),
+  ;
 
   const DbOracleSeverity(
     this.level,

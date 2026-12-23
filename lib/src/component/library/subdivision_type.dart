@@ -32,7 +32,8 @@ enum SubdivisionType {
   speech('SPCH'),
   title('TITL'),
   verse('VERS'),
-  paragraph('PARA');
+  paragraph('PARA'),
+  ;
 
   const SubdivisionType(this.code);
 

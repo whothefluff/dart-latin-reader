@@ -95,7 +95,8 @@ abstract interface class IGetLookupBestCountsUseCase {
 enum FrequencyScope {
   work,
   author,
-  library;
+  library,
+  ;
 
   /// The works of [workId].
   /// Sorted and deduplicated, so equal scopes are equal provider keys.
