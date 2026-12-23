@@ -132,6 +132,7 @@ linter:
     - switch_on_type
     - unnecessary_unawaited
     - simplify_variable_pattern
+    - simple_directive_paths
 #experimental
     - annotate_redeclares
     - avoid_futureor_void

@@ -1,7 +1,7 @@
 // lns_enrichment.dart
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../dictionary/lewis_and_short_basic_info_api.dart';
+import 'lewis_and_short_basic_info_api.dart';
 
 /// Zips [items] against L&S info that's already resolved
 /// Items whose dictionaryRef has no match get `null`
