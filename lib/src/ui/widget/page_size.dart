@@ -4,10 +4,10 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show NumberFormat;
 
 /// Every page size offered, smallest first.
-const List<int> pageSizes = [25, 50, 100, 250, 500];
+const pageSizes = [25, 50, 100, 250, 500];
 
 /// Dropdown value of the "Custom…" entry (real page sizes are always positive)
-const int _customPageSize = -1;
+const _customPageSize = -1;
 
 /// A page size dropdown's entries:
 /// - the [offered] sizes,

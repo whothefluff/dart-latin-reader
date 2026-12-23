@@ -54,7 +54,7 @@ class LabeledDropdown<T> extends StatelessWidget {
 /// Some Flutter controls retain focus after mouse input or Alt+Tab, leaving
 /// their focus highlight visible. Pointer input hides it; keyboard navigation
 /// restores it.
-final _InputModality _keyboardNavigation = _InputModality();
+final _keyboardNavigation = _InputModality();
 
 class _InputModality extends ValueNotifier<bool> {
   _InputModality() : super(false) {

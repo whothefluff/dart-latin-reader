@@ -48,9 +48,9 @@ class _DictionaryEntriesPageState extends ConsumerState<DictionaryEntriesPage> {
   Entry? _scrollTarget;
   Entry? _highlighted;
   Timer? _highlightTimer;
-  final ScrollController _scrollController = ScrollController();
+  final _scrollController = ScrollController();
   final GlobalKey _prototypeKey = GlobalKey();
-  double _listTileHeight = 48.0; // Fallback height
+  var _listTileHeight = 48.0; // Fallback height
 
   @override
   Widget build(context) => SafeBodyScaffold(

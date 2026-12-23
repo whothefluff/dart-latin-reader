@@ -200,7 +200,7 @@ class WorkIndexEntry {
     ].join();
   }
 
-  static final RegExp _word = RegExp(r'\p{L}+', unicode: true);
+  static final _word = RegExp(r'\p{L}+', unicode: true);
 
   @override
   String toString() => 'WorkIndexEntry{title: $title, typ: $typ}';

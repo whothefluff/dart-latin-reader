@@ -83,7 +83,7 @@ class SearchLemmaChoicesUseCase implements ISearchLemmaChoicesUseCase {
     return prefix.isEmpty ? LemmaChoices(const []) : await _repository.searchLemmas(prefix, _limit);
   }
 
-  static const Map<String, String> _plain = {
+  static const _plain = {
     'ā': 'a', 'ē': 'e', 'ī': 'i', 'ō': 'o', 'ū': 'u', 'ȳ': 'y', //
     'Ā': 'A', 'Ē': 'E', 'Ī': 'I', 'Ō': 'O', 'Ū': 'U', 'Ȳ': 'Y',
   };

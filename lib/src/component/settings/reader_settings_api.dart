@@ -230,17 +230,17 @@ class ReaderSettings {
   final double wordSpacing;
   final bool markCommonWords;
   static const _unset = Object();
-  static const bool _defaultShowMacrons = true;
-  static const bool _defaultShowIctus = true;
+  static const _defaultShowMacrons = true;
+  static const _defaultShowIctus = true;
   static const String? _defaultFontFamily = null;
-  static const double _defaultFontSize = 20.0;
-  static const double _defaultLineHeight = 1.5;
-  static const double _defaultLetterSpacing = 0.0;
-  static const double _defaultWordSpacing = 0.0;
-  static const bool _defaultMarkCommonWords = false;
-  static const int _defaultCommonWordsPercent = 25;
-  static const bool _defaultMarkUncommonWords = true;
-  static const int _defaultUncommonWordsPercent = 5;
+  static const _defaultFontSize = 20.0;
+  static const _defaultLineHeight = 1.5;
+  static const _defaultLetterSpacing = 0.0;
+  static const _defaultWordSpacing = 0.0;
+  static const _defaultMarkCommonWords = false;
+  static const _defaultCommonWordsPercent = 25;
+  static const _defaultMarkUncommonWords = true;
+  static const _defaultUncommonWordsPercent = 5;
   static const FrequencyScope _defaultFrequencyScope = FrequencyScope.library;
   static const SemivowelOrthographyChoice _defaultSemivowelOrthographyChoice =
       SemivowelOrthographyChoice.allVocalicConsonantal;

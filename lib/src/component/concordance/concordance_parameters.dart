@@ -206,17 +206,17 @@ String _typed(String text) => text
 String _withoutMacrons(String text) =>
     text.replaceAllMapped(RegExp('[āēīōūȳĀĒĪŌŪȲ]'), (match) => _unmacronized[match[0]]!);
 
-const Map<String, String> _macronized = {
+const _macronized = {
   'a': 'ā', 'e': 'ē', 'i': 'ī', 'o': 'ō', 'u': 'ū', 'y': 'ȳ', //
   'A': 'Ā', 'E': 'Ē', 'I': 'Ī', 'O': 'Ō', 'U': 'Ū', 'Y': 'Ȳ',
 };
 
-const Map<String, String> _unmacronized = {
+const _unmacronized = {
   'ā': 'a', 'ē': 'e', 'ī': 'i', 'ō': 'o', 'ū': 'u', 'ȳ': 'y', //
   'Ā': 'A', 'Ē': 'E', 'Ī': 'I', 'Ō': 'O', 'Ū': 'U', 'Ȳ': 'Y',
 };
 
-const Map<String, String> _unbreved = {
+const _unbreved = {
   'ă': 'a', 'ĕ': 'e', 'ĭ': 'i', 'ŏ': 'o', 'ŭ': 'u', //
   'Ă': 'A', 'Ĕ': 'E', 'Ĭ': 'I', 'Ŏ': 'O', 'Ŭ': 'U',
 };

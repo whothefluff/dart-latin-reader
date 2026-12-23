@@ -106,7 +106,7 @@ class GeneralSettings {
   static const _unset = Object();
   static const ThemeMode _defaultThemeMode = ThemeMode.system;
   static const Color? _defaultAccentColor = null;
-  static const SemivowelSearchRules _defaultSemivowelSearch = SemivowelSearchRules(
+  static const _defaultSemivowelSearch = SemivowelSearchRules(
     iFindsJ: false,
     uFindsV: false,
   );

@@ -1,6 +1,6 @@
 import 'dart:collection';
 
-const Set<String> _fontFamilyNames = {
+const _fontFamilyNames = {
   'EB Garamond',
   'Cardo',
   'Gentium Book Plus',

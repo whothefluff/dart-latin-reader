@@ -86,10 +86,10 @@ class FrequencyFilterSettings {
   final bool ascending;
   final bool groupByLemma;
   final bool showMacrons;
-  static const int _defaultPageSize = 50; //first value in the proposed list
-  static const bool _defaultAscending = false;
-  static const bool _defaultGroupByLemma = true;
-  static const bool _defaultShowMacrons = true;
+  static const _defaultPageSize = 50; //first value in the proposed list
+  static const _defaultAscending = false;
+  static const _defaultGroupByLemma = true;
+  static const _defaultShowMacrons = true;
 
   /// Returns a copy with the given fields replaced.
   FrequencyFilterSettings copyWith({

@@ -133,6 +133,7 @@ linter:
     - unnecessary_unawaited
     - simplify_variable_pattern
     - simple_directive_paths
+    - omit_obvious_property_types
 #experimental
     - annotate_redeclares
     - avoid_futureor_void

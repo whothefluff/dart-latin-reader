@@ -137,7 +137,7 @@ class SearchEntriesUseCase implements ISearchEntriesUseCase {
   final String _dictionary;
   final String _headword;
   final SemivowelSearchRules _semivowelSearchRules;
-  static final RegExp _homographNumber = RegExp(r'\d+$');
+  static final _homographNumber = RegExp(r'\d+$');
 
   @override
   Future<DictionaryEntries> invoke() async {

@@ -30,7 +30,7 @@ class MorphologicalSearchPage extends ConsumerStatefulWidget {
 
 class _MorphologyPageState extends ConsumerState<MorphologicalSearchPage> {
   //
-  final SearchController _searchController = SearchController();
+  final _searchController = SearchController();
 
   @override
   void didUpdateWidget(MorphologicalSearchPage oldWidget) {
@@ -135,7 +135,7 @@ class _MorphologyPageState extends ConsumerState<MorphologicalSearchPage> {
 class _SearchHelp extends StatelessWidget {
   const _SearchHelp();
 
-  static const List<(String, String)> _examples = [
+  static const _examples = [
     ('adv*', 'forms starting with adv: * (or %) stands for any letters'),
     ('vid?s', 'vides: ? (or _) stands for one letter'),
     ('"sum"', 'exactly this form'),

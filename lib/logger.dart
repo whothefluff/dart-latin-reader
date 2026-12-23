@@ -11,20 +11,20 @@ import 'package:path_provider/path_provider.dart';
 
 import 'app_config.dart';
 
-final Logger log = Logger('');
+final log = Logger('');
 
 typedef CallerInfo = ({String classAndMethod, String location});
 
 IOSink? _fileSink;
 
 /// True if file logging has been permanently disabled due to an init or write failure.
-bool _fileLoggingDisabled = false;
+var _fileLoggingDisabled = false;
 
 /// Shutdown flag
-bool _isClosing = false;
+var _isClosing = false;
 
 /// Bounded queue limit to prevent OOM
-const int _maxQueueSize = 500;
+const _maxQueueSize = 500;
 
 final _fileWriteQueue = Queue<({LogRecord record, CallerInfo caller})>();
 
@@ -33,7 +33,7 @@ final _wakeChannel = StreamController<void>();
 Future<void>? _loopFuture;
 
 /// Tracks logs dropped due to backpressure to prevent silent data loss
-int _droppedLogsCount = 0;
+var _droppedLogsCount = 0;
 
 Future<void> _initFileLogging() async {
   try {
