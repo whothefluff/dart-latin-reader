@@ -58,6 +58,36 @@ Future<void> _pumpPage(
   await tester.pumpAndSettle();
 }
 
+/// Shows the page in a navigator of its own over a button for the navigation, like the app's tabs.
+Future<void> _pumpPageInATab(
+  WidgetTester tester,
+  AppDb db, {
+  required VoidCallback onNavigation,
+}) async {
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        dbProvider.overrideWith((_) => db),
+        frequencyFilterSettingsNotifierProvider.overrideWith(() => _InMemoryFilters(_byForm)),
+        frequencyViewSettingsNotifierProvider.overrideWith(() => _InMemoryView(_anyCandidateView)),
+      ],
+      child: MaterialApp(
+        home: Scaffold(
+          body: Navigator(
+            onGenerateRoute: (_) =>
+                MaterialPageRoute<void>(builder: (_) => const WordFrequencyPage()),
+          ),
+          bottomNavigationBar: IconButton(
+            icon: const Icon(Icons.auto_stories),
+            onPressed: onNavigation,
+          ),
+        ),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
 /// Stands in for a page that the frequency page opens, to tell where it went
 class _Opened extends StatelessWidget {
   const _Opened(this.state);
@@ -151,6 +181,21 @@ void main() {
   });
 
   tearDown(() => corpus.close());
+
+  testWidgets('an open filter covers the navigation', (tester) async {
+    await corpus.addWord(fables, 'et');
+    await corpus.populate();
+    var navigationTaps = 0;
+    await _pumpPageInATab(tester, corpus.db, onNavigation: () => navigationTaps++);
+    await tester.tap(find.byKey(WordFrequencyPage.filterKey));
+    await tester.pumpAndSettle();
+    expect(find.byType(BottomSheet), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.auto_stories), warnIfMissed: false);
+    await tester.pumpAndSettle();
+
+    expect(navigationTaps, 0);
+  });
 
   group('by form', () {
     setUp(() async {
