@@ -149,6 +149,9 @@ analyzer:
   # https://dart.dev/guides/language/analysis-options
 
   errors:
+    # TODO(whothefluff): remove after upgrading the code generators. The lint asks for private named
+    #  parameters, and the generators' analyzer has no support for these
+    prefer_initializing_formals: ignore
     unnecessary_this: ignore
   plugins:
     - custom_lint
