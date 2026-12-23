@@ -131,6 +131,7 @@ linter:
     - use_null_aware_elements
     - switch_on_type
     - unnecessary_unawaited
+    - simplify_variable_pattern
 #experimental
     - annotate_redeclares
     - avoid_futureor_void
