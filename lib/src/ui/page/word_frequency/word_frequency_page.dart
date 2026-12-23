@@ -42,6 +42,8 @@ class WordFrequencyPage extends ConsumerWidget {
     super.key,
   });
 
+  static const filterKey = Key('wordFrequency.filter');
+
   @override
   Widget build(context, ref) {
     final filterAsync = ref.watch(activeFrequencyFilterProvider);
@@ -91,7 +93,7 @@ class _WordFrequencyBody extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _FilterSummaryBar(layout: layout),
+        _FilterSummaryBar(key: WordFrequencyPage.filterKey, layout: layout),
         const Divider(height: 1),
         Expanded(
           child: reportAsync.when(
@@ -109,6 +111,7 @@ class _WordFrequencyBody extends ConsumerWidget {
 
 class _FilterSummaryBar extends ConsumerWidget {
   const _FilterSummaryBar({
+    super.key,
     required this.layout,
   });
 
@@ -163,6 +166,7 @@ class _FilterSummaryBar extends ConsumerWidget {
   ) async {
     final edited = await showModalBottomSheet<_FilterEdit>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true, // the controls are taller than the default sheet in landscape
       useSafeArea: true,
       showDragHandle: true,
