@@ -66,6 +66,7 @@ Future<void> lookUpThenOpen<T>(
           label: 'Retry',
           onPressed: () => lookUpThenOpen(pageContext, lookUp: lookUp, open: open),
         ),
+        persist: MediaQuery.accessibleNavigationOf(pageContext),
       ),
     );
   }
