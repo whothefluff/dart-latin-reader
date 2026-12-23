@@ -488,10 +488,10 @@ void main() {
     );
   });
 
-  test('copies the spellings, title flag and expansion flag of each token', () async {
+  test('copies the spellings, title flag and printed-short flag of each token', () async {
     expect(
       await rows('''
-        SELECT Works.name AS work, Token.idx, Token.macronizedWord, Token.isTitle, Token.hasExpansion,
+        SELECT Works.name AS work, Token.idx, Token.macronizedWord, Token.isTitle, Token.isPrintedShort,
                Token.lookupForm, Token.macronLookupForm, Token.encliticHostForm,
                Token.macronEncliticHostForm
             FROM ConcordanceWorkContents AS Token
@@ -513,7 +513,7 @@ void main() {
         [_carminaPrima, 11, 'Īdibus', 0, 0, 'idibus', 'īdibus', null, null],
         [_carminaPrima, 12, 'illī', 0, 0, 'illi', 'illī', null, null],
         [_carminaPrima, 13, 'est', 0, 0, 'est', 'est', null, null],
-        [_carminaPrima, 14, 'XXXX', 0, 1, 'quadraginta', 'quadrāgintā', null, null],
+        [_carminaPrima, 14, 'XXXX', 0, 0, 'quadraginta', 'quadrāgintā', null, null],
         [_carminaPrima, 15, '.', 0, 0, null, null, null, null],
         [_carminaAltera, 0, 'Dē', 1, 0, 'de', 'dē', null, null],
         [_carminaAltera, 1, 'speculō', 1, 0, 'speculo', 'speculō', null, null],

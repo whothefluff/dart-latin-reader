@@ -452,8 +452,8 @@ class _HitText {
           i > 1 &&
           isContractionApostrophe(
             hit.context[i - 1].word,
-            wordBeforeHasExpansion: hit.context[i - 2].hasExpansion,
-            wordAfterHasExpansion: token.hasExpansion,
+            wordBeforeIsPrintedShort: hit.context[i - 2].isPrintedShort,
+            wordAfterIsPrintedShort: token.isPrintedShort,
           );
       final gap = switch (i == 0 ? null : hit.context[i - 1]) {
         null => '',
@@ -461,6 +461,10 @@ class _HitText {
         final previous
             when signsWithoutSpaceBefore.any(token.word.startsWith) ||
                 isGreekRaisedPoint(token.word, wordBefore: previous.word) ||
+                isDividedWordHyphen(
+                  token.word,
+                  wordBeforeIsPrintedShort: previous.isPrintedShort,
+                ) ||
                 _openingSigns.any(previous.word.endsWith) ||
                 followsContractionApostrophe =>
           '',

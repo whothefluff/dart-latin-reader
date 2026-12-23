@@ -111,7 +111,7 @@ class WorkContentsSegment {
     required this.isNumeral,
     required this.isAbbreviation,
     required this.isLatin,
-    required this.hasExpansion,
+    required this.isPrintedShort,
     required this.isUnderBlockquote,
     required this.sourceReference,
   });
@@ -147,7 +147,7 @@ class WorkContentsSegment {
   final bool isAbbreviation;
   final String language;
   final bool isLatin;
-  final bool hasExpansion;
+  final bool isPrintedShort;
   final bool isUnderBlockquote;
   final String macronizedWord;
   final String workId;

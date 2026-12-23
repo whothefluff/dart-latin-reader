@@ -16,7 +16,7 @@ WorkContentsSegment _segment(
   String? macronLookupForm,
   String? baseNormForm,
   ProperNounState? state,
-  bool hasExpansion = false,
+  bool isPrintedShort = false,
 }) => WorkContentsSegment(
   workId: 'fables',
   parent: null,
@@ -39,7 +39,7 @@ WorkContentsSegment _segment(
   isNumeral: false,
   isAbbreviation: false,
   isLatin: true,
-  hasExpansion: hasExpansion,
+  isPrintedShort: isPrintedShort,
   isUnderBlockquote: false,
   sourceReference: '1',
 );
@@ -206,7 +206,7 @@ void main() {
       macronized: 'locūtu',
       lookupForm: 'locutus',
       macronLookupForm: 'locūtus',
-      hasExpansion: true,
+      isPrintedShort: true,
     );
 
     test('a word printed short is matched with the macrons of its expansion', () {
@@ -221,7 +221,7 @@ void main() {
     });
 
     test('a word is matched without macrons when they are hidden or the form has none', () {
-      final s = _segment(3, 's', lookupForm: 'es', macronLookupForm: 'es', hasExpansion: true);
+      final s = _segment(3, 's', lookupForm: 'es', macronLookupForm: 'es', isPrintedShort: true);
 
       expect(macronizedFormToMatch(locutu, showMacrons: false), isNull);
       expect(macronizedFormToMatch(s, showMacrons: true), isNull);
