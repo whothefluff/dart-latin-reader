@@ -123,4 +123,13 @@ void main() {
 
     expect(_suggestions, findsNothing);
   });
+
+  testWidgets('a lemma of an earlier search shows no suggestions', (tester) async {
+    await _pumpEditor(tester, ConcordanceQuery(slots: [LemmaCriterion(_puer)]), (_) {});
+
+    await tester.tap(_lemmaField);
+    await tester.pumpAndSettle();
+
+    expect(_suggestions, findsNothing);
+  });
 }
