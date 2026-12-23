@@ -109,11 +109,24 @@ void main() {
       100,
       SpellingsWithSemivowels.none,
     );
-    expect(page.hits.single.context.map((token) => (token.word, token.hasExpansion)), [
+    expect(page.hits.single.context.map((token) => (token.word, token.isPrintedShort)), [
       ('locutu', true),
       ("'", false),
       ('s', true),
     ]);
+  });
+
+  test('a word divided between two verses is found once, right before the word after it', () async {
+    await token(db, 0, 'ulti', expansion: 'ultimōsque');
+    await token(db, 1, '-', type: 4);
+    await token(db, 2, 'mosque', macron: 'mōsque', type: 6);
+    await token(db, 3, 'Britannos', position: 1, proper: ProperNounState.proper);
+    expect(await starts([const FormCriterion('ultimosque')]), [0]);
+    expect(await starts([const FormCriterion('mosque')]), isEmpty);
+    expect(
+      await starts(const [FormCriterion('ultimosque'), FormCriterion('Britannos')]),
+      [0],
+    );
   });
 
   test('distance counts words: punctuation and gaps in idx add none', () async {

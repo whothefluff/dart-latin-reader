@@ -94,12 +94,13 @@ bool isSpacedFromNext(
   final nextGoesRightAfter =
       next != null &&
       (signsWithoutSpaceBefore.any(next.word.startsWith) ||
-          isGreekRaisedPoint(next.word, wordBefore: segment.word));
+          isGreekRaisedPoint(next.word, wordBefore: segment.word) ||
+          isDividedWordHyphen(next.word, wordBeforeIsPrintedShort: segment.isPrintedShort));
   final endsWithOpeningSign = ['(', ...openingQuotationMarks].any(segment.word.endsWith);
   final joinsContraction = isContractionApostrophe(
     segment.word,
-    wordBeforeHasExpansion: previous?.hasExpansion ?? false,
-    wordAfterHasExpansion: next?.hasExpansion ?? false,
+    wordBeforeIsPrintedShort: previous?.isPrintedShort ?? false,
+    wordAfterIsPrintedShort: next?.isPrintedShort ?? false,
   );
   return !(nextGoesRightAfter || endsWithOpeningSign || joinsContraction);
 }
@@ -257,8 +258,8 @@ class PageSegments {
       [final word, final sign, final next]
           when isContractionApostrophe(
                 sign.word,
-                wordBeforeHasExpansion: word.hasExpansion,
-                wordAfterHasExpansion: next.hasExpansion,
+                wordBeforeIsPrintedShort: word.isPrintedShort,
+                wordAfterIsPrintedShort: next.isPrintedShort,
               ) &&
               fromTheFirst.map(shownText).join() == selected =>
         [word, next],

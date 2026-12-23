@@ -303,7 +303,7 @@ CREATE VIEW "library.staging.ResolvedMacronizations" AS
                                        AND WorkContents.idx = WorkMacronizations.idx
                                 -- Non-word tokens ("M.", "?") are never contract-cased
                                 LEFT JOIN UnambiguousMacronizations AS RawMatches
-                                    ON WorkContents.tokenType BETWEEN 2 AND 5 -- 6 is no Latin, whatever its letters
+                                    ON WorkContents.tokenType BETWEEN 2 AND 5 -- 6 is no Latin word of its own, whatever its letters
                                        AND WorkContents.word = RawMatches.word
                                 -- Word tokens are stored under the contract-cased form
                                 LEFT JOIN UnambiguousMacronizations AS ProperNounMatches
@@ -471,7 +471,7 @@ CREATE VIEW "library.WorkContents" AS
                                         COALESCE( Languages.val, 'la' ) AS language,
                                         WorkContents.tokenType = 3 AS isNumeral,
                                         WorkContents.tokenType = 2 AS isAbbreviation,
-                                        WorkContents.expansion IS NOT NULL AS hasExpansion,
+                                        WorkContents.tokenType = 1 AND WorkContents.expansion IS NOT NULL AS isPrintedShort,
                                         Blockquotes.workId IS NOT NULL AS isUnderBlockquote,
                                         SubdivsHierarchy.node,
                                         SubdivsHierarchy.typ,
@@ -521,7 +521,7 @@ CREATE VIEW "library.WorkContents" AS
                isNumeral,
                isAbbreviation,
                language = 'la' AS isLatin,
-               hasExpansion,
+               isPrintedShort,
                isUnderBlockquote,
                sourceReference --( SELECT name FROM WorkContentSubdivisions AS aux WHERE aux.parent = ClosestSubdivision.parent AND aux.typ = 'TITL' LIMIT 1 ) AS title
             FROM ClosestSubdivision

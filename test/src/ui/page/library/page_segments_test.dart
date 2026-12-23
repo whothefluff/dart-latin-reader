@@ -13,7 +13,7 @@ WorkContentsSegment _segment(
   bool isNumeral = false,
   bool isAbbreviation = false,
   String language = 'la',
-  bool hasExpansion = false,
+  bool isPrintedShort = false,
   String node = 'verse',
   SubdivisionType typ = SubdivisionType.verse,
   String? piece = 'poem',
@@ -42,7 +42,7 @@ WorkContentsSegment _segment(
   isNumeral: isNumeral,
   isAbbreviation: isAbbreviation,
   isLatin: language == 'la',
-  hasExpansion: hasExpansion,
+  isPrintedShort: isPrintedShort,
   isUnderBlockquote: isUnderBlockquote,
   sourceReference: '1',
 );
@@ -90,9 +90,9 @@ PageSegments _page({
 /// and an s that aren't a contraction.
 PageSegments _contractionPage({required bool showMacrons}) => _pageOf(
   [
-    (_segment(20, 'locutu', macronized: 'locūtu', hasExpansion: true), before: '\n', after: ''),
+    (_segment(20, 'locutu', macronized: 'locūtu', isPrintedShort: true), before: '\n', after: ''),
     (_segment(21, "'"), before: '', after: ''),
-    (_segment(22, 's', hasExpansion: true), before: '', after: ' '),
+    (_segment(22, 's', isPrintedShort: true), before: '', after: ' '),
     (_segment(23, 'talin'), before: '', after: ''),
     (_segment(24, "'"), before: '', after: ''),
     (_segment(25, 's'), before: '', after: ''),
@@ -106,7 +106,7 @@ PageSegments _contractionPage({required bool showMacrons}) => _pageOf(
 /// sentence.
 PageSegments _abbreviationPage() => _pageOf(
   [
-    (_segment(30, 'L', isAbbreviation: true, hasExpansion: true), before: '\n', after: ''),
+    (_segment(30, 'L', isAbbreviation: true), before: '\n', after: ''),
     (_segment(31, '.'), before: '', after: ' '),
     (_segment(32, 'Pisone'), before: '', after: ''),
     (_segment(33, '.'), before: '', after: ''),
@@ -293,12 +293,18 @@ void main() {
     test('the second word of a contraction goes right after its apostrophe', () {
       expect(
         isSpacedFromNext(
-          _segment(1, 'locutu', hasExpansion: true),
+          _segment(1, 'locutu', isPrintedShort: true),
           _segment(2, "'"),
-          _segment(3, 's', hasExpansion: true),
+          _segment(3, 's', isPrintedShort: true),
         ),
         isFalse,
       );
+    });
+
+    test('a hyphen goes right after the start of a divided word, and is spaced from a numeral', () {
+      final ulti = _segment(1, 'ulti', isPrintedShort: true);
+      expect(isSpacedFromNext(null, ulti, _segment(2, '-')), isFalse);
+      expect(isSpacedFromNext(null, _segment(1, 'V', isNumeral: true), _segment(2, '-')), isTrue);
     });
 
     test('a raised point goes right after a Greek word, and keeps its space after a Latin one', () {
@@ -315,7 +321,15 @@ void main() {
         isSpacedFromNext(
           _segment(1, 'talin'),
           _segment(2, "'"),
-          _segment(3, 's', hasExpansion: true),
+          _segment(3, 's', isPrintedShort: true),
+        ),
+        isTrue,
+      );
+      expect(
+        isSpacedFromNext(
+          _segment(1, 'talin', isPrintedShort: true),
+          _segment(2, "'"),
+          _segment(3, 'pavidissime'),
         ),
         isTrue,
       );

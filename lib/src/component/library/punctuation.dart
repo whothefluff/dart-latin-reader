@@ -16,9 +16,15 @@ const List<String> signsWithoutSpaceBefore = [
 /// Returns `true` when [sign] and the words around it correspond to something like `locutu's`.
 bool isContractionApostrophe(
   String sign, {
-  required bool wordBeforeHasExpansion,
-  required bool wordAfterHasExpansion,
-}) => wordBeforeHasExpansion && sign == apostrophe && wordAfterHasExpansion;
+  required bool wordBeforeIsPrintedShort,
+  required bool wordAfterIsPrintedShort,
+}) => wordBeforeIsPrintedShort && sign == apostrophe && wordAfterIsPrintedShort;
+
+const _hyphen = '-';
+
+/// Returns `true` when [sign] and the word before it correspond to something like `ulti-`.
+bool isDividedWordHyphen(String sign, {required bool wordBeforeIsPrintedShort}) =>
+    wordBeforeIsPrintedShort && sign == _hyphen;
 
 const _raisedPoint = '·';
 final _greekScript = RegExp(r'\p{Script=Greek}', unicode: true);

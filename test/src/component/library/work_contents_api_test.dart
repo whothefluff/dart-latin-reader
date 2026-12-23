@@ -187,7 +187,7 @@ void main() {
         contents.map(
           (segment) => (
             segment.word,
-            segment.hasExpansion,
+            segment.isPrintedShort,
             segment.lookupForm,
             segment.macronLookupForm,
           ),
@@ -226,8 +226,19 @@ void main() {
       final contents = await _contents(db, duties, 0, 2);
 
       expect(
-        contents.map((segment) => (segment.word, segment.isAbbreviation, segment.lookupForm)),
-        [('L', true, 'Lucio'), ('.', false, null), ('Pisone', false, 'Pisone')],
+        contents.map(
+          (segment) => (
+            segment.word,
+            segment.isAbbreviation,
+            segment.isPrintedShort,
+            segment.lookupForm,
+          ),
+        ),
+        [
+          ('L', true, false, 'Lucio'),
+          ('.', false, false, null),
+          ('Pisone', false, false, 'Pisone'),
+        ],
       );
     });
 

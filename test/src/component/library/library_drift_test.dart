@@ -88,6 +88,32 @@ void main() {
     );
   });
 
+  group('library.staging.ResolvedMacronizations', () {
+    test('the rest of a divided word has the macrons of its own row', () async {
+      await db.customStatement(
+        '''
+        INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx,
+                                  macronizedWord, uncertaintyBitMask )
+            VALUES ( unhex( ?, '-' ), 2, 'mosque', '8.18', 6, 1, '', -1 )
+        ''',
+        [fables],
+      );
+      await db.customStatement(
+        '''
+        INSERT INTO WorkMacronizations( workId, idx, macronizedWord, uncertaintyBitMask )
+            VALUES ( unhex( ?, '-' ), 2, 'mōsque', 0 )
+        ''',
+        [fables],
+      );
+      final rows = await db.customSelect('''
+        SELECT finalMacronizedWord, uncertaintyBitMask
+            FROM "library.staging.ResolvedMacronizations"
+            WHERE idx = 2''').get();
+
+      expect(rows.single.data.values.toList(), ['mōsque', 0]);
+    });
+  });
+
   group('WorkContentSupplementary', () {
     test('a row can give a language, indent, work, date, source, mark or milestone', () async {
       await db.customStatement(

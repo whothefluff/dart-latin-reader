@@ -53,7 +53,7 @@ CREATE TABLE "ConcordanceWorkContents"(
     "sentenceIdx" INTEGER NOT NULL,
     "wordIdx" INTEGER,
     "enclitic" TEXT,
-    "hasExpansion" BOOLEAN NOT NULL,
+    "isPrintedShort" BOOLEAN NOT NULL,
     "macronizedWord" TEXT NOT NULL,
     "isTitle" BOOLEAN NOT NULL,
     "encliticHostForm" TEXT,
@@ -426,7 +426,7 @@ getConcordanceHits(:works AS TEXT, :phrase AS TEXT, :sortNeighbour AS INTEGER):
                Context.idx AS contextIdx,
                Context.word AS contextWord,
                Context.macronizedWord AS contextMacronizedWord,
-               Context.hasExpansion AS contextHasExpansion,
+               Context.isPrintedShort AS contextIsPrintedShort,
                Context.sourceReference AS contextReference
             FROM Page
             CROSS JOIN ConcordanceWorkContents AS Context
