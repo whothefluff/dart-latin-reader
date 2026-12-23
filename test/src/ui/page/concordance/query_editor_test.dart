@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:collection';
 
 import 'package:flutter/material.dart';
@@ -61,7 +62,12 @@ Finder get _formField => find.byType(TextField);
 
 Finder get _lemmaField => find.byType(TextField);
 
+Finder get _lemmaFieldOfTheDialog =>
+    find.descendant(of: find.byType(Dialog), matching: _lemmaField);
+
 Finder get _suggestions => find.byType(ListTile);
+
+Finder get _suggestionList => find.byType(ListView);
 
 Finder get _searchButton => find.bySubtype<FilledButton>();
 
@@ -131,5 +137,27 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(_suggestions, findsNothing);
+  });
+
+  testWidgets("the dialog's lemma suggestions stay above the on-screen keyboard", (tester) async {
+    const windowHeight = 600.0;
+    const keyboardHeight = 300.0;
+    tester.view
+      ..physicalSize = const Size(800, windowHeight)
+      ..devicePixelRatio = 1
+      ..viewInsets = const FakeViewPadding(bottom: keyboardHeight);
+    addTearDown(tester.view.reset);
+    final query = ConcordanceQuery(slots: [LemmaCriterion(_puer)]);
+    await _pumpEditor(tester, query, (_) {});
+    unawaited(showQueryEditorDialog(tester.element(find.byType(QueryEditor)), query));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(_lemmaFieldOfTheDialog, 'pue');
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.getBottomLeft(_suggestionList).dy,
+      lessThanOrEqualTo(windowHeight - keyboardHeight),
+    );
   });
 }
