@@ -705,13 +705,13 @@ class _LemmaField extends ConsumerStatefulWidget {
 
 class _LemmaFieldState extends ConsumerState<_LemmaField> {
   //
-  late final _controller = TextEditingController(
-    text: switch (widget.lemma) {
-      final lemma? => lemmaLabel(lemma.entryRef, lemma.sublemma),
-      null => '',
-    },
-  );
+  late final _controller = TextEditingController(text: _pickedLemmaLabel);
   final _focusNode = FocusNode();
+
+  String? get _pickedLemmaLabel => switch (widget.lemma) {
+    final lemma? => lemmaLabel(lemma.entryRef, lemma.sublemma),
+    null => null,
+  };
 
   @override
   void dispose() {
@@ -729,7 +729,7 @@ class _LemmaFieldState extends ConsumerState<_LemmaField> {
       displayStringForOption: (choice) => lemmaLabel(choice.entryRef, choice.sublemma),
       optionsBuilder: (value) async => value.text.trim().isEmpty
           ? const <LemmaChoice>[]
-          : await ref.read(lemmaChoicesProvider(value.text).future),
+          : _untilOneIsPicked(await ref.read(lemmaChoicesProvider(value.text).future)),
       onSelected: (choice) => widget.onChanged?.call(choice),
       fieldViewBuilder: (context, controller, focusNode, onFieldSubmitted) => TextField(
         controller: controller,
@@ -779,6 +779,10 @@ class _LemmaFieldState extends ConsumerState<_LemmaField> {
       ),
     );
   }
+
+  // Lazy, because RawAutocomplete keeps the choices and shows them again at the next focus
+  Iterable<LemmaChoice> _untilOneIsPicked(Iterable<LemmaChoice> choices) =>
+      choices.where((_) => _controller.text != _pickedLemmaLabel);
 
   //
 }
