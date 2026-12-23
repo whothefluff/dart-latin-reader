@@ -36,6 +36,7 @@ import 'package:latin_reader/src/ui/page/morphology/morphological_search_page.da
 import 'package:latin_reader/src/ui/page/settings/dictionary_settings_page.dart';
 import 'package:latin_reader/src/ui/page/settings/general_settings_page.dart';
 import 'package:latin_reader/src/ui/page/settings/library_settings_page.dart';
+import 'package:latin_reader/src/ui/page/settings/settings_shell_page.dart';
 import 'package:latin_reader/src/ui/page/word_frequency/word_frequency_page.dart';
 import 'package:latin_reader/src/ui/router/config.dart';
 import 'package:logging/logging.dart';
@@ -673,6 +674,20 @@ void main() {
         expect(find.byType(ConcordancePage), findsOneWidget);
       });
     });
+  });
+
+  testWidgets('Tab reaches the settings after their page drops its focus', (tester) async {
+    await _launch(tester);
+    await tester.tap(_settingsButton);
+    await _settle(tester);
+    FocusScope.of(tester.element(find.byType(GeneralSettingsPage))).unfocus();
+    await tester.pump();
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await _settle(tester);
+
+    final focused = FocusManager.instance.primaryFocus?.context;
+    expect(focused?.findAncestorWidgetOfExactType<SettingsShellPage>(), isNotNull);
   });
 }
 
