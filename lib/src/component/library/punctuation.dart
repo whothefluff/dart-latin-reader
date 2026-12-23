@@ -4,8 +4,8 @@ const sentenceBreakPunctSigns = ['.', '!', '?', ':'];
 /// Punctuation that ends a sentence or clause, or closes a parenthesis or bracket.
 const List<String> closingPunctSigns = [...sentenceBreakPunctSigns, ',', ';', ')', ']'];
 
-const openingQuotationMarks = ['“', '‘', '«'];
-const closingQuotationMarks = ['”', '’', '»'];
+const openingQuotationMarks = ['“', '‘'];
+const closingQuotationMarks = ['”', '’'];
 const apostrophe = "'";
 const List<String> signsWithoutSpaceBefore = [
   ...closingPunctSigns,

@@ -278,14 +278,14 @@ void main() {
 
     test('punctuation, a closing quotation mark and an apostrophe go right after a word', () {
       expect(
-        [',', '”', '’', '»', "'"].map((sign) => isSpacedFromNext(null, word, _segment(2, sign))),
+        [',', '”', '’', "'"].map((sign) => isSpacedFromNext(null, word, _segment(2, sign))),
         everyElement(isFalse),
       );
     });
 
     test('a word goes right after an opening parenthesis or quotation mark', () {
       expect(
-        ['(', '“', '‘', '«'].map((sign) => isSpacedFromNext(word, _segment(2, sign), word)),
+        ['(', '“', '‘'].map((sign) => isSpacedFromNext(word, _segment(2, sign), word)),
         everyElement(isFalse),
       );
     });
