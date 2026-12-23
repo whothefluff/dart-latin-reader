@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/component/concordance/concordance_query.dart';
+import 'package:latin_reader/src/component/concordance/lemma_choices_api.dart';
 import 'package:latin_reader/src/component/library/catalog_api.dart';
 import 'package:latin_reader/src/component/settings/concordance_settings_api.dart';
 import 'package:latin_reader/src/ui/page/concordance/query_editor.dart';
@@ -14,6 +15,16 @@ class _SavedSettings extends ConcordanceSettingsNotifier {
   Future<ConcordanceSettings> build() async => const ConcordanceSettings(pageSize: 25);
   //
 }
+
+final _puer = LemmaChoice(entryRef: 'puer', dictionaryRefs: const ['puer'], sublemma: '');
+
+final _puella = LemmaChoice(entryRef: 'puella', dictionaryRefs: const ['puella'], sublemma: '');
+
+final Map<String, List<LemmaChoice>> _lemmaChoicesByPrefix = {
+  'pue': [_puer, _puella],
+  'puer': [_puer],
+  'puella': [_puella],
+};
 
 Future<void> _pumpEditor(
   WidgetTester tester,
@@ -30,6 +41,9 @@ Future<void> _pumpEditor(
           ),
         ),
         concordanceSettingsNotifierProvider.overrideWith(_SavedSettings.new),
+        ..._lemmaChoicesByPrefix.entries.map(
+          (entry) => lemmaChoicesProvider(entry.key).overrideWith((_) => LemmaChoices(entry.value)),
+        ),
       ],
       child: MaterialApp(
         home: Scaffold(
@@ -44,6 +58,10 @@ Future<void> _pumpEditor(
 }
 
 Finder get _formField => find.byType(TextField);
+
+Finder get _lemmaField => find.byType(TextField);
+
+Finder get _suggestions => find.byType(ListTile);
 
 Finder get _searchButton => find.bySubtype<FilledButton>();
 
@@ -86,5 +104,23 @@ void main() {
     expect(canSearch(), isTrue);
     await _tapSearch(tester);
     expect(searched?.slots, [const FormCriterion('puellam')]);
+  });
+
+  testWidgets('a picked lemma shows no suggestions when its field gets the focus again', (
+    tester,
+  ) async {
+    await _pumpEditor(tester, ConcordanceQuery(slots: [LemmaCriterion(_puer)]), (_) {});
+    await tester.enterText(_lemmaField, 'pue');
+    await tester.pumpAndSettle();
+    expect(_suggestions, findsNWidgets(2));
+    await tester.tap(find.widgetWithText(ListTile, 'puella'));
+    await tester.pumpAndSettle();
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+
+    await tester.tap(_lemmaField);
+    await tester.pumpAndSettle();
+
+    expect(_suggestions, findsNothing);
   });
 }
