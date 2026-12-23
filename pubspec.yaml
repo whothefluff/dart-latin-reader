@@ -39,7 +39,6 @@ dependencies:
 
 dev_dependencies:
   build_runner: any
-  build_verify: any
   drift_dev: ^2.28.0
   flutter_lints: ^6.0.0
   flutter_test:
