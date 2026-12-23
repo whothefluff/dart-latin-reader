@@ -19,7 +19,8 @@ class ProperNounStateConverter extends TypeConverter<ProperNounState, int> {
 enum ProperNounState {
   common(0),
   proper(1),
-  either(2);
+  either(2),
+  ;
 
   const ProperNounState(this.code);
 

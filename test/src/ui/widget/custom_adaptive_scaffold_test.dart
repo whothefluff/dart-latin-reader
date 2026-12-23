@@ -9,7 +9,8 @@ import 'adaptive_navigation_fixture.dart';
 enum _Layout {
   bottom(500, left: 0, bottomInset: 80),
   compact(720, left: 88, bottomInset: 0),
-  extended(960, left: 208, bottomInset: 0);
+  extended(960, left: 208, bottomInset: 0),
+  ;
 
   const _Layout(
     this.width, {
