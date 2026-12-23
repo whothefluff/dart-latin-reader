@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../component/dictionary/dictionary_alphabets_api.dart';
 import '../../../component/dictionary/dictionary_entries_api.dart';
 import '../../router/config.dart';
+import '../../widget/choice_menu.dart';
 import '../../widget/custom_adaptive_scaffold/breakpoints.dart';
 import '../../widget/lemma_text.dart';
 import '../../widget/page_scaffold.dart';
@@ -500,17 +501,14 @@ class AlphabetDropdown extends StatelessWidget {
   @override
   Widget build(context) => Align(
     alignment: Alignment.bottomRight,
-    child: PopupMenuButton<String>(
-      icon: const Icon(Icons.sort_by_alpha),
-      itemBuilder: (_) => alphabet
-          .map(
-            (letter) => PopupMenuItem(
-              value: letter,
-              child: Text(letter),
-            ),
-          )
-          .toList(),
-      onSelected: onLetterSelected,
+    child: ChoiceMenu<String>(
+      labelsByChoice: Map.fromIterables(alphabet.letters, alphabet.letters),
+      onPicked: onLetterSelected,
+      buttonBuilder: (openOrClose) => IconButton(
+        tooltip: MaterialLocalizations.of(context).showMenuTooltip,
+        icon: const Icon(Icons.sort_by_alpha),
+        onPressed: openOrClose,
+      ),
     ),
   );
   //

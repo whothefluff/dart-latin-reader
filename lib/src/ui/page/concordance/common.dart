@@ -11,11 +11,21 @@ String sortLabel(ConcordanceSort sort) => switch (sort) {
   ConcordanceSort.precedingWord => 'Preceding word',
 };
 
+final Map<ConcordanceSort, String> sortLabels = Map.fromIterables(
+  ConcordanceSort.values,
+  ConcordanceSort.values.map(sortLabel),
+);
+
 String titlesLabel(ConcordanceTitles titles) => switch (titles) {
   ConcordanceTitles.included => 'Included',
   ConcordanceTitles.excluded => 'Left out',
   ConcordanceTitles.only => 'Only titles',
 };
+
+final Map<ConcordanceTitles, String> titlesLabels = Map.fromIterables(
+  ConcordanceTitles.values,
+  ConcordanceTitles.values.map(titlesLabel),
+);
 
 String featureLabel(GrammarFeature feature) => switch (feature) {
   GrammarFeature.partOfSpeech => 'Part of speech',

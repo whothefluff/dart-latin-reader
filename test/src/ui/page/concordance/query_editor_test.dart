@@ -5,10 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/component/concordance/concordance_query.dart';
+import 'package:latin_reader/src/component/concordance/grammar_values_api.dart';
 import 'package:latin_reader/src/component/concordance/lemma_choices_api.dart';
 import 'package:latin_reader/src/component/library/catalog_api.dart';
 import 'package:latin_reader/src/component/settings/concordance_settings_api.dart';
 import 'package:latin_reader/src/ui/page/concordance/query_editor.dart';
+import 'package:latin_reader/src/ui/widget/compact_dropdown.dart';
 
 /// Saved settings, without the platform storage behind them
 class _SavedSettings extends ConcordanceSettingsNotifier {
@@ -42,6 +44,11 @@ Future<void> _pumpEditor(
           ),
         ),
         concordanceSettingsNotifierProvider.overrideWith(_SavedSettings.new),
+        grammarValuesProvider.overrideWith(
+          (_) async => GrammarValues(const [
+            GrammarValueRow.fromSql(partOfSpeech: 'noun', feature: 'number', value: 'singular'),
+          ]),
+        ),
         ..._lemmaChoicesByPrefix.entries.map(
           (entry) => lemmaChoicesProvider(entry.key).overrideWith((_) => LemmaChoices(entry.value)),
         ),
@@ -68,6 +75,14 @@ Finder get _lemmaFieldOfTheDialog =>
 Finder get _suggestions => find.byType(ListTile);
 
 Finder get _suggestionList => find.byType(ListView);
+
+Finder get _distanceDropdown => find.byType(CompactDropdown<int?>);
+
+Finder get _numberDropdown => find.byKey(const ValueKey(GrammarFeature.number));
+
+Finder get _choiceOfAny => find.byKey(const ValueKey<String?>(null));
+
+Finder get _choiceOfAnyDistance => find.byKey(const ValueKey<int?>(null));
 
 Finder get _searchButton => find.bySubtype<FilledButton>();
 
@@ -159,5 +174,47 @@ void main() {
       tester.getBottomLeft(_suggestionList).dy,
       lessThanOrEqualTo(windowHeight - keyboardHeight),
     );
+  });
+
+  testWidgets('a grammatical feature can go back to any value', (tester) async {
+    ConcordanceQuery? searched;
+    final singularNoun = GrammarFilter(
+      const {GrammarFeature.partOfSpeech: 'noun', GrammarFeature.number: 'singular'},
+    );
+    await _pumpEditor(
+      tester,
+      ConcordanceQuery(slots: [GrammarCriterion(singularNoun)]),
+      (query) => searched = query,
+    );
+
+    await tester.tap(_numberDropdown);
+    await tester.pumpAndSettle();
+    await tester.tap(_choiceOfAny);
+    await tester.pumpAndSettle();
+    await _tapSearch(tester);
+
+    expect(searched?.slots, [
+      GrammarCriterion(GrammarFilter(const {GrammarFeature.partOfSpeech: 'noun'})),
+    ]);
+  });
+
+  testWidgets('the distance between two words can go back to any', (tester) async {
+    ConcordanceQuery? searched;
+    await _pumpEditor(
+      tester,
+      ConcordanceQuery(
+        slots: const [FormCriterion('bona'), FormCriterion('puella')],
+        distances: const [3],
+      ),
+      (query) => searched = query,
+    );
+
+    await tester.tap(_distanceDropdown);
+    await tester.pumpAndSettle();
+    await tester.tap(_choiceOfAnyDistance);
+    await tester.pumpAndSettle();
+    await _tapSearch(tester);
+
+    expect(searched?.distances, [null]);
   });
 }
