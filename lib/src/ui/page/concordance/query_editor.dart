@@ -10,6 +10,8 @@ import '../../../component/library/catalog_api.dart';
 import '../../../component/library/semivowel_orthography.dart';
 import '../../../component/settings/concordance_settings_api.dart';
 import '../../../component/word_frequency/library_selection_api.dart';
+import '../../widget/choice_menu.dart';
+import '../../widget/compact_dropdown.dart';
 import '../../widget/labeled_dropdown.dart';
 import '../../widget/lemma_text.dart';
 import '../../widget/library_filter_dialog.dart';
@@ -232,25 +234,19 @@ class _QueryEditorState extends ConsumerState<QueryEditor> {
             LabeledDropdown<ConcordanceTitles>(
               label: 'Titles',
               value: _titles,
-              items: ConcordanceTitles.values
-                  .map(
-                    (titles) => DropdownMenuItem(value: titles, child: Text(titlesLabel(titles))),
-                  )
-                  .toList(),
-              onChanged: enabled ? (titles) => setState(() => _titles = titles ?? _titles) : null,
+              labelsByValue: titlesLabels,
+              onChanged: enabled ? (titles) => setState(() => _titles = titles) : null,
             ),
             LabeledDropdown<ConcordanceSort>(
               label: 'Sort by',
               value: _sort,
-              items: ConcordanceSort.values
-                  .map((sort) => DropdownMenuItem(value: sort, child: Text(sortLabel(sort))))
-                  .toList(),
-              onChanged: enabled ? (sort) => setState(() => _sort = sort ?? _sort) : null,
+              labelsByValue: sortLabels,
+              onChanged: enabled ? (sort) => setState(() => _sort = sort) : null,
             ),
             LabeledDropdown<int>(
               label: 'Per page',
               value: pageSize,
-              items: pageSizeItems(_pageSizes, pageSize, count),
+              labelsByValue: pageSizeLabels(_pageSizes, pageSize, count),
               onChanged: enabled
                   ? (picked) async {
                       final size = await pickPageSize(
@@ -514,21 +510,20 @@ class _SlotEditor extends StatelessWidget {
   /// Null while the query can't be searched
   final VoidCallback? onSubmitted;
 
-  static const _distances = {
+  static const Map<int?, String> _distances = {
     1: 'right after',
     2: 'within 2 words after',
     3: 'within 3 words after',
     5: 'within 5 words after',
     10: 'within 10 words after',
-    // DropdownButton shows its hint for a null value, so 0 stands for null
-    0: 'anywhere after, same sentence',
+    null: 'anywhere after, same sentence',
   };
 
   @override
   Widget build(context) {
     final theme = Theme.of(context);
     final onChanged = this.onChanged;
-    final distance = draft.distance ?? 0;
+    final distance = draft.distance;
     // A distance from elsewhere (a link) may not be one of the usual ones
     final distances = {
       ..._distances,
@@ -543,19 +538,12 @@ class _SlotEditor extends StatelessWidget {
             child: Row(
               children: [
                 Icon(Icons.subdirectory_arrow_right, size: 18, color: theme.hintColor),
-                const SizedBox(width: 8),
-                DropdownButton<int>(
+                CompactDropdown<int?>(
                   value: distance,
-                  isDense: true,
-                  borderRadius: const BorderRadius.all(Radius.circular(8)),
-                  items: distances.entries
-                      .map((entry) => DropdownMenuItem(value: entry.key, child: Text(entry.value)))
-                      .toList(),
+                  labelsByValue: distances,
                   onChanged: onChanged == null
                       ? null
-                      : (value) => onChanged(
-                          draft.withDistance(value == 0 ? null : (value ?? draft.distance)),
-                        ),
+                      : (distance) => onChanged(draft.withDistance(distance)),
                 ),
               ],
             ),
@@ -811,6 +799,7 @@ class _GrammarFields extends ConsumerWidget {
           runSpacing: 12,
           children: [
             _FeatureDropdown(
+              key: const ValueKey(GrammarFeature.partOfSpeech),
               feature: GrammarFeature.partOfSpeech,
               value: partOfSpeech,
               options: values?.partsOfSpeech ?? const [],
@@ -830,6 +819,7 @@ class _GrammarFields extends ConsumerWidget {
                 .where((entry) => entry.options.isNotEmpty)
                 .map(
                   (entry) => _FeatureDropdown(
+                    key: ValueKey(entry.feature),
                     feature: entry.feature,
                     value: grammar.values[entry.feature],
                     options: grammarOrder(entry.options),
@@ -871,6 +861,7 @@ class _GrammarFields extends ConsumerWidget {
 
 class _FeatureDropdown extends StatelessWidget {
   const _FeatureDropdown({
+    super.key,
     required this.feature,
     required this.value,
     required this.options,
@@ -887,37 +878,47 @@ class _FeatureDropdown extends StatelessWidget {
   /// Null disables the dropdown
   final ValueChanged<String?>? onChanged;
 
-  /// DropdownButton shows its hint for a null value, so '' stands for any
-  static const _any = '';
+  static const double _width = 176;
 
   @override
   Widget build(context) {
-    final onChanged = this.onChanged;
+    final labels = <String?, String>{
+      null: 'Any',
+      ...Map.fromIterables(options, options.map(grammarValueLabel)),
+    };
+    final shown = options.contains(value) ? value : null;
+    final disabledColor = onChanged == null ? Theme.of(context).disabledColor : null;
     return SizedBox(
-      width: 176,
-      child: InputDecorator(
-        decoration: InputDecoration(
-          labelText: featureLabel(feature),
-          enabled: onChanged != null,
-          border: const OutlineInputBorder(),
-          isDense: true,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        ),
-        child: DropdownButtonHideUnderline(
-          child: DropdownButton<String>(
-            value: options.contains(value) ? value : _any,
-            isDense: true,
-            isExpanded: true,
-            borderRadius: const BorderRadius.all(Radius.circular(8)),
-            items: [
-              const DropdownMenuItem(value: _any, child: Text('Any')),
-              ...options.map(
-                (option) => DropdownMenuItem(value: option, child: Text(grammarValueLabel(option))),
-              ),
-            ],
-            onChanged: onChanged == null
-                ? null
-                : (option) => onChanged(option == _any ? null : option),
+      width: _width,
+      child: ChoiceMenu<String?>(
+        labelsByChoice: labels,
+        current: shown,
+        menuStyle: const MenuStyle(fixedSize: WidgetStatePropertyAll(Size.fromWidth(_width))),
+        onPicked: onChanged,
+        buttonBuilder: (openOrClose) => InkWell(
+          onTap: openOrClose,
+          borderRadius: const BorderRadius.all(Radius.circular(4)), // OutlineInputBorder's default
+          child: InputDecorator(
+            decoration: InputDecoration(
+              labelText: featureLabel(feature),
+              enabled: openOrClose != null,
+              border: const OutlineInputBorder(),
+              isDense: true,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    labels[shown]!,
+                    style: TextTheme.of(context).titleMedium?.copyWith(color: disabledColor),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                Icon(Icons.arrow_drop_down, color: disabledColor),
+              ],
+            ),
           ),
         ),
       ),

@@ -13,23 +13,23 @@ const _customPageSize = -1;
 /// - the [offered] sizes,
 /// - [current] if it's another,
 /// - and "Custom…"
-List<DropdownMenuItem<int>> pageSizeItems(
+Map<int, String> pageSizeLabels(
   Iterable<int> offered,
   int current,
   NumberFormat count,
-) => [
-  ..._sizes(offered, current).map(
-    (size) => DropdownMenuItem(value: size, child: Text(count.format(size))),
+) => {
+  ...Map.fromEntries(
+    _sizes(offered, current).map((size) => MapEntry(size, count.format(size))),
   ),
-  const DropdownMenuItem(value: _customPageSize, child: Text('Custom…')),
-];
+  _customPageSize: 'Custom…',
+};
 
-/// The size [picked] in [pageSizeItems].
+/// The size [picked] in [pageSizeLabels].
 ///
 /// Null when the dialog is cancelled
 Future<int?> pickPageSize(
   BuildContext context,
-  int? picked, {
+  int picked, {
   required int current,
   required String title,
 }) async {

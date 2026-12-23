@@ -258,7 +258,7 @@ class _FilterSheetState extends State<_FilterSheet> {
             start: LabeledDropdown<int>(
               label: 'Per page:',
               value: _settings.pageSize,
-              items: pageSizeItems(_pageSizes, _settings.pageSize, count),
+              labelsByValue: pageSizeLabels(_pageSizes, _settings.pageSize, count),
               onChanged: (v) async {
                 final size = await pickPageSize(
                   context,
@@ -281,15 +281,8 @@ class _FilterSheetState extends State<_FilterSheet> {
             start: LabeledDropdown<bool>(
               label: 'Order:',
               value: _settings.ascending,
-              items: const [
-                DropdownMenuItem(value: false, child: Text('Descending')),
-                DropdownMenuItem(value: true, child: Text('Ascending')),
-              ],
-              onChanged: (v) {
-                if (v != null) {
-                  setState(() => _settings = _settings.copyWith(ascending: v));
-                }
-              },
+              labelsByValue: const {false: 'Descending', true: 'Ascending'},
+              onChanged: (v) => setState(() => _settings = _settings.copyWith(ascending: v)),
             ),
             end: _LabeledCheckbox(
               label: 'Consider Macrons',

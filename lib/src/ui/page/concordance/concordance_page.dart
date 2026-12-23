@@ -14,6 +14,7 @@ import '../../../component/library/reading_start_api.dart';
 import '../../../component/settings/concordance_settings_api.dart';
 import '../../../component/settings/reader_settings_api.dart';
 import '../../router/config.dart';
+import '../../widget/choice_menu.dart';
 import '../../widget/custom_adaptive_scaffold/breakpoints.dart';
 import '../../widget/page_scaffold.dart';
 import '../../widget/show_error.dart';
@@ -324,14 +325,15 @@ class _HitList extends ConsumerWidget {
                   style: Theme.of(context).textTheme.labelLarge,
                 ),
               ),
-              PopupMenuButton<ConcordanceSort>(
-                tooltip: 'Sort',
-                icon: const Icon(Icons.sort),
-                initialValue: query.sort,
-                onSelected: (sort) => _search(context, query.withSort(sort), locked: locked),
-                itemBuilder: (_) => ConcordanceSort.values
-                    .map((sort) => PopupMenuItem(value: sort, child: Text(sortLabel(sort))))
-                    .toList(),
+              ChoiceMenu<ConcordanceSort>(
+                labelsByChoice: sortLabels,
+                current: query.sort,
+                onPicked: (sort) => _search(context, query.withSort(sort), locked: locked),
+                buttonBuilder: (openOrClose) => IconButton(
+                  tooltip: 'Sort',
+                  icon: const Icon(Icons.sort),
+                  onPressed: openOrClose,
+                ),
               ),
             ],
           ),
