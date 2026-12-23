@@ -42,7 +42,8 @@ class ConcordancePage extends StatelessWidget {
       title: const Text('Concordance'),
       actions: const [_SettingsButton()],
     ),
-    body: _Editor(initial: query),
+    // RawAutocomplete fits its options into the nearest overlay
+    body: Overlay.wrap(child: _Editor(initial: query)),
   );
 
   //

@@ -753,27 +753,25 @@ class _LemmaFieldState extends ConsumerState<_LemmaField> {
         },
         onSubmitted: (_) => onFieldSubmitted(),
       ),
-      optionsViewBuilder: (context, onSelected, options) => Align(
-        alignment: AlignmentDirectional.topStart,
-        child: Material(
-          elevation: 4,
-          borderRadius: const BorderRadius.all(Radius.circular(8)),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxHeight: 280, maxWidth: 420),
-            child: ListView(
-              padding: EdgeInsets.zero,
-              shrinkWrap: true,
-              children: options
-                  .map(
-                    (choice) => ListTile(
-                      dense: true,
-                      title: Text(lemmaLabel(choice.entryRef, choice.sublemma)),
-                      subtitle: Text(lemmaDetails(choice)),
-                      onTap: () => onSelected(choice),
-                    ),
-                  )
-                  .toList(),
-            ),
+      optionsViewOpenDirection: OptionsViewOpenDirection.mostSpace,
+      optionsViewBuilder: (context, onSelected, options) => Material(
+        elevation: 4,
+        borderRadius: const BorderRadius.all(Radius.circular(8)),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxHeight: 280, maxWidth: 420),
+          child: ListView(
+            padding: EdgeInsets.zero,
+            shrinkWrap: true,
+            children: options
+                .map(
+                  (choice) => ListTile(
+                    dense: true,
+                    title: Text(lemmaLabel(choice.entryRef, choice.sublemma)),
+                    subtitle: Text(lemmaDetails(choice)),
+                    onTap: () => onSelected(choice),
+                  ),
+                )
+                .toList(),
           ),
         ),
       ),
