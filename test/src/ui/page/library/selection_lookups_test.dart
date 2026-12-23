@@ -64,6 +64,18 @@ Future<BuildContext> _pumpPage(WidgetTester tester) async {
   return pageContext;
 }
 
+Future<void> _showALookupErrorPastItsTimeout(WidgetTester tester) async {
+  final pageContext = await _pumpPage(tester);
+  await lookUpThenOpen<String>(
+    pageContext,
+    lookUp: () async => throw Exception('database is locked'),
+    open: (_) async {},
+  );
+  await tester.pumpAndSettle();
+  await tester.pump(tester.widget<SnackBar>(find.byType(SnackBar)).duration);
+  await tester.pumpAndSettle();
+}
+
 Finder get _lookupMenuButtonLabel =>
     find.descendant(of: find.byType(AdaptiveTextSelectionToolbar), matching: find.byType(Text));
 
@@ -145,6 +157,23 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(opened, ['amo']);
+    });
+
+    testWidgets('a lookup error goes away after its timeout', (tester) async {
+      await _showALookupErrorPastItsTimeout(tester);
+
+      expect(find.byType(SnackBar), findsNothing);
+    });
+
+    testWidgets('a lookup error waits for a screen reader', (tester) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(
+        accessibleNavigation: true,
+      );
+      addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+
+      await _showALookupErrorPastItsTimeout(tester);
+
+      expect(find.byType(SnackBar), findsOneWidget);
     });
   });
 
