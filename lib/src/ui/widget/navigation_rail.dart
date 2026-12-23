@@ -14,11 +14,11 @@ import 'package:flutter/rendering.dart';
 /// Changes height to width and vertical gestures for horizontal gestures
 
 // These constants are based on contants in bottom_sheet.dart like _bottomSheetEnterDuration
-const Duration _navRailEnterDuration = Duration(milliseconds: 250);
-const Duration _navRailExitDuration = Duration(milliseconds: 200);
+const _navRailEnterDuration = Duration(milliseconds: 250);
+const _navRailExitDuration = Duration(milliseconds: 200);
 const Curve _modalNavRailCurve = Easing.standardDecelerate;
-const double _minFlingVelocity = 700.0;
-const double _closeProgressThreshold = 0.5;
+const _minFlingVelocity = 700.0;
+const _closeProgressThreshold = 0.5;
 const double _defaultScrollControlDisabledMaxWidthRatio = 9.0 / 16.0;
 
 //Based on BottomSheetDragStartHandler
@@ -279,7 +279,7 @@ class ModalNavigationRailRoute<T> extends PopupRoute<T> {
   ///  * [ModalBarrier], which uses this field as onTapHint when it has an onTap action.
   final String? barrierOnTapHint;
 
-  final ValueNotifier<EdgeInsets> _clipDetailsNotifier = ValueNotifier<EdgeInsets>(EdgeInsets.zero);
+  final _clipDetailsNotifier = ValueNotifier<EdgeInsets>(EdgeInsets.zero);
 
   @override
   void dispose() {
@@ -918,7 +918,7 @@ class _NavigationRailState extends State<NavigationRail> {
 
   bool get _dismissUnderway => widget.animationController!.status == AnimationStatus.reverse;
 
-  Set<WidgetState> dragHandleMaterialState = <WidgetState>{};
+  var dragHandleMaterialState = <WidgetState>{};
 
   void _handleDragStart(DragStartDetails details) {
     setState(() {

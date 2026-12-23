@@ -8,4 +8,4 @@ String entryRefText(String entryRef) => entryRef.replaceAllMapped(
 String lemmaLabel(String entryRef, String sublemma) =>
     sublemma.isEmpty ? entryRefText(entryRef) : '$sublemma · under ${entryRefText(entryRef)}';
 
-const List<String> _superscripts = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+const _superscripts = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];

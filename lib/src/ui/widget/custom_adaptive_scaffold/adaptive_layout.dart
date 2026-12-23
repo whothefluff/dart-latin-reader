@@ -216,15 +216,15 @@ class AdaptiveLayout extends StatefulWidget {
 class _AdaptiveLayoutState extends State<AdaptiveLayout> with TickerProviderStateMixin {
   //
   late AnimationController _controller;
-  late final CurvedAnimation _sizeAnimation = CurvedAnimation(
+  late final _sizeAnimation = CurvedAnimation(
     parent: _controller,
     curve: Curves.easeInOutCubic,
   );
-  late Map<String, SlotLayoutConfig?> chosenWidgets = <String, SlotLayoutConfig?>{};
-  Map<String, Size?> slotSizes = <String, Size?>{};
-  Map<String, ValueNotifier<Key?>> notifiers = <String, ValueNotifier<Key?>>{};
-  Set<String> isAnimating = <String>{};
-  bool _firstBuildDone = false;
+  late var chosenWidgets = <String, SlotLayoutConfig?>{};
+  var slotSizes = <String, Size?>{};
+  var notifiers = <String, ValueNotifier<Key?>>{};
+  var isAnimating = <String>{};
+  var _firstBuildDone = false;
 
   @override
   void initState() {

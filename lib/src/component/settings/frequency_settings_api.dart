@@ -104,7 +104,7 @@ class FrequencySettings {
   final bool showSummary;
   final FormTapAction formTapAction;
   final NarrowLemmaCoverage narrowLemmaCoverage;
-  static const bool _defaultShowSummary = true;
+  static const _defaultShowSummary = true;
   static const FormTapAction _defaultFormTapAction = FormTapAction.ask;
   static const NarrowLemmaCoverage _defaultNarrowLemmaCoverage = NarrowLemmaCoverage.anyCandidate;
 

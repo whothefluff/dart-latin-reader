@@ -514,7 +514,7 @@ class _SlotEditor extends StatelessWidget {
   /// Null while the query can't be searched
   final VoidCallback? onSubmitted;
 
-  static const Map<int, String> _distances = {
+  static const _distances = {
     1: 'right after',
     2: 'within 2 words after',
     3: 'within 3 words after',

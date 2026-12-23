@@ -8,7 +8,7 @@ import 'package:yaml/yaml.dart';
 class AppConfig {
   AppConfig._();
 
-  static final AppConfig _instance = AppConfig._();
+  static final _instance = AppConfig._();
   static YamlMap? _config;
   static final Map<String, Level> _logLevels = {
     'ALL': Level.ALL,

@@ -18,89 +18,89 @@ class Breakpoints {
   /// case that no other breakpoint is active.
   ///
   /// It is active from a width of -1 dp to infinity.
-  static const Breakpoint standard = Breakpoint.standard();
+  static const standard = Breakpoint.standard();
 
   /// A window whose width is less than 600 dp and greater than 0 dp.
-  static const Breakpoint small = Breakpoint.small();
+  static const small = Breakpoint.small();
 
   /// A window whose width is greater than 0 dp.
-  static const Breakpoint smallAndUp = Breakpoint.small(andUp: true);
+  static const smallAndUp = Breakpoint.small(andUp: true);
 
   /// A desktop screen whose width is less than 600 dp and greater than 0 dp.
-  static const Breakpoint smallDesktop = Breakpoint.small(
+  static const smallDesktop = Breakpoint.small(
     platform: Breakpoint.desktop,
   );
 
   /// A mobile screen whose width is less than 600 dp and greater than 0 dp.
-  static const Breakpoint smallMobile = Breakpoint.small(
+  static const smallMobile = Breakpoint.small(
     platform: Breakpoint.mobile,
   );
 
   /// A window whose width is between 600 dp and 840 dp.
-  static const Breakpoint medium = Breakpoint.medium();
+  static const medium = Breakpoint.medium();
 
   /// A window whose width is greater than 600 dp.
-  static const Breakpoint mediumAndUp = Breakpoint.medium(andUp: true);
+  static const mediumAndUp = Breakpoint.medium(andUp: true);
 
   /// A desktop window whose width is between 600 dp and 840 dp.
-  static const Breakpoint mediumDesktop = Breakpoint.medium(
+  static const mediumDesktop = Breakpoint.medium(
     platform: Breakpoint.desktop,
   );
 
   /// A mobile window whose width is between 600 dp and 840 dp.
-  static const Breakpoint mediumMobile = Breakpoint.medium(
+  static const mediumMobile = Breakpoint.medium(
     platform: Breakpoint.mobile,
   );
 
   /// A window whose width is between 840 dp and 1200 dp.
-  static const Breakpoint mediumLarge = Breakpoint.mediumLarge();
+  static const mediumLarge = Breakpoint.mediumLarge();
 
   /// A window whose width is greater than 840 dp.
-  static const Breakpoint mediumLargeAndUp = Breakpoint.mediumLarge(
+  static const mediumLargeAndUp = Breakpoint.mediumLarge(
     andUp: true,
   );
 
   /// A desktop window whose width is between 840 dp and 1200 dp.
-  static const Breakpoint mediumLargeDesktop = Breakpoint.mediumLarge(
+  static const mediumLargeDesktop = Breakpoint.mediumLarge(
     platform: Breakpoint.desktop,
   );
 
   /// A mobile window whose width is between 840 dp and 1200 dp.
-  static const Breakpoint mediumLargeMobile = Breakpoint.mediumLarge(
+  static const mediumLargeMobile = Breakpoint.mediumLarge(
     platform: Breakpoint.mobile,
   );
 
   /// A window whose width is between 1200 dp and 1600 dp.
-  static const Breakpoint large = Breakpoint.large();
+  static const large = Breakpoint.large();
 
   /// A window whose width is greater than 1200 dp.
-  static const Breakpoint largeAndUp = Breakpoint.large(andUp: true);
+  static const largeAndUp = Breakpoint.large(andUp: true);
 
   /// A desktop window whose width is between 1200 dp and 1600 dp.
-  static const Breakpoint largeDesktop = Breakpoint.large(
+  static const largeDesktop = Breakpoint.large(
     platform: Breakpoint.desktop,
   );
 
   /// A mobile window whose width is between 1200 dp and 1600 dp.
-  static const Breakpoint largeMobile = Breakpoint.large(
+  static const largeMobile = Breakpoint.large(
     platform: Breakpoint.mobile,
   );
 
   /// A window whose width is greater than 1600 dp.
-  static const Breakpoint extraLarge = Breakpoint.extraLarge();
+  static const extraLarge = Breakpoint.extraLarge();
 
   /// A desktop window whose width is greater than 1600 dp.
-  static const Breakpoint extraLargeDesktop = Breakpoint.extraLarge(
+  static const extraLargeDesktop = Breakpoint.extraLarge(
     platform: Breakpoint.desktop,
   );
 
   /// A mobile window whose width is greater than 1600 dp.
-  static const Breakpoint extraLargeMobile = Breakpoint.extraLarge(
+  static const extraLargeMobile = Breakpoint.extraLarge(
     platform: Breakpoint.mobile,
   );
 
   /// A list of all the standard breakpoints.
-  static const List<Breakpoint> all = <Breakpoint>[
+  static const all = <Breakpoint>[
     smallDesktop,
     smallMobile,
     small,
@@ -233,14 +233,14 @@ class Breakpoint {
       maxPanes = 3;
 
   /// A set of [TargetPlatform]s that the [Breakpoint] will be active on desktop.
-  static const Set<TargetPlatform> desktop = <TargetPlatform>{
+  static const desktop = <TargetPlatform>{
     TargetPlatform.linux,
     TargetPlatform.macOS,
     TargetPlatform.windows,
   };
 
   /// A set of [TargetPlatform]s that the [Breakpoint] will be active on mobile.
-  static const Set<TargetPlatform> mobile = <TargetPlatform>{
+  static const mobile = <TargetPlatform>{
     TargetPlatform.android,
     TargetPlatform.fuchsia,
     TargetPlatform.iOS,

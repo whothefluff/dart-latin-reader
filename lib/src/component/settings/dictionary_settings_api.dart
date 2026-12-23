@@ -66,7 +66,7 @@ class DictionarySettings {
 
   /// Whether an entry with several senses starts with the first one open
   final bool openFirstSense;
-  static const bool _defaultOpenFirstSense = false;
+  static const _defaultOpenFirstSense = false;
 
   /// Returns a copy with the given fields replaced.
   DictionarySettings copyWith({

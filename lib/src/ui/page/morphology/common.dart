@@ -91,8 +91,8 @@ class _MorphDataSlidesState extends State<_MorphDataSlides> with TickerProviderS
   final Duration _animationDuration = kTabScrollDuration;
   late PageController _pageViewController;
   late TabController _tabController;
-  int _currentPageIndex = 0;
-  bool _isAnimating = false;
+  var _currentPageIndex = 0;
+  var _isAnimating = false;
 
   @override
   void initState() {

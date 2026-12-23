@@ -83,11 +83,11 @@ class SearchTerm {
     return RegExp(useLike ? '^${pattern.join()}\$' : pattern.join(), caseSensitive: false);
   }
 
-  static final RegExp _quoted = RegExp(r'''^(["'])(.*)\1$''');
-  static final RegExp _wildcards = RegExp('[*%?_]');
-  static final RegExp _macrons = RegExp('[āēīōūȳĀĒĪŌŪȲ]');
+  static final _quoted = RegExp(r'''^(["'])(.*)\1$''');
+  static final _wildcards = RegExp('[*%?_]');
+  static final _macrons = RegExp('[āēīōūȳĀĒĪŌŪȲ]');
 
-  static const Map<String, String> _plain = {
+  static const _plain = {
     'ā': 'a', 'ē': 'e', 'ī': 'i', 'ō': 'o', 'ū': 'u', 'ȳ': 'y', //
     'Ā': 'A', 'Ē': 'E', 'Ī': 'I', 'Ō': 'O', 'Ū': 'U', 'Ȳ': 'Y',
   };

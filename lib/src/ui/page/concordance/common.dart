@@ -44,7 +44,7 @@ List<String> grammarOrder(Iterable<String> values) {
   return values.sorted((a, b) => rank(a) == rank(b) ? a.compareTo(b) : rank(a) - rank(b));
 }
 
-const List<String> _grammarOrder = [
+const _grammarOrder = [
   'nominative', 'genitive', 'dative', 'accusative', 'ablative', 'vocative', 'locative', //
   'singular', 'plural',
   'masculine', 'feminine', 'neuter',

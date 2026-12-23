@@ -35,7 +35,7 @@ import '../../widget/show_error.dart';
 import '../../widget/show_loading.dart';
 import '../settings/settings_shell_page.dart' show SettingsTab;
 
-const BorderRadius _controlBorderRadius = BorderRadius.all(Radius.circular(8));
+const _controlBorderRadius = BorderRadius.all(Radius.circular(8));
 
 class WordFrequencyPage extends ConsumerWidget {
   const WordFrequencyPage({
@@ -755,7 +755,7 @@ class _TableHeader extends StatelessWidget {
   final bool ascending;
   final VoidCallback onToggleOrder;
 
-  static const EdgeInsets _sortPadding = EdgeInsets.symmetric(horizontal: 8, vertical: 4);
+  static const _sortPadding = EdgeInsets.symmetric(horizontal: 8, vertical: 4);
 
   @override
   Widget build(context) {

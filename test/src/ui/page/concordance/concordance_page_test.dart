@@ -20,7 +20,7 @@ class _SavedSettings extends ConcordanceSettingsNotifier {
 LemmaChoice _lemma(String entryRef) =>
     LemmaChoice(entryRef: entryRef, dictionaryRefs: [entryRef], sublemma: '');
 
-const Map<String, List<String>> _lemmasByPrefix = {
+const _lemmasByPrefix = {
   'pu': ['puer', 'pugna', 'puella', 'pulcher', 'pulvis', 'purus'],
   'puel': ['puella'],
   'puer': ['puer'],

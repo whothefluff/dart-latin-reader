@@ -1,7 +1,7 @@
 // GENERATED FILE - DO NOT EDIT BY HAND
 // Run `dart run tool/generate_fonts.dart` to update this list.
 
-const Set<String> latinExtFonts = {
+const latinExtFonts = {
   'ABeeZee',
   'ADLaM Display',
   'AR One Sans',

@@ -67,7 +67,7 @@ class ConcordanceSettings {
   /// Hits per page
   final int pageSize;
 
-  static const int _defaultPageSize = 25; //first value in the proposed list
+  static const _defaultPageSize = 25; //first value in the proposed list
 
   /// Returns a copy with the given fields replaced.
   ConcordanceSettings copyWith({

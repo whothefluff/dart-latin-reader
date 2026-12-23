@@ -21,15 +21,15 @@ import '../page/word_frequency/word_frequency_page.dart';
 
 part 'config.g.dart';
 
-const String libraryId = 'library';
+const libraryId = 'library';
 
-const String dictionariesId = 'dictionaries';
+const dictionariesId = 'dictionaries';
 
-const String wordFrequencyId = 'word-frequency';
+const wordFrequencyId = 'word-frequency';
 
-const String morphAnalysisId = 'morph-analysis';
+const morphAnalysisId = 'morph-analysis';
 
-const String concordanceId = 'concordance';
+const concordanceId = 'concordance';
 
 const List<({String id, NavigationDestination navDest})> mainBranches = [
   (
