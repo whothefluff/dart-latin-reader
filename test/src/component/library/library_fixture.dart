@@ -11,7 +11,9 @@ const duties = '00000000-0000-0000-0000-0000000000b2';
 const anonymous = '00000000-0000-0000-0000-0000000000b3';
 
 class _EmptyDb extends AppDb {
-  _EmptyDb() : super(executor: NativeDatabase.memory(setup: util.setupRegExp));
+  _EmptyDb({
+    super.csvSource,
+  }) : super(executor: NativeDatabase.memory(setup: util.setupRegExp));
 
   @override
   MigrationStrategy get migration => MigrationStrategy(onCreate: (m) => m.createAll());
@@ -20,8 +22,8 @@ class _EmptyDb extends AppDb {
 
 /// Two authors with abbreviations, a work by one, a work by both with an abbreviation, and an
 /// anonymous work
-Future<AppDb> smallLibrary() async {
-  final db = _EmptyDb();
+Future<AppDb> smallLibrary({util.CsvSource? csvSource}) async {
+  final db = _EmptyDb(csvSource: csvSource);
   addTearDown(db.close);
   await db.customStatement(
     '''

@@ -230,6 +230,25 @@ CREATE TABLE "WorkContentSupplementary"(
 STRICT, 
 WITHOUT ROWID;
 
+CREATE TABLE "WorkContentRomanDays"(
+    "workId" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
+    "fromIndex" INTEGER NOT NULL CHECK( fromIndex >= 0 ),
+    "toIndex" INTEGER NOT NULL,
+    "position" INTEGER NOT NULL CHECK( position >= 0 ),
+    "reference" TEXT NOT NULL CHECK( reference IN ('kalends','nones','ides','terminalia','quinquatrus','parilia','compitalia','ludi apollinares') ),
+    "referenceMonth" INTEGER CHECK( referenceMonth BETWEEN 1 AND 13 ), --13 = intercalary
+    "offsetDays" INTEGER NOT NULL,
+    "month" INTEGER CHECK( month BETWEEN 1 AND 13 ), --13 = intercalary
+    "dayOfMonth" INTEGER CHECK( dayOfMonth BETWEEN 1 AND 31 ),
+    "isApproximate" BOOLEAN NOT NULL,
+    "isAnAlternative" BOOLEAN NOT NULL,
+    PRIMARY KEY( workId, fromIndex, position ),
+    FOREIGN KEY( workId ) REFERENCES Works( id ),
+    CHECK( fromIndex <= toIndex )
+)
+STRICT,
+WITHOUT ROWID;
+
 CREATE TABLE "UnambiguousMacronizations"(
     "word" TEXT NOT NULL,
     "macronizedWord" TEXT NOT NULL,

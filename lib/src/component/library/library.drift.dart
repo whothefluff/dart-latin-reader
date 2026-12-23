@@ -1934,6 +1934,335 @@ typedef $WorkContentSupplementaryProcessedTableManager =
       i1.WorkContentSupplementaryData,
       i0.PrefetchHooks Function()
     >;
+typedef $WorkContentRomanDaysCreateCompanionBuilder =
+    i1.WorkContentRomanDaysCompanion Function({
+      required String workId,
+      required int fromIndex,
+      required int toIndex,
+      required int position,
+      required String reference,
+      i0.Value<int?> referenceMonth,
+      required int offsetDays,
+      i0.Value<int?> month,
+      i0.Value<int?> dayOfMonth,
+      required bool isApproximate,
+      required bool isAnAlternative,
+    });
+typedef $WorkContentRomanDaysUpdateCompanionBuilder =
+    i1.WorkContentRomanDaysCompanion Function({
+      i0.Value<String> workId,
+      i0.Value<int> fromIndex,
+      i0.Value<int> toIndex,
+      i0.Value<int> position,
+      i0.Value<String> reference,
+      i0.Value<int?> referenceMonth,
+      i0.Value<int> offsetDays,
+      i0.Value<int?> month,
+      i0.Value<int?> dayOfMonth,
+      i0.Value<bool> isApproximate,
+      i0.Value<bool> isAnAlternative,
+    });
+
+class $WorkContentRomanDaysFilterComposer
+    extends i0.Composer<i0.GeneratedDatabase, i1.WorkContentRomanDays> {
+  $WorkContentRomanDaysFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List> get workId =>
+      $composableBuilder(
+        column: $table.workId,
+        builder: (column) => i0.ColumnWithTypeConverterFilters(column),
+      );
+
+  i0.ColumnFilters<int> get fromIndex => $composableBuilder(
+    column: $table.fromIndex,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<int> get toIndex => $composableBuilder(
+    column: $table.toIndex,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<String> get reference => $composableBuilder(
+    column: $table.reference,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<int> get referenceMonth => $composableBuilder(
+    column: $table.referenceMonth,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<int> get offsetDays => $composableBuilder(
+    column: $table.offsetDays,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<int> get month => $composableBuilder(
+    column: $table.month,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<int> get dayOfMonth => $composableBuilder(
+    column: $table.dayOfMonth,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<bool> get isApproximate => $composableBuilder(
+    column: $table.isApproximate,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<bool> get isAnAlternative => $composableBuilder(
+    column: $table.isAnAlternative,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+}
+
+class $WorkContentRomanDaysOrderingComposer
+    extends i0.Composer<i0.GeneratedDatabase, i1.WorkContentRomanDays> {
+  $WorkContentRomanDaysOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  i0.ColumnOrderings<i2.Uint8List> get workId => $composableBuilder(
+    column: $table.workId,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<int> get fromIndex => $composableBuilder(
+    column: $table.fromIndex,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<int> get toIndex => $composableBuilder(
+    column: $table.toIndex,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<String> get reference => $composableBuilder(
+    column: $table.reference,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<int> get referenceMonth => $composableBuilder(
+    column: $table.referenceMonth,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<int> get offsetDays => $composableBuilder(
+    column: $table.offsetDays,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<int> get month => $composableBuilder(
+    column: $table.month,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<int> get dayOfMonth => $composableBuilder(
+    column: $table.dayOfMonth,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<bool> get isApproximate => $composableBuilder(
+    column: $table.isApproximate,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<bool> get isAnAlternative => $composableBuilder(
+    column: $table.isAnAlternative,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+}
+
+class $WorkContentRomanDaysAnnotationComposer
+    extends i0.Composer<i0.GeneratedDatabase, i1.WorkContentRomanDays> {
+  $WorkContentRomanDaysAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get workId =>
+      $composableBuilder(column: $table.workId, builder: (column) => column);
+
+  i0.GeneratedColumn<int> get fromIndex =>
+      $composableBuilder(column: $table.fromIndex, builder: (column) => column);
+
+  i0.GeneratedColumn<int> get toIndex =>
+      $composableBuilder(column: $table.toIndex, builder: (column) => column);
+
+  i0.GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+
+  i0.GeneratedColumn<String> get reference =>
+      $composableBuilder(column: $table.reference, builder: (column) => column);
+
+  i0.GeneratedColumn<int> get referenceMonth => $composableBuilder(
+    column: $table.referenceMonth,
+    builder: (column) => column,
+  );
+
+  i0.GeneratedColumn<int> get offsetDays => $composableBuilder(
+    column: $table.offsetDays,
+    builder: (column) => column,
+  );
+
+  i0.GeneratedColumn<int> get month =>
+      $composableBuilder(column: $table.month, builder: (column) => column);
+
+  i0.GeneratedColumn<int> get dayOfMonth => $composableBuilder(
+    column: $table.dayOfMonth,
+    builder: (column) => column,
+  );
+
+  i0.GeneratedColumn<bool> get isApproximate => $composableBuilder(
+    column: $table.isApproximate,
+    builder: (column) => column,
+  );
+
+  i0.GeneratedColumn<bool> get isAnAlternative => $composableBuilder(
+    column: $table.isAnAlternative,
+    builder: (column) => column,
+  );
+}
+
+class $WorkContentRomanDaysTableManager
+    extends
+        i0.RootTableManager<
+          i0.GeneratedDatabase,
+          i1.WorkContentRomanDays,
+          i1.WorkContentRomanDay,
+          i1.$WorkContentRomanDaysFilterComposer,
+          i1.$WorkContentRomanDaysOrderingComposer,
+          i1.$WorkContentRomanDaysAnnotationComposer,
+          $WorkContentRomanDaysCreateCompanionBuilder,
+          $WorkContentRomanDaysUpdateCompanionBuilder,
+          (
+            i1.WorkContentRomanDay,
+            i0.BaseReferences<
+              i0.GeneratedDatabase,
+              i1.WorkContentRomanDays,
+              i1.WorkContentRomanDay
+            >,
+          ),
+          i1.WorkContentRomanDay,
+          i0.PrefetchHooks Function()
+        > {
+  $WorkContentRomanDaysTableManager(
+    i0.GeneratedDatabase db,
+    i1.WorkContentRomanDays table,
+  ) : super(
+        i0.TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              i1.$WorkContentRomanDaysFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              i1.$WorkContentRomanDaysOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => i1
+              .$WorkContentRomanDaysAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                i0.Value<String> workId = const i0.Value.absent(),
+                i0.Value<int> fromIndex = const i0.Value.absent(),
+                i0.Value<int> toIndex = const i0.Value.absent(),
+                i0.Value<int> position = const i0.Value.absent(),
+                i0.Value<String> reference = const i0.Value.absent(),
+                i0.Value<int?> referenceMonth = const i0.Value.absent(),
+                i0.Value<int> offsetDays = const i0.Value.absent(),
+                i0.Value<int?> month = const i0.Value.absent(),
+                i0.Value<int?> dayOfMonth = const i0.Value.absent(),
+                i0.Value<bool> isApproximate = const i0.Value.absent(),
+                i0.Value<bool> isAnAlternative = const i0.Value.absent(),
+              }) => i1.WorkContentRomanDaysCompanion(
+                workId: workId,
+                fromIndex: fromIndex,
+                toIndex: toIndex,
+                position: position,
+                reference: reference,
+                referenceMonth: referenceMonth,
+                offsetDays: offsetDays,
+                month: month,
+                dayOfMonth: dayOfMonth,
+                isApproximate: isApproximate,
+                isAnAlternative: isAnAlternative,
+              ),
+          createCompanionCallback:
+              ({
+                required String workId,
+                required int fromIndex,
+                required int toIndex,
+                required int position,
+                required String reference,
+                i0.Value<int?> referenceMonth = const i0.Value.absent(),
+                required int offsetDays,
+                i0.Value<int?> month = const i0.Value.absent(),
+                i0.Value<int?> dayOfMonth = const i0.Value.absent(),
+                required bool isApproximate,
+                required bool isAnAlternative,
+              }) => i1.WorkContentRomanDaysCompanion.insert(
+                workId: workId,
+                fromIndex: fromIndex,
+                toIndex: toIndex,
+                position: position,
+                reference: reference,
+                referenceMonth: referenceMonth,
+                offsetDays: offsetDays,
+                month: month,
+                dayOfMonth: dayOfMonth,
+                isApproximate: isApproximate,
+                isAnAlternative: isAnAlternative,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $WorkContentRomanDaysProcessedTableManager =
+    i0.ProcessedTableManager<
+      i0.GeneratedDatabase,
+      i1.WorkContentRomanDays,
+      i1.WorkContentRomanDay,
+      i1.$WorkContentRomanDaysFilterComposer,
+      i1.$WorkContentRomanDaysOrderingComposer,
+      i1.$WorkContentRomanDaysAnnotationComposer,
+      $WorkContentRomanDaysCreateCompanionBuilder,
+      $WorkContentRomanDaysUpdateCompanionBuilder,
+      (
+        i1.WorkContentRomanDay,
+        i0.BaseReferences<
+          i0.GeneratedDatabase,
+          i1.WorkContentRomanDays,
+          i1.WorkContentRomanDay
+        >,
+      ),
+      i1.WorkContentRomanDay,
+      i0.PrefetchHooks Function()
+    >;
 typedef $UnambiguousMacronizationsCreateCompanionBuilder =
     i1.UnambiguousMacronizationsCompanion Function({
       required String word,
@@ -6253,6 +6582,698 @@ class WorkContentSupplementaryCompanion
           ..write('fromIndex: $fromIndex, ')
           ..write('toIndex: $toIndex, ')
           ..write('val: $val')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class WorkContentRomanDays extends i0.Table
+    with i0.TableInfo<WorkContentRomanDays, i1.WorkContentRomanDay> {
+  @override
+  final i0.GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  WorkContentRomanDays(this.attachedDatabase, [this._alias]);
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL',
+      ).withConverter<String>(i1.WorkContentRomanDays.$converterworkId);
+  static const i0.VerificationMeta _fromIndexMeta = const i0.VerificationMeta(
+    'fromIndex',
+  );
+  late final i0.GeneratedColumn<int> fromIndex = i0.GeneratedColumn<int>(
+    'fromIndex',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.int,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL CHECK (fromIndex >= 0)',
+  );
+  static const i0.VerificationMeta _toIndexMeta = const i0.VerificationMeta(
+    'toIndex',
+  );
+  late final i0.GeneratedColumn<int> toIndex = i0.GeneratedColumn<int>(
+    'toIndex',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.int,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL',
+  );
+  static const i0.VerificationMeta _positionMeta = const i0.VerificationMeta(
+    'position',
+  );
+  late final i0.GeneratedColumn<int> position = i0.GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.int,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL CHECK (position >= 0)',
+  );
+  static const i0.VerificationMeta _referenceMeta = const i0.VerificationMeta(
+    'reference',
+  );
+  late final i0.GeneratedColumn<String> reference = i0.GeneratedColumn<String>(
+    'reference',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints:
+        'NOT NULL CHECK (reference IN (\'kalends\', \'nones\', \'ides\', \'terminalia\', \'quinquatrus\', \'parilia\', \'compitalia\', \'ludi apollinares\'))',
+  );
+  static const i0.VerificationMeta _referenceMonthMeta =
+      const i0.VerificationMeta('referenceMonth');
+  late final i0.GeneratedColumn<int> referenceMonth = i0.GeneratedColumn<int>(
+    'referenceMonth',
+    aliasedName,
+    true,
+    type: i0.DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'CHECK (referenceMonth BETWEEN 1 AND 13)',
+  );
+  static const i0.VerificationMeta _offsetDaysMeta = const i0.VerificationMeta(
+    'offsetDays',
+  );
+  late final i0.GeneratedColumn<int> offsetDays = i0.GeneratedColumn<int>(
+    'offsetDays',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.int,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL',
+  );
+  static const i0.VerificationMeta _monthMeta = const i0.VerificationMeta(
+    'month',
+  );
+  late final i0.GeneratedColumn<int> month = i0.GeneratedColumn<int>(
+    'month',
+    aliasedName,
+    true,
+    type: i0.DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'CHECK (month BETWEEN 1 AND 13)',
+  );
+  static const i0.VerificationMeta _dayOfMonthMeta = const i0.VerificationMeta(
+    'dayOfMonth',
+  );
+  late final i0.GeneratedColumn<int> dayOfMonth = i0.GeneratedColumn<int>(
+    'dayOfMonth',
+    aliasedName,
+    true,
+    type: i0.DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'CHECK (dayOfMonth BETWEEN 1 AND 31)',
+  );
+  static const i0.VerificationMeta _isApproximateMeta =
+      const i0.VerificationMeta('isApproximate');
+  late final i0.GeneratedColumn<bool> isApproximate = i0.GeneratedColumn<bool>(
+    'isApproximate',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.bool,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL',
+  );
+  static const i0.VerificationMeta _isAnAlternativeMeta =
+      const i0.VerificationMeta('isAnAlternative');
+  late final i0.GeneratedColumn<bool> isAnAlternative =
+      i0.GeneratedColumn<bool>(
+        'isAnAlternative',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.bool,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL',
+      );
+  @override
+  List<i0.GeneratedColumn> get $columns => [
+    workId,
+    fromIndex,
+    toIndex,
+    position,
+    reference,
+    referenceMonth,
+    offsetDays,
+    month,
+    dayOfMonth,
+    isApproximate,
+    isAnAlternative,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'WorkContentRomanDays';
+  @override
+  i0.VerificationContext validateIntegrity(
+    i0.Insertable<i1.WorkContentRomanDay> instance, {
+    bool isInserting = false,
+  }) {
+    final context = i0.VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('fromIndex')) {
+      context.handle(
+        _fromIndexMeta,
+        fromIndex.isAcceptableOrUnknown(data['fromIndex']!, _fromIndexMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fromIndexMeta);
+    }
+    if (data.containsKey('toIndex')) {
+      context.handle(
+        _toIndexMeta,
+        toIndex.isAcceptableOrUnknown(data['toIndex']!, _toIndexMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_toIndexMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_positionMeta);
+    }
+    if (data.containsKey('reference')) {
+      context.handle(
+        _referenceMeta,
+        reference.isAcceptableOrUnknown(data['reference']!, _referenceMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_referenceMeta);
+    }
+    if (data.containsKey('referenceMonth')) {
+      context.handle(
+        _referenceMonthMeta,
+        referenceMonth.isAcceptableOrUnknown(
+          data['referenceMonth']!,
+          _referenceMonthMeta,
+        ),
+      );
+    }
+    if (data.containsKey('offsetDays')) {
+      context.handle(
+        _offsetDaysMeta,
+        offsetDays.isAcceptableOrUnknown(data['offsetDays']!, _offsetDaysMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_offsetDaysMeta);
+    }
+    if (data.containsKey('month')) {
+      context.handle(
+        _monthMeta,
+        month.isAcceptableOrUnknown(data['month']!, _monthMeta),
+      );
+    }
+    if (data.containsKey('dayOfMonth')) {
+      context.handle(
+        _dayOfMonthMeta,
+        dayOfMonth.isAcceptableOrUnknown(data['dayOfMonth']!, _dayOfMonthMeta),
+      );
+    }
+    if (data.containsKey('isApproximate')) {
+      context.handle(
+        _isApproximateMeta,
+        isApproximate.isAcceptableOrUnknown(
+          data['isApproximate']!,
+          _isApproximateMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_isApproximateMeta);
+    }
+    if (data.containsKey('isAnAlternative')) {
+      context.handle(
+        _isAnAlternativeMeta,
+        isAnAlternative.isAcceptableOrUnknown(
+          data['isAnAlternative']!,
+          _isAnAlternativeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_isAnAlternativeMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<i0.GeneratedColumn> get $primaryKey => {workId, fromIndex, position};
+  @override
+  i1.WorkContentRomanDay map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return i1.WorkContentRomanDay(
+      workId: i1.WorkContentRomanDays.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
+      ),
+      fromIndex: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.int,
+        data['${effectivePrefix}fromIndex'],
+      )!,
+      toIndex: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.int,
+        data['${effectivePrefix}toIndex'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+      reference: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.string,
+        data['${effectivePrefix}reference'],
+      )!,
+      referenceMonth: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.int,
+        data['${effectivePrefix}referenceMonth'],
+      ),
+      offsetDays: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.int,
+        data['${effectivePrefix}offsetDays'],
+      )!,
+      month: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.int,
+        data['${effectivePrefix}month'],
+      ),
+      dayOfMonth: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.int,
+        data['${effectivePrefix}dayOfMonth'],
+      ),
+      isApproximate: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.bool,
+        data['${effectivePrefix}isApproximate'],
+      )!,
+      isAnAlternative: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.bool,
+        data['${effectivePrefix}isAnAlternative'],
+      )!,
+    );
+  }
+
+  @override
+  WorkContentRomanDays createAlias(String alias) {
+    return WorkContentRomanDays(attachedDatabase, alias);
+  }
+
+  static i0.TypeConverter<String, i2.Uint8List> $converterworkId =
+      const i3.UuidConverter();
+  @override
+  bool get withoutRowId => true;
+  @override
+  bool get isStrict => true;
+  @override
+  List<String> get customConstraints => const [
+    'PRIMARY KEY(workId, fromIndex, position)',
+    'FOREIGN KEY(workId)REFERENCES Works(id)',
+    'CHECK(fromIndex <= toIndex)',
+  ];
+  @override
+  bool get dontWriteConstraints => true;
+}
+
+class WorkContentRomanDay extends i0.DataClass
+    implements i0.Insertable<i1.WorkContentRomanDay> {
+  final String workId;
+  final int fromIndex;
+  final int toIndex;
+  final int position;
+  final String reference;
+  final int? referenceMonth;
+
+  ///13 = intercalary
+  final int offsetDays;
+  final int? month;
+
+  ///13 = intercalary
+  final int? dayOfMonth;
+  final bool isApproximate;
+  final bool isAnAlternative;
+  const WorkContentRomanDay({
+    required this.workId,
+    required this.fromIndex,
+    required this.toIndex,
+    required this.position,
+    required this.reference,
+    this.referenceMonth,
+    required this.offsetDays,
+    this.month,
+    this.dayOfMonth,
+    required this.isApproximate,
+    required this.isAnAlternative,
+  });
+  @override
+  Map<String, i0.Expression> toColumns(bool nullToAbsent) {
+    final map = <String, i0.Expression>{};
+    {
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.WorkContentRomanDays.$converterworkId.toSql(workId),
+      );
+    }
+    map['fromIndex'] = i0.Variable<int>(fromIndex);
+    map['toIndex'] = i0.Variable<int>(toIndex);
+    map['position'] = i0.Variable<int>(position);
+    map['reference'] = i0.Variable<String>(reference);
+    if (!nullToAbsent || referenceMonth != null) {
+      map['referenceMonth'] = i0.Variable<int>(referenceMonth);
+    }
+    map['offsetDays'] = i0.Variable<int>(offsetDays);
+    if (!nullToAbsent || month != null) {
+      map['month'] = i0.Variable<int>(month);
+    }
+    if (!nullToAbsent || dayOfMonth != null) {
+      map['dayOfMonth'] = i0.Variable<int>(dayOfMonth);
+    }
+    map['isApproximate'] = i0.Variable<bool>(isApproximate);
+    map['isAnAlternative'] = i0.Variable<bool>(isAnAlternative);
+    return map;
+  }
+
+  i1.WorkContentRomanDaysCompanion toCompanion(bool nullToAbsent) {
+    return i1.WorkContentRomanDaysCompanion(
+      workId: i0.Value(workId),
+      fromIndex: i0.Value(fromIndex),
+      toIndex: i0.Value(toIndex),
+      position: i0.Value(position),
+      reference: i0.Value(reference),
+      referenceMonth: referenceMonth == null && nullToAbsent
+          ? const i0.Value.absent()
+          : i0.Value(referenceMonth),
+      offsetDays: i0.Value(offsetDays),
+      month: month == null && nullToAbsent
+          ? const i0.Value.absent()
+          : i0.Value(month),
+      dayOfMonth: dayOfMonth == null && nullToAbsent
+          ? const i0.Value.absent()
+          : i0.Value(dayOfMonth),
+      isApproximate: i0.Value(isApproximate),
+      isAnAlternative: i0.Value(isAnAlternative),
+    );
+  }
+
+  factory WorkContentRomanDay.fromJson(
+    Map<String, dynamic> json, {
+    i0.ValueSerializer? serializer,
+  }) {
+    serializer ??= i0.driftRuntimeOptions.defaultSerializer;
+    return WorkContentRomanDay(
+      workId: serializer.fromJson<String>(json['workId']),
+      fromIndex: serializer.fromJson<int>(json['fromIndex']),
+      toIndex: serializer.fromJson<int>(json['toIndex']),
+      position: serializer.fromJson<int>(json['position']),
+      reference: serializer.fromJson<String>(json['reference']),
+      referenceMonth: serializer.fromJson<int?>(json['referenceMonth']),
+      offsetDays: serializer.fromJson<int>(json['offsetDays']),
+      month: serializer.fromJson<int?>(json['month']),
+      dayOfMonth: serializer.fromJson<int?>(json['dayOfMonth']),
+      isApproximate: serializer.fromJson<bool>(json['isApproximate']),
+      isAnAlternative: serializer.fromJson<bool>(json['isAnAlternative']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({i0.ValueSerializer? serializer}) {
+    serializer ??= i0.driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'workId': serializer.toJson<String>(workId),
+      'fromIndex': serializer.toJson<int>(fromIndex),
+      'toIndex': serializer.toJson<int>(toIndex),
+      'position': serializer.toJson<int>(position),
+      'reference': serializer.toJson<String>(reference),
+      'referenceMonth': serializer.toJson<int?>(referenceMonth),
+      'offsetDays': serializer.toJson<int>(offsetDays),
+      'month': serializer.toJson<int?>(month),
+      'dayOfMonth': serializer.toJson<int?>(dayOfMonth),
+      'isApproximate': serializer.toJson<bool>(isApproximate),
+      'isAnAlternative': serializer.toJson<bool>(isAnAlternative),
+    };
+  }
+
+  i1.WorkContentRomanDay copyWith({
+    String? workId,
+    int? fromIndex,
+    int? toIndex,
+    int? position,
+    String? reference,
+    i0.Value<int?> referenceMonth = const i0.Value.absent(),
+    int? offsetDays,
+    i0.Value<int?> month = const i0.Value.absent(),
+    i0.Value<int?> dayOfMonth = const i0.Value.absent(),
+    bool? isApproximate,
+    bool? isAnAlternative,
+  }) => i1.WorkContentRomanDay(
+    workId: workId ?? this.workId,
+    fromIndex: fromIndex ?? this.fromIndex,
+    toIndex: toIndex ?? this.toIndex,
+    position: position ?? this.position,
+    reference: reference ?? this.reference,
+    referenceMonth: referenceMonth.present
+        ? referenceMonth.value
+        : this.referenceMonth,
+    offsetDays: offsetDays ?? this.offsetDays,
+    month: month.present ? month.value : this.month,
+    dayOfMonth: dayOfMonth.present ? dayOfMonth.value : this.dayOfMonth,
+    isApproximate: isApproximate ?? this.isApproximate,
+    isAnAlternative: isAnAlternative ?? this.isAnAlternative,
+  );
+  WorkContentRomanDay copyWithCompanion(i1.WorkContentRomanDaysCompanion data) {
+    return WorkContentRomanDay(
+      workId: data.workId.present ? data.workId.value : this.workId,
+      fromIndex: data.fromIndex.present ? data.fromIndex.value : this.fromIndex,
+      toIndex: data.toIndex.present ? data.toIndex.value : this.toIndex,
+      position: data.position.present ? data.position.value : this.position,
+      reference: data.reference.present ? data.reference.value : this.reference,
+      referenceMonth: data.referenceMonth.present
+          ? data.referenceMonth.value
+          : this.referenceMonth,
+      offsetDays: data.offsetDays.present
+          ? data.offsetDays.value
+          : this.offsetDays,
+      month: data.month.present ? data.month.value : this.month,
+      dayOfMonth: data.dayOfMonth.present
+          ? data.dayOfMonth.value
+          : this.dayOfMonth,
+      isApproximate: data.isApproximate.present
+          ? data.isApproximate.value
+          : this.isApproximate,
+      isAnAlternative: data.isAnAlternative.present
+          ? data.isAnAlternative.value
+          : this.isAnAlternative,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WorkContentRomanDay(')
+          ..write('workId: $workId, ')
+          ..write('fromIndex: $fromIndex, ')
+          ..write('toIndex: $toIndex, ')
+          ..write('position: $position, ')
+          ..write('reference: $reference, ')
+          ..write('referenceMonth: $referenceMonth, ')
+          ..write('offsetDays: $offsetDays, ')
+          ..write('month: $month, ')
+          ..write('dayOfMonth: $dayOfMonth, ')
+          ..write('isApproximate: $isApproximate, ')
+          ..write('isAnAlternative: $isAnAlternative')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    workId,
+    fromIndex,
+    toIndex,
+    position,
+    reference,
+    referenceMonth,
+    offsetDays,
+    month,
+    dayOfMonth,
+    isApproximate,
+    isAnAlternative,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is i1.WorkContentRomanDay &&
+          other.workId == this.workId &&
+          other.fromIndex == this.fromIndex &&
+          other.toIndex == this.toIndex &&
+          other.position == this.position &&
+          other.reference == this.reference &&
+          other.referenceMonth == this.referenceMonth &&
+          other.offsetDays == this.offsetDays &&
+          other.month == this.month &&
+          other.dayOfMonth == this.dayOfMonth &&
+          other.isApproximate == this.isApproximate &&
+          other.isAnAlternative == this.isAnAlternative);
+}
+
+class WorkContentRomanDaysCompanion
+    extends i0.UpdateCompanion<i1.WorkContentRomanDay> {
+  final i0.Value<String> workId;
+  final i0.Value<int> fromIndex;
+  final i0.Value<int> toIndex;
+  final i0.Value<int> position;
+  final i0.Value<String> reference;
+  final i0.Value<int?> referenceMonth;
+  final i0.Value<int> offsetDays;
+  final i0.Value<int?> month;
+  final i0.Value<int?> dayOfMonth;
+  final i0.Value<bool> isApproximate;
+  final i0.Value<bool> isAnAlternative;
+  const WorkContentRomanDaysCompanion({
+    this.workId = const i0.Value.absent(),
+    this.fromIndex = const i0.Value.absent(),
+    this.toIndex = const i0.Value.absent(),
+    this.position = const i0.Value.absent(),
+    this.reference = const i0.Value.absent(),
+    this.referenceMonth = const i0.Value.absent(),
+    this.offsetDays = const i0.Value.absent(),
+    this.month = const i0.Value.absent(),
+    this.dayOfMonth = const i0.Value.absent(),
+    this.isApproximate = const i0.Value.absent(),
+    this.isAnAlternative = const i0.Value.absent(),
+  });
+  WorkContentRomanDaysCompanion.insert({
+    required String workId,
+    required int fromIndex,
+    required int toIndex,
+    required int position,
+    required String reference,
+    this.referenceMonth = const i0.Value.absent(),
+    required int offsetDays,
+    this.month = const i0.Value.absent(),
+    this.dayOfMonth = const i0.Value.absent(),
+    required bool isApproximate,
+    required bool isAnAlternative,
+  }) : workId = i0.Value(workId),
+       fromIndex = i0.Value(fromIndex),
+       toIndex = i0.Value(toIndex),
+       position = i0.Value(position),
+       reference = i0.Value(reference),
+       offsetDays = i0.Value(offsetDays),
+       isApproximate = i0.Value(isApproximate),
+       isAnAlternative = i0.Value(isAnAlternative);
+  static i0.Insertable<i1.WorkContentRomanDay> custom({
+    i0.Expression<i2.Uint8List>? workId,
+    i0.Expression<int>? fromIndex,
+    i0.Expression<int>? toIndex,
+    i0.Expression<int>? position,
+    i0.Expression<String>? reference,
+    i0.Expression<int>? referenceMonth,
+    i0.Expression<int>? offsetDays,
+    i0.Expression<int>? month,
+    i0.Expression<int>? dayOfMonth,
+    i0.Expression<bool>? isApproximate,
+    i0.Expression<bool>? isAnAlternative,
+  }) {
+    return i0.RawValuesInsertable({
+      if (workId != null) 'workId': workId,
+      if (fromIndex != null) 'fromIndex': fromIndex,
+      if (toIndex != null) 'toIndex': toIndex,
+      if (position != null) 'position': position,
+      if (reference != null) 'reference': reference,
+      if (referenceMonth != null) 'referenceMonth': referenceMonth,
+      if (offsetDays != null) 'offsetDays': offsetDays,
+      if (month != null) 'month': month,
+      if (dayOfMonth != null) 'dayOfMonth': dayOfMonth,
+      if (isApproximate != null) 'isApproximate': isApproximate,
+      if (isAnAlternative != null) 'isAnAlternative': isAnAlternative,
+    });
+  }
+
+  i1.WorkContentRomanDaysCompanion copyWith({
+    i0.Value<String>? workId,
+    i0.Value<int>? fromIndex,
+    i0.Value<int>? toIndex,
+    i0.Value<int>? position,
+    i0.Value<String>? reference,
+    i0.Value<int?>? referenceMonth,
+    i0.Value<int>? offsetDays,
+    i0.Value<int?>? month,
+    i0.Value<int?>? dayOfMonth,
+    i0.Value<bool>? isApproximate,
+    i0.Value<bool>? isAnAlternative,
+  }) {
+    return i1.WorkContentRomanDaysCompanion(
+      workId: workId ?? this.workId,
+      fromIndex: fromIndex ?? this.fromIndex,
+      toIndex: toIndex ?? this.toIndex,
+      position: position ?? this.position,
+      reference: reference ?? this.reference,
+      referenceMonth: referenceMonth ?? this.referenceMonth,
+      offsetDays: offsetDays ?? this.offsetDays,
+      month: month ?? this.month,
+      dayOfMonth: dayOfMonth ?? this.dayOfMonth,
+      isApproximate: isApproximate ?? this.isApproximate,
+      isAnAlternative: isAnAlternative ?? this.isAnAlternative,
+    );
+  }
+
+  @override
+  Map<String, i0.Expression> toColumns(bool nullToAbsent) {
+    final map = <String, i0.Expression>{};
+    if (workId.present) {
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.WorkContentRomanDays.$converterworkId.toSql(workId.value),
+      );
+    }
+    if (fromIndex.present) {
+      map['fromIndex'] = i0.Variable<int>(fromIndex.value);
+    }
+    if (toIndex.present) {
+      map['toIndex'] = i0.Variable<int>(toIndex.value);
+    }
+    if (position.present) {
+      map['position'] = i0.Variable<int>(position.value);
+    }
+    if (reference.present) {
+      map['reference'] = i0.Variable<String>(reference.value);
+    }
+    if (referenceMonth.present) {
+      map['referenceMonth'] = i0.Variable<int>(referenceMonth.value);
+    }
+    if (offsetDays.present) {
+      map['offsetDays'] = i0.Variable<int>(offsetDays.value);
+    }
+    if (month.present) {
+      map['month'] = i0.Variable<int>(month.value);
+    }
+    if (dayOfMonth.present) {
+      map['dayOfMonth'] = i0.Variable<int>(dayOfMonth.value);
+    }
+    if (isApproximate.present) {
+      map['isApproximate'] = i0.Variable<bool>(isApproximate.value);
+    }
+    if (isAnAlternative.present) {
+      map['isAnAlternative'] = i0.Variable<bool>(isAnAlternative.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WorkContentRomanDaysCompanion(')
+          ..write('workId: $workId, ')
+          ..write('fromIndex: $fromIndex, ')
+          ..write('toIndex: $toIndex, ')
+          ..write('position: $position, ')
+          ..write('reference: $reference, ')
+          ..write('referenceMonth: $referenceMonth, ')
+          ..write('offsetDays: $offsetDays, ')
+          ..write('month: $month, ')
+          ..write('dayOfMonth: $dayOfMonth, ')
+          ..write('isApproximate: $isApproximate, ')
+          ..write('isAnAlternative: $isAnAlternative')
           ..write(')'))
         .toString();
   }

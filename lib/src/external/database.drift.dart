@@ -103,6 +103,8 @@ abstract class $AppDb extends i0.GeneratedDatabase {
       i5.WorkContentSubdivisions(this);
   late final i5.WorkContentSupplementary workContentSupplementary =
       i5.WorkContentSupplementary(this);
+  late final i5.WorkContentRomanDays workContentRomanDays =
+      i5.WorkContentRomanDays(this);
   late final i5.UnambiguousMacronizations unambiguousMacronizations =
       i5.UnambiguousMacronizations(this);
   late final i5.WorkMacronizations workMacronizations = i5.WorkMacronizations(
@@ -204,6 +206,7 @@ abstract class $AppDb extends i0.GeneratedDatabase {
     i5.workContentSubdivisionsParent,
     i5.workContentSubdivisionsTitle,
     workContentSupplementary,
+    workContentRomanDays,
     unambiguousMacronizations,
     workMacronizations,
     authorsAndWorks,
@@ -318,6 +321,8 @@ class $AppDbManager {
       i5.$WorkContentSubdivisionsTableManager(_db, _db.workContentSubdivisions);
   i5.$WorkContentSupplementaryTableManager get workContentSupplementary => i5
       .$WorkContentSupplementaryTableManager(_db, _db.workContentSupplementary);
+  i5.$WorkContentRomanDaysTableManager get workContentRomanDays =>
+      i5.$WorkContentRomanDaysTableManager(_db, _db.workContentRomanDays);
   i5.$UnambiguousMacronizationsTableManager get unambiguousMacronizations =>
       i5.$UnambiguousMacronizationsTableManager(
         _db,
