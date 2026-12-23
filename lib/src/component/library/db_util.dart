@@ -244,6 +244,42 @@ final operations = [
     },
   ),
   (
+    id: 'WorkContentRomanDays',
+    delete: (AppDb db) async {
+      await db.delete(db.workContentRomanDays).go();
+    },
+    insert: (AppDb db) async {
+      final csvData = await db.csvSource.loadString('work_content_roman_days.csv');
+      final rows = const CsvParser.withAutoDetectedSettings().convert(
+        csvData,
+        shouldParseNumbers: false,
+      );
+      await db.batch(
+        (b) => b.insertAll(
+          db.workContentRomanDays,
+          rows
+              .skip(1)
+              .map(
+                (row) => WorkContentRomanDaysCompanion(
+                  workId: Value(row[0].toString()),
+                  fromIndex: Value(int.parse(row[1].toString())),
+                  toIndex: Value(int.parse(row[2].toString())),
+                  position: Value(int.parse(row[3].toString())),
+                  reference: Value(row[4].toString()),
+                  referenceMonth: intValue(row[5].toString()),
+                  offsetDays: Value(int.parse(row[6].toString())),
+                  month: intValue(row[7].toString()),
+                  dayOfMonth: intValue(row[8].toString()),
+                  isApproximate: Value(bool.parse(row[9].toString(), caseSensitive: false)),
+                  isAnAlternative: Value(bool.parse(row[10].toString(), caseSensitive: false)),
+                ),
+              ),
+          mode: InsertMode.insertOrRollback,
+        ),
+      );
+    },
+  ),
+  (
     id: 'UnambiguousMacronizations',
     delete: (AppDb db) async {
       await db.delete(db.unambiguousMacronizations).go();

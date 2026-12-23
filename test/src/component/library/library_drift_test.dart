@@ -119,6 +119,66 @@ void main() {
     });
   });
 
+  group('WorkContentRomanDays', () {
+    test('two phrases of a work and the same place in two works each have a first day', () async {
+      await db.customStatement(
+        '''
+        INSERT INTO WorkContentRomanDays( workId, fromIndex, toIndex, position, reference,
+                                          referenceMonth, offsetDays, month, dayOfMonth,
+                                          isApproximate, isAnAlternative )
+            VALUES ( unhex( ?, '-' ), 0, 0, 0, 'ides', 3, 0, 3, 15, FALSE, FALSE ),
+                   ( unhex( ?, '-' ), 1, 1, 0, 'nones', 4, 0, 4, 5, FALSE, FALSE ),
+                   ( unhex( ?, '-' ), 0, 0, 0, 'kalends', 5, 0, 5, 1, FALSE, FALSE )
+        ''',
+        [fables, fables, duties],
+      );
+
+      final rows = await db
+          .customSelect('SELECT reference FROM WorkContentRomanDays ORDER BY month')
+          .get();
+      expect(rows.map((row) => row.data.values.toList()), [
+        ['ides'],
+        ['nones'],
+        ['kalends'],
+      ]);
+    });
+
+    test('a day can count from an intercalary Kalends, the Nones, Ides or a festival', () async {
+      await db.customStatement(
+        '''
+        INSERT INTO WorkContentRomanDays( workId, fromIndex, toIndex, position, reference,
+                                          referenceMonth, offsetDays, month, dayOfMonth,
+                                          isApproximate, isAnAlternative )
+            VALUES ( unhex( ?, '-' ), 0, 0, 0, 'kalends', 13, 0, 13, 1, FALSE, FALSE ),
+                   ( unhex( ?, '-' ), 1, 1, 0, 'nones', 4, 0, 4, 5, FALSE, FALSE ),
+                   ( unhex( ?, '-' ), 2, 2, 0, 'ides', NULL, 0, NULL, NULL, FALSE, FALSE ),
+                   ( unhex( ?, '-' ), 3, 3, 0, 'terminalia', 2, -4, 2, 19, FALSE, FALSE ),
+                   ( unhex( ?, '-' ), 4, 4, 0, 'quinquatrus', 3, -1, 3, 18, FALSE, FALSE ),
+                   ( unhex( ?, '-' ), 5, 5, 0, 'parilia', 4, -1, 4, 20, FALSE, FALSE ),
+                   ( unhex( ?, '-' ), 6, 6, 0, 'compitalia', NULL, -1, NULL, NULL, FALSE, FALSE ),
+                   ( unhex( ?, '-' ), 7, 7, 0, 'ludi apollinares', NULL, 1, NULL, NULL, FALSE, FALSE )
+        ''',
+        List.filled(8, fables),
+      );
+
+      final rows = await db
+          .customSelect(
+            'SELECT reference, referenceMonth, month FROM WorkContentRomanDays ORDER BY fromIndex',
+          )
+          .get();
+      expect(rows.map((row) => row.data.values.toList()), [
+        ['kalends', 13, 13],
+        ['nones', 4, 4],
+        ['ides', null, null],
+        ['terminalia', 2, 2],
+        ['quinquatrus', 3, 3],
+        ['parilia', 4, 4],
+        ['compitalia', null, null],
+        ['ludi apollinares', null, null],
+      ]);
+    });
+  });
+
   group('WorkContentSubdivisions', () {
     test('a work without books has its poems as roots, with line groups and speeches', () async {
       await _addSubdivision(db, node: _poem, typ: 'POEM', editionLabel: '8');
