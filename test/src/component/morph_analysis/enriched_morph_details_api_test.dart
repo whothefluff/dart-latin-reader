@@ -53,8 +53,7 @@ void main() {
   group('enrichedMorphologicalAnalysesProvider', () {
     test('an analysis whose lemma has no L&S entry is kept without one', () async {
       final db = await _romaAndRomani();
-      final container = ProviderContainer(overrides: [dbProvider.overrideWith((_) => db)]);
-      addTearDown(container.dispose);
+      final container = ProviderContainer.test(overrides: [dbProvider.overrideWith((_) => db)]);
       final keys = AnalysisKeys(const [
         AnalysisKey(form: 'Roma', item: 0, cnt: 0),
         AnalysisKey(form: 'Romani', item: 0, cnt: 0),

@@ -20,8 +20,7 @@ const _firstOration = '00000000-0000-0000-0000-000000000021';
 const _secondOration = '00000000-0000-0000-0000-000000000024';
 
 Future<WorkContentsSegments> _contents(AppDb db, String work, int fromIndex, int toIndex) {
-  final container = ProviderContainer(overrides: [dbProvider.overrideWith((_) => db)]);
-  addTearDown(container.dispose);
+  final container = ProviderContainer.test(overrides: [dbProvider.overrideWith((_) => db)]);
   return container.listen(workContentsProvider(work, fromIndex, toIndex).future, (_, _) {}).read();
 }
 

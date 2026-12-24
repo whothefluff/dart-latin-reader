@@ -91,8 +91,7 @@ void main() {
   group('morphologicalAnalysesProvider', () {
     test('numerals and irregular words have analyses like any other part of speech', () async {
       final db = await _numeralAndIrregular();
-      final container = ProviderContainer(overrides: [dbProvider.overrideWith((_) => db)]);
-      addTearDown(container.dispose);
+      final container = ProviderContainer.test(overrides: [dbProvider.overrideWith((_) => db)]);
       final keys = AnalysisKeys(const [
         AnalysisKey(form: 'tres', item: 0, cnt: 0),
         AnalysisKey(form: 'nequam', item: 0, cnt: 0),
@@ -110,8 +109,7 @@ void main() {
   group('morphologicalAnalysisKeysProvider', () {
     test('finds the analyses stored under the form exactly as written', () async {
       final db = await _venereTwice();
-      final container = ProviderContainer(overrides: [dbProvider.overrideWith((_) => db)]);
-      addTearDown(container.dispose);
+      final container = ProviderContainer.test(overrides: [dbProvider.overrideWith((_) => db)]);
       final keys = await container
           .listen(morphologicalAnalysisKeysProvider('Venere').future, (_, _) {})
           .read();
@@ -122,8 +120,7 @@ void main() {
   group('lookupFormCandidateAnalysisKeysProvider', () {
     test("finds every inflection of the lookup form's candidates, not the enclitic's", () async {
       final db = await _magnoque();
-      final container = ProviderContainer(overrides: [dbProvider.overrideWith((_) => db)]);
-      addTearDown(container.dispose);
+      final container = ProviderContainer.test(overrides: [dbProvider.overrideWith((_) => db)]);
       final keys = await container
           .listen(lookupFormCandidateAnalysisKeysProvider(_fables, 5).future, (_, _) {})
           .read();

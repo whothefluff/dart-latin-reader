@@ -33,8 +33,7 @@ Future<TextCoverage> _readCoverage(
   List<String> works,
   CoverageBasis basis,
 ) {
-  final container = ProviderContainer(overrides: [dbProvider.overrideWith((_) => db)]);
-  addTearDown(container.dispose);
+  final container = ProviderContainer.test(overrides: [dbProvider.overrideWith((_) => db)]);
   return container.listen(textCoverageProvider(WorkIds(works), basis).future, (_, _) {}).read();
 }
 

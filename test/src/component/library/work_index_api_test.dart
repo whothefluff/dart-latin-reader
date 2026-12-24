@@ -30,8 +30,7 @@ WorkIndexEntry _entry(
 );
 
 Future<WorkIndex> _index(AppDb db, String work) {
-  final container = ProviderContainer(overrides: [dbProvider.overrideWith((_) => db)]);
-  addTearDown(container.dispose);
+  final container = ProviderContainer.test(overrides: [dbProvider.overrideWith((_) => db)]);
   return container.listen(workIndexProvider(work).future, (_, _) {}).read();
 }
 

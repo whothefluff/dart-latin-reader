@@ -22,8 +22,7 @@ void main() {
       addTearDown(() => Logger.root.level = earlierLevel);
       logged = [];
       addTearDown(log.onRecord.listen(logged.add).cancel);
-      container = ProviderContainer(observers: const [ProviderLifecycleLogger()]);
-      addTearDown(container.dispose);
+      container = ProviderContainer.test(observers: const [ProviderLifecycleLogger()]);
     });
 
     test('logs a creation and each change with the arguments, and never the value', () async {

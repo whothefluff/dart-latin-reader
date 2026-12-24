@@ -61,13 +61,12 @@ Future<LookupFrequencies> _readFrequencies(
   FrequencyScope scope,
   List<String> lookupForms,
 ) {
-  final container = ProviderContainer(
+  final container = ProviderContainer.test(
     overrides: [
       dbProvider.overrideWith((_) => db),
       libraryCatalogProvider.overrideWith((_) => _catalog()),
     ],
   );
-  addTearDown(container.dispose);
   return container
       .listen(lookupFrequenciesProvider(workId, scope, LookupForms(lookupForms)).future, (_, _) {})
       .read();
