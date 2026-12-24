@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +7,7 @@ import 'package:latin_reader/src/component/dictionary/lewis_and_short_basic_info
 import 'package:latin_reader/src/component/morph_analysis/enriched_morph_details_api.dart';
 import 'package:latin_reader/src/component/morph_analysis/morphological_details_api.dart';
 import 'package:latin_reader/src/ui/page/morphology/common.dart';
+import 'package:material_ui/material_ui.dart';
 
 final _romani = AnalysisKeys(const [AnalysisKey(form: 'Romani', item: 0, cnt: 0)]);
 

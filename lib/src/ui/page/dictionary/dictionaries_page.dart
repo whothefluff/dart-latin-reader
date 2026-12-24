@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' as int;
+import 'package:material_ui/material_ui.dart';
 
 import '../../../component/dictionary/dictionaries_api.dart';
 import '../../../core/contains_text.dart';

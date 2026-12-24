@@ -1,10 +1,10 @@
 // ignore_for_file: type=lint
 
-import 'package:flutter/material.dart';
 import 'package:latin_reader/src/ui/widget/custom_adaptive_scaffold/adaptive_layout.dart';
 import 'package:latin_reader/src/ui/widget/custom_adaptive_scaffold/adaptive_scaffold.dart';
 import 'package:latin_reader/src/ui/widget/custom_adaptive_scaffold/breakpoints.dart';
 import 'package:latin_reader/src/ui/widget/custom_adaptive_scaffold/slot_layout.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// This is a copy of the [AdaptiveScaffold] widget from the flutter_adaptive_scaffold package.
 /// Based on flutter_adaptive_scaffold 0.3.3

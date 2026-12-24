@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/ui/app.dart';
 import 'package:latin_reader/src/ui/router/config.dart';
 import 'package:latin_reader/src/ui/widget/custom_adaptive_scaffold.dart';
 import 'package:latin_reader/src/ui/widget/page_scaffold.dart';
+import 'package:material_ui/material_ui.dart';
 
 const pageContent = Key('page content');
 

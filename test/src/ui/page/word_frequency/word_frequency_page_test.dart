@@ -1,5 +1,4 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -11,6 +10,7 @@ import 'package:latin_reader/src/component/settings/frequency_settings_api.dart'
 import 'package:latin_reader/src/external/database.dart';
 import 'package:latin_reader/src/ui/page/word_frequency/word_frequency_page.dart';
 import 'package:latin_reader/src/ui/widget/lemma_text.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../component/word_frequency/frequency_corpus.dart';
 

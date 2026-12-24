@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/ui/widget/keyboard_closing_search_bar.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Like the morphology page: the bar in the app bar, and a button that pushes another page
 Widget _app({SearchController? searchController}) => MaterialApp(

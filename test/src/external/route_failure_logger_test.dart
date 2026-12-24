@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latin_reader/logger.dart';
 import 'package:latin_reader/src/external/route_failure_logger.dart';
 import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('logRouteFailures', () {
@@ -30,6 +30,21 @@ void main() {
         [Level.WARNING, contains('/gone'), isA<GoException>()],
         [Level.WARNING, contains('/pushed'), isA<GoException>()],
       ]);
+    });
+
+    testWidgets('logs a navigation with a failed redirect', (tester) async {
+      final router = GoRouter(
+        routes: [GoRoute(path: '/', redirect: (_, _) async => throw const FormatException())],
+      );
+      addTearDown(router.dispose);
+      logRouteFailures(router, Level.WARNING);
+      final logged = <LogRecord>[];
+      addTearDown(log.onRecord.listen(logged.add).cancel);
+
+      await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+      await tester.pumpAndSettle();
+
+      expect(logged.map((record) => record.error), [isA<GoException>()]);
     });
   });
 }

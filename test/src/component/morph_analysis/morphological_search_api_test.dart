@@ -1,6 +1,5 @@
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
-import 'package:flutter/material.dart' show ThemeMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/component/morph_analysis/db_util.dart' as morp_util;
@@ -9,6 +8,7 @@ import 'package:latin_reader/src/component/settings/general_settings_api.dart';
 import 'package:latin_reader/src/core/semivowel_search.dart';
 import 'package:latin_reader/src/external/database.dart';
 import 'package:latin_reader/src/external/db_util.dart' as util;
+import 'package:material_ui/material_ui.dart' show ThemeMode;
 
 /// Settings with explicit values, so the tests don't depend on the defaults
 GeneralSettings _searching(SemivowelSearchRules rules) =>

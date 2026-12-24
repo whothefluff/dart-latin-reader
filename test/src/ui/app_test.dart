@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:drift/native.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -41,6 +40,7 @@ import 'package:latin_reader/src/ui/page/settings/settings_shell_page.dart';
 import 'package:latin_reader/src/ui/page/word_frequency/word_frequency_page.dart';
 import 'package:latin_reader/src/ui/router/config.dart';
 import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 
 import 'widget/adaptive_navigation_fixture.dart' show destinationFor;
@@ -201,6 +201,19 @@ void main() {
       await _openTab(tester, Icons.translate);
 
       expect(find.byType(DictionariesPage), findsOneWidget);
+    });
+
+    testWidgets('lets Android know of its open page on the return to it', (tester) async {
+      final backIsHandled = _recordBackHandling(tester);
+      await _launch(tester);
+      await _openTab(tester, Icons.translate);
+      await _openTheFirstEntry(tester);
+      await _openTab(tester, Icons.auto_stories);
+      expect(backIsHandled.last, isFalse);
+
+      await _openTab(tester, Icons.translate);
+
+      expect(backIsHandled.last, isTrue);
     });
 
     testWidgets('searches again once the search rules change in another tab', (tester) async {
@@ -803,6 +816,22 @@ Future<void> _openTab(WidgetTester tester, IconData icon) async {
 /// Finds the destination with [icon] in the navigation rail, the app's or the reader menu's.
 Finder _inTheRail(IconData icon) =>
     find.descendant(of: find.byType(NavigationRail), matching: find.byIcon(icon)).hitTestable();
+
+/// Records each message to Android on whether the app handles Back.
+List<bool> _recordBackHandling(WidgetTester tester) {
+  final handled = <bool>[];
+  // Without a lifecycle state the app sends no such message
+  tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+  final messenger = tester.binding.defaultBinaryMessenger
+    ..setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'SystemNavigator.setFrameworkHandlesBack') {
+        handled.add(call.arguments as bool);
+      }
+      return null;
+    });
+  addTearDown(() => messenger.setMockMethodCallHandler(SystemChannels.platform, null));
+  return handled;
+}
 
 /// Presses the system back button.
 Future<void> _goBack(WidgetTester tester) async {
