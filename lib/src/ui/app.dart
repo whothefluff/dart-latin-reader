@@ -19,6 +19,7 @@ ThemeData appTheme(Color? accentColor, Brightness brightness) => ThemeData(
   colorSchemeSeed: accentColor,
   brightness: brightness,
   pageTransitionsTheme: _pageTransitions,
+  tooltipTheme: const TooltipThemeData(showOnFocus: true),
 );
 
 final _pageTransitions = PageTransitionsTheme(

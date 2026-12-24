@@ -732,6 +732,24 @@ void main() {
     expect(find.byType(WorkDetailsPage), findsOneWidget);
   });
 
+  testWidgets('Tab shows the tooltip of the next control', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: appTheme(null, Brightness.light),
+        home: IconButton(
+          tooltip: 'Order',
+          icon: const Icon(Icons.sort),
+          onPressed: () {},
+        ),
+      ),
+    );
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Order'), findsOneWidget);
+  });
+
   testWidgets('Tab reaches the settings after their page drops its focus', (tester) async {
     await _launch(tester);
     await tester.tap(_settingsButton);
