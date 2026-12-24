@@ -33,11 +33,10 @@ const double kNavigationRailDefaultPadding = 8;
 
 /// Signature for a builder used by [AdaptiveScaffold.navigationRailDestinationBuilder] that converts a
 /// [NavigationDestination] to a [NavigationRailDestination].
-typedef NavigationRailDestinationBuilder =
-    NavigationRailDestination Function(
-      int index,
-      NavigationDestination destination,
-    );
+typedef NavigationRailDestinationBuilder = NavigationRailDestination Function(
+  int index,
+  NavigationDestination destination,
+);
 
 /// Implements the basic visual layout structure for
 /// [Material Design 3](https://m3.material.io/foundations/adaptive-design/overview)
