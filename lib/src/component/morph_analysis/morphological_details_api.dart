@@ -20,7 +20,7 @@ Future<Analyses> morphologicalAnalyses(Ref ref, AnalysisKeys keys) async {
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = MorphologicalDataRepository(db.morphAnalysisDrift);
-  return GetMorphologicalAnalysesUseCase(repo, keys).invoke();
+  return await GetMorphologicalAnalysesUseCase(repo, keys).invoke();
 }
 
 @riverpod
@@ -28,7 +28,7 @@ Future<AnalysisKeys> morphologicalAnalysisKeys(Ref ref, String form) async {
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = MorphologicalDataRepository(db.morphAnalysisDrift);
-  return GetMorphologicalAnalysisKeysUseCase(repo, form).invoke();
+  return await GetMorphologicalAnalysisKeysUseCase(repo, form).invoke();
 }
 
 @riverpod
@@ -36,7 +36,7 @@ Future<AnalysisKeys> lookupFormCandidateAnalysisKeys(Ref ref, String workId, int
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = MorphologicalDataRepository(db.morphAnalysisDrift);
-  return GetLookupFormCandidateAnalysisKeysUseCase(repo, workId, idx).invoke();
+  return await GetLookupFormCandidateAnalysisKeysUseCase(repo, workId, idx).invoke();
 }
 
 class MorphologicalDataRepository implements IMorphologicalDataRepository {
@@ -106,7 +106,7 @@ class GetMorphologicalAnalysesUseCase implements IGetMorphologicalAnalysesUseCas
   final AnalysisKeys _keys;
 
   @override
-  Future<Analyses> invoke() async => _repository.getMorphAnalyses(_keys);
+  Future<Analyses> invoke() async => await _repository.getMorphAnalyses(_keys);
   //
 }
 
@@ -120,7 +120,7 @@ class GetMorphologicalAnalysisKeysUseCase implements IGetMorphologicalAnalysisKe
   final String _form;
 
   @override
-  Future<AnalysisKeys> invoke() async => _repository.getMorphAnalysisKeys(_form);
+  Future<AnalysisKeys> invoke() async => await _repository.getMorphAnalysisKeys(_form);
   //
 }
 
@@ -138,7 +138,7 @@ class GetLookupFormCandidateAnalysisKeysUseCase
 
   @override
   Future<AnalysisKeys> invoke() async =>
-      _repository.getLookupFormCandidateAnalysisKeys(_workId, _idx);
+      await _repository.getLookupFormCandidateAnalysisKeys(_workId, _idx);
   //
 }
 

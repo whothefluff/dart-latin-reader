@@ -64,7 +64,7 @@ final class FrequencyReportProvider
   }
 }
 
-String _$frequencyReportHash() => r'd2a957f8be0c32c5aaf54edb751db9718c3cf039';
+String _$frequencyReportHash() => r'a8db87858c11d3a2fe4f14513603bac4381d1007';
 
 final class FrequencyReportFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<FrequencyReport>, FrequencyFilter> {

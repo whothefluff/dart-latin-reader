@@ -66,7 +66,7 @@ final class LnsBasicInfoProvider
   }
 }
 
-String _$lnsBasicInfoHash() => r'485ff88d1ef06f18704b7c130f2316fd7f6824e2';
+String _$lnsBasicInfoHash() => r'3ccfbb1a6fd6ada4aef17ae684c04c740759f4e7';
 
 final class LnsBasicInfoFamily extends $Family
     with

@@ -16,7 +16,7 @@ Future<Dictionaries> dictionaries(Ref ref) async {
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = DictionaryRepository(db);
-  return GetDictionariesUseCase(repo).invoke();
+  return await GetDictionariesUseCase(repo).invoke();
 }
 
 class DictionaryRepository implements IDictionaryRepository {
@@ -52,7 +52,7 @@ class GetDictionariesUseCase implements IGetDictionariesUseCase {
   final IDictionaryRepository _repository;
 
   @override
-  Future<Dictionaries> invoke() async => _repository.getDictionaries();
+  Future<Dictionaries> invoke() async => await _repository.getDictionaries();
   //
 }
 

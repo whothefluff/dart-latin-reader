@@ -63,7 +63,7 @@ final class WorkIndexProvider
   }
 }
 
-String _$workIndexHash() => r'c31b8dbcaeea5f9c96723654a5d2b5bf868df108';
+String _$workIndexHash() => r'31c01f2a7927dad31300c8f9cfadc50ac4b9d416';
 
 final class WorkIndexFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<WorkIndex>, String> {

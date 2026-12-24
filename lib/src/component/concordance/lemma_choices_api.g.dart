@@ -77,7 +77,7 @@ final class LemmaChoicesProvider
   }
 }
 
-String _$lemmaChoicesHash() => r'9245671a6959f5ccea807428a40a99d092a802ea';
+String _$lemmaChoicesHash() => r'42d8afd42fb9248b222667ea36440c29e5ae7c0f';
 
 /// Returns the lemma choices whose 1) dictionaryRef, 2) Lewis & Short entry key or 3) sublemma
 /// starts with [prefix].

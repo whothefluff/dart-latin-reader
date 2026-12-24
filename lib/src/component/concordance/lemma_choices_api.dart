@@ -22,7 +22,7 @@ Future<LemmaChoices> lemmaChoices(Ref ref, String prefix) async {
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = ConcordanceRepository(db.concordanceDrift);
-  return SearchLemmaChoicesUseCase(repo, prefix).invoke();
+  return await SearchLemmaChoicesUseCase(repo, prefix).invoke();
 }
 
 class ConcordanceRepository implements IConcordanceRepository {

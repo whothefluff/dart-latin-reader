@@ -31,7 +31,7 @@ void main() {
     await db.customSelect('SELECT 1').get();
   });
 
-  tearDownAll(() async => db.close());
+  tearDownAll(() async => await db.close());
 
   /// Returns the values of each row that [sql] selects, in the order of its columns.
   Future<List<List<Object?>>> rows(String sql) async =>

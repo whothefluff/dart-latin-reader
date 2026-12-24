@@ -118,7 +118,7 @@ class _MorphologyPageState extends ConsumerState<MorphologicalSearchPage> {
           IconButton(
             icon: const Icon(Icons.settings),
             onPressed: () async =>
-                const SettingsRoute(tab: SettingsTab.morphAnalysis).push<void>(context),
+                await const SettingsRoute(tab: SettingsTab.morphAnalysis).push<void>(context),
           ),
         ],
       ),

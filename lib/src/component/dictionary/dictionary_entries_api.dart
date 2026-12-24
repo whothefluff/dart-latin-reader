@@ -19,7 +19,7 @@ Future<DictionaryEntries> dictionaryEntries(Ref ref, String dictionary) async {
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = DictionaryRepository(db);
-  return GetEntriesUseCase(repo, dictionary).invoke();
+  return await GetEntriesUseCase(repo, dictionary).invoke();
 }
 
 @riverpod
@@ -32,7 +32,12 @@ Future<DictionaryEntries> dictionaryEntriesSearch(
   final settings = await ref.watch(generalSettingsProvider.future);
   final db = await ref.watch(dbProvider.future);
   final repo = DictionaryRepository(db);
-  return SearchEntriesUseCase(repo, dictionary, headword, settings.semivowelSearchRules).invoke();
+  return await SearchEntriesUseCase(
+    repo,
+    dictionary,
+    headword,
+    settings.semivowelSearchRules,
+  ).invoke();
 }
 
 class DictionaryRepository implements IDictionaryRepository {
@@ -115,7 +120,7 @@ class GetEntriesUseCase implements IGetEntriesUseCase {
   final String _dictionary;
 
   @override
-  Future<DictionaryEntries> invoke() async => _repository.getEntriesOf(_dictionary);
+  Future<DictionaryEntries> invoke() async => await _repository.getEntriesOf(_dictionary);
   //
 }
 

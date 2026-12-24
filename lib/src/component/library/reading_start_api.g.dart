@@ -62,7 +62,7 @@ final class ReadingStartProvider
   }
 }
 
-String _$readingStartHash() => r'e4677c320a4ce0b1a8b79a79a52f1575c8e78a5c';
+String _$readingStartHash() => r'8ef89d2f3a5125208c50b95fe17cf938586015d0';
 
 /// The token a reader page has to start at to show [tokenIndex] of [workId]
 

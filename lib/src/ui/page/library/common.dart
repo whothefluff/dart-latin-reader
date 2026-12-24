@@ -67,7 +67,7 @@ SearchableAppBar libraryListAppBar(
       IconButton(
         tooltip: tooltip,
         icon: Icon(icon),
-        onPressed: () async => _switchTo(context, ref, other),
+        onPressed: () async => await _switchTo(context, ref, other),
       ),
     ],
   );

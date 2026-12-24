@@ -67,7 +67,7 @@ final class DictionaryEntrySensesProvider
 }
 
 String _$dictionaryEntrySensesHash() =>
-    r'ba217bc7eccfcecdefa91c32f9ca51fef54386d3';
+    r'ae1267a7c00eaf912ad18c71b3ab4fdac635c129';
 
 final class DictionaryEntrySensesFamily extends $Family
     with

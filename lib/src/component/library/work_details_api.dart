@@ -16,7 +16,7 @@ Future<WorkDetails> workDetails(Ref ref, String work) async {
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = LibraryRepository(db.libraryDrift);
-  return GetWorkDetailsUseCase(repo, work).invoke();
+  return await GetWorkDetailsUseCase(repo, work).invoke();
 }
 
 class LibraryRepository implements ILibraryRepository {
@@ -54,7 +54,7 @@ class GetWorkDetailsUseCase implements IGetWorkDetailsUseCase {
   final String _work;
 
   @override
-  Future<WorkDetails> invoke() async => _repository.getWorkDetailsOf(_work);
+  Future<WorkDetails> invoke() async => await _repository.getWorkDetailsOf(_work);
   //
 }
 

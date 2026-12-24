@@ -34,7 +34,7 @@ class DictionaryEntryPage extends ConsumerWidget {
           tooltip: 'Dictionary settings',
           icon: const Icon(Icons.settings),
           onPressed: () async =>
-              const SettingsRoute(tab: SettingsTab.dictionaries).push<void>(context),
+              await const SettingsRoute(tab: SettingsTab.dictionaries).push<void>(context),
         ),
       ],
     ),
@@ -197,8 +197,8 @@ class _SenseTile extends StatelessWidget {
   Widget header(BuildContext context) => MergeSemantics(
     child: InkWell(
       onTap: onToggle,
-      onLongPress: () async => copy(context),
-      onSecondaryTap: () async => copy(context),
+      onLongPress: () async => await copy(context),
+      onSecondaryTap: () async => await copy(context),
       child: Row(
         children: [
           Expanded(child: topSense()),

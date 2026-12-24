@@ -86,7 +86,8 @@ class _SettingsButton extends StatelessWidget {
   Widget build(context) => IconButton(
     tooltip: 'Concordance settings',
     icon: const Icon(Icons.settings),
-    onPressed: () async => const SettingsRoute(tab: SettingsTab.concordance).push<void>(context),
+    onPressed: () async =>
+        await const SettingsRoute(tab: SettingsTab.concordance).push<void>(context),
   );
 
   //

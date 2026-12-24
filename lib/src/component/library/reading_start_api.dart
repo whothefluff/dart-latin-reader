@@ -15,7 +15,7 @@ Future<int> readingStart(Ref ref, String workId, int tokenIndex) async {
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = LibraryRepository(db.libraryDrift);
-  return GetReadingStartUseCase(repo, workId, tokenIndex).invoke();
+  return await GetReadingStartUseCase(repo, workId, tokenIndex).invoke();
 }
 
 class LibraryRepository implements ILibraryRepository {
@@ -58,7 +58,7 @@ class GetReadingStartUseCase implements IGetReadingStartUseCase {
   final int _tokenIndex;
 
   @override
-  Future<int> invoke() async => _repository.getReadingStart(_workId, _tokenIndex);
+  Future<int> invoke() async => await _repository.getReadingStart(_workId, _tokenIndex);
   //
 }
 

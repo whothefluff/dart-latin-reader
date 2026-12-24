@@ -18,7 +18,7 @@ Future<FrequencyReport> frequencyReport(Ref ref, FrequencyFilter filter) async {
   ref.cacheFor(const Duration(minutes: 5));
   final db = await ref.watch(dbProvider.future);
   final repo = WordFrequencyRepository(db.wordFrequencyDrift);
-  return GetFrequencyReportUseCase(repo, filter).invoke();
+  return await GetFrequencyReportUseCase(repo, filter).invoke();
 }
 
 class WordFrequencyRepository implements IWordFrequencyRepository {

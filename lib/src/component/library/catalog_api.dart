@@ -18,7 +18,7 @@ Future<LibraryCatalog> libraryCatalog(Ref ref) async {
   ref.cacheFor(const Duration(minutes: 120));
   final db = await ref.watch(dbProvider.future);
   final repo = LibraryRepository(db.libraryDrift);
-  return GetLibraryCatalogUseCase(repo).invoke();
+  return await GetLibraryCatalogUseCase(repo).invoke();
 }
 
 class LibraryRepository implements ILibraryRepository {

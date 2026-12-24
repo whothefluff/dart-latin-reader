@@ -237,7 +237,7 @@ class Details extends StatelessWidget {
   );
 
   FilledButton readButton(BuildContext context) => FilledButton(
-    onPressed: () async => ReaderRoute(workId).push<void>(context),
+    onPressed: () async => await ReaderRoute(workId).push<void>(context),
     child: const Text('Read'),
   );
 

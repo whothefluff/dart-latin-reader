@@ -28,7 +28,7 @@ Future<FrequencyMorphCandidates> resolvedFreqMorphForms(
   ref.cacheFor(const Duration(minutes: 5));
   final db = await ref.watch(dbProvider.future);
   final repo = WordFrequencyRepository(db.wordFrequencyDrift);
-  return GetFormMorphCandidatesUseCase(repo, workIds, form, macronForm).invoke();
+  return await GetFormMorphCandidatesUseCase(repo, workIds, form, macronForm).invoke();
 }
 
 /// Returns the stored morphological matches for [lemma] in [workIds].
@@ -43,7 +43,7 @@ Future<FrequencyMorphCandidates> resolvedFreqMorphFormsOfLemma(
   ref.cacheFor(const Duration(minutes: 5));
   final db = await ref.watch(dbProvider.future);
   final repo = WordFrequencyRepository(db.wordFrequencyDrift);
-  return GetLemmaMorphCandidatesUseCase(repo, workIds, lemma).invoke();
+  return await GetLemmaMorphCandidatesUseCase(repo, workIds, lemma).invoke();
 }
 
 class WordFrequencyRepository implements IWordFrequencyRepository {
@@ -113,7 +113,7 @@ class GetFormMorphCandidatesUseCase implements IGetFormMorphCandidatesUseCase {
 
   @override
   Future<FrequencyMorphCandidates> invoke() async =>
-      _repository.getCandidatesOfForm(_workIds, _form, _macronForm);
+      await _repository.getCandidatesOfForm(_workIds, _form, _macronForm);
   //
 }
 
@@ -130,7 +130,7 @@ class GetLemmaMorphCandidatesUseCase implements IGetLemmaMorphCandidatesUseCase 
 
   @override
   Future<FrequencyMorphCandidates> invoke() async =>
-      _repository.getCandidatesOfLemma(_workIds, _lemma);
+      await _repository.getCandidatesOfLemma(_workIds, _lemma);
   //
 }
 
