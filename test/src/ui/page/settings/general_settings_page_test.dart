@@ -73,6 +73,25 @@ void main() {
       );
     });
 
+    testWidgets("a preset shows its color at the system's contrast", (tester) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(
+        highContrast: true,
+      );
+      addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+      final accentColor = _tealInTheDark.accentColor;
+
+      await _pumpPage(tester);
+
+      final swatch = tester.widget<Material>(
+        find.descendant(of: _presetSwatch(accentColor), matching: find.byType(Material)),
+      );
+      final inHighContrast = ThemeData(
+        colorSchemeSeed: accentColor,
+        contrastLevel: ContrastLevel.high,
+      );
+      expect(swatch.color, inHighContrast.colorScheme.primary);
+    });
+
     testWidgets('choosing a preset saves only its color', (tester) async {
       final container = await _pumpPage(tester);
       const pink = Color(0xFFE91E63);
