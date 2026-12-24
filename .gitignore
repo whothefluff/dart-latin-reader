@@ -52,3 +52,6 @@ app.*.map.json
 # Android signing keys
 *.jks
 *.keystore
+
+# Widget Preview related
+.widget_preview/

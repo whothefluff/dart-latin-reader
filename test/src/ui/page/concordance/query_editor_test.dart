@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:collection';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/component/concordance/concordance_query.dart';
@@ -144,6 +145,18 @@ void main() {
     await _pumpEditor(tester, ConcordanceQuery(slots: [LemmaCriterion(_puer)]), (_) {});
 
     await tester.tap(_lemmaField);
+    await tester.pumpAndSettle();
+
+    expect(_suggestions, findsNothing);
+  });
+
+  testWidgets('Tab leaves the lemma field with its suggestions open', (tester) async {
+    await _pumpEditor(tester, ConcordanceQuery(slots: [LemmaCriterion(_puer)]), (_) {});
+    await tester.enterText(_lemmaField, 'pue');
+    await tester.pumpAndSettle();
+    expect(_suggestions, findsNWidgets(2));
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
     await tester.pumpAndSettle();
 
     expect(_suggestions, findsNothing);
