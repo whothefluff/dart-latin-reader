@@ -1,8 +1,51 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/external/provider_ext.dart';
 
+/// Pumps a container that the end of the test disposes before its check for pending timers.
+Future<ProviderContainer> _pumpContainer(WidgetTester tester) async {
+  await tester.pumpWidget(const ProviderScope(child: SizedBox()));
+  return ProviderScope.containerOf(tester.element(find.byType(SizedBox)), listen: false);
+}
+
 void main() {
+  group('cacheFor', () {
+    const duration = Duration(minutes: 5);
+
+    testWidgets('keeps a provider without listeners until the end of its duration', (tester) async {
+      var runs = 0;
+      final cached = Provider.autoDispose<int>((ref) {
+        ref.cacheFor(duration);
+        return ++runs;
+      });
+      final container = await _pumpContainer(tester);
+      container.read(cached);
+
+      await tester.pump(duration - const Duration(seconds: 1));
+      expect(container.read(cached), 1);
+
+      await tester.pump(const Duration(seconds: 1));
+      expect(container.read(cached), 2);
+    });
+
+    testWidgets('starts its duration again when the provider runs again', (tester) async {
+      var runs = 0;
+      final cached = Provider.autoDispose<int>((ref) {
+        ref.cacheFor(duration);
+        return ++runs;
+      });
+      final container = await _pumpContainer(tester);
+      container.read(cached);
+
+      await tester.pump(duration - const Duration(seconds: 1));
+      container.refresh(cached);
+      await tester.pump(duration - const Duration(seconds: 1));
+
+      expect(container.read(cached), 2);
+    });
+  });
+
   group('readRetryingFailures', () {
     test('a dependency that keeps its failure runs again, and the read succeeds', () async {
       var dependencyRuns = 0;

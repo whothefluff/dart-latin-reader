@@ -199,6 +199,12 @@ const _speculum = 'speculum';
 /// frequency row by form shows it once.
 const _speculo = 'speculo';
 
+/// A word of Carmina Altera, vel, typed with a u for its v.
+const _velWithoutV = 'uel';
+
+/// Search rules that take i and u for themselves alone.
+const _asTyped = SemivowelSearchRules(iFindsJ: false, uFindsV: false);
+
 /// The two works of the fixture, imported as the app imports its CSV files.
 late final AppDb _twoWorks;
 
@@ -250,6 +256,23 @@ void main() {
       await _openTab(tester, Icons.translate);
 
       expect(find.byType(DictionariesPage), findsOneWidget);
+    });
+
+    testWidgets('searches again once the search rules change in another tab', (tester) async {
+      await _launch(tester);
+      await _openTab(tester, Icons.manage_search);
+      await _searchTheConcordance(tester, _velWithoutV);
+      expect(_hits, findsOneWidget);
+      await _openTab(tester, Icons.auto_stories);
+
+      await ProviderScope.containerOf(tester.element(find.byType(WorksPage)), listen: false)
+          .read(generalSettingsNotifierProvider.notifier)
+          .updateSettings(_lightBaseline.copyWith(semivowelSearchRules: _asTyped));
+      await _settle(tester);
+      await _openTab(tester, Icons.manage_search);
+
+      expect(find.byType(ConcordanceHitsPage), findsOneWidget);
+      expect(_hits, findsNothing);
     });
   });
 
@@ -897,10 +920,10 @@ Future<void> _searchTheConcordance(WidgetTester tester, String form) async {
   await _settle(tester);
 }
 
+Finder get _hits => find.descendant(of: find.byType(ListView), matching: find.byType(InkWell));
+
 /// Opens the reader at the first hit on screen.
 Future<void> _readTheFirstHit(WidgetTester tester) async {
-  await tester.tap(
-    find.descendant(of: find.byType(ListView), matching: find.byType(InkWell)).first,
-  );
+  await tester.tap(_hits.first);
   await _settle(tester);
 }
