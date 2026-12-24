@@ -136,7 +136,7 @@ class TextPageState extends ConsumerState<TextPage> {
     SemivowelOrthography editionSemivowelOrthography,
   ) {
     final (:marks, :scope) = ref.watch(
-      readerSettingsNotifierProvider.select(
+      readerSettingsProvider.select(
         (settings) => (
           marks: settings.value?.marksFrequencies ?? false,
           scope: settings.value?.frequencyScope ?? const ReaderSettings.defaults().frequencyScope,
@@ -345,8 +345,7 @@ class TextPageState extends ConsumerState<TextPage> {
       try {
         ContextMenuController.removeAny();
         final work = ref.read(workDetailsProvider(workId)).value;
-        final settings =
-            ref.read(readerSettingsNotifierProvider).value ?? const ReaderSettings.defaults();
+        final settings = ref.read(readerSettingsProvider).value ?? const ReaderSettings.defaults();
         final selected = await showWorkIndex(
           context: context,
           workId: workId,
@@ -833,7 +832,7 @@ class _StyledWordListState extends ConsumerState<_StyledWordList> {
   Widget build(context) {
     _rebuildOnScreenSizeChange(context);
     final readerSettings =
-        ref.watch(readerSettingsNotifierProvider).value ?? const ReaderSettings.defaults();
+        ref.watch(readerSettingsProvider).value ?? const ReaderSettings.defaults();
     final geometry = widget.geometry;
     return ReaderGestures(
       geometry: geometry,

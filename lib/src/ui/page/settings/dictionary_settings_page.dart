@@ -11,7 +11,7 @@ import 'common.dart';
 /// Displays the dictionary preferences
 ///
 /// When a user changes a setting, the [DictionarySettingsNotifier] is updated and
-/// widgets that listen to [dictionarySettingsNotifierProvider] are rebuilt.
+/// widgets that listen to [dictionarySettingsProvider] are rebuilt.
 class DictionarySettingsPage extends ConsumerWidget {
   const DictionarySettingsPage({
     super.key,
@@ -21,12 +21,12 @@ class DictionarySettingsPage extends ConsumerWidget {
   Widget build(context, ref) => SafeBodyScaffold(
     appBar: AppBar(title: const Text('Dictionary Settings')),
     body: ref
-        .watch(dictionarySettingsNotifierProvider)
+        .watch(dictionarySettingsProvider)
         .when(
           loading: showLoading,
-          error: showError(ref, dictionarySettingsNotifierProvider),
+          error: showError(ref, dictionarySettingsProvider),
           data: (settings) {
-            final notifier = ref.read(dictionarySettingsNotifierProvider.notifier);
+            final notifier = ref.read(dictionarySettingsProvider.notifier);
             return ListView(
               padding: const EdgeInsets.all(16),
               children: [

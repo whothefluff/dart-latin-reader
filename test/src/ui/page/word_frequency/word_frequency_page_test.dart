@@ -49,8 +49,8 @@ Future<void> _pumpPage(
     ProviderScope(
       overrides: [
         dbProvider.overrideWith((_) => db),
-        frequencyFilterSettingsNotifierProvider.overrideWith(() => _InMemoryFilters(filters)),
-        frequencyViewSettingsNotifierProvider.overrideWith(() => _InMemoryView(view)),
+        frequencyFilterSettingsProvider.overrideWith(() => _InMemoryFilters(filters)),
+        frequencyViewSettingsProvider.overrideWith(() => _InMemoryView(view)),
       ],
       child: const MaterialApp(home: WordFrequencyPage()),
     ),
@@ -68,8 +68,8 @@ Future<void> _pumpPageInATab(
     ProviderScope(
       overrides: [
         dbProvider.overrideWith((_) => db),
-        frequencyFilterSettingsNotifierProvider.overrideWith(() => _InMemoryFilters(_byForm)),
-        frequencyViewSettingsNotifierProvider.overrideWith(() => _InMemoryView(_anyCandidateView)),
+        frequencyFilterSettingsProvider.overrideWith(() => _InMemoryFilters(_byForm)),
+        frequencyViewSettingsProvider.overrideWith(() => _InMemoryView(_anyCandidateView)),
       ],
       child: MaterialApp(
         home: Scaffold(
@@ -123,8 +123,8 @@ Future<void> _pumpRoutedPage(
     ProviderScope(
       overrides: [
         dbProvider.overrideWith((_) => db),
-        frequencyFilterSettingsNotifierProvider.overrideWith(() => _InMemoryFilters(filters)),
-        frequencyViewSettingsNotifierProvider.overrideWith(() => _InMemoryView(view)),
+        frequencyFilterSettingsProvider.overrideWith(() => _InMemoryFilters(filters)),
+        frequencyViewSettingsProvider.overrideWith(() => _InMemoryView(view)),
       ],
       child: MaterialApp.router(routerConfig: router),
     ),

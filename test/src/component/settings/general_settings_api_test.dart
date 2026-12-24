@@ -39,12 +39,12 @@ ProviderContainer _containerFor(SettingsRepository repository) {
 }
 
 Future<GeneralSettings> _loadAfterRestart(SettingsRepository repository) =>
-    _containerFor(repository).read(generalSettingsNotifierProvider.future);
+    _containerFor(repository).read(generalSettingsProvider.future);
 
 Future<void> _save(SettingsRepository repository, GeneralSettings settings) async {
   final container = _containerFor(repository);
-  await container.read(generalSettingsNotifierProvider.future);
-  await container.read(generalSettingsNotifierProvider.notifier).updateSettings(settings);
+  await container.read(generalSettingsProvider.future);
+  await container.read(generalSettingsProvider.notifier).updateSettings(settings);
 }
 
 void main() {

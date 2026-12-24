@@ -43,7 +43,7 @@ Future<void> _pumpEditor(
             anonymousWorks: UnmodifiableListView([]),
           ),
         ),
-        concordanceSettingsNotifierProvider.overrideWith(_SavedSettings.new),
+        concordanceSettingsProvider.overrideWith(_SavedSettings.new),
         grammarValuesProvider.overrideWith(
           (_) async => GrammarValues(const [
             GrammarValueRow.fromSql(partOfSpeech: 'noun', feature: 'number', value: 'singular'),

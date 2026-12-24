@@ -267,7 +267,7 @@ void main() {
       await _openTab(tester, Icons.auto_stories);
 
       await ProviderScope.containerOf(tester.element(find.byType(WorksPage)), listen: false)
-          .read(generalSettingsNotifierProvider.notifier)
+          .read(generalSettingsProvider.notifier)
           .updateSettings(_lightBaseline.copyWith(semivowelSearchRules: _asTyped));
       await _settle(tester);
       await _openTab(tester, Icons.manage_search);
@@ -731,15 +731,15 @@ Future<void> _launch(
       retry: neverRetry,
       overrides: [
         settingsRepositoryProvider.overrideWithValue(_InMemorySettings()),
-        generalSettingsNotifierProvider.overrideWith(_SavedGeneral.new),
-        librarySettingsNotifierProvider.overrideWith(_SavedLibrary.new),
-        readerSettingsNotifierProvider.overrideWith(_SavedReader.new),
-        dictionarySettingsNotifierProvider.overrideWith(_SavedDictionary.new),
-        frequencyViewSettingsNotifierProvider.overrideWith(
+        generalSettingsProvider.overrideWith(_SavedGeneral.new),
+        librarySettingsProvider.overrideWith(_SavedLibrary.new),
+        readerSettingsProvider.overrideWith(_SavedReader.new),
+        dictionarySettingsProvider.overrideWith(_SavedDictionary.new),
+        frequencyViewSettingsProvider.overrideWith(
           () => _SavedFrequencyView(frequencyView),
         ),
-        frequencyFilterSettingsNotifierProvider.overrideWith(_SavedFrequencyFilters.new),
-        concordanceSettingsNotifierProvider.overrideWith(_SavedConcordance.new),
+        frequencyFilterSettingsProvider.overrideWith(_SavedFrequencyFilters.new),
+        concordanceSettingsProvider.overrideWith(_SavedConcordance.new),
         dbProvider.overrideWith((_) => _twoWorks),
       ],
       observers: const [ProviderFailureLogger()],

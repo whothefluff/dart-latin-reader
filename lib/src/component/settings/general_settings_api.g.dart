@@ -14,7 +14,7 @@ part of 'general_settings_api.dart';
 /// It uses the [SettingsRepository] to persist these settings
 
 @ProviderFor(GeneralSettingsNotifier)
-final generalSettingsNotifierProvider = GeneralSettingsNotifierProvider._();
+final generalSettingsProvider = GeneralSettingsNotifierProvider._();
 
 /// A Notifier that many Widgets can interact with to read global user settings,
 /// update user settings, or listen to user settings changes.
@@ -31,7 +31,7 @@ final class GeneralSettingsNotifierProvider
         from: null,
         argument: null,
         retry: null,
-        name: r'generalSettingsNotifierProvider',
+        name: r'generalSettingsProvider',
         isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,

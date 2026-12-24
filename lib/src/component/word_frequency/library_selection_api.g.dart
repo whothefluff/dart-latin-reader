@@ -13,7 +13,7 @@ part of 'library_selection_api.dart';
 /// The selection is not saved between app sessions.
 
 @ProviderFor(LibrarySelectionNotifier)
-final librarySelectionNotifierProvider = LibrarySelectionNotifierProvider._();
+final librarySelectionProvider = LibrarySelectionNotifierProvider._();
 
 /// Stores the library selection used by the word frequency report.
 ///
@@ -28,7 +28,7 @@ final class LibrarySelectionNotifierProvider
         from: null,
         argument: null,
         retry: null,
-        name: r'librarySelectionNotifierProvider',
+        name: r'librarySelectionProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,

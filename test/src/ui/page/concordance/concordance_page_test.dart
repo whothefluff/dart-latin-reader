@@ -55,7 +55,7 @@ Future<void> _pumpPage(WidgetTester tester, List<ConcordanceCriterion> slots) as
     ProviderScope(
       overrides: [
         _emptyLibrary,
-        concordanceSettingsNotifierProvider.overrideWith(_SavedSettings.new),
+        concordanceSettingsProvider.overrideWith(_SavedSettings.new),
         ..._lemmasByPrefix.entries.map(
           (entry) => lemmaChoicesProvider(
             entry.key,
@@ -106,8 +106,8 @@ Future<void> _pumpHits(WidgetTester tester, List<List<ConcordanceToken>> tokensB
     ProviderScope(
       overrides: [
         _emptyLibrary,
-        concordanceSettingsNotifierProvider.overrideWith(_SavedSettings.new),
-        readerSettingsNotifierProvider.overrideWith(_LoadingReaderSettings.new),
+        concordanceSettingsProvider.overrideWith(_SavedSettings.new),
+        readerSettingsProvider.overrideWith(_LoadingReaderSettings.new),
         concordanceHitsProvider(query, 0, 25).overrideWith((_) async => hits),
       ],
       child: MaterialApp(

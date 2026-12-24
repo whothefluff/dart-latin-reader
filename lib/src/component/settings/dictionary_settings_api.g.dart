@@ -10,8 +10,7 @@ part of 'dictionary_settings_api.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(DictionarySettingsNotifier)
-final dictionarySettingsNotifierProvider =
-    DictionarySettingsNotifierProvider._();
+final dictionarySettingsProvider = DictionarySettingsNotifierProvider._();
 
 final class DictionarySettingsNotifierProvider
     extends
@@ -21,7 +20,7 @@ final class DictionarySettingsNotifierProvider
         from: null,
         argument: null,
         retry: null,
-        name: r'dictionarySettingsNotifierProvider',
+        name: r'dictionarySettingsProvider',
         isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,

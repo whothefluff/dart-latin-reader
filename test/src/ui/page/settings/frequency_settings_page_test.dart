@@ -28,7 +28,7 @@ const _anyCandidate = FrequencySettings(
 Future<ProviderContainer> _pumpPage(WidgetTester tester) async {
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [frequencyViewSettingsNotifierProvider.overrideWith(_InMemoryView.new)],
+      overrides: [frequencyViewSettingsProvider.overrideWith(_InMemoryView.new)],
       child: const MaterialApp(home: FrequencySettingsPage()),
     ),
   );
@@ -61,7 +61,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        container.read(frequencyViewSettingsNotifierProvider).value?.narrowLemmaCoverage,
+        container.read(frequencyViewSettingsProvider).value?.narrowLemmaCoverage,
         NarrowLemmaCoverage.certain,
       );
       expect(_selected(tester, NarrowLemmaCoverage.certain), isTrue);
@@ -76,7 +76,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        container.read(frequencyViewSettingsNotifierProvider).value,
+        container.read(frequencyViewSettingsProvider).value,
         _anyCandidate.copyWith(narrowLemmaCoverage: NarrowLemmaCoverage.certain),
       );
     });

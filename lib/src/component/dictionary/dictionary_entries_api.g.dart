@@ -145,7 +145,7 @@ final class DictionaryEntriesSearchProvider
 }
 
 String _$dictionaryEntriesSearchHash() =>
-    r'cbe9e33f7bfeab88e60e3157cd6e240f9dd018d6';
+    r'4af2767ee909e5b5c4d7cf6921f85b02c8189354';
 
 final class DictionaryEntriesSearchFamily extends $Family
     with

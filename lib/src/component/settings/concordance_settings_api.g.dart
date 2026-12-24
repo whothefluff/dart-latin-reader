@@ -10,8 +10,7 @@ part of 'concordance_settings_api.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(ConcordanceSettingsNotifier)
-final concordanceSettingsNotifierProvider =
-    ConcordanceSettingsNotifierProvider._();
+final concordanceSettingsProvider = ConcordanceSettingsNotifierProvider._();
 
 final class ConcordanceSettingsNotifierProvider
     extends
@@ -24,7 +23,7 @@ final class ConcordanceSettingsNotifierProvider
         from: null,
         argument: null,
         retry: null,
-        name: r'concordanceSettingsNotifierProvider',
+        name: r'concordanceSettingsProvider',
         isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,

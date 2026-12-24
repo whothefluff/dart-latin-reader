@@ -7,7 +7,7 @@ import '../../../component/settings/frequency_settings_api.dart'
         FrequencySettings,
         FrequencyViewSettingsNotifier,
         NarrowLemmaCoverage,
-        frequencyViewSettingsNotifierProvider;
+        frequencyViewSettingsProvider;
 import '../../widget/page_scaffold.dart';
 import '../../widget/responsive_coordinate_grid.dart';
 import '../../widget/show_error.dart';
@@ -17,7 +17,7 @@ import 'common.dart';
 /// Displays the word frequency preferences
 ///
 /// When a user changes a setting, the [FrequencyViewSettingsNotifier] is updated and
-/// widgets that listen to [frequencyViewSettingsNotifierProvider] are rebuilt.
+/// widgets that listen to [frequencyViewSettingsProvider] are rebuilt.
 class FrequencySettingsPage extends ConsumerWidget {
   const FrequencySettingsPage({
     super.key,
@@ -27,12 +27,12 @@ class FrequencySettingsPage extends ConsumerWidget {
   Widget build(context, ref) => SafeBodyScaffold(
     appBar: AppBar(title: const Text('Frequency Settings')),
     body: ref
-        .watch(frequencyViewSettingsNotifierProvider)
+        .watch(frequencyViewSettingsProvider)
         .when(
           loading: showLoading,
-          error: showError(ref, frequencyViewSettingsNotifierProvider),
+          error: showError(ref, frequencyViewSettingsProvider),
           data: (settings) {
-            final notifier = ref.read(frequencyViewSettingsNotifierProvider.notifier);
+            final notifier = ref.read(frequencyViewSettingsProvider.notifier);
             return ListView(
               padding: const EdgeInsets.all(16),
               children: [

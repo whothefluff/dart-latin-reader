@@ -19,10 +19,10 @@ part 'active_frequency_filter_api.g.dart';
 /// An empty selection includes all works in the library.
 @riverpod
 Future<FrequencyFilter> activeFrequencyFilter(Ref ref) async {
-  final selection = ref.watch(librarySelectionNotifierProvider);
-  final offset = ref.watch(frequencyOffsetNotifierProvider);
+  final selection = ref.watch(librarySelectionProvider);
+  final offset = ref.watch(frequencyOffsetProvider);
   final catalog = await ref.watch(libraryCatalogProvider.future);
-  final settings = await ref.watch(frequencyFilterSettingsNotifierProvider.future);
+  final settings = await ref.watch(frequencyFilterSettingsProvider.future);
   // Sort and deduplicate work IDs so selection order does not affect filter equality
   final workIds = (selection.isEmpty ? catalog.allWorkIds : selection.allWorkIds).toSet().toList()
     ..sort();

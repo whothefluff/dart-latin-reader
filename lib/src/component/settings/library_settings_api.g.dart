@@ -10,7 +10,7 @@ part of 'library_settings_api.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(LibrarySettingsNotifier)
-final librarySettingsNotifierProvider = LibrarySettingsNotifierProvider._();
+final librarySettingsProvider = LibrarySettingsNotifierProvider._();
 
 final class LibrarySettingsNotifierProvider
     extends $AsyncNotifierProvider<LibrarySettingsNotifier, LibrarySettings> {
@@ -19,7 +19,7 @@ final class LibrarySettingsNotifierProvider
         from: null,
         argument: null,
         retry: null,
-        name: r'librarySettingsNotifierProvider',
+        name: r'librarySettingsProvider',
         isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,

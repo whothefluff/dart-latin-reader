@@ -31,7 +31,7 @@ Future<ConcordanceHits> concordanceHits(
 ) async {
   ref.cacheFor(const Duration(minutes: 5));
   final catalog = await ref.watch(libraryCatalogProvider.future);
-  final settings = await ref.watch(generalSettingsNotifierProvider.future);
+  final settings = await ref.watch(generalSettingsProvider.future);
   final db = await ref.watch(dbProvider.future);
   final repo = ConcordanceRepository(db.concordanceDrift);
   final semivowelSearchRules = settings.semivowelSearchRules;

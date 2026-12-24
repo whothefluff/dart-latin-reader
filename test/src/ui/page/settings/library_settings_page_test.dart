@@ -49,7 +49,7 @@ const _marking = ReaderSettings(
 Future<ProviderContainer> _pumpPage(WidgetTester tester) async {
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [readerSettingsNotifierProvider.overrideWith(() => _InMemoryReader(_marking))],
+      overrides: [readerSettingsProvider.overrideWith(() => _InMemoryReader(_marking))],
       child: const MaterialApp(home: LibrarySettingsPage()),
     ),
   );
@@ -83,7 +83,7 @@ void main() {
       await _tap(tester, find.byKey(LibrarySettingsPage.ictusToggleKey));
 
       expect(
-        container.read(readerSettingsNotifierProvider).value,
+        container.read(readerSettingsProvider).value,
         _marking.copyWith(showIctus: false),
       );
     });
@@ -100,7 +100,7 @@ void main() {
       await _drag(tester, slider, const Offset(1000, 0));
 
       expect(
-        container.read(readerSettingsNotifierProvider).value,
+        container.read(readerSettingsProvider).value,
         _marking.copyWith(wordSpacing: 10.0),
       );
     });
@@ -113,7 +113,7 @@ void main() {
       await _tap(tester, find.byKey(LibrarySettingsPage.commonWordsToggleKey));
 
       expect(
-        container.read(readerSettingsNotifierProvider).value,
+        container.read(readerSettingsProvider).value,
         _marking.copyWith(markCommonWords: true),
       );
     });
@@ -124,7 +124,7 @@ void main() {
       await _tap(tester, find.byKey(const ValueKey(FrequencyScope.author)));
 
       expect(
-        container.read(readerSettingsNotifierProvider).value,
+        container.read(readerSettingsProvider).value,
         _marking.copyWith(frequencyScope: FrequencyScope.author),
       );
     });

@@ -52,7 +52,7 @@ class AppState extends ConsumerState<App> {
 
   @override
   Widget build(context) => ref
-      .watch(generalSettingsNotifierProvider)
+      .watch(generalSettingsProvider)
       .when(
         loading: () => MaterialApp(home: SafeBodyScaffold(body: showLoading())),
         data: (settings) => MaterialApp.router(

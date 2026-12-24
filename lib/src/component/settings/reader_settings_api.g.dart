@@ -10,7 +10,7 @@ part of 'reader_settings_api.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(ReaderSettingsNotifier)
-final readerSettingsNotifierProvider = ReaderSettingsNotifierProvider._();
+final readerSettingsProvider = ReaderSettingsNotifierProvider._();
 
 final class ReaderSettingsNotifierProvider
     extends $AsyncNotifierProvider<ReaderSettingsNotifier, ReaderSettings> {
@@ -19,7 +19,7 @@ final class ReaderSettingsNotifierProvider
         from: null,
         argument: null,
         retry: null,
-        name: r'readerSettingsNotifierProvider',
+        name: r'readerSettingsProvider',
         isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,

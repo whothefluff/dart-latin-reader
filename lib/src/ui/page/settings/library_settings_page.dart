@@ -17,7 +17,7 @@ import 'common.dart';
 /// Displays the reader typography settings.
 ///
 /// When a user changes a setting, the [ReaderSettingsNotifier] is updated and
-/// widgets that listen to [readerSettingsNotifierProvider] are rebuilt.
+/// widgets that listen to [readerSettingsProvider] are rebuilt.
 class LibrarySettingsPage extends ConsumerWidget {
   const LibrarySettingsPage({
     super.key,
@@ -31,12 +31,12 @@ class LibrarySettingsPage extends ConsumerWidget {
   Widget build(context, ref) => SafeBodyScaffold(
     appBar: AppBar(title: const Text('Library Settings')),
     body: ref
-        .watch(readerSettingsNotifierProvider)
+        .watch(readerSettingsProvider)
         .when(
           loading: showLoading,
-          error: showError(ref, readerSettingsNotifierProvider),
+          error: showError(ref, readerSettingsProvider),
           data: (settings) {
-            final notifier = ref.read(readerSettingsNotifierProvider.notifier);
+            final notifier = ref.read(readerSettingsProvider.notifier);
             return ListView(
               padding: const EdgeInsets.all(16),
               children: [

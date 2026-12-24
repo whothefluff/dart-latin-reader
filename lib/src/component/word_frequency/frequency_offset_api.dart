@@ -16,8 +16,8 @@ class FrequencyOffsetNotifier extends _$FrequencyOffsetNotifier {
   @override
   int build() {
     ref
-      ..watch(frequencyFilterSettingsNotifierProvider)
-      ..watch(librarySelectionNotifierProvider);
+      ..watch(frequencyFilterSettingsProvider)
+      ..watch(librarySelectionProvider);
     return 0;
   }
 
