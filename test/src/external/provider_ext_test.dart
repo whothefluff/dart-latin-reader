@@ -6,7 +6,7 @@ import 'package:latin_reader/src/external/provider_ext.dart';
 /// Pumps a container that the end of the test disposes before its check for pending timers.
 Future<ProviderContainer> _pumpContainer(WidgetTester tester) async {
   await tester.pumpWidget(const ProviderScope(child: SizedBox()));
-  return ProviderScope.containerOf(tester.element(find.byType(SizedBox)), listen: false);
+  return tester.container();
 }
 
 void main() {

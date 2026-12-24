@@ -40,7 +40,7 @@ void main() {
       await tester.tap(_retryButton);
       await tester.pumpAndSettle();
 
-      final container = ProviderScope.containerOf(tester.element(find.byType(Consumer)));
+      final container = tester.container();
       expect(container.read(dependent).value, 2);
       expect(dependencyRuns, 2);
     });

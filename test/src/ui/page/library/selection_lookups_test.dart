@@ -143,7 +143,7 @@ void main() {
         return ref.watch(dependency.future);
       });
       final pageContext = await _pumpPage(tester);
-      final container = ProviderScope.containerOf(pageContext, listen: false);
+      final container = tester.container();
       final opened = <String>[];
 
       await lookUpThenOpen(

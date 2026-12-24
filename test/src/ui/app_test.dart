@@ -210,7 +210,8 @@ void main() {
       expect(_hits, findsOneWidget);
       await _openTab(tester, Icons.auto_stories);
 
-      await ProviderScope.containerOf(tester.element(find.byType(WorksPage)), listen: false)
+      await tester
+          .container()
           .read(generalSettingsProvider.notifier)
           .updateSettings(_lightBaseline.copyWith(semivowelSearchRules: _asTyped));
       await _settle(tester);

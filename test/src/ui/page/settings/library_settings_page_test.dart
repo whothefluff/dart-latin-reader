@@ -54,10 +54,7 @@ Future<ProviderContainer> _pumpPage(WidgetTester tester) async {
     ),
   );
   await tester.pumpAndSettle();
-  return ProviderScope.containerOf(
-    tester.element(find.byType(LibrarySettingsPage)),
-    listen: false,
-  );
+  return tester.container();
 }
 
 Future<void> _tap(WidgetTester tester, Finder finder) async {
