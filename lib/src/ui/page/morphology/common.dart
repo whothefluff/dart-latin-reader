@@ -21,19 +21,19 @@ consolidatedForm() =>
     (r) => (
       // Same
       // ignore: avoid_dynamic_calls
-      title: r.macronizedForm ?? r.form,
+      title: (r.macronizedForm ?? r.form) as String,
       // Same
       // ignore: avoid_dynamic_calls
-      dictRef: r.dictionaryRef,
+      dictRef: r.dictionaryRef as String,
       // Same
       // ignore: avoid_dynamic_calls
-      sublemma: r.sublemma,
+      sublemma: r.sublemma as String,
       // Same
       // ignore: avoid_dynamic_calls
-      pos: r.partOfSpeech,
+      pos: r.partOfSpeech as String?,
       // Same
       // ignore: avoid_dynamic_calls
-      add: r.additional,
+      add: r.additional as String?,
     );
 
 /// Loads and displays the morphological analyses identified by [keys]
