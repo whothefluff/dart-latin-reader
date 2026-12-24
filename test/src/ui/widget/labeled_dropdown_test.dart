@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/ui/widget/labeled_dropdown.dart';
+import 'package:material_ui/material_ui.dart';
 
 Future<double> _widthWith(WidgetTester tester, int value) async {
   await tester.pumpWidget(

@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -9,6 +8,7 @@ import 'package:latin_reader/src/component/dictionary/dictionary_entries_api.dar
 import 'package:latin_reader/src/external/provider_ext.dart';
 import 'package:latin_reader/src/ui/page/dictionary/dictionary_entries_page.dart';
 import 'package:latin_reader/src/ui/widget/lemma_text.dart';
+import 'package:material_ui/material_ui.dart';
 
 Entry _entry(String entryKey) => Entry(
   dictionary: 'ls',
@@ -126,6 +126,14 @@ Finder _browseButton(String entryKey) =>
 
 Finder get _retryButton => find.byType(TextButton);
 
+Finder get _lettersButton => find.byIcon(Icons.sort_by_alpha);
+
+Color? _appBarColor(WidgetTester tester) => tester
+    .widget<Material>(
+      find.descendant(of: find.bySubtype<AppBar>(), matching: find.byType(Material)).first,
+    )
+    .color;
+
 ScrollPosition _position(WidgetTester tester) {
   final list = find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable));
   return tester.state<ScrollableState>(list).position;
@@ -174,6 +182,22 @@ void main() {
         find.descendant(of: find.byType(ListView), matching: find.byType(ListTile)),
         findsNothing,
       );
+    });
+
+    testWidgets("a scroll of the letters' menu has no effect on the app bar", (tester) async {
+      tester.view
+        ..physicalSize = const Size(800, 300)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await _pumpPage(tester);
+      final colorOverTheTopOfTheList = _appBarColor(tester);
+      await tester.tap(_lettersButton);
+      await tester.pumpAndSettle();
+
+      await tester.drag(find.byKey(const ValueKey('C')), const Offset(0, -100));
+      await tester.pumpAndSettle();
+
+      expect(_appBarColor(tester), colorOverTheTopOfTheList);
     });
 
     testWidgets('picking a search result opens its entry, and Back shows the list at it', (

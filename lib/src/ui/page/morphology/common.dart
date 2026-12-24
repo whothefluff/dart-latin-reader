@@ -3,8 +3,8 @@ import 'dart:collection';
 
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../component/dictionary/lewis_and_short_api.dart';
 import '../../../component/morph_analysis/enriched_morph_details_api.dart';

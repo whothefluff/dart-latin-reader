@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -28,6 +27,7 @@ import 'package:latin_reader/src/ui/page/library/works_page.dart';
 import 'package:latin_reader/src/ui/page/morphology/morphological_search_page.dart';
 import 'package:latin_reader/src/ui/page/word_frequency/word_frequency_page.dart';
 import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Storage kept in memory, so the tests never change the device's settings.
 class _InMemorySettings implements SettingsRepository {

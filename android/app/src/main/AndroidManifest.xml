@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- No predictive back: on the return to a tab with a page open, go_router doesn't tell
-         Android 16 about that page, and Back would close the app. Fixed in go_router 18.1.4. -->
+    <!-- No predictive back: its gesture also pops pages of the hidden tabs, and the page under an
+         open dialog (flutter/flutter#152323). -->
     <application
         android:enableOnBackInvokedCallback="false"
         android:label="${appLabel}"

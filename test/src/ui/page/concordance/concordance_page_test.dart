@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:collection';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -12,6 +11,7 @@ import 'package:latin_reader/src/component/library/catalog_api.dart';
 import 'package:latin_reader/src/component/settings/concordance_settings_api.dart';
 import 'package:latin_reader/src/component/settings/reader_settings_api.dart';
 import 'package:latin_reader/src/ui/page/concordance/concordance_page.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _pagesOf25 = ConcordanceSettings(pageSize: 25);
 

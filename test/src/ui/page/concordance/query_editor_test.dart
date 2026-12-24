@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:collection';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,6 +11,7 @@ import 'package:latin_reader/src/component/library/catalog_api.dart';
 import 'package:latin_reader/src/component/settings/concordance_settings_api.dart';
 import 'package:latin_reader/src/ui/page/concordance/query_editor.dart';
 import 'package:latin_reader/src/ui/widget/compact_dropdown.dart';
+import 'package:material_ui/material_ui.dart';
 
 final _puer = LemmaChoice(entryRef: 'puer', dictionaryRefs: const ['puer'], sublemma: '');
 

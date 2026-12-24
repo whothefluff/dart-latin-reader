@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -11,6 +10,7 @@ import 'package:latin_reader/src/component/morph_analysis/morphological_search_a
 import 'package:latin_reader/src/external/provider_ext.dart';
 import 'package:latin_reader/src/ui/page/morphology/morphological_search_page.dart';
 import 'package:latin_reader/src/ui/widget/lemma_text.dart';
+import 'package:material_ui/material_ui.dart';
 
 EnrichedResult _result(
   String form, {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A [Scaffold] that keeps its body inside the usable screen area
 /// (clear of system bars and display cutouts)

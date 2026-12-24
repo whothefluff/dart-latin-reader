@@ -1,6 +1,5 @@
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
-import 'package:flutter/material.dart' show ThemeMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/component/dictionary/db_util.dart' as dict_util;
@@ -9,6 +8,7 @@ import 'package:latin_reader/src/component/settings/general_settings_api.dart';
 import 'package:latin_reader/src/core/semivowel_search.dart';
 import 'package:latin_reader/src/external/database.dart';
 import 'package:latin_reader/src/external/db_util.dart' as util;
+import 'package:material_ui/material_ui.dart' show ThemeMode;
 
 const _lewisAndShort = '00000000-0000-0000-0000-00000000000a';
 const _other = '00000000-0000-0000-0000-00000000000b';

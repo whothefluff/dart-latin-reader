@@ -1,11 +1,11 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/component/dictionary/dictionary_entry_senses_api.dart';
 import 'package:latin_reader/src/component/settings/dictionary_settings_api.dart';
 import 'package:latin_reader/src/ui/page/dictionary/dictionary_entry_page.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Too long for one line of the test screen
 final String _long = 'long ' * 40;

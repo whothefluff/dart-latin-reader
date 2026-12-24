@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/component/settings/general_settings_api.dart';
 import 'package:latin_reader/src/core/semivowel_search.dart';
 import 'package:latin_reader/src/external/settings.dart';
+import 'package:material_ui/material_ui.dart';
 
 class _InMemorySettings implements SettingsRepository {
   _InMemorySettings(

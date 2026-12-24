@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// An animated menu of choices at its button, with the current choice marked.
 class ChoiceMenu<T> extends StatelessWidget {
@@ -25,12 +25,16 @@ class ChoiceMenu<T> extends StatelessWidget {
 
   final Widget Function(VoidCallback? openOrClose) buttonBuilder;
 
+  static final _unfocusableNode = FocusNode(canRequestFocus: false);
+
   @override
   Widget build(context) {
     final firstFocused = labelsByChoice.containsKey(current) ? current : labelsByChoice.keys.first;
     return MenuAnchor(
       animated: true,
       consumeOutsideTap: true,
+      // Without a node the menu takes the focus, which closes the on-screen keyboard
+      childFocusNode: _unfocusableNode,
       style: menuStyle,
       // By default a fixed width in the style widens the space around the menu, and not the menu
       crossAxisUnconstrained: false,

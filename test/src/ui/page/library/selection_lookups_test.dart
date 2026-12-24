@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/component/library/proper_noun_state.dart';
@@ -6,6 +5,7 @@ import 'package:latin_reader/src/component/library/subdivision_type.dart';
 import 'package:latin_reader/src/component/library/work_contents_api.dart';
 import 'package:latin_reader/src/external/provider_ext.dart';
 import 'package:latin_reader/src/ui/page/library/selection_lookups.dart';
+import 'package:material_ui/material_ui.dart';
 
 WorkContentsSegment _segment(
   int idx,

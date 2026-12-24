@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/component/library/semivowel_orthography.dart';
@@ -6,6 +5,7 @@ import 'package:latin_reader/src/component/settings/reader_settings_api.dart';
 import 'package:latin_reader/src/component/word_frequency/lookup_frequency_api.dart';
 import 'package:latin_reader/src/external/database.dart';
 import 'package:latin_reader/src/ui/page/library/text_page.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../component/library/library_fixture.dart';
 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A [SearchAnchor.bar] that prevents focus from returning to the search bar
 /// when the search view closes, so the keyboard stays dismissed.

@@ -22,12 +22,13 @@ dependencies:
     sdk: flutter
   # From 3.3.0 to 3.4.3 a resumed or rebuilt provider can crash (rrousselGit/riverpod#4884 and #4812)
   flutter_riverpod: ">=3.2.1 <3.3.0"
-  go_router: ^16.0.0
+  go_router: ^18.2.1
   google_fonts: ^6.3.2
   image_picker: ^1.2.1
   intl: any
   logging: ^1.3.0
   material_color_utilities: any
+  material_ui: ^1.14.0
   path: ^1.9.1
   path_provider: ^2.1.5
   riverpod_annotation: ^4.0.2
