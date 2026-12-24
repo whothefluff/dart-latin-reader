@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/logger.dart';
+import 'package:latin_reader/src/external/provider_ext.dart';
 import 'package:latin_reader/src/external/provider_failure_logger.dart';
 import 'package:logging/logging.dart';
 
@@ -15,7 +16,10 @@ void main() {
       });
       final logged = <LogRecord>[];
       addTearDown(log.onRecord.listen(logged.add).cancel);
-      final container = ProviderContainer(observers: const [ProviderFailureLogger()]);
+      final container = ProviderContainer(
+        observers: const [ProviderFailureLogger()],
+        retry: neverRetry,
+      );
       addTearDown(container.dispose);
 
       await expectLater(container.read(failing.future), throwsException);
@@ -41,7 +45,10 @@ void main() {
       });
       final logged = <LogRecord>[];
       addTearDown(log.onRecord.listen(logged.add).cancel);
-      final container = ProviderContainer(observers: const [ProviderFailureLogger()]);
+      final container = ProviderContainer(
+        observers: const [ProviderFailureLogger()],
+        retry: neverRetry,
+      );
       addTearDown(container.dispose);
 
       await expectLater(container.read(dependent.future), throwsA(same(failure)));

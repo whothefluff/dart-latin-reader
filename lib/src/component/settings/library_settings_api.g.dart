@@ -6,22 +6,51 @@ part of 'library_settings_api.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$librarySettingsNotifierHash() =>
-    r'e763f79d28743d93952e5383f87ba283d4c6d7f1';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [LibrarySettingsNotifier].
 @ProviderFor(LibrarySettingsNotifier)
-final librarySettingsNotifierProvider =
-    AsyncNotifierProvider<LibrarySettingsNotifier, LibrarySettings>.internal(
-      LibrarySettingsNotifier.new,
-      name: r'librarySettingsNotifierProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$librarySettingsNotifierHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final librarySettingsNotifierProvider = LibrarySettingsNotifierProvider._();
 
-typedef _$LibrarySettingsNotifier = AsyncNotifier<LibrarySettings>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class LibrarySettingsNotifierProvider
+    extends $AsyncNotifierProvider<LibrarySettingsNotifier, LibrarySettings> {
+  LibrarySettingsNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'librarySettingsNotifierProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$librarySettingsNotifierHash();
+
+  @$internal
+  @override
+  LibrarySettingsNotifier create() => LibrarySettingsNotifier();
+}
+
+String _$librarySettingsNotifierHash() =>
+    r'362780523190ef0658ed492a9c958001360f5d65';
+
+abstract class _$LibrarySettingsNotifier
+    extends $AsyncNotifier<LibrarySettings> {
+  FutureOr<LibrarySettings> build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<LibrarySettings>, LibrarySettings>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<LibrarySettings>, LibrarySettings>,
+              AsyncValue<LibrarySettings>,
+              Object?,
+              Object?
+            >;
+    element.handleCreate(ref, build);
+  }
+}

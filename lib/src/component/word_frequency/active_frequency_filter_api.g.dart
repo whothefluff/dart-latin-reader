@@ -6,8 +6,17 @@ part of 'active_frequency_filter_api.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$activeFrequencyFilterHash() =>
-    r'5688efb6de1491ba4acf8260cdea98c80e5ead21';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// The [FrequencyFilter] the report is currently showing.
+///
+/// Builds the word frequency filter from the library selection, settings,
+/// and current page offset.
+///
+/// An empty selection includes all works in the library.
+
+@ProviderFor(activeFrequencyFilter)
+final activeFrequencyFilterProvider = ActiveFrequencyFilterProvider._();
 
 /// The [FrequencyFilter] the report is currently showing.
 ///
@@ -15,23 +24,46 @@ String _$activeFrequencyFilterHash() =>
 /// and current page offset.
 ///
 /// An empty selection includes all works in the library.
-///
-/// Copied from [activeFrequencyFilter].
-@ProviderFor(activeFrequencyFilter)
-final activeFrequencyFilterProvider =
-    AutoDisposeFutureProvider<FrequencyFilter>.internal(
-      activeFrequencyFilter,
-      name: r'activeFrequencyFilterProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$activeFrequencyFilterHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef ActiveFrequencyFilterRef =
-    AutoDisposeFutureProviderRef<FrequencyFilter>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class ActiveFrequencyFilterProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<FrequencyFilter>,
+          FrequencyFilter,
+          FutureOr<FrequencyFilter>
+        >
+    with $FutureModifier<FrequencyFilter>, $FutureProvider<FrequencyFilter> {
+  /// The [FrequencyFilter] the report is currently showing.
+  ///
+  /// Builds the word frequency filter from the library selection, settings,
+  /// and current page offset.
+  ///
+  /// An empty selection includes all works in the library.
+  ActiveFrequencyFilterProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'activeFrequencyFilterProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$activeFrequencyFilterHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<FrequencyFilter> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<FrequencyFilter> create(Ref ref) {
+    return activeFrequencyFilter(ref);
+  }
+}
+
+String _$activeFrequencyFilterHash() =>
+    r'5688efb6de1491ba4acf8260cdea98c80e5ead21';

@@ -153,9 +153,9 @@ class _QueryEditorState extends ConsumerState<QueryEditor> {
 
   @override
   Widget build(context) {
-    final catalog = ref.watch(libraryCatalogProvider).valueOrNull;
+    final catalog = ref.watch(libraryCatalogProvider).value;
     final settings =
-        ref.watch(concordanceSettingsNotifierProvider).valueOrNull ??
+        ref.watch(concordanceSettingsNotifierProvider).value ??
         const ConcordanceSettings.defaults();
     final pageSize = _pageSize ?? settings.pageSize;
     final count = NumberFormat.decimalPattern(Localizations.localeOf(context).toString());
@@ -313,7 +313,7 @@ class _QueryEditorState extends ConsumerState<QueryEditor> {
   /// [QueryEditor.onSearch] goes to the hits, so they're read once, at that size
   Future<void> _search(ConcordanceQuery query) async {
     final pageSize = _pageSize;
-    final settings = ref.read(concordanceSettingsNotifierProvider).valueOrNull;
+    final settings = ref.read(concordanceSettingsNotifierProvider).value;
     final saving = pageSize == null || settings == null
         ? null
         : ref
@@ -787,7 +787,7 @@ class _GrammarFields extends ConsumerWidget {
 
   @override
   Widget build(context, ref) {
-    final values = ref.watch(grammarValuesProvider).valueOrNull;
+    final values = ref.watch(grammarValuesProvider).value;
     final onChanged = this.onChanged;
     final grammar = draft.grammar;
     final partOfSpeech = grammar.values[GrammarFeature.partOfSpeech];

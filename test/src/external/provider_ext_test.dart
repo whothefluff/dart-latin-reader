@@ -58,7 +58,7 @@ void main() {
         ref.keepAlive();
         return await ref.watch(dependency.future) + 1;
       });
-      final container = ProviderContainer();
+      final container = ProviderContainer(retry: neverRetry);
       addTearDown(container.dispose);
 
       await expectLater(container.readRetryingFailures(dependent), throwsException);
@@ -82,7 +82,7 @@ void main() {
         ref.keepAlive();
         return await ref.watch(dependency.future) + 2;
       });
-      final container = ProviderContainer();
+      final container = ProviderContainer(retry: neverRetry);
       addTearDown(container.dispose);
       await expectLater(container.read(filtered.future), throwsException);
       await expectLater(container.read(all.future), throwsException);
@@ -103,9 +103,9 @@ void main() {
         runs++;
         return runs == 1 ? throw Exception('database is locked') : 1;
       });
-      final parent = ProviderContainer();
+      final parent = ProviderContainer(retry: neverRetry);
       addTearDown(parent.dispose);
-      final child = ProviderContainer(parent: parent);
+      final child = ProviderContainer(parent: parent, retry: neverRetry);
       addTearDown(child.dispose);
       await expectLater(child.read(failsOnce.future), throwsException);
 
@@ -118,7 +118,7 @@ void main() {
         ref.keepAlive();
         return ++runs;
       });
-      final container = ProviderContainer();
+      final container = ProviderContainer(retry: neverRetry);
       addTearDown(container.dispose);
       await container.readRetryingFailures(working);
 
@@ -136,7 +136,7 @@ void main() {
         ref.keepAlive();
         return 1;
       });
-      final container = ProviderContainer();
+      final container = ProviderContainer(retry: neverRetry);
       addTearDown(container.dispose);
       container.listen(unrelated, (_, _) {});
       await expectLater(container.read(unrelated.future), throwsException);

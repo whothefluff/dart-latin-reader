@@ -6,145 +6,80 @@ part of 'work_details_api.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$workDetailsHash() => r'9c14d88f20c0f9f97d1d8119bc6a6c118c79852f';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// Copied from Dart SDK
-class _SystemHash {
-  _SystemHash._();
-
-  static int combine(int hash, int value) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + value);
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x0007ffff & hash) << 10));
-    return hash ^ (hash >> 6);
-  }
-
-  static int finish(int hash) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x03ffffff & hash) << 3));
-    // ignore: parameter_assignments
-    hash = hash ^ (hash >> 11);
-    return 0x1fffffff & (hash + ((0x00003fff & hash) << 15));
-  }
-}
-
-/// See also [workDetails].
 @ProviderFor(workDetails)
-const workDetailsProvider = WorkDetailsFamily();
+final workDetailsProvider = WorkDetailsFamily._();
 
-/// See also [workDetails].
-class WorkDetailsFamily extends Family<AsyncValue<WorkDetails>> {
-  /// See also [workDetails].
-  const WorkDetailsFamily();
+final class WorkDetailsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<WorkDetails>,
+          WorkDetails,
+          FutureOr<WorkDetails>
+        >
+    with $FutureModifier<WorkDetails>, $FutureProvider<WorkDetails> {
+  WorkDetailsProvider._({
+    required WorkDetailsFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'workDetailsProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
-  /// See also [workDetails].
-  WorkDetailsProvider call(String work) {
-    return WorkDetailsProvider(work);
+  @override
+  String debugGetCreateSourceHash() => _$workDetailsHash();
+
+  @override
+  String toString() {
+    return r'workDetailsProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  WorkDetailsProvider getProviderOverride(
-    covariant WorkDetailsProvider provider,
-  ) {
-    return call(provider.work);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
+  $FutureProviderElement<WorkDetails> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
 
   @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'workDetailsProvider';
-}
-
-/// See also [workDetails].
-class WorkDetailsProvider extends AutoDisposeFutureProvider<WorkDetails> {
-  /// See also [workDetails].
-  WorkDetailsProvider(String work)
-    : this._internal(
-        (ref) => workDetails(ref as WorkDetailsRef, work),
-        from: workDetailsProvider,
-        name: r'workDetailsProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$workDetailsHash,
-        dependencies: WorkDetailsFamily._dependencies,
-        allTransitiveDependencies: WorkDetailsFamily._allTransitiveDependencies,
-        work: work,
-      );
-
-  WorkDetailsProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.work,
-  }) : super.internal();
-
-  final String work;
-
-  @override
-  Override overrideWith(
-    FutureOr<WorkDetails> Function(WorkDetailsRef provider) create,
-  ) {
-    return ProviderOverride(
-      origin: this,
-      override: WorkDetailsProvider._internal(
-        (ref) => create(ref as WorkDetailsRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        work: work,
-      ),
-    );
-  }
-
-  @override
-  AutoDisposeFutureProviderElement<WorkDetails> createElement() {
-    return _WorkDetailsProviderElement(this);
+  FutureOr<WorkDetails> create(Ref ref) {
+    final argument = this.argument as String;
+    return workDetails(ref, argument);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is WorkDetailsProvider && other.work == work;
+    return other is WorkDetailsProvider && other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, work.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin WorkDetailsRef on AutoDisposeFutureProviderRef<WorkDetails> {
-  /// The parameter `work` of this provider.
-  String get work;
-}
+String _$workDetailsHash() => r'9c14d88f20c0f9f97d1d8119bc6a6c118c79852f';
 
-class _WorkDetailsProviderElement
-    extends AutoDisposeFutureProviderElement<WorkDetails>
-    with WorkDetailsRef {
-  _WorkDetailsProviderElement(super.provider);
+final class WorkDetailsFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<WorkDetails>, String> {
+  WorkDetailsFamily._()
+    : super(
+        retry: null,
+        name: r'workDetailsProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  WorkDetailsProvider call(String work) =>
+      WorkDetailsProvider._(argument: work, from: this);
 
   @override
-  String get work => (origin as WorkDetailsProvider).work;
+  String toString() => r'workDetailsProvider';
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

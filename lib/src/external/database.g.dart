@@ -6,24 +6,42 @@ part of 'database.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$dbHash() => r'0ab9228ad9ddea187f88e5155c32fd04caf3920b';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Provides one db connection for the lifetime of the app
+
+@ProviderFor(db)
+final dbProvider = DbProvider._();
 
 /// Provides one db connection for the lifetime of the app
-///
-/// Copied from [db].
-@ProviderFor(db)
-final dbProvider = FutureProvider<AppDb>.internal(
-  db,
-  name: r'dbProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$dbHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef DbRef = FutureProviderRef<AppDb>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class DbProvider
+    extends $FunctionalProvider<AsyncValue<AppDb>, AppDb, FutureOr<AppDb>>
+    with $FutureModifier<AppDb>, $FutureProvider<AppDb> {
+  /// Provides one db connection for the lifetime of the app
+  DbProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'dbProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$dbHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<AppDb> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<AppDb> create(Ref ref) {
+    return db(ref);
+  }
+}
+
+String _$dbHash() => r'0ab9228ad9ddea187f88e5155c32fd04caf3920b';

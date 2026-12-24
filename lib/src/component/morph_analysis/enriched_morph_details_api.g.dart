@@ -6,158 +6,83 @@ part of 'enriched_morph_details_api.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$enrichedMorphologicalAnalysesHash() =>
-    r'79ce684f745408d0d3acfbe996c142d03dc8d670';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// Copied from Dart SDK
-class _SystemHash {
-  _SystemHash._();
-
-  static int combine(int hash, int value) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + value);
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x0007ffff & hash) << 10));
-    return hash ^ (hash >> 6);
-  }
-
-  static int finish(int hash) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x03ffffff & hash) << 3));
-    // ignore: parameter_assignments
-    hash = hash ^ (hash >> 11);
-    return 0x1fffffff & (hash + ((0x00003fff & hash) << 15));
-  }
-}
-
-/// See also [enrichedMorphologicalAnalyses].
 @ProviderFor(enrichedMorphologicalAnalyses)
-const enrichedMorphologicalAnalysesProvider =
-    EnrichedMorphologicalAnalysesFamily();
+final enrichedMorphologicalAnalysesProvider =
+    EnrichedMorphologicalAnalysesFamily._();
 
-/// See also [enrichedMorphologicalAnalyses].
-class EnrichedMorphologicalAnalysesFamily
-    extends Family<AsyncValue<EnrichedAnalyses>> {
-  /// See also [enrichedMorphologicalAnalyses].
-  const EnrichedMorphologicalAnalysesFamily();
+final class EnrichedMorphologicalAnalysesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<EnrichedAnalyses>,
+          EnrichedAnalyses,
+          FutureOr<EnrichedAnalyses>
+        >
+    with $FutureModifier<EnrichedAnalyses>, $FutureProvider<EnrichedAnalyses> {
+  EnrichedMorphologicalAnalysesProvider._({
+    required EnrichedMorphologicalAnalysesFamily super.from,
+    required AnalysisKeys super.argument,
+  }) : super(
+         retry: null,
+         name: r'enrichedMorphologicalAnalysesProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
-  /// See also [enrichedMorphologicalAnalyses].
-  EnrichedMorphologicalAnalysesProvider call(AnalysisKeys keys) {
-    return EnrichedMorphologicalAnalysesProvider(keys);
+  @override
+  String debugGetCreateSourceHash() => _$enrichedMorphologicalAnalysesHash();
+
+  @override
+  String toString() {
+    return r'enrichedMorphologicalAnalysesProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  EnrichedMorphologicalAnalysesProvider getProviderOverride(
-    covariant EnrichedMorphologicalAnalysesProvider provider,
-  ) {
-    return call(provider.keys);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
+  $FutureProviderElement<EnrichedAnalyses> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
 
   @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'enrichedMorphologicalAnalysesProvider';
-}
-
-/// See also [enrichedMorphologicalAnalyses].
-class EnrichedMorphologicalAnalysesProvider
-    extends AutoDisposeFutureProvider<EnrichedAnalyses> {
-  /// See also [enrichedMorphologicalAnalyses].
-  EnrichedMorphologicalAnalysesProvider(AnalysisKeys keys)
-    : this._internal(
-        (ref) => enrichedMorphologicalAnalyses(
-          ref as EnrichedMorphologicalAnalysesRef,
-          keys,
-        ),
-        from: enrichedMorphologicalAnalysesProvider,
-        name: r'enrichedMorphologicalAnalysesProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$enrichedMorphologicalAnalysesHash,
-        dependencies: EnrichedMorphologicalAnalysesFamily._dependencies,
-        allTransitiveDependencies:
-            EnrichedMorphologicalAnalysesFamily._allTransitiveDependencies,
-        keys: keys,
-      );
-
-  EnrichedMorphologicalAnalysesProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.keys,
-  }) : super.internal();
-
-  final AnalysisKeys keys;
-
-  @override
-  Override overrideWith(
-    FutureOr<EnrichedAnalyses> Function(
-      EnrichedMorphologicalAnalysesRef provider,
-    )
-    create,
-  ) {
-    return ProviderOverride(
-      origin: this,
-      override: EnrichedMorphologicalAnalysesProvider._internal(
-        (ref) => create(ref as EnrichedMorphologicalAnalysesRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        keys: keys,
-      ),
-    );
-  }
-
-  @override
-  AutoDisposeFutureProviderElement<EnrichedAnalyses> createElement() {
-    return _EnrichedMorphologicalAnalysesProviderElement(this);
+  FutureOr<EnrichedAnalyses> create(Ref ref) {
+    final argument = this.argument as AnalysisKeys;
+    return enrichedMorphologicalAnalyses(ref, argument);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is EnrichedMorphologicalAnalysesProvider && other.keys == keys;
+    return other is EnrichedMorphologicalAnalysesProvider &&
+        other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, keys.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin EnrichedMorphologicalAnalysesRef
-    on AutoDisposeFutureProviderRef<EnrichedAnalyses> {
-  /// The parameter `keys` of this provider.
-  AnalysisKeys get keys;
-}
+String _$enrichedMorphologicalAnalysesHash() =>
+    r'79ce684f745408d0d3acfbe996c142d03dc8d670';
 
-class _EnrichedMorphologicalAnalysesProviderElement
-    extends AutoDisposeFutureProviderElement<EnrichedAnalyses>
-    with EnrichedMorphologicalAnalysesRef {
-  _EnrichedMorphologicalAnalysesProviderElement(super.provider);
+final class EnrichedMorphologicalAnalysesFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<EnrichedAnalyses>, AnalysisKeys> {
+  EnrichedMorphologicalAnalysesFamily._()
+    : super(
+        retry: null,
+        name: r'enrichedMorphologicalAnalysesProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  EnrichedMorphologicalAnalysesProvider call(AnalysisKeys keys) =>
+      EnrichedMorphologicalAnalysesProvider._(argument: keys, from: this);
 
   @override
-  AnalysisKeys get keys =>
-      (origin as EnrichedMorphologicalAnalysesProvider).keys;
+  String toString() => r'enrichedMorphologicalAnalysesProvider';
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

@@ -6,170 +6,86 @@ part of 'work_contents_api.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$workContentsHash() => r'e1b5af549e2d48d4b6fdb99c9a2463d9a3136515';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// Copied from Dart SDK
-class _SystemHash {
-  _SystemHash._();
-
-  static int combine(int hash, int value) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + value);
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x0007ffff & hash) << 10));
-    return hash ^ (hash >> 6);
-  }
-
-  static int finish(int hash) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x03ffffff & hash) << 3));
-    // ignore: parameter_assignments
-    hash = hash ^ (hash >> 11);
-    return 0x1fffffff & (hash + ((0x00003fff & hash) << 15));
-  }
-}
-
-/// See also [workContents].
 @ProviderFor(workContents)
-const workContentsProvider = WorkContentsFamily();
+final workContentsProvider = WorkContentsFamily._();
 
-/// See also [workContents].
-class WorkContentsFamily extends Family<AsyncValue<WorkContentsSegments>> {
-  /// See also [workContents].
-  const WorkContentsFamily();
+final class WorkContentsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<WorkContentsSegments>,
+          WorkContentsSegments,
+          FutureOr<WorkContentsSegments>
+        >
+    with
+        $FutureModifier<WorkContentsSegments>,
+        $FutureProvider<WorkContentsSegments> {
+  WorkContentsProvider._({
+    required WorkContentsFamily super.from,
+    required (String, int, int) super.argument,
+  }) : super(
+         retry: null,
+         name: r'workContentsProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
-  /// See also [workContents].
-  WorkContentsProvider call(String id, int fromIndex, int toIndex) {
-    return WorkContentsProvider(id, fromIndex, toIndex);
+  @override
+  String debugGetCreateSourceHash() => _$workContentsHash();
+
+  @override
+  String toString() {
+    return r'workContentsProvider'
+        ''
+        '$argument';
   }
 
+  @$internal
   @override
-  WorkContentsProvider getProviderOverride(
-    covariant WorkContentsProvider provider,
-  ) {
-    return call(provider.id, provider.fromIndex, provider.toIndex);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
+  $FutureProviderElement<WorkContentsSegments> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
 
   @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'workContentsProvider';
-}
-
-/// See also [workContents].
-class WorkContentsProvider
-    extends AutoDisposeFutureProvider<WorkContentsSegments> {
-  /// See also [workContents].
-  WorkContentsProvider(String id, int fromIndex, int toIndex)
-    : this._internal(
-        (ref) => workContents(ref as WorkContentsRef, id, fromIndex, toIndex),
-        from: workContentsProvider,
-        name: r'workContentsProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$workContentsHash,
-        dependencies: WorkContentsFamily._dependencies,
-        allTransitiveDependencies:
-            WorkContentsFamily._allTransitiveDependencies,
-        id: id,
-        fromIndex: fromIndex,
-        toIndex: toIndex,
-      );
-
-  WorkContentsProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.id,
-    required this.fromIndex,
-    required this.toIndex,
-  }) : super.internal();
-
-  final String id;
-  final int fromIndex;
-  final int toIndex;
-
-  @override
-  Override overrideWith(
-    FutureOr<WorkContentsSegments> Function(WorkContentsRef provider) create,
-  ) {
-    return ProviderOverride(
-      origin: this,
-      override: WorkContentsProvider._internal(
-        (ref) => create(ref as WorkContentsRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        id: id,
-        fromIndex: fromIndex,
-        toIndex: toIndex,
-      ),
-    );
-  }
-
-  @override
-  AutoDisposeFutureProviderElement<WorkContentsSegments> createElement() {
-    return _WorkContentsProviderElement(this);
+  FutureOr<WorkContentsSegments> create(Ref ref) {
+    final argument = this.argument as (String, int, int);
+    return workContents(ref, argument.$1, argument.$2, argument.$3);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is WorkContentsProvider &&
-        other.id == id &&
-        other.fromIndex == fromIndex &&
-        other.toIndex == toIndex;
+    return other is WorkContentsProvider && other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, id.hashCode);
-    hash = _SystemHash.combine(hash, fromIndex.hashCode);
-    hash = _SystemHash.combine(hash, toIndex.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin WorkContentsRef on AutoDisposeFutureProviderRef<WorkContentsSegments> {
-  /// The parameter `id` of this provider.
-  String get id;
+String _$workContentsHash() => r'e1b5af549e2d48d4b6fdb99c9a2463d9a3136515';
 
-  /// The parameter `fromIndex` of this provider.
-  int get fromIndex;
+final class WorkContentsFamily extends $Family
+    with
+        $FunctionalFamilyOverride<
+          FutureOr<WorkContentsSegments>,
+          (String, int, int)
+        > {
+  WorkContentsFamily._()
+    : super(
+        retry: null,
+        name: r'workContentsProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
 
-  /// The parameter `toIndex` of this provider.
-  int get toIndex;
+  WorkContentsProvider call(String id, int fromIndex, int toIndex) =>
+      WorkContentsProvider._(argument: (id, fromIndex, toIndex), from: this);
+
+  @override
+  String toString() => r'workContentsProvider';
 }
-
-class _WorkContentsProviderElement
-    extends AutoDisposeFutureProviderElement<WorkContentsSegments>
-    with WorkContentsRef {
-  _WorkContentsProviderElement(super.provider);
-
-  @override
-  String get id => (origin as WorkContentsProvider).id;
-  @override
-  int get fromIndex => (origin as WorkContentsProvider).fromIndex;
-  @override
-  int get toIndex => (origin as WorkContentsProvider).toIndex;
-}
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'app_config.dart';
 import 'logger.dart';
 import 'src/core/licenses.dart';
+import 'src/external/provider_ext.dart';
 import 'src/external/provider_failure_logger.dart';
 import 'src/ui/app.dart';
 
@@ -16,6 +17,7 @@ void main() async {
   log.info(() => 'calling runApp');
   runApp(
     const ProviderScope(
+      retry: neverRetry,
       observers: [ProviderFailureLogger()],
       child: App(),
     ),

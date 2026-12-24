@@ -6,22 +6,50 @@ part of 'reader_settings_api.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$readerSettingsNotifierHash() =>
-    r'b44955424f11ba6ad79f49dc973f34cfef1e310b';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [ReaderSettingsNotifier].
 @ProviderFor(ReaderSettingsNotifier)
-final readerSettingsNotifierProvider =
-    AsyncNotifierProvider<ReaderSettingsNotifier, ReaderSettings>.internal(
-      ReaderSettingsNotifier.new,
-      name: r'readerSettingsNotifierProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$readerSettingsNotifierHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final readerSettingsNotifierProvider = ReaderSettingsNotifierProvider._();
 
-typedef _$ReaderSettingsNotifier = AsyncNotifier<ReaderSettings>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class ReaderSettingsNotifierProvider
+    extends $AsyncNotifierProvider<ReaderSettingsNotifier, ReaderSettings> {
+  ReaderSettingsNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'readerSettingsNotifierProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$readerSettingsNotifierHash();
+
+  @$internal
+  @override
+  ReaderSettingsNotifier create() => ReaderSettingsNotifier();
+}
+
+String _$readerSettingsNotifierHash() =>
+    r'2fa43457e4fe188c39b68d2fde5e09d8bb5d8bfd';
+
+abstract class _$ReaderSettingsNotifier extends $AsyncNotifier<ReaderSettings> {
+  FutureOr<ReaderSettings> build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<ReaderSettings>, ReaderSettings>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<ReaderSettings>, ReaderSettings>,
+              AsyncValue<ReaderSettings>,
+              Object?,
+              Object?
+            >;
+    element.handleCreate(ref, build);
+  }
+}

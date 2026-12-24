@@ -49,6 +49,7 @@ Future<BuildContext> _pumpPage(WidgetTester tester) async {
   late BuildContext pageContext;
   await tester.pumpWidget(
     ProviderScope(
+      retry: neverRetry,
       child: MaterialApp(
         home: Scaffold(
           body: Builder(

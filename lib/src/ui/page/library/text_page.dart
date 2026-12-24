@@ -137,10 +137,9 @@ class TextPageState extends ConsumerState<TextPage> {
   ) {
     final (:marks, :scope) = ref.watch(
       readerSettingsNotifierProvider.select(
-        (value) => (
-          marks: value.valueOrNull?.marksFrequencies ?? false,
-          scope:
-              value.valueOrNull?.frequencyScope ?? const ReaderSettings.defaults().frequencyScope,
+        (settings) => (
+          marks: settings.value?.marksFrequencies ?? false,
+          scope: settings.value?.frequencyScope ?? const ReaderSettings.defaults().frequencyScope,
         ),
       ),
     );
@@ -345,9 +344,9 @@ class TextPageState extends ConsumerState<TextPage> {
       final workId = widget.workId;
       try {
         ContextMenuController.removeAny();
-        final work = ref.read(workDetailsProvider(workId)).valueOrNull;
+        final work = ref.read(workDetailsProvider(workId)).value;
         final settings =
-            ref.read(readerSettingsNotifierProvider).valueOrNull ?? const ReaderSettings.defaults();
+            ref.read(readerSettingsNotifierProvider).value ?? const ReaderSettings.defaults();
         final selected = await showWorkIndex(
           context: context,
           workId: workId,
@@ -834,7 +833,7 @@ class _StyledWordListState extends ConsumerState<_StyledWordList> {
   Widget build(context) {
     _rebuildOnScreenSizeChange(context);
     final readerSettings =
-        ref.watch(readerSettingsNotifierProvider).valueOrNull ?? const ReaderSettings.defaults();
+        ref.watch(readerSettingsNotifierProvider).value ?? const ReaderSettings.defaults();
     final geometry = widget.geometry;
     return ReaderGestures(
       geometry: geometry,
@@ -1009,8 +1008,7 @@ class _StyledWordListState extends ConsumerState<_StyledWordList> {
     String macronized,
   ) => (
     pending: readings.isLoading && !readings.hasError,
-    showIgnoringMacrons:
-        readings.hasError || _ignoringMacronsFindsMore(readings.valueOrNull, macronized),
+    showIgnoringMacrons: readings.hasError || _ignoringMacronsFindsMore(readings.value, macronized),
   );
 
   bool _ignoringMacronsFindsMore(_WordReadings? readings, String macronized) =>

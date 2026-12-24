@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderBase;
 
 import 'show_error.dart';
 import 'show_loading.dart';
@@ -15,7 +16,7 @@ class SearchResults<T> extends ConsumerWidget {
     required Iterable<Widget> Function(T found) tiles,
   }) : _tiles = tiles;
 
-  final AutoDisposeFutureProvider<T> provider;
+  final ProviderBase<AsyncValue<T>> provider;
 
   // Safe because this field is only read through this instance, with its original T
   // ignore: unsafe_variance

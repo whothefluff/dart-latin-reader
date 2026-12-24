@@ -6,27 +6,68 @@ part of 'general_settings_api.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$generalSettingsNotifierHash() =>
-    r'5b7b56ee68d308ca2291c6cc70ed72b22bc9608e';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// A Notifier that many Widgets can interact with to read global user settings,
+/// update user settings, or listen to user settings changes.
+///
+/// It uses the [SettingsRepository] to persist these settings
+
+@ProviderFor(GeneralSettingsNotifier)
+final generalSettingsNotifierProvider = GeneralSettingsNotifierProvider._();
 
 /// A Notifier that many Widgets can interact with to read global user settings,
 /// update user settings, or listen to user settings changes.
 ///
 /// It uses the [SettingsRepository] to persist these settings
-///
-/// Copied from [GeneralSettingsNotifier].
-@ProviderFor(GeneralSettingsNotifier)
-final generalSettingsNotifierProvider =
-    AsyncNotifierProvider<GeneralSettingsNotifier, GeneralSettings>.internal(
-      GeneralSettingsNotifier.new,
-      name: r'generalSettingsNotifierProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$generalSettingsNotifierHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final class GeneralSettingsNotifierProvider
+    extends $AsyncNotifierProvider<GeneralSettingsNotifier, GeneralSettings> {
+  /// A Notifier that many Widgets can interact with to read global user settings,
+  /// update user settings, or listen to user settings changes.
+  ///
+  /// It uses the [SettingsRepository] to persist these settings
+  GeneralSettingsNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'generalSettingsNotifierProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
-typedef _$GeneralSettingsNotifier = AsyncNotifier<GeneralSettings>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+  @override
+  String debugGetCreateSourceHash() => _$generalSettingsNotifierHash();
+
+  @$internal
+  @override
+  GeneralSettingsNotifier create() => GeneralSettingsNotifier();
+}
+
+String _$generalSettingsNotifierHash() =>
+    r'72d82de7545af2b000f891632b109820d3ca01a1';
+
+/// A Notifier that many Widgets can interact with to read global user settings,
+/// update user settings, or listen to user settings changes.
+///
+/// It uses the [SettingsRepository] to persist these settings
+
+abstract class _$GeneralSettingsNotifier
+    extends $AsyncNotifier<GeneralSettings> {
+  FutureOr<GeneralSettings> build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<GeneralSettings>, GeneralSettings>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<GeneralSettings>, GeneralSettings>,
+              AsyncValue<GeneralSettings>,
+              Object?,
+              Object?
+            >;
+    element.handleCreate(ref, build);
+  }
+}

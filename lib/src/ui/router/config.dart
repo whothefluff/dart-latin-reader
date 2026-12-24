@@ -77,7 +77,7 @@ const pagesWithoutNavBar = ['/library/reader/:workId'];
 const List<String> pagesWithoutNavRail = [...pagesWithoutNavBar];
 
 @TypedGoRoute<SettingsRoute>(path: '/settings/:tab')
-class SettingsRoute extends GoRouteData with _$SettingsRoute {
+class SettingsRoute extends GoRouteData with $SettingsRoute {
   const SettingsRoute({
     this.tab = 'general',
   });
@@ -176,7 +176,7 @@ class ConcordanceBranch extends StatefulShellBranchData {
 /// Redirects to the authors or works list, whichever the user chose last.
 ///
 /// It has no page
-class LibraryRoute extends GoRouteData with _$LibraryRoute {
+class LibraryRoute extends GoRouteData with $LibraryRoute {
   const LibraryRoute();
 
   @override
@@ -197,7 +197,7 @@ GoRouteData libraryListRoute(LibraryView view) => switch (view) {
   LibraryView.works => const WorksRoute(),
 };
 
-class AuthorsRoute extends GoRouteData with _$AuthorsRoute {
+class AuthorsRoute extends GoRouteData with $AuthorsRoute {
   const AuthorsRoute();
 
   @override
@@ -205,7 +205,7 @@ class AuthorsRoute extends GoRouteData with _$AuthorsRoute {
   //
 }
 
-class AuthorDetailsRoute extends GoRouteData with _$AuthorDetailsRoute {
+class AuthorDetailsRoute extends GoRouteData with $AuthorDetailsRoute {
   const AuthorDetailsRoute(
     this.authorId,
   );
@@ -218,7 +218,7 @@ class AuthorDetailsRoute extends GoRouteData with _$AuthorDetailsRoute {
 }
 
 /// Work details opened from the author details page
-class AuthorWorkDetailsRoute extends GoRouteData with _$AuthorWorkDetailsRoute {
+class AuthorWorkDetailsRoute extends GoRouteData with $AuthorWorkDetailsRoute {
   const AuthorWorkDetailsRoute(
     this.authorId,
     this.workId,
@@ -232,7 +232,7 @@ class AuthorWorkDetailsRoute extends GoRouteData with _$AuthorWorkDetailsRoute {
   //
 }
 
-class WorksRoute extends GoRouteData with _$WorksRoute {
+class WorksRoute extends GoRouteData with $WorksRoute {
   const WorksRoute();
 
   @override
@@ -241,7 +241,7 @@ class WorksRoute extends GoRouteData with _$WorksRoute {
 }
 
 /// Work details opened from anywhere except the author details page.
-class WorkDetailsRoute extends GoRouteData with _$WorkDetailsRoute {
+class WorkDetailsRoute extends GoRouteData with $WorkDetailsRoute {
   const WorkDetailsRoute(
     this.workId,
   );
@@ -253,7 +253,7 @@ class WorkDetailsRoute extends GoRouteData with _$WorkDetailsRoute {
   //
 }
 
-class ReaderRoute extends GoRouteData with _$ReaderRoute {
+class ReaderRoute extends GoRouteData with $ReaderRoute {
   const ReaderRoute(
     this.workId, {
     this.startingPoint,
@@ -281,7 +281,7 @@ class ReaderRoute extends GoRouteData with _$ReaderRoute {
   //
 }
 
-class DictionariesRoute extends GoRouteData with _$DictionariesRoute {
+class DictionariesRoute extends GoRouteData with $DictionariesRoute {
   const DictionariesRoute();
 
   @override
@@ -289,7 +289,7 @@ class DictionariesRoute extends GoRouteData with _$DictionariesRoute {
   //
 }
 
-class DictionaryEntriesRoute extends GoRouteData with _$DictionaryEntriesRoute {
+class DictionaryEntriesRoute extends GoRouteData with $DictionaryEntriesRoute {
   const DictionaryEntriesRoute(
     this.dictionaryId,
   );
@@ -301,7 +301,7 @@ class DictionaryEntriesRoute extends GoRouteData with _$DictionaryEntriesRoute {
   //
 }
 
-class DictionaryEntryRoute extends GoRouteData with _$DictionaryEntryRoute {
+class DictionaryEntryRoute extends GoRouteData with $DictionaryEntryRoute {
   const DictionaryEntryRoute(
     this.dictionaryId,
     this.entryKey,
@@ -316,7 +316,7 @@ class DictionaryEntryRoute extends GoRouteData with _$DictionaryEntryRoute {
   //
 }
 
-class WordFrequencyRoute extends GoRouteData with _$WordFrequencyRoute {
+class WordFrequencyRoute extends GoRouteData with $WordFrequencyRoute {
   const WordFrequencyRoute();
 
   @override
@@ -325,7 +325,7 @@ class WordFrequencyRoute extends GoRouteData with _$WordFrequencyRoute {
 }
 
 /// The picked analyses are part of the location, so leaving them is going to the clean search
-class MorphologicalSearchRoute extends GoRouteData with _$MorphologicalSearchRoute {
+class MorphologicalSearchRoute extends GoRouteData with $MorphologicalSearchRoute {
   const MorphologicalSearchRoute({
     this.keys,
   });
@@ -343,7 +343,7 @@ class MorphologicalSearchRoute extends GoRouteData with _$MorphologicalSearchRou
   //
 }
 
-class MorphologicalDataRoute extends GoRouteData with _$MorphologicalDataRoute {
+class MorphologicalDataRoute extends GoRouteData with $MorphologicalDataRoute {
   const MorphologicalDataRoute(
     this.keys,
   );
@@ -357,7 +357,7 @@ class MorphologicalDataRoute extends GoRouteData with _$MorphologicalDataRoute {
 
 /// The Concordance tab's first page (the search).
 /// The searches themselves are part of [ConcordanceHitsRoute].
-class ConcordanceRoute extends GoRouteData with _$ConcordanceRoute {
+class ConcordanceRoute extends GoRouteData with $ConcordanceRoute {
   const ConcordanceRoute({
     this.search,
   });
@@ -376,7 +376,7 @@ class ConcordanceRoute extends GoRouteData with _$ConcordanceRoute {
   //
 }
 
-class ConcordanceHitsRoute extends GoRouteData with _$ConcordanceHitsRoute {
+class ConcordanceHitsRoute extends GoRouteData with $ConcordanceHitsRoute {
   const ConcordanceHitsRoute({
     required this.search,
     this.offset = 0,

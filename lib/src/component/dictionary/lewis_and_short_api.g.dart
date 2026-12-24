@@ -6,28 +6,54 @@ part of 'lewis_and_short_api.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$lewisAndShortDictionaryHash() =>
-    r'736ef6eb748c3cface9322fc87c2e80bb9ac82c0';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// The Lewis & Short dictionary row.
+///
+/// Any client that needs the L&S uses this provider
+
+@ProviderFor(lewisAndShortDictionary)
+final lewisAndShortDictionaryProvider = LewisAndShortDictionaryProvider._();
 
 /// The Lewis & Short dictionary row.
 ///
 /// Any client that needs the L&S uses this provider
-///
-/// Copied from [lewisAndShortDictionary].
-@ProviderFor(lewisAndShortDictionary)
-final lewisAndShortDictionaryProvider =
-    AutoDisposeFutureProvider<Dictionary>.internal(
-      lewisAndShortDictionary,
-      name: r'lewisAndShortDictionaryProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$lewisAndShortDictionaryHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef LewisAndShortDictionaryRef = AutoDisposeFutureProviderRef<Dictionary>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class LewisAndShortDictionaryProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Dictionary>,
+          Dictionary,
+          FutureOr<Dictionary>
+        >
+    with $FutureModifier<Dictionary>, $FutureProvider<Dictionary> {
+  /// The Lewis & Short dictionary row.
+  ///
+  /// Any client that needs the L&S uses this provider
+  LewisAndShortDictionaryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'lewisAndShortDictionaryProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$lewisAndShortDictionaryHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<Dictionary> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<Dictionary> create(Ref ref) {
+    return lewisAndShortDictionary(ref);
+  }
+}
+
+String _$lewisAndShortDictionaryHash() =>
+    r'736ef6eb748c3cface9322fc87c2e80bb9ac82c0';

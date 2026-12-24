@@ -6,25 +6,54 @@ part of 'dictionary_settings_api.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$dictionarySettingsNotifierHash() =>
-    r'c800e8fb261302d865fa31b2e92bd389858d6274';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [DictionarySettingsNotifier].
 @ProviderFor(DictionarySettingsNotifier)
 final dictionarySettingsNotifierProvider =
-    AsyncNotifierProvider<
-      DictionarySettingsNotifier,
-      DictionarySettings
-    >.internal(
-      DictionarySettingsNotifier.new,
-      name: r'dictionarySettingsNotifierProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$dictionarySettingsNotifierHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+    DictionarySettingsNotifierProvider._();
 
-typedef _$DictionarySettingsNotifier = AsyncNotifier<DictionarySettings>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class DictionarySettingsNotifierProvider
+    extends
+        $AsyncNotifierProvider<DictionarySettingsNotifier, DictionarySettings> {
+  DictionarySettingsNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'dictionarySettingsNotifierProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$dictionarySettingsNotifierHash();
+
+  @$internal
+  @override
+  DictionarySettingsNotifier create() => DictionarySettingsNotifier();
+}
+
+String _$dictionarySettingsNotifierHash() =>
+    r'499b024e6b0894a86be5b7f7949133967e50d110';
+
+abstract class _$DictionarySettingsNotifier
+    extends $AsyncNotifier<DictionarySettings> {
+  FutureOr<DictionarySettings> build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final ref =
+        this.ref as $Ref<AsyncValue<DictionarySettings>, DictionarySettings>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<DictionarySettings>, DictionarySettings>,
+              AsyncValue<DictionarySettings>,
+              Object?,
+              Object?
+            >;
+    element.handleCreate(ref, build);
+  }
+}

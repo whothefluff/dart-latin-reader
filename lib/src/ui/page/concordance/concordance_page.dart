@@ -304,10 +304,10 @@ class _HitList extends ConsumerWidget {
 
   @override
   Widget build(context, ref) {
-    final catalog = ref.watch(libraryCatalogProvider).valueOrNull;
+    final catalog = ref.watch(libraryCatalogProvider).value;
     final labels = catalog == null ? const <String, String>{} : workLabels(catalog);
     final showMacrons =
-        (ref.watch(readerSettingsNotifierProvider).valueOrNull ?? const ReaderSettings.defaults())
+        (ref.watch(readerSettingsNotifierProvider).value ?? const ReaderSettings.defaults())
             .showMacrons;
     final count = NumberFormat.decimalPattern(Localizations.localeOf(context).toString());
     final wide = Breakpoints.mediumAndUp.isActive(context);
