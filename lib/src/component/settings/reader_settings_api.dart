@@ -102,7 +102,7 @@ class ReaderSettingsNotifier extends _$ReaderSettingsNotifier {
 
   Future<void> updateSettings(ReaderSettings newSettings) async {
     log.entry(args: [newSettings]);
-    final previous = state.valueOrNull;
+    final previous = state.value;
     if (previous != null && previous != newSettings) {
       // Optimistic update: state reflects the change before persistence completes
       state = AsyncData(newSettings);

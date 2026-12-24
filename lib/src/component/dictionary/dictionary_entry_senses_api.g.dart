@@ -6,167 +6,90 @@ part of 'dictionary_entry_senses_api.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$dictionaryEntrySensesHash() =>
-    r'92959641b5319d83dcaf594bbd2385864a3254cd';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// Copied from Dart SDK
-class _SystemHash {
-  _SystemHash._();
-
-  static int combine(int hash, int value) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + value);
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x0007ffff & hash) << 10));
-    return hash ^ (hash >> 6);
-  }
-
-  static int finish(int hash) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x03ffffff & hash) << 3));
-    // ignore: parameter_assignments
-    hash = hash ^ (hash >> 11);
-    return 0x1fffffff & (hash + ((0x00003fff & hash) << 15));
-  }
-}
-
-/// See also [dictionaryEntrySenses].
 @ProviderFor(dictionaryEntrySenses)
-const dictionaryEntrySensesProvider = DictionaryEntrySensesFamily();
+final dictionaryEntrySensesProvider = DictionaryEntrySensesFamily._();
 
-/// See also [dictionaryEntrySenses].
-class DictionaryEntrySensesFamily
-    extends Family<AsyncValue<DictionaryEntrySenses>> {
-  /// See also [dictionaryEntrySenses].
-  const DictionaryEntrySensesFamily();
+final class DictionaryEntrySensesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<DictionaryEntrySenses>,
+          DictionaryEntrySenses,
+          FutureOr<DictionaryEntrySenses>
+        >
+    with
+        $FutureModifier<DictionaryEntrySenses>,
+        $FutureProvider<DictionaryEntrySenses> {
+  DictionaryEntrySensesProvider._({
+    required DictionaryEntrySensesFamily super.from,
+    required (String, String) super.argument,
+  }) : super(
+         retry: null,
+         name: r'dictionaryEntrySensesProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
-  /// See also [dictionaryEntrySenses].
-  DictionaryEntrySensesProvider call(String dictionary, String entryKey) {
-    return DictionaryEntrySensesProvider(dictionary, entryKey);
+  @override
+  String debugGetCreateSourceHash() => _$dictionaryEntrySensesHash();
+
+  @override
+  String toString() {
+    return r'dictionaryEntrySensesProvider'
+        ''
+        '$argument';
   }
 
+  @$internal
   @override
-  DictionaryEntrySensesProvider getProviderOverride(
-    covariant DictionaryEntrySensesProvider provider,
-  ) {
-    return call(provider.dictionary, provider.entryKey);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
+  $FutureProviderElement<DictionaryEntrySenses> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
 
   @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'dictionaryEntrySensesProvider';
-}
-
-/// See also [dictionaryEntrySenses].
-class DictionaryEntrySensesProvider
-    extends AutoDisposeFutureProvider<DictionaryEntrySenses> {
-  /// See also [dictionaryEntrySenses].
-  DictionaryEntrySensesProvider(String dictionary, String entryKey)
-    : this._internal(
-        (ref) => dictionaryEntrySenses(
-          ref as DictionaryEntrySensesRef,
-          dictionary,
-          entryKey,
-        ),
-        from: dictionaryEntrySensesProvider,
-        name: r'dictionaryEntrySensesProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$dictionaryEntrySensesHash,
-        dependencies: DictionaryEntrySensesFamily._dependencies,
-        allTransitiveDependencies:
-            DictionaryEntrySensesFamily._allTransitiveDependencies,
-        dictionary: dictionary,
-        entryKey: entryKey,
-      );
-
-  DictionaryEntrySensesProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.dictionary,
-    required this.entryKey,
-  }) : super.internal();
-
-  final String dictionary;
-  final String entryKey;
-
-  @override
-  Override overrideWith(
-    FutureOr<DictionaryEntrySenses> Function(DictionaryEntrySensesRef provider)
-    create,
-  ) {
-    return ProviderOverride(
-      origin: this,
-      override: DictionaryEntrySensesProvider._internal(
-        (ref) => create(ref as DictionaryEntrySensesRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        dictionary: dictionary,
-        entryKey: entryKey,
-      ),
-    );
-  }
-
-  @override
-  AutoDisposeFutureProviderElement<DictionaryEntrySenses> createElement() {
-    return _DictionaryEntrySensesProviderElement(this);
+  FutureOr<DictionaryEntrySenses> create(Ref ref) {
+    final argument = this.argument as (String, String);
+    return dictionaryEntrySenses(ref, argument.$1, argument.$2);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is DictionaryEntrySensesProvider &&
-        other.dictionary == dictionary &&
-        other.entryKey == entryKey;
+    return other is DictionaryEntrySensesProvider && other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, dictionary.hashCode);
-    hash = _SystemHash.combine(hash, entryKey.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin DictionaryEntrySensesRef
-    on AutoDisposeFutureProviderRef<DictionaryEntrySenses> {
-  /// The parameter `dictionary` of this provider.
-  String get dictionary;
+String _$dictionaryEntrySensesHash() =>
+    r'92959641b5319d83dcaf594bbd2385864a3254cd';
 
-  /// The parameter `entryKey` of this provider.
-  String get entryKey;
-}
+final class DictionaryEntrySensesFamily extends $Family
+    with
+        $FunctionalFamilyOverride<
+          FutureOr<DictionaryEntrySenses>,
+          (String, String)
+        > {
+  DictionaryEntrySensesFamily._()
+    : super(
+        retry: null,
+        name: r'dictionaryEntrySensesProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
 
-class _DictionaryEntrySensesProviderElement
-    extends AutoDisposeFutureProviderElement<DictionaryEntrySenses>
-    with DictionaryEntrySensesRef {
-  _DictionaryEntrySensesProviderElement(super.provider);
+  DictionaryEntrySensesProvider call(String dictionary, String entryKey) =>
+      DictionaryEntrySensesProvider._(
+        argument: (dictionary, entryKey),
+        from: this,
+      );
 
   @override
-  String get dictionary => (origin as DictionaryEntrySensesProvider).dictionary;
-  @override
-  String get entryKey => (origin as DictionaryEntrySensesProvider).entryKey;
+  String toString() => r'dictionaryEntrySensesProvider';
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:latin_reader/src/external/provider_ext.dart';
 import 'package:latin_reader/src/ui/widget/show_error.dart';
 import 'package:latin_reader/src/ui/widget/show_loading.dart';
 
@@ -20,6 +21,7 @@ void main() {
       );
       await tester.pumpWidget(
         ProviderScope(
+          retry: neverRetry,
           child: MaterialApp(
             home: Consumer(
               builder: (_, ref, _) => ref
@@ -39,7 +41,7 @@ void main() {
       await tester.pumpAndSettle();
 
       final container = ProviderScope.containerOf(tester.element(find.byType(Consumer)));
-      expect(container.read(dependent).valueOrNull, 2);
+      expect(container.read(dependent).value, 2);
       expect(dependencyRuns, 2);
     });
   });

@@ -103,7 +103,7 @@ class _DictionaryEntriesPageState extends ConsumerState<DictionaryEntriesPage> {
   /// The request stays pending until the list is ready.
   void _scrollToTarget() {
     final target = _scrollTarget;
-    final entries = ref.read(dictionaryEntriesProvider(widget.dictionary)).valueOrNull;
+    final entries = ref.read(dictionaryEntriesProvider(widget.dictionary)).value;
     if (target != null && entries != null && _scrollController.hasClients) {
       _scrollTarget = null;
       final index = entries.indexOf(target);

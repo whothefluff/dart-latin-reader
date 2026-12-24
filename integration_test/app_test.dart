@@ -14,6 +14,7 @@ import 'package:latin_reader/src/component/settings/library_settings_api.dart';
 import 'package:latin_reader/src/component/settings/reader_settings_api.dart';
 import 'package:latin_reader/src/component/word_frequency/lookup_frequency_api.dart';
 import 'package:latin_reader/src/core/semivowel_search.dart';
+import 'package:latin_reader/src/external/provider_ext.dart';
 import 'package:latin_reader/src/external/provider_failure_logger.dart';
 import 'package:latin_reader/src/external/settings.dart';
 import 'package:latin_reader/src/ui/app.dart';
@@ -238,6 +239,7 @@ Future<void> _launch(WidgetTester tester) async {
   // keep ProviderScope directly inside pumpWidget for riverpod_lint
   await tester.pumpWidget(
     ProviderScope(
+      retry: neverRetry,
       overrides: [
         settingsRepositoryProvider.overrideWithValue(_InMemorySettings()),
         generalSettingsNotifierProvider.overrideWith(_SavedGeneral.new),

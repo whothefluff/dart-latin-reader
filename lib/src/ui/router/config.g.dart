@@ -10,11 +10,10 @@ List<RouteBase> get $appRoutes => [$settingsRoute, $mainRoute];
 
 RouteBase get $settingsRoute => GoRouteData.$route(
   path: '/settings/:tab',
-
-  factory: _$SettingsRoute._fromState,
+  factory: $SettingsRoute._fromState,
 );
 
-mixin _$SettingsRoute on GoRouteData {
+mixin $SettingsRoute on GoRouteData {
   static SettingsRoute _fromState(GoRouterState state) =>
       SettingsRoute(tab: state.pathParameters['tab'] ?? 'general');
 
@@ -43,25 +42,18 @@ RouteBase get $mainRoute => StatefulShellRouteData.$route(
   branches: [
     StatefulShellBranchData.$branch(
       routes: [
-        GoRouteData.$route(
-          path: '/library',
-
-          factory: _$LibraryRoute._fromState,
-        ),
+        GoRouteData.$route(path: '/library', factory: $LibraryRoute._fromState),
         GoRouteData.$route(
           path: '/library/authors',
-
-          factory: _$AuthorsRoute._fromState,
+          factory: $AuthorsRoute._fromState,
           routes: [
             GoRouteData.$route(
               path: ':authorId',
-
-              factory: _$AuthorDetailsRoute._fromState,
+              factory: $AuthorDetailsRoute._fromState,
               routes: [
                 GoRouteData.$route(
                   path: 'works/:workId',
-
-                  factory: _$AuthorWorkDetailsRoute._fromState,
+                  factory: $AuthorWorkDetailsRoute._fromState,
                 ),
               ],
             ),
@@ -69,20 +61,17 @@ RouteBase get $mainRoute => StatefulShellRouteData.$route(
         ),
         GoRouteData.$route(
           path: '/library/works',
-
-          factory: _$WorksRoute._fromState,
+          factory: $WorksRoute._fromState,
           routes: [
             GoRouteData.$route(
               path: ':workId',
-
-              factory: _$WorkDetailsRoute._fromState,
+              factory: $WorkDetailsRoute._fromState,
             ),
           ],
         ),
         GoRouteData.$route(
           path: '/library/reader/:workId',
-
-          factory: _$ReaderRoute._fromState,
+          factory: $ReaderRoute._fromState,
         ),
       ],
     ),
@@ -90,18 +79,15 @@ RouteBase get $mainRoute => StatefulShellRouteData.$route(
       routes: [
         GoRouteData.$route(
           path: '/dictionaries',
-
-          factory: _$DictionariesRoute._fromState,
+          factory: $DictionariesRoute._fromState,
           routes: [
             GoRouteData.$route(
               path: ':dictionaryId',
-
-              factory: _$DictionaryEntriesRoute._fromState,
+              factory: $DictionaryEntriesRoute._fromState,
               routes: [
                 GoRouteData.$route(
                   path: 'entries/:entryKey',
-
-                  factory: _$DictionaryEntryRoute._fromState,
+                  factory: $DictionaryEntryRoute._fromState,
                 ),
               ],
             ),
@@ -113,8 +99,7 @@ RouteBase get $mainRoute => StatefulShellRouteData.$route(
       routes: [
         GoRouteData.$route(
           path: '/word-frequency',
-
-          factory: _$WordFrequencyRoute._fromState,
+          factory: $WordFrequencyRoute._fromState,
         ),
       ],
     ),
@@ -122,13 +107,11 @@ RouteBase get $mainRoute => StatefulShellRouteData.$route(
       routes: [
         GoRouteData.$route(
           path: '/morph-search',
-
-          factory: _$MorphologicalSearchRoute._fromState,
+          factory: $MorphologicalSearchRoute._fromState,
         ),
         GoRouteData.$route(
           path: '/morph-detail/:keys',
-
-          factory: _$MorphologicalDataRoute._fromState,
+          factory: $MorphologicalDataRoute._fromState,
         ),
       ],
     ),
@@ -136,13 +119,11 @@ RouteBase get $mainRoute => StatefulShellRouteData.$route(
       routes: [
         GoRouteData.$route(
           path: '/concordance',
-
-          factory: _$ConcordanceRoute._fromState,
+          factory: $ConcordanceRoute._fromState,
           routes: [
             GoRouteData.$route(
               path: 'hits',
-
-              factory: _$ConcordanceHitsRoute._fromState,
+              factory: $ConcordanceHitsRoute._fromState,
             ),
           ],
         ),
@@ -155,7 +136,7 @@ extension $MainRouteExtension on MainRoute {
   static MainRoute _fromState(GoRouterState state) => const MainRoute();
 }
 
-mixin _$LibraryRoute on GoRouteData {
+mixin $LibraryRoute on GoRouteData {
   static LibraryRoute _fromState(GoRouterState state) => const LibraryRoute();
 
   @override
@@ -175,7 +156,7 @@ mixin _$LibraryRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin _$AuthorsRoute on GoRouteData {
+mixin $AuthorsRoute on GoRouteData {
   static AuthorsRoute _fromState(GoRouterState state) => const AuthorsRoute();
 
   @override
@@ -195,7 +176,7 @@ mixin _$AuthorsRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin _$AuthorDetailsRoute on GoRouteData {
+mixin $AuthorDetailsRoute on GoRouteData {
   static AuthorDetailsRoute _fromState(GoRouterState state) =>
       AuthorDetailsRoute(state.pathParameters['authorId']!);
 
@@ -220,7 +201,7 @@ mixin _$AuthorDetailsRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin _$AuthorWorkDetailsRoute on GoRouteData {
+mixin $AuthorWorkDetailsRoute on GoRouteData {
   static AuthorWorkDetailsRoute _fromState(GoRouterState state) =>
       AuthorWorkDetailsRoute(
         state.pathParameters['authorId']!,
@@ -248,7 +229,7 @@ mixin _$AuthorWorkDetailsRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin _$WorksRoute on GoRouteData {
+mixin $WorksRoute on GoRouteData {
   static WorksRoute _fromState(GoRouterState state) => const WorksRoute();
 
   @override
@@ -268,7 +249,7 @@ mixin _$WorksRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin _$WorkDetailsRoute on GoRouteData {
+mixin $WorkDetailsRoute on GoRouteData {
   static WorkDetailsRoute _fromState(GoRouterState state) =>
       WorkDetailsRoute(state.pathParameters['workId']!);
 
@@ -293,7 +274,7 @@ mixin _$WorkDetailsRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin _$ReaderRoute on GoRouteData {
+mixin $ReaderRoute on GoRouteData {
   static ReaderRoute _fromState(GoRouterState state) => ReaderRoute(
     state.pathParameters['workId']!,
     startingPoint: _$convertMapValue(
@@ -302,12 +283,10 @@ mixin _$ReaderRoute on GoRouteData {
       int.tryParse,
     ),
     highlights:
-        (state.uri.queryParametersAll['highlights']
-                    ?.map(int.parse)
-                    .cast<int>()
-                    ?.toList()
-                as List<int>?)
-            ?.toList() ??
+        state.uri.queryParametersAll['highlights']
+            ?.map(int.parse)
+            .cast<int>()
+            .toList() ??
         const [],
   );
 
@@ -338,7 +317,7 @@ mixin _$ReaderRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin _$DictionariesRoute on GoRouteData {
+mixin $DictionariesRoute on GoRouteData {
   static DictionariesRoute _fromState(GoRouterState state) =>
       const DictionariesRoute();
 
@@ -359,7 +338,7 @@ mixin _$DictionariesRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin _$DictionaryEntriesRoute on GoRouteData {
+mixin $DictionaryEntriesRoute on GoRouteData {
   static DictionaryEntriesRoute _fromState(GoRouterState state) =>
       DictionaryEntriesRoute(state.pathParameters['dictionaryId']!);
 
@@ -384,7 +363,7 @@ mixin _$DictionaryEntriesRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin _$DictionaryEntryRoute on GoRouteData {
+mixin $DictionaryEntryRoute on GoRouteData {
   static DictionaryEntryRoute _fromState(GoRouterState state) =>
       DictionaryEntryRoute(
         state.pathParameters['dictionaryId']!,
@@ -412,7 +391,7 @@ mixin _$DictionaryEntryRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin _$WordFrequencyRoute on GoRouteData {
+mixin $WordFrequencyRoute on GoRouteData {
   static WordFrequencyRoute _fromState(GoRouterState state) =>
       const WordFrequencyRoute();
 
@@ -433,7 +412,7 @@ mixin _$WordFrequencyRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin _$MorphologicalSearchRoute on GoRouteData {
+mixin $MorphologicalSearchRoute on GoRouteData {
   static MorphologicalSearchRoute _fromState(GoRouterState state) =>
       MorphologicalSearchRoute(keys: state.uri.queryParameters['keys']);
 
@@ -459,7 +438,7 @@ mixin _$MorphologicalSearchRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin _$MorphologicalDataRoute on GoRouteData {
+mixin $MorphologicalDataRoute on GoRouteData {
   static MorphologicalDataRoute _fromState(GoRouterState state) =>
       MorphologicalDataRoute(state.pathParameters['keys']!);
 
@@ -483,7 +462,7 @@ mixin _$MorphologicalDataRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin _$ConcordanceRoute on GoRouteData {
+mixin $ConcordanceRoute on GoRouteData {
   static ConcordanceRoute _fromState(GoRouterState state) =>
       ConcordanceRoute(search: state.uri.queryParameters['search']);
 
@@ -509,7 +488,7 @@ mixin _$ConcordanceRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin _$ConcordanceHitsRoute on GoRouteData {
+mixin $ConcordanceHitsRoute on GoRouteData {
   static ConcordanceHitsRoute _fromState(GoRouterState state) =>
       ConcordanceHitsRoute(
         search: state.uri.queryParameters['search']!,

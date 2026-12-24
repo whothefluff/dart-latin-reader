@@ -83,7 +83,7 @@ class _WordFrequencyBody extends ConsumerWidget {
   Widget build(context, ref) {
     final reportAsync = ref.watch(enrichedFrequencyReportProvider(filter));
     final view =
-        ref.watch(frequencyViewSettingsNotifierProvider).valueOrNull ??
+        ref.watch(frequencyViewSettingsNotifierProvider).value ??
         const FrequencySettings.defaults();
     final layout = _Layout.of(
       context,
@@ -121,9 +121,9 @@ class _FilterSummaryBar extends ConsumerWidget {
   Widget build(context, ref) {
     final selection = ref.watch(librarySelectionNotifierProvider);
     final settings =
-        ref.watch(frequencyFilterSettingsNotifierProvider).valueOrNull ??
+        ref.watch(frequencyFilterSettingsNotifierProvider).value ??
         const FrequencyFilterSettings.defaults();
-    final catalog = ref.watch(libraryCatalogProvider).valueOrNull;
+    final catalog = ref.watch(libraryCatalogProvider).value;
     final count = _Formats(Localizations.localeOf(context)).count;
     final atDefaults = selection.isEmpty && settings == const FrequencyFilterSettings.defaults();
     return InkWell(
@@ -476,7 +476,7 @@ class _ReportView extends ConsumerWidget {
   Widget build(context, ref) {
     final offsetNotifier = ref.read(frequencyOffsetNotifierProvider.notifier);
     final view =
-        ref.watch(frequencyViewSettingsNotifierProvider).valueOrNull ??
+        ref.watch(frequencyViewSettingsNotifierProvider).value ??
         const FrequencySettings.defaults();
     final total = filter.groupByLemma ? report.totalLemmas : report.totalForms;
     final hasNextPage = filter.offset + report.rows.length < total;
@@ -554,7 +554,7 @@ class _ReportView extends ConsumerWidget {
   }
 
   Future<void> _toggleOrder(WidgetRef ref) async {
-    final settings = ref.read(frequencyFilterSettingsNotifierProvider).valueOrNull;
+    final settings = ref.read(frequencyFilterSettingsNotifierProvider).value;
     if (settings != null) {
       await ref
           .read(frequencyFilterSettingsNotifierProvider.notifier)
@@ -1102,8 +1102,7 @@ Future<void> _onRowTapped(
   EnrichedFrequencyRow row,
 ) async {
   final view =
-      ref.read(frequencyViewSettingsNotifierProvider).valueOrNull ??
-      const FrequencySettings.defaults();
+      ref.read(frequencyViewSettingsNotifierProvider).value ?? const FrequencySettings.defaults();
   var choice = switch (view.formTapAction) {
     FormTapAction.ask => null,
     //lemma rows fall back to the dictionary (their citation form may have no stored analysis)

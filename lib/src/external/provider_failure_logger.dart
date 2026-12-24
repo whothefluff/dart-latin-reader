@@ -8,15 +8,14 @@ import '../../logger.dart';
 /// Logs provider failures at severe level with the provider, error and stack trace.
 ///
 /// Failures are logged even when callers catch them.
-class ProviderFailureLogger extends ProviderObserver {
+final class ProviderFailureLogger extends ProviderObserver {
   const ProviderFailureLogger();
 
   @override
   void providerDidFail(
-    ProviderBase<Object?> provider,
+    ProviderObserverContext context,
     Object error,
     StackTrace stackTrace,
-    ProviderContainer container,
-  ) => log.severe(() => '$provider failed', error, stackTrace);
+  ) => log.severe(() => '${context.provider} failed', error, stackTrace);
   //
 }

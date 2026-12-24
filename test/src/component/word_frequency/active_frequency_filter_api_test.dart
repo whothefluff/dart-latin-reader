@@ -8,6 +8,7 @@ import 'package:latin_reader/src/component/library/catalog_api.dart';
 import 'package:latin_reader/src/component/settings/frequency_filter_settings_api.dart';
 import 'package:latin_reader/src/component/word_frequency/active_frequency_filter_api.dart';
 import 'package:latin_reader/src/component/word_frequency/library_selection_api.dart';
+import 'package:latin_reader/src/external/provider_ext.dart';
 import 'package:latin_reader/src/external/provider_failure_logger.dart';
 import 'package:logging/logging.dart';
 
@@ -50,6 +51,7 @@ void main() {
           frequencyFilterSettingsNotifierProvider.overrideWith(_SavedFilters.new),
         ],
         observers: const [ProviderFailureLogger()],
+        retry: neverRetry,
       );
       addTearDown(container.dispose);
       final filter = container.listen(activeFrequencyFilterProvider.future, (_, _) {});

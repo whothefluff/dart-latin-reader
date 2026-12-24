@@ -2,9 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latin_reader/src/component/dictionary/dictionary_entries_api.dart';
+import 'package:latin_reader/src/external/provider_ext.dart';
 import 'package:latin_reader/src/ui/page/dictionary/dictionary_entries_page.dart';
 import 'package:latin_reader/src/ui/widget/lemma_text.dart';
 
@@ -84,6 +86,7 @@ Future<ValueNotifier<ThemeData>> _pumpPage(
   addTearDown(theme.dispose);
   await tester.pumpWidget(
     ProviderScope(
+      retry: neverRetry,
       overrides: [
         dictionaryEntriesProvider('ls').overrideWith((_) => entries()),
         ..._found.entries.map((found) => _searching(found.key, found.value)),

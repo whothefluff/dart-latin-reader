@@ -6,25 +6,57 @@ part of 'concordance_settings_api.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$concordanceSettingsNotifierHash() =>
-    r'e862ac4b8b900a769f672ad1e7b576ce816c19d1';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [ConcordanceSettingsNotifier].
 @ProviderFor(ConcordanceSettingsNotifier)
 final concordanceSettingsNotifierProvider =
-    AsyncNotifierProvider<
-      ConcordanceSettingsNotifier,
-      ConcordanceSettings
-    >.internal(
-      ConcordanceSettingsNotifier.new,
-      name: r'concordanceSettingsNotifierProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$concordanceSettingsNotifierHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+    ConcordanceSettingsNotifierProvider._();
 
-typedef _$ConcordanceSettingsNotifier = AsyncNotifier<ConcordanceSettings>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class ConcordanceSettingsNotifierProvider
+    extends
+        $AsyncNotifierProvider<
+          ConcordanceSettingsNotifier,
+          ConcordanceSettings
+        > {
+  ConcordanceSettingsNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'concordanceSettingsNotifierProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$concordanceSettingsNotifierHash();
+
+  @$internal
+  @override
+  ConcordanceSettingsNotifier create() => ConcordanceSettingsNotifier();
+}
+
+String _$concordanceSettingsNotifierHash() =>
+    r'267838329457aa496b44c87576b8d6474eff911a';
+
+abstract class _$ConcordanceSettingsNotifier
+    extends $AsyncNotifier<ConcordanceSettings> {
+  FutureOr<ConcordanceSettings> build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final ref =
+        this.ref as $Ref<AsyncValue<ConcordanceSettings>, ConcordanceSettings>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<ConcordanceSettings>, ConcordanceSettings>,
+              AsyncValue<ConcordanceSettings>,
+              Object?,
+              Object?
+            >;
+    element.handleCreate(ref, build);
+  }
+}

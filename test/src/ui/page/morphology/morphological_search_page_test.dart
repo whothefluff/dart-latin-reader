@@ -8,6 +8,7 @@ import 'package:latin_reader/src/component/dictionary/lewis_and_short_basic_info
 import 'package:latin_reader/src/component/morph_analysis/enriched_morph_search_api.dart';
 import 'package:latin_reader/src/component/morph_analysis/morphological_details_api.dart';
 import 'package:latin_reader/src/component/morph_analysis/morphological_search_api.dart';
+import 'package:latin_reader/src/external/provider_ext.dart';
 import 'package:latin_reader/src/ui/page/morphology/morphological_search_page.dart';
 import 'package:latin_reader/src/ui/widget/lemma_text.dart';
 
@@ -71,6 +72,7 @@ Future<GoRouter> _pumpPage(
   addTearDown(router.dispose);
   await tester.pumpWidget(
     ProviderScope(
+      retry: neverRetry,
       overrides: [
         enrichedMorphologicalSearchProvider('').overrideWith((_) => EnrichedResults(const [])),
         enrichedMorphologicalSearchProvider('amo').overrideWith((_) => amo()),
