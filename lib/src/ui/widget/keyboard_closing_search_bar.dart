@@ -30,11 +30,7 @@ class KeyboardClosingSearchBar extends StatefulWidget {
 
 class _KeyboardClosingSearchBarState extends State<KeyboardClosingSearchBar> {
   //
-  final _gate = FocusNode(
-    debugLabel: 'KeyboardClosingSearchBar gate',
-    canRequestFocus: false,
-    skipTraversal: true,
-  );
+  final _barFocusNode = FocusNode();
 
   SearchController? _ownController;
 
@@ -45,32 +41,29 @@ class _KeyboardClosingSearchBarState extends State<KeyboardClosingSearchBar> {
   @override
   void dispose() {
     _ownController?.dispose();
-    _gate.dispose();
+    _barFocusNode.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(context) => Focus.withExternalFocusNode(
-    focusNode: _gate,
-    includeSemantics: false,
-    child: SearchAnchor.bar(
-      searchController: _controller,
-      barHintText: widget.barHintText,
-      isFullScreen: widget.isFullScreen,
-      barTrailing: widget.barTrailing,
-      viewBuilder: widget.viewBuilder,
-      suggestionsBuilder: widget.suggestionsBuilder,
-      onClose: _forgetBar,
-    ),
+  Widget build(context) => SearchAnchor.bar(
+    searchController: _controller,
+    barFocusNode: _barFocusNode,
+    barHintText: widget.barHintText,
+    isFullScreen: widget.isFullScreen,
+    barTrailing: widget.barTrailing,
+    viewBuilder: widget.viewBuilder,
+    suggestionsBuilder: widget.suggestionsBuilder,
+    onClose: _forgetBar,
   );
 
   /// Temporarily prevents the search bar from receiving focus while the search
   /// view is closing
   void _forgetBar() {
-    _gate.descendantsAreFocusable = false;
+    _barFocusNode.canRequestFocus = false;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
-        _gate.descendantsAreFocusable = true;
+        _barFocusNode.canRequestFocus = true;
       }
     });
   }
