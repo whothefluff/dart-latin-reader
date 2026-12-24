@@ -1,5 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show NumberFormat;
 
@@ -741,33 +742,87 @@ class _LemmaFieldState extends ConsumerState<_LemmaField> {
         onSubmitted: (_) => onFieldSubmitted(),
       ),
       optionsViewOpenDirection: OptionsViewOpenDirection.mostSpace,
-      optionsViewBuilder: (context, onSelected, options) => Material(
-        elevation: 4,
-        borderRadius: const BorderRadius.all(Radius.circular(8)),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxHeight: 280, maxWidth: 420),
-          child: ListView(
-            padding: EdgeInsets.zero,
-            shrinkWrap: true,
-            children: options
-                .map(
-                  (choice) => ListTile(
-                    dense: true,
-                    title: Text(lemmaLabel(choice.entryRef, choice.sublemma)),
-                    subtitle: Text(lemmaDetails(choice)),
-                    onTap: () => onSelected(choice),
-                  ),
-                )
-                .toList(),
+      optionsViewBuilder: (context, onSelected, options) {
+        final highlightedIndex = AutocompleteHighlightedOption.of(context);
+        return Material(
+          elevation: 4,
+          borderRadius: const BorderRadius.all(Radius.circular(8)),
+          clipBehavior: Clip.antiAlias,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxHeight: 280, maxWidth: 420),
+            child: ListView(
+              padding: EdgeInsets.zero,
+              shrinkWrap: true,
+              // Builds every suggestion, because one that isn't built can't scroll into view
+              scrollCacheExtent: ScrollCacheExtent.viewport(options.length.toDouble()),
+              children: options
+                  .mapIndexed(
+                    (i, choice) => _LemmaSuggestion(
+                      choice: choice,
+                      highlighted: i == highlightedIndex,
+                      onTap: () => onSelected(choice),
+                    ),
+                  )
+                  .toList(),
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
   // Lazy, because RawAutocomplete keeps the choices and shows them again at the next focus
   Iterable<LemmaChoice> _untilOneIsPicked(Iterable<LemmaChoice> choices) =>
       choices.where((_) => _controller.text != _pickedLemmaLabel);
+
+  //
+}
+
+/// One choice in the list under a lemma field, in view from the moment of its highlight on
+class _LemmaSuggestion extends StatefulWidget {
+  const _LemmaSuggestion({
+    required this.choice,
+    required this.highlighted,
+    required this.onTap,
+  });
+
+  final LemmaChoice choice;
+  final bool highlighted;
+  final VoidCallback onTap;
+
+  @override
+  State<_LemmaSuggestion> createState() => _LemmaSuggestionState();
+  //
+}
+
+class _LemmaSuggestionState extends State<_LemmaSuggestion> {
+  //
+  @override
+  void didUpdateWidget(_LemmaSuggestion oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.highlighted && !oldWidget.highlighted) {
+      _scrollIntoView();
+    }
+  }
+
+  // After the frame, because a list can't scroll during a build
+  void _scrollIntoView() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (mounted) {
+      Scrollable.ensureVisible(context, alignment: 0.5);
+    }
+  });
+
+  @override
+  Widget build(context) {
+    final choice = widget.choice;
+    return ListTile(
+      dense: true,
+      tileColor: widget.highlighted ? Theme.of(context).focusColor : null,
+      title: Text(lemmaLabel(choice.entryRef, choice.sublemma)),
+      subtitle: Text(lemmaDetails(choice)),
+      onTap: widget.onTap,
+    );
+  }
 
   //
 }

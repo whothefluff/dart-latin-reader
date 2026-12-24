@@ -21,6 +21,10 @@ final Map<String, List<LemmaChoice>> _lemmaChoicesByPrefix = {
   'pue': [_puer, _puella],
   'puer': [_puer],
   'puella': [_puella],
+  'pu': 'puer pugna puella pulcher pullus pulsus pulvis pumex puppis purpura purus puteus'
+      .split(' ')
+      .map((entryRef) => LemmaChoice(entryRef: entryRef, dictionaryRefs: [entryRef], sublemma: ''))
+      .toList(),
 };
 
 Future<void> _pumpEditor(
@@ -71,6 +75,9 @@ Finder get _lemmaFieldOfTheDialog =>
 Finder get _suggestions => find.byType(ListTile);
 
 Finder get _suggestionList => find.byType(ListView);
+
+Iterable<bool> _highlights(WidgetTester tester) =>
+    tester.widgetList<ListTile>(_suggestions).map((tile) => tile.tileColor != null);
 
 Finder get _distanceDropdown => find.byType(CompactDropdown<int?>);
 
@@ -148,6 +155,45 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(_suggestions, findsNothing);
+  });
+
+  testWidgets('Enter picks the highlighted lemma suggestion', (tester) async {
+    ConcordanceQuery? searched;
+    await _pumpEditor(
+      tester,
+      ConcordanceQuery(slots: [LemmaCriterion(_puer)]),
+      (query) => searched = query,
+    );
+    await tester.enterText(_lemmaField, 'pue');
+    await tester.pumpAndSettle();
+    expect(_highlights(tester), [true, false]);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await tester.pumpAndSettle();
+    expect(_highlights(tester), [false, true]);
+
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    await _tapSearch(tester);
+    expect(searched?.slots, [LemmaCriterion(_puella)]);
+  });
+
+  testWidgets('a highlighted lemma suggestion scrolls into view', (tester) async {
+    await _pumpEditor(tester, ConcordanceQuery(slots: [LemmaCriterion(_puer)]), (_) {});
+    await tester.enterText(_lemmaField, 'pu');
+    await tester.pumpAndSettle();
+    final lastSuggestion = find.widgetWithText(ListTile, 'puteus');
+    expect(lastSuggestion, findsNothing);
+
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.getBottomLeft(lastSuggestion).dy,
+      moreOrLessEquals(tester.getBottomLeft(_suggestionList).dy),
+    );
   });
 
   testWidgets('Tab leaves the lemma field with its suggestions open', (tester) async {
