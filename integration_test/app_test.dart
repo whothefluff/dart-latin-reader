@@ -235,7 +235,7 @@ Future<void> _load(WidgetTester tester, Type page) async {
 /// Whether [page] is shown, with no loading indicator and no frame waiting to be drawn.
 bool _isLoaded(WidgetTester tester, Type page) =>
     tester.any(find.byType(page)) &&
-    !tester.any(find.byType(CircularProgressIndicator)) &&
+    !tester.any(find.byType(LoadingIndicator)) &&
     !tester.binding.hasScheduledFrame;
 
 /// Returns [record]'s message, error and stack trace.
