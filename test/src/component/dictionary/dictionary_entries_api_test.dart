@@ -13,19 +13,6 @@ import 'package:latin_reader/src/external/db_util.dart' as util;
 const _lewisAndShort = '00000000-0000-0000-0000-00000000000a';
 const _other = '00000000-0000-0000-0000-00000000000b';
 
-class _InMemoryGeneral extends GeneralSettingsNotifier {
-  _InMemoryGeneral(
-    this._initial,
-  );
-
-  final GeneralSettings _initial;
-
-  @override
-  Future<GeneralSettings> build() async => _initial;
-
-  //
-}
-
 /// Settings with explicit values, so the tests don't depend on the defaults
 GeneralSettings _searching(SemivowelSearchRules rules) =>
     GeneralSettings(themeMode: ThemeMode.system, accentColor: null, semivowelSearchRules: rules);
@@ -104,7 +91,7 @@ Future<DictionaryEntries> _found(
   final container = ProviderContainer.test(
     overrides: [
       dbProvider.overrideWith((_) => db),
-      generalSettingsProvider.overrideWith(() => _InMemoryGeneral(_searching(rules))),
+      generalSettingsProvider.overrideWithBuild((_, _) async => _searching(rules)),
     ],
   );
   return container

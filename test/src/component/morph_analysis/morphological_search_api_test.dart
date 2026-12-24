@@ -10,19 +10,6 @@ import 'package:latin_reader/src/core/semivowel_search.dart';
 import 'package:latin_reader/src/external/database.dart';
 import 'package:latin_reader/src/external/db_util.dart' as util;
 
-class _InMemoryGeneral extends GeneralSettingsNotifier {
-  _InMemoryGeneral(
-    this._initial,
-  );
-
-  final GeneralSettings _initial;
-
-  @override
-  Future<GeneralSettings> build() async => _initial;
-
-  //
-}
-
 /// Settings with explicit values, so the tests don't depend on the defaults
 GeneralSettings _searching(SemivowelSearchRules rules) =>
     GeneralSettings(themeMode: ThemeMode.system, accentColor: null, semivowelSearchRules: rules);
@@ -116,7 +103,7 @@ Future<List<(String, int)>> _found(
   final container = ProviderContainer.test(
     overrides: [
       dbProvider.overrideWith((_) => db),
-      generalSettingsProvider.overrideWith(() => _InMemoryGeneral(_searching(rules))),
+      generalSettingsProvider.overrideWithBuild((_, _) async => _searching(rules)),
     ],
   );
   final results = await container

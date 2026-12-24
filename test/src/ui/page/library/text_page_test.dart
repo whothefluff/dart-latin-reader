@@ -9,13 +9,6 @@ import 'package:latin_reader/src/ui/page/library/text_page.dart';
 
 import '../../../component/library/library_fixture.dart';
 
-class _SavedReader extends ReaderSettingsNotifier {
-  //
-  @override
-  Future<ReaderSettings> build() async => _withoutMacronsOrMarks;
-  //
-}
-
 /// Shows each word as the fixture spells it.
 const _withoutMacronsOrMarks = ReaderSettings(
   showMacrons: false,
@@ -137,7 +130,7 @@ Future<String> _fablesPageText(WidgetTester tester, AppDb db, {required int star
     ProviderScope(
       overrides: [
         dbProvider.overrideWith((_) => db),
-        readerSettingsProvider.overrideWith(_SavedReader.new),
+        readerSettingsProvider.overrideWithBuild((_, _) async => _withoutMacronsOrMarks),
       ],
       child: MaterialApp(home: TextPage(fables, startingPoint: startingPoint)),
     ),

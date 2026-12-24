@@ -77,62 +77,6 @@ class _InMemorySettings implements SettingsRepository {
   //
 }
 
-// Saved settings, without the platform storage behind them
-
-class _SavedGeneral extends GeneralSettingsNotifier {
-  //
-  @override
-  Future<GeneralSettings> build() async => _lightBaseline;
-  //
-}
-
-class _SavedLibrary extends LibrarySettingsNotifier {
-  //
-  @override
-  Future<LibrarySettings> build() async => _listingWorks;
-  //
-}
-
-class _SavedReader extends ReaderSettingsNotifier {
-  //
-  @override
-  Future<ReaderSettings> build() async => _withoutMacronsOrMarks;
-  //
-}
-
-class _SavedDictionary extends DictionarySettingsNotifier {
-  //
-  @override
-  Future<DictionarySettings> build() async => _openingFirstSense;
-  //
-}
-
-class _SavedFrequencyView extends FrequencyViewSettingsNotifier {
-  _SavedFrequencyView(
-    this._settings,
-  );
-
-  final FrequencySettings _settings;
-
-  @override
-  Future<FrequencySettings> build() async => _settings;
-  //
-}
-
-class _SavedFrequencyFilters extends FrequencyFilterSettingsNotifier {
-  //
-  @override
-  Future<FrequencyFilterSettings> build() async => _byForm;
-  //
-}
-
-class _SavedConcordance extends ConcordanceSettingsNotifier {
-  //
-  @override
-  Future<ConcordanceSettings> build() async => _pagesOf25;
-  //
-}
-
 // Set explicitly so the tests don't depend on the defaults
 
 const _lightBaseline = GeneralSettings(
@@ -731,15 +675,13 @@ Future<void> _launch(
       retry: neverRetry,
       overrides: [
         settingsRepositoryProvider.overrideWithValue(_InMemorySettings()),
-        generalSettingsProvider.overrideWith(_SavedGeneral.new),
-        librarySettingsProvider.overrideWith(_SavedLibrary.new),
-        readerSettingsProvider.overrideWith(_SavedReader.new),
-        dictionarySettingsProvider.overrideWith(_SavedDictionary.new),
-        frequencyViewSettingsProvider.overrideWith(
-          () => _SavedFrequencyView(frequencyView),
-        ),
-        frequencyFilterSettingsProvider.overrideWith(_SavedFrequencyFilters.new),
-        concordanceSettingsProvider.overrideWith(_SavedConcordance.new),
+        generalSettingsProvider.overrideWithBuild((_, _) async => _lightBaseline),
+        librarySettingsProvider.overrideWithBuild((_, _) async => _listingWorks),
+        readerSettingsProvider.overrideWithBuild((_, _) async => _withoutMacronsOrMarks),
+        dictionarySettingsProvider.overrideWithBuild((_, _) async => _openingFirstSense),
+        frequencyViewSettingsProvider.overrideWithBuild((_, _) async => frequencyView),
+        frequencyFilterSettingsProvider.overrideWithBuild((_, _) async => _byForm),
+        concordanceSettingsProvider.overrideWithBuild((_, _) async => _pagesOf25),
         dbProvider.overrideWith((_) => _twoWorks),
       ],
       observers: const [ProviderFailureLogger()],

@@ -13,21 +13,10 @@ import 'package:latin_reader/src/component/settings/concordance_settings_api.dar
 import 'package:latin_reader/src/component/settings/reader_settings_api.dart';
 import 'package:latin_reader/src/ui/page/concordance/concordance_page.dart';
 
-/// Saved settings, without the platform storage behind them.
-class _SavedSettings extends ConcordanceSettingsNotifier {
-  //
-  @override
-  Future<ConcordanceSettings> build() async => const ConcordanceSettings(pageSize: 25);
-  //
-}
+const _pagesOf25 = ConcordanceSettings(pageSize: 25);
 
-/// Reader settings that never finish loading, without the platform storage behind them.
-class _LoadingReaderSettings extends ReaderSettingsNotifier {
-  //
-  @override
-  Future<ReaderSettings> build() => Completer<ReaderSettings>().future;
-  //
-}
+Override get _endlesslyLoadingReaderSettings =>
+    readerSettingsProvider.overrideWithBuild((_, _) => Completer<ReaderSettings>().future);
 
 Override get _emptyLibrary => libraryCatalogProvider.overrideWith(
   (_) async => LibraryCatalog(
@@ -55,7 +44,7 @@ Future<void> _pumpPage(WidgetTester tester, List<ConcordanceCriterion> slots) as
     ProviderScope(
       overrides: [
         _emptyLibrary,
-        concordanceSettingsProvider.overrideWith(_SavedSettings.new),
+        concordanceSettingsProvider.overrideWithBuild((_, _) async => _pagesOf25),
         ..._lemmasByPrefix.entries.map(
           (entry) => lemmaChoicesProvider(
             entry.key,
@@ -106,8 +95,8 @@ Future<void> _pumpHits(WidgetTester tester, List<List<ConcordanceToken>> tokensB
     ProviderScope(
       overrides: [
         _emptyLibrary,
-        concordanceSettingsProvider.overrideWith(_SavedSettings.new),
-        readerSettingsProvider.overrideWith(_LoadingReaderSettings.new),
+        concordanceSettingsProvider.overrideWithBuild((_, _) async => _pagesOf25),
+        _endlesslyLoadingReaderSettings,
         concordanceHitsProvider(query, 0, 25).overrideWith((_) async => hits),
       ],
       child: MaterialApp(

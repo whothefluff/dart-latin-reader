@@ -12,13 +12,6 @@ import 'package:latin_reader/src/component/settings/concordance_settings_api.dar
 import 'package:latin_reader/src/ui/page/concordance/query_editor.dart';
 import 'package:latin_reader/src/ui/widget/compact_dropdown.dart';
 
-/// Saved settings, without the platform storage behind them
-class _SavedSettings extends ConcordanceSettingsNotifier {
-  @override
-  Future<ConcordanceSettings> build() async => const ConcordanceSettings(pageSize: 25);
-  //
-}
-
 final _puer = LemmaChoice(entryRef: 'puer', dictionaryRefs: const ['puer'], sublemma: '');
 
 final _puella = LemmaChoice(entryRef: 'puella', dictionaryRefs: const ['puella'], sublemma: '');
@@ -43,7 +36,9 @@ Future<void> _pumpEditor(
             anonymousWorks: UnmodifiableListView([]),
           ),
         ),
-        concordanceSettingsProvider.overrideWith(_SavedSettings.new),
+        concordanceSettingsProvider.overrideWithBuild(
+          (_, _) async => const ConcordanceSettings(pageSize: 25),
+        ),
         grammarValuesProvider.overrideWith(
           (_) async => GrammarValues(const [
             GrammarValueRow.fromSql(partOfSpeech: 'noun', feature: 'number', value: 'singular'),

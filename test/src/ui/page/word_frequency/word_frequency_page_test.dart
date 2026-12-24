@@ -14,30 +14,6 @@ import 'package:latin_reader/src/ui/widget/lemma_text.dart';
 
 import '../../../component/word_frequency/frequency_corpus.dart';
 
-class _InMemoryFilters extends FrequencyFilterSettingsNotifier {
-  _InMemoryFilters(
-    this._settings,
-  );
-
-  final FrequencyFilterSettings _settings;
-
-  @override
-  Future<FrequencyFilterSettings> build() async => _settings;
-  //
-}
-
-class _InMemoryView extends FrequencyViewSettingsNotifier {
-  _InMemoryView(
-    this._settings,
-  );
-
-  final FrequencySettings _settings;
-
-  @override
-  Future<FrequencySettings> build() async => _settings;
-  //
-}
-
 // Keep ProviderScope directly inside pumpWidget for riverpod_lint.
 Future<void> _pumpPage(
   WidgetTester tester,
@@ -49,8 +25,8 @@ Future<void> _pumpPage(
     ProviderScope(
       overrides: [
         dbProvider.overrideWith((_) => db),
-        frequencyFilterSettingsProvider.overrideWith(() => _InMemoryFilters(filters)),
-        frequencyViewSettingsProvider.overrideWith(() => _InMemoryView(view)),
+        frequencyFilterSettingsProvider.overrideWithBuild((_, _) async => filters),
+        frequencyViewSettingsProvider.overrideWithBuild((_, _) async => view),
       ],
       child: const MaterialApp(home: WordFrequencyPage()),
     ),
@@ -68,8 +44,8 @@ Future<void> _pumpPageInATab(
     ProviderScope(
       overrides: [
         dbProvider.overrideWith((_) => db),
-        frequencyFilterSettingsProvider.overrideWith(() => _InMemoryFilters(_byForm)),
-        frequencyViewSettingsProvider.overrideWith(() => _InMemoryView(_anyCandidateView)),
+        frequencyFilterSettingsProvider.overrideWithBuild((_, _) async => _byForm),
+        frequencyViewSettingsProvider.overrideWithBuild((_, _) async => _anyCandidateView),
       ],
       child: MaterialApp(
         home: Scaffold(
@@ -123,8 +99,8 @@ Future<void> _pumpRoutedPage(
     ProviderScope(
       overrides: [
         dbProvider.overrideWith((_) => db),
-        frequencyFilterSettingsProvider.overrideWith(() => _InMemoryFilters(filters)),
-        frequencyViewSettingsProvider.overrideWith(() => _InMemoryView(view)),
+        frequencyFilterSettingsProvider.overrideWithBuild((_, _) async => filters),
+        frequencyViewSettingsProvider.overrideWithBuild((_, _) async => view),
       ],
       child: MaterialApp.router(routerConfig: router),
     ),
