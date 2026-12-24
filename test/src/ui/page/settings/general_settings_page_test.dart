@@ -41,10 +41,7 @@ Future<ProviderContainer> _pumpPage(WidgetTester tester) async {
     ),
   );
   await tester.pumpAndSettle();
-  return ProviderScope.containerOf(
-    tester.element(find.byType(GeneralSettingsPage)),
-    listen: false,
-  );
+  return tester.container();
 }
 
 Finder _presetSwatch(Color? seed) => find.byKey(ValueKey(seed));
