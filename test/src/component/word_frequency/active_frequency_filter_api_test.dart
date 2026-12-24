@@ -12,17 +12,12 @@ import 'package:latin_reader/src/external/provider_ext.dart';
 import 'package:latin_reader/src/external/provider_failure_logger.dart';
 import 'package:logging/logging.dart';
 
-class _SavedFilters extends FrequencyFilterSettingsNotifier {
-  //
-  @override
-  Future<FrequencyFilterSettings> build() async => const FrequencyFilterSettings(
-    pageSize: 50,
-    ascending: false,
-    groupByLemma: false,
-    showMacrons: false,
-  );
-  //
-}
+const _byForm = FrequencyFilterSettings(
+  pageSize: 50,
+  ascending: false,
+  groupByLemma: false,
+  showMacrons: false,
+);
 
 const _fables = 'fables';
 const _duties = 'duties';
@@ -48,7 +43,7 @@ void main() {
       final container = ProviderContainer.test(
         overrides: [
           libraryCatalogProvider.overrideWith((_) => loading.future),
-          frequencyFilterSettingsProvider.overrideWith(_SavedFilters.new),
+          frequencyFilterSettingsProvider.overrideWithBuild((_, _) async => _byForm),
         ],
         observers: const [ProviderFailureLogger()],
         retry: neverRetry,

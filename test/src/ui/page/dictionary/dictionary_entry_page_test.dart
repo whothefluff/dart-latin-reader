@@ -10,17 +10,6 @@ import 'package:latin_reader/src/ui/page/dictionary/dictionary_entry_page.dart';
 /// Too long for one line of the test screen
 final String _long = 'long ' * 40;
 
-/// A saved setting, without the platform storage behind it
-class _SavedSettings extends DictionarySettingsNotifier {
-  _SavedSettings(this._settings);
-
-  final DictionarySettings _settings;
-
-  @override
-  Future<DictionarySettings> build() async => _settings;
-  //
-}
-
 // riverpod_lint only takes a scope passed straight to pumpWidget (or runApp) as the root one
 Future<void> _pumpPage(
   WidgetTester tester,
@@ -43,8 +32,8 @@ Future<void> _pumpPage(
             ),
           ),
         ),
-        dictionarySettingsProvider.overrideWith(
-          () => _SavedSettings(DictionarySettings(openFirstSense: openFirstSense)),
+        dictionarySettingsProvider.overrideWithBuild(
+          (_, _) async => DictionarySettings(openFirstSense: openFirstSense),
         ),
       ],
       child: MaterialApp(home: home),
