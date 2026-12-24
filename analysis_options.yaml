@@ -132,6 +132,7 @@ linter:
     - simple_directive_paths
     - omit_obvious_property_types
     - async_return_with_no_await
+    - no_dynamic_casts
 #experimental
     - annotate_redeclares
     - avoid_futureor_void
@@ -154,6 +155,7 @@ analyzer:
     prefer_initializing_formals: ignore
     unnecessary_this: ignore
   language:
+    # no_dynamic_casts leaves out constructor initializers, indexes and asserts
     strict-casts: true
     strict-inference: true
     strict-raw-types: true
