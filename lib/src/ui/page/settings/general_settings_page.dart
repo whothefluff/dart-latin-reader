@@ -202,6 +202,13 @@ class _ThemeTile extends StatelessWidget {
   //
 }
 
+/// Returns the app's theme with [accentColor], at the current brightness and contrast.
+ThemeData _themeWithAccent(BuildContext context, Color? accentColor) => appTheme(
+  accentColor,
+  Theme.of(context).brightness,
+  highContrast: MediaQuery.highContrastOf(context),
+);
+
 class _AccentColorSelector extends StatelessWidget {
   const _AccentColorSelector({
     required this.current,
@@ -238,14 +245,14 @@ class _AccentColorSelector extends StatelessWidget {
       spacing: 8,
       runSpacing: 8,
       children: [
-        ..._presetSwatches(Theme.of(context).brightness),
+        ..._presetSwatches(context),
         _imageSwatch(context),
       ],
     ),
   );
 
-  Iterable<_ColorSwatch> _presetSwatches(Brightness brightness) => _presets.map((p) {
-    final appScheme = appTheme(p.seed, brightness).colorScheme;
+  Iterable<_ColorSwatch> _presetSwatches(BuildContext context) => _presets.map((p) {
+    final appScheme = _themeWithAccent(context, p.seed).colorScheme;
     return _ColorSwatch(
       key: ValueKey(p.seed),
       color: appScheme.primary,
@@ -259,7 +266,7 @@ class _AccentColorSelector extends StatelessWidget {
   _ColorSwatch _imageSwatch(BuildContext context) {
     final currentIsFromImage = _presets.every((p) => p.seed != current);
     final scheme = currentIsFromImage
-        ? appTheme(current, Theme.of(context).brightness).colorScheme
+        ? _themeWithAccent(context, current).colorScheme
         : ColorScheme.of(context);
     return _ColorSwatch(
       color: currentIsFromImage ? scheme.primary : scheme.surfaceContainerHighest,
@@ -385,9 +392,9 @@ class _ImageColorsDialogState extends State<_ImageColorsDialog> {
 
   @override
   Widget build(context) {
-    final brightness = Theme.of(context).brightness;
+    final preview = _themeWithAccent(context, _chosen);
     return AnimatedTheme(
-      data: appTheme(_chosen, brightness),
+      data: preview,
       child: AlertDialog(
         title: const Text('Which color?'),
         // The image and the colors don't fit a phone on its side
@@ -407,7 +414,7 @@ class _ImageColorsDialogState extends State<_ImageColorsDialog> {
             Wrap(
               spacing: 8,
               runSpacing: 8,
-              children: [..._swatches(brightness)],
+              children: [..._swatches()],
             ),
           ],
         ),
@@ -425,9 +432,9 @@ class _ImageColorsDialogState extends State<_ImageColorsDialog> {
     );
   }
 
-  Iterable<_ColorSwatch> _swatches(Brightness brightness) => widget.colors.indexed.map((entry) {
+  Iterable<_ColorSwatch> _swatches() => widget.colors.indexed.map((entry) {
     final (i, color) = entry;
-    final appScheme = appTheme(color, brightness).colorScheme;
+    final appScheme = _themeWithAccent(context, color).colorScheme;
     return _ColorSwatch(
       color: appScheme.primary,
       iconColor: appScheme.onPrimary,

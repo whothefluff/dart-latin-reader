@@ -15,9 +15,14 @@ final customAdaptiveScaffoldKey = GlobalKey<CustomAdaptiveScaffoldState>();
 
 /// The app's theme, with its color scheme generated from [accentColor], or Material's baseline
 /// scheme when that is `null`
-ThemeData appTheme(Color? accentColor, Brightness brightness) => ThemeData(
+ThemeData appTheme(
+  Color? accentColor,
+  Brightness brightness, {
+  bool highContrast = false,
+}) => ThemeData(
   colorSchemeSeed: accentColor,
   brightness: brightness,
+  contrastLevel: highContrast ? ContrastLevel.high : ContrastLevel.standard,
   pageTransitionsTheme: _pageTransitions,
   tooltipTheme: const TooltipThemeData(showOnFocus: true),
 );
@@ -82,6 +87,12 @@ class AppState extends ConsumerState<App> {
           onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
           theme: appTheme(settings.accentColor, Brightness.light),
           darkTheme: appTheme(settings.accentColor, Brightness.dark),
+          highContrastTheme: appTheme(settings.accentColor, Brightness.light, highContrast: true),
+          highContrastDarkTheme: appTheme(
+            settings.accentColor,
+            Brightness.dark,
+            highContrast: true,
+          ),
           themeMode: settings.themeMode,
           // TODO(whothefluff): remove after upgrading to Flutter 3.50: it brings this scope itself.
           //  Without it, Tab and Esc do nothing once a page has dropped its focus

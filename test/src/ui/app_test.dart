@@ -763,6 +763,25 @@ void main() {
     final focused = FocusManager.instance.primaryFocus?.context;
     expect(focused?.findAncestorWidgetOfExactType<SettingsShellPage>(), isNotNull);
   });
+
+  testWidgets("the app's colors follow the system's high contrast, in light and in dark", (
+    tester,
+  ) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(
+      highContrast: true,
+    );
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await _launch(tester);
+    expect(_colorsOfTheWorksPage(tester), _baselineInHighContrast(Brightness.light));
+
+    await tester
+        .container()
+        .read(generalSettingsProvider.notifier)
+        .updateSettings(_lightBaseline.copyWith(themeMode: ThemeMode.dark));
+    await _settle(tester);
+
+    expect(_colorsOfTheWorksPage(tester), _baselineInHighContrast(Brightness.dark));
+  });
 }
 
 /// Launches the app on the two works, as `main` does, with the settings above and
@@ -810,6 +829,12 @@ Future<void> _resize(WidgetTester tester, double width) async {
   tester.view.physicalSize = Size(width, 640);
   await _settle(tester);
 }
+
+ColorScheme _colorsOfTheWorksPage(WidgetTester tester) =>
+    ColorScheme.of(tester.element(find.byType(WorksPage)));
+
+ColorScheme _baselineInHighContrast(Brightness brightness) =>
+    ThemeData(brightness: brightness, contrastLevel: ContrastLevel.high).colorScheme;
 
 Finder get _settingsButton => find.byIcon(Icons.settings);
 
