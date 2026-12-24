@@ -74,7 +74,7 @@ final class ConcordanceHitsProvider
   }
 }
 
-String _$concordanceHitsHash() => r'6ae168b765b4474c5a8f235978dd54259f1f22c3';
+String _$concordanceHitsHash() => r'4ab0464c5af6821257e24089a510041abb47ab07';
 
 /// The hits of [query].
 ///

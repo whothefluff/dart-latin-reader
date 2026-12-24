@@ -22,7 +22,7 @@ part 'morphological_search_api.g.dart';
 @riverpod
 Future<Results> morphologicalSearch(Ref ref, String form) async {
   ref.cacheFor(const Duration(minutes: 2));
-  final settings = await ref.watch(generalSettingsNotifierProvider.future);
+  final settings = await ref.watch(generalSettingsProvider.future);
   final db = await ref.watch(dbProvider.future);
   final repo = MorphologicalDataRepository(db.morphAnalysisDrift);
   return SearchMorphologicalDataUseCase(repo, form, settings.semivowelSearchRules).invoke();

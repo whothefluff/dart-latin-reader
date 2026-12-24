@@ -35,7 +35,7 @@ Future<ProviderContainer> _pumpPage(WidgetTester tester) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        generalSettingsNotifierProvider.overrideWith(() => _InMemoryGeneral(_tealInTheDark)),
+        generalSettingsProvider.overrideWith(() => _InMemoryGeneral(_tealInTheDark)),
       ],
       child: const MaterialApp(home: GeneralSettingsPage()),
     ),
@@ -83,7 +83,7 @@ void main() {
       await _tap(tester, _presetSwatch(pink));
 
       expect(
-        container.read(generalSettingsNotifierProvider).value,
+        container.read(generalSettingsProvider).value,
         _tealInTheDark.copyWith(accentColor: pink),
       );
     });
@@ -94,7 +94,7 @@ void main() {
       await _tap(tester, _presetSwatch(null));
 
       expect(
-        container.read(generalSettingsNotifierProvider).value,
+        container.read(generalSettingsProvider).value,
         _tealInTheDark.copyWith(accentColor: null),
       );
     });

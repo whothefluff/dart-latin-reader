@@ -184,7 +184,7 @@ class LibraryRoute extends GoRouteData with $LibraryRoute {
     final settings = await ProviderScope.containerOf(
       context,
       listen: false,
-    ).read(librarySettingsNotifierProvider.future);
+    ).read(librarySettingsProvider.future);
     return libraryListRoute(settings.view).location;
   }
 

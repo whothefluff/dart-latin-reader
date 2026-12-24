@@ -73,8 +73,8 @@ SearchableAppBar libraryListAppBar(
 }
 
 Future<void> _switchTo(BuildContext context, WidgetRef ref, LibraryView view) async {
-  final notifier = ref.read(librarySettingsNotifierProvider.notifier);
-  final settings = await ref.read(librarySettingsNotifierProvider.future);
+  final notifier = ref.read(librarySettingsProvider.notifier);
+  final settings = await ref.read(librarySettingsProvider.future);
   await notifier.updateSettings(settings.copyWith(view: view)); //saves first, so library re-uses it
   if (context.mounted) {
     libraryListRoute(view).go(context);

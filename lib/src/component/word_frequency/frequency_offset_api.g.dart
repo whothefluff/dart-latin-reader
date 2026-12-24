@@ -13,7 +13,7 @@ part of 'frequency_offset_api.dart';
 /// Resets to zero when the frequency settings or library selection change.
 
 @ProviderFor(FrequencyOffsetNotifier)
-final frequencyOffsetNotifierProvider = FrequencyOffsetNotifierProvider._();
+final frequencyOffsetProvider = FrequencyOffsetNotifierProvider._();
 
 /// Tracks the pagination cursor for the word frequency report. Session state only.
 ///
@@ -28,7 +28,7 @@ final class FrequencyOffsetNotifierProvider
         from: null,
         argument: null,
         retry: null,
-        name: r'frequencyOffsetNotifierProvider',
+        name: r'frequencyOffsetProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
@@ -51,7 +51,7 @@ final class FrequencyOffsetNotifierProvider
 }
 
 String _$frequencyOffsetNotifierHash() =>
-    r'276f018635dd42d84c156e3681ee6be5d436312c';
+    r'7068318e9185e27279a10487c2df68750f3d0990';
 
 /// Tracks the pagination cursor for the word frequency report. Session state only.
 ///

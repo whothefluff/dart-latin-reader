@@ -155,8 +155,7 @@ class _QueryEditorState extends ConsumerState<QueryEditor> {
   Widget build(context) {
     final catalog = ref.watch(libraryCatalogProvider).value;
     final settings =
-        ref.watch(concordanceSettingsNotifierProvider).value ??
-        const ConcordanceSettings.defaults();
+        ref.watch(concordanceSettingsProvider).value ?? const ConcordanceSettings.defaults();
     final pageSize = _pageSize ?? settings.pageSize;
     final count = NumberFormat.decimalPattern(Localizations.localeOf(context).toString());
     final query = _query;
@@ -313,11 +312,11 @@ class _QueryEditorState extends ConsumerState<QueryEditor> {
   /// [QueryEditor.onSearch] goes to the hits, so they're read once, at that size
   Future<void> _search(ConcordanceQuery query) async {
     final pageSize = _pageSize;
-    final settings = ref.read(concordanceSettingsNotifierProvider).value;
+    final settings = ref.read(concordanceSettingsProvider).value;
     final saving = pageSize == null || settings == null
         ? null
         : ref
-              .read(concordanceSettingsNotifierProvider.notifier)
+              .read(concordanceSettingsProvider.notifier)
               .updateSettings(settings.copyWith(pageSize: pageSize));
     widget.onSearch?.call(query);
     await saving;

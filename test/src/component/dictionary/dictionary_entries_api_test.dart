@@ -104,7 +104,7 @@ Future<DictionaryEntries> _found(
   final container = ProviderContainer(
     overrides: [
       dbProvider.overrideWith((_) => db),
-      generalSettingsNotifierProvider.overrideWith(() => _InMemoryGeneral(_searching(rules))),
+      generalSettingsProvider.overrideWith(() => _InMemoryGeneral(_searching(rules))),
     ],
   );
   addTearDown(container.dispose);

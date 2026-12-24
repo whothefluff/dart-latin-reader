@@ -137,7 +137,7 @@ Future<String> _fablesPageText(WidgetTester tester, AppDb db, {required int star
     ProviderScope(
       overrides: [
         dbProvider.overrideWith((_) => db),
-        readerSettingsNotifierProvider.overrideWith(_SavedReader.new),
+        readerSettingsProvider.overrideWith(_SavedReader.new),
       ],
       child: MaterialApp(home: TextPage(fables, startingPoint: startingPoint)),
     ),

@@ -48,14 +48,14 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           libraryCatalogProvider.overrideWith((_) => loading.future),
-          frequencyFilterSettingsNotifierProvider.overrideWith(_SavedFilters.new),
+          frequencyFilterSettingsProvider.overrideWith(_SavedFilters.new),
         ],
         observers: const [ProviderFailureLogger()],
         retry: neverRetry,
       );
       addTearDown(container.dispose);
       final filter = container.listen(activeFrequencyFilterProvider.future, (_, _) {});
-      final selection = container.read(librarySelectionNotifierProvider.notifier);
+      final selection = container.read(librarySelectionProvider.notifier);
 
       await Future.forEach([_fables, _duties], (work) async {
         selection.updateSelection(_only(work));

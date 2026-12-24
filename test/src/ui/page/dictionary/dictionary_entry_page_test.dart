@@ -43,7 +43,7 @@ Future<void> _pumpPage(
             ),
           ),
         ),
-        dictionarySettingsNotifierProvider.overrideWith(
+        dictionarySettingsProvider.overrideWith(
           () => _SavedSettings(DictionarySettings(openFirstSense: openFirstSense)),
         ),
       ],

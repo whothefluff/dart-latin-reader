@@ -10,7 +10,7 @@ part of 'frequency_filter_settings_api.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(FrequencyFilterSettingsNotifier)
-final frequencyFilterSettingsNotifierProvider =
+final frequencyFilterSettingsProvider =
     FrequencyFilterSettingsNotifierProvider._();
 
 final class FrequencyFilterSettingsNotifierProvider
@@ -24,7 +24,7 @@ final class FrequencyFilterSettingsNotifierProvider
         from: null,
         argument: null,
         retry: null,
-        name: r'frequencyFilterSettingsNotifierProvider',
+        name: r'frequencyFilterSettingsProvider',
         isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,

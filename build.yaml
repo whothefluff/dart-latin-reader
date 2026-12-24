@@ -1,9 +1,6 @@
 targets:
   $default:
     builders:
-      riverpod_generator:
-        options:
-          provider_name_strip_pattern: ""
       drift_dev:
         enabled: false
         options:

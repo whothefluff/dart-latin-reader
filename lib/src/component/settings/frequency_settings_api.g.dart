@@ -11,8 +11,7 @@ part of 'frequency_settings_api.dart';
 /// Deliberately separate from [FrequencyFilterSettingsNotifier]
 
 @ProviderFor(FrequencyViewSettingsNotifier)
-final frequencyViewSettingsNotifierProvider =
-    FrequencyViewSettingsNotifierProvider._();
+final frequencyViewSettingsProvider = FrequencyViewSettingsNotifierProvider._();
 
 /// Deliberately separate from [FrequencyFilterSettingsNotifier]
 final class FrequencyViewSettingsNotifierProvider
@@ -27,7 +26,7 @@ final class FrequencyViewSettingsNotifierProvider
         from: null,
         argument: null,
         retry: null,
-        name: r'frequencyViewSettingsNotifierProvider',
+        name: r'frequencyViewSettingsProvider',
         isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,

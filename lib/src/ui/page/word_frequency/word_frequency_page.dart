@@ -11,11 +11,7 @@ import '../../../component/library/catalog_api.dart';
 import '../../../component/morph_analysis/morphological_details_api.dart';
 import '../../../component/settings/frequency_filter_settings_api.dart';
 import '../../../component/settings/frequency_settings_api.dart'
-    show
-        FormTapAction,
-        FrequencySettings,
-        NarrowLemmaCoverage,
-        frequencyViewSettingsNotifierProvider;
+    show FormTapAction, FrequencySettings, NarrowLemmaCoverage, frequencyViewSettingsProvider;
 import '../../../component/word_frequency/active_frequency_filter_api.dart';
 import '../../../component/word_frequency/enriched_word_frequency_api.dart';
 import '../../../component/word_frequency/frequency_offset_api.dart';
@@ -83,8 +79,7 @@ class _WordFrequencyBody extends ConsumerWidget {
   Widget build(context, ref) {
     final reportAsync = ref.watch(enrichedFrequencyReportProvider(filter));
     final view =
-        ref.watch(frequencyViewSettingsNotifierProvider).value ??
-        const FrequencySettings.defaults();
+        ref.watch(frequencyViewSettingsProvider).value ?? const FrequencySettings.defaults();
     final layout = _Layout.of(
       context,
       groupByLemma: filter.groupByLemma,
@@ -119,9 +114,9 @@ class _FilterSummaryBar extends ConsumerWidget {
 
   @override
   Widget build(context, ref) {
-    final selection = ref.watch(librarySelectionNotifierProvider);
+    final selection = ref.watch(librarySelectionProvider);
     final settings =
-        ref.watch(frequencyFilterSettingsNotifierProvider).value ??
+        ref.watch(frequencyFilterSettingsProvider).value ??
         const FrequencyFilterSettings.defaults();
     final catalog = ref.watch(libraryCatalogProvider).value;
     final count = _Formats(Localizations.localeOf(context)).count;
@@ -174,19 +169,15 @@ class _FilterSummaryBar extends ConsumerWidget {
           _FilterSheet(catalog: catalog, selection: selection, settings: settings),
     );
     if (edited != null) {
-      ref.read(librarySelectionNotifierProvider.notifier).updateSelection(edited.selection);
-      await ref
-          .read(frequencyFilterSettingsNotifierProvider.notifier)
-          .updateSettings(edited.settings);
+      ref.read(librarySelectionProvider.notifier).updateSelection(edited.selection);
+      await ref.read(frequencyFilterSettingsProvider.notifier).updateSettings(edited.settings);
     }
   }
 
   Future<void> _clear(WidgetRef ref) async {
-    ref
-        .read(librarySelectionNotifierProvider.notifier)
-        .updateSelection(const LibrarySelection.empty());
+    ref.read(librarySelectionProvider.notifier).updateSelection(const LibrarySelection.empty());
     await ref
-        .read(frequencyFilterSettingsNotifierProvider.notifier)
+        .read(frequencyFilterSettingsProvider.notifier)
         .updateSettings(const FrequencyFilterSettings.defaults());
   }
 
@@ -474,10 +465,9 @@ class _ReportView extends ConsumerWidget {
 
   @override
   Widget build(context, ref) {
-    final offsetNotifier = ref.read(frequencyOffsetNotifierProvider.notifier);
+    final offsetNotifier = ref.read(frequencyOffsetProvider.notifier);
     final view =
-        ref.watch(frequencyViewSettingsNotifierProvider).value ??
-        const FrequencySettings.defaults();
+        ref.watch(frequencyViewSettingsProvider).value ?? const FrequencySettings.defaults();
     final total = filter.groupByLemma ? report.totalLemmas : report.totalForms;
     final hasNextPage = filter.offset + report.rows.length < total;
     final formats = _Formats(Localizations.localeOf(context));
@@ -554,10 +544,10 @@ class _ReportView extends ConsumerWidget {
   }
 
   Future<void> _toggleOrder(WidgetRef ref) async {
-    final settings = ref.read(frequencyFilterSettingsNotifierProvider).value;
+    final settings = ref.read(frequencyFilterSettingsProvider).value;
     if (settings != null) {
       await ref
-          .read(frequencyFilterSettingsNotifierProvider.notifier)
+          .read(frequencyFilterSettingsProvider.notifier)
           .updateSettings(settings.copyWith(ascending: !settings.ascending));
     }
   }
@@ -1101,8 +1091,7 @@ Future<void> _onRowTapped(
   FrequencyFilter filter,
   EnrichedFrequencyRow row,
 ) async {
-  final view =
-      ref.read(frequencyViewSettingsNotifierProvider).value ?? const FrequencySettings.defaults();
+  final view = ref.read(frequencyViewSettingsProvider).value ?? const FrequencySettings.defaults();
   var choice = switch (view.formTapAction) {
     FormTapAction.ask => null,
     //lemma rows fall back to the dictionary (their citation form may have no stored analysis)
@@ -1185,7 +1174,7 @@ Future<void> _goToConcordance(
   final query = ConcordanceQuery(
     slots: [criterion],
     matchMacrons: filter.showMacrons && !filter.groupByLemma,
-    selection: ref.read(librarySelectionNotifierProvider),
+    selection: ref.read(librarySelectionProvider),
   );
   if (context.mounted) {
     await ConcordanceHitsRoute(search: query.toJson()).push<void>(context);

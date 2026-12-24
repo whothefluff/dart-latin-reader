@@ -24,12 +24,12 @@ class GeneralSettingsPage extends ConsumerWidget {
   Widget build(context, ref) => SafeBodyScaffold(
     appBar: AppBar(title: const Text('Settings')),
     body: ref
-        .watch(generalSettingsNotifierProvider)
+        .watch(generalSettingsProvider)
         .when(
           loading: showLoading,
-          error: showError(ref, generalSettingsNotifierProvider),
+          error: showError(ref, generalSettingsProvider),
           data: (settings) {
-            final notifier = ref.read(generalSettingsNotifierProvider.notifier);
+            final notifier = ref.read(generalSettingsProvider.notifier);
             return ListView(
               padding: const EdgeInsets.all(16),
               children: [
