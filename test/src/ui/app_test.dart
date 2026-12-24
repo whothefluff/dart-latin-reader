@@ -658,6 +658,38 @@ void main() {
     });
   });
 
+  group("Android's back gesture", () {
+    testWidgets('leaves the page of a hidden tab open', (tester) async {
+      await _launch(tester);
+      await _openTab(tester, Icons.translate);
+      await _openTheFirstEntry(tester);
+      await _openTab(tester, Icons.auto_stories);
+      await tester.tap(find.text('Carmina Altera'));
+      await _settle(tester);
+
+      await _swipeBack(tester);
+
+      expect(find.byType(WorksPage), findsOneWidget);
+      await _openTab(tester, Icons.translate);
+      expect(find.byType(DictionaryEntryPage), findsOneWidget);
+      expect(find.byType(DictionaryEntriesPage), findsNothing);
+    });
+
+    testWidgets('closes a dialog, and leaves the page under it open', (tester) async {
+      await _launch(tester);
+      await _openTab(tester, Icons.manage_search);
+      await _searchTheConcordance(tester, _speculum);
+      await tester.tap(_editSearchButton);
+      await _settle(tester);
+      expect(find.byType(Dialog), findsOneWidget);
+
+      await _swipeBack(tester);
+
+      expect(find.byType(Dialog), findsNothing);
+      expect(find.byType(ConcordanceHitsPage), findsOneWidget);
+    });
+  });
+
   testWidgets('a page opens with a transition from the page before it', (tester) async {
     await _launch(tester);
 
@@ -770,6 +802,8 @@ Finder get _generalSettingsTab => find.descendant(
 
 Finder get _browseEntryButton => find.byIcon(Icons.list);
 
+Finder get _editSearchButton => find.byIcon(Icons.edit);
+
 Finder get _contentsButtonInTheReaderMenu => find.byIcon(workIndexIcon);
 
 bool _textFieldHasFocus(WidgetTester tester) => tester
@@ -835,14 +869,38 @@ List<bool> _recordBackHandling(WidgetTester tester) {
 
 /// Presses the system back button.
 Future<void> _goBack(WidgetTester tester) async {
-  const navigation = SystemChannels.navigation;
-  await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
-    navigation.name,
-    navigation.codec.encodeMethodCall(const MethodCall('popRoute')),
-    null,
-  );
+  await _sendFromPlatform(tester, SystemChannels.navigation, const MethodCall('popRoute'));
   await _settle(tester);
 }
+
+/// Makes Android's back gesture, from the left edge of the screen.
+Future<void> _swipeBack(WidgetTester tester) async {
+  const channel = SystemChannels.backGesture;
+  const start = {
+    'touchOffset': [0.0, 800.0],
+    'progress': 0.0,
+    'swipeEdge': 0,
+  };
+  const halfway = {
+    'touchOffset': [100.0, 800.0],
+    'progress': 0.5,
+    'swipeEdge': 0,
+  };
+  await _sendFromPlatform(tester, channel, const MethodCall('startBackGesture', start));
+  await tester.pump();
+  await _sendFromPlatform(tester, channel, const MethodCall('updateBackGestureProgress', halfway));
+  await tester.pump();
+  await _sendFromPlatform(tester, channel, const MethodCall('commitBackGesture'));
+  await _settle(tester);
+}
+
+/// Sends [call] to the app through the platform's end of [channel].
+Future<void> _sendFromPlatform(WidgetTester tester, MethodChannel channel, MethodCall call) =>
+    tester.binding.defaultBinaryMessenger.handlePlatformMessage(
+      channel.name,
+      channel.codec.encodeMethodCall(call),
+      null,
+    );
 
 /// Opens [work] in the reader, from the works list.
 Future<void> _read(WidgetTester tester, String work) async {

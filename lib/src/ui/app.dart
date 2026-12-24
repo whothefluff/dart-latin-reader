@@ -15,8 +15,20 @@ final customAdaptiveScaffoldKey = GlobalKey<CustomAdaptiveScaffoldState>();
 
 /// The app's theme, with its color scheme generated from [accentColor], or Material's baseline
 /// scheme when that is `null`
-ThemeData appTheme(Color? accentColor, Brightness brightness) =>
-    ThemeData(colorSchemeSeed: accentColor, brightness: brightness);
+ThemeData appTheme(Color? accentColor, Brightness brightness) => ThemeData(
+  colorSchemeSeed: accentColor,
+  brightness: brightness,
+  pageTransitionsTheme: _pageTransitions,
+);
+
+final _pageTransitions = PageTransitionsTheme(
+  builders: {
+    ...const PageTransitionsTheme().builders,
+    // The default looks the same, but its back gesture also pops pages of the hidden tabs, and the
+    // page under an open dialog (flutter/flutter#152323)
+    TargetPlatform.android: const FadeForwardsPageTransitionsBuilder(),
+  },
+);
 
 class App extends ConsumerStatefulWidget {
   const App({
