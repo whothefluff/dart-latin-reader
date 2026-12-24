@@ -66,7 +66,7 @@ final class DictionaryEntriesProvider
   }
 }
 
-String _$dictionaryEntriesHash() => r'9ae1bb0ed1e93a2e441534b7e40efa0b926dc75d';
+String _$dictionaryEntriesHash() => r'7a3535cf75b1693ab01eae1910526db8fe8801c3';
 
 final class DictionaryEntriesFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<DictionaryEntries>, String> {
@@ -145,7 +145,7 @@ final class DictionaryEntriesSearchProvider
 }
 
 String _$dictionaryEntriesSearchHash() =>
-    r'b06d400b96268f1d5791af51b074f603c2b2906a';
+    r'cbe9e33f7bfeab88e60e3157cd6e240f9dd018d6';
 
 final class DictionaryEntriesSearchFamily extends $Family
     with

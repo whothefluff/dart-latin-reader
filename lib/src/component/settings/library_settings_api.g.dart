@@ -34,7 +34,7 @@ final class LibrarySettingsNotifierProvider
 }
 
 String _$librarySettingsNotifierHash() =>
-    r'362780523190ef0658ed492a9c958001360f5d65';
+    r'a3a68b395b9205562b5dcdfed0f4a503d61499d5';
 
 abstract class _$LibrarySettingsNotifier
     extends $AsyncNotifier<LibrarySettings> {

@@ -76,7 +76,7 @@ final class LookupFrequenciesProvider
   }
 }
 
-String _$lookupFrequenciesHash() => r'eaa9f8a45627ce2ff4cb50848069950c030e904f';
+String _$lookupFrequenciesHash() => r'a2db78ef18e1b467ed30a3c13f0635ccc744907c';
 
 /// Returns the most frequent candidate lemma's count for every lookup of a form in [lookupForms],
 /// plus any-candidate text coverage for the works selected by [scope] and [workId].

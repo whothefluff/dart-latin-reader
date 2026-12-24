@@ -5,7 +5,6 @@ import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../logger.dart';
 import '../../external/database.dart';
 import '../../external/provider_ext.dart';
 import 'lemma.dart';
@@ -19,7 +18,6 @@ part 'word_frequency_api.g.dart';
 
 @riverpod
 Future<FrequencyReport> frequencyReport(Ref ref, FrequencyFilter filter) async {
-  log.info(() => '@riverpod - using $filter');
   ref.cacheFor(const Duration(minutes: 5));
   final db = await ref.watch(dbProvider.future);
   final repo = WordFrequencyRepository(db.wordFrequencyDrift);

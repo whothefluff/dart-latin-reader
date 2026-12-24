@@ -40,4 +40,4 @@ final class AuthorsProvider
   }
 }
 
-String _$authorsHash() => r'8f0bf8c97542e4f1267a53cac409735e444dc594';
+String _$authorsHash() => r'577bb7d54411f90bb72760abc8462bfd2578dd93';

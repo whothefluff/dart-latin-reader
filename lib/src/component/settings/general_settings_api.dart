@@ -27,13 +27,12 @@ class GeneralSettingsNotifier extends _$GeneralSettingsNotifier {
   /// upon initialization.
   @override
   Future<GeneralSettings> build() async {
-    log.entry<void>();
     final repo = ref.watch(settingsRepositoryProvider);
     final savedTheme = (await repo.get(_theme, PrefString.hint))?.value;
     final savedAccentColor = await repo.get(_accentColor, PrefInt.hint);
     final savedTypedIFindsJ = await repo.get(_typedIFindsJ, PrefBool.hint);
     final savedTypedUFindsV = await repo.get(_typedUFindsV, PrefBool.hint);
-    final settings = GeneralSettings(
+    return GeneralSettings(
       themeMode: _themeModesByName[savedTheme] ?? GeneralSettings._defaultThemeMode,
       accentColor: savedAccentColor != null
           ? Color(savedAccentColor.value)
@@ -43,7 +42,6 @@ class GeneralSettingsNotifier extends _$GeneralSettingsNotifier {
         uFindsV: savedTypedUFindsV?.value ?? GeneralSettings._defaultSemivowelSearch.uFindsV,
       ),
     );
-    return log.exit(r: settings)!;
   }
 
   /// Updates and saves the app settings.

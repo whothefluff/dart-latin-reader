@@ -20,13 +20,11 @@ class LibrarySettingsNotifier extends _$LibrarySettingsNotifier {
 
   @override
   Future<LibrarySettings> build() async {
-    log.entry<void>();
     final repo = ref.watch(settingsRepositoryProvider);
     final savedView = await repo.get(_view, PrefString.hint);
-    final settings = LibrarySettings(
+    return LibrarySettings(
       view: _viewsByName[savedView?.value] ?? LibrarySettings._defaultView,
     );
-    return log.exit(r: settings)!;
   }
 
   Future<void> updateSettings(LibrarySettings newSettings) async {

@@ -46,7 +46,7 @@ final class GeneralSettingsNotifierProvider
 }
 
 String _$generalSettingsNotifierHash() =>
-    r'72d82de7545af2b000f891632b109820d3ca01a1';
+    r'24bdfb00f3a6aaa4ec26c2321ab5442a025ddd91';
 
 /// A Notifier that many Widgets can interact with to read global user settings,
 /// update user settings, or listen to user settings changes.

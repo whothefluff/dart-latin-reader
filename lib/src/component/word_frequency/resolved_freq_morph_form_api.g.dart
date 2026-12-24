@@ -86,7 +86,7 @@ final class ResolvedFreqMorphFormsProvider
 }
 
 String _$resolvedFreqMorphFormsHash() =>
-    r'e138316d485690bac6b34d4f49f474048280fb92';
+    r'bc182a996e5c06eb575f10b3f737dd8dc54ac213';
 
 /// Returns the stored morphological matches for [form] in [workIds].
 ///
@@ -197,7 +197,7 @@ final class ResolvedFreqMorphFormsOfLemmaProvider
 }
 
 String _$resolvedFreqMorphFormsOfLemmaHash() =>
-    r'd133076d44d921d1f17680fa55cb36251abf2d7c';
+    r'7486fd4ad1c7948e701720213951b97607c33995';
 
 /// Returns the stored morphological matches for [lemma] in [workIds].
 ///

@@ -22,7 +22,6 @@ part 'lemma_choices_api.g.dart';
 /// [LemmaChoice.entryRef] of the entry's own lemma.
 @riverpod
 Future<LemmaChoices> lemmaChoices(Ref ref, String prefix) async {
-  log.info(() => '@riverpod - using $prefix');
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = ConcordanceRepository(db.concordanceDrift);

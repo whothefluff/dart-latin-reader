@@ -18,7 +18,6 @@ part 'work_index_api.g.dart';
 
 @riverpod
 Future<WorkIndex> workIndex(Ref ref, String work) async {
-  log.info(() => '@riverpod - using $work');
   ref.cacheFor(const Duration(minutes: 10));
   final db = await ref.watch(dbProvider.future);
   final repo = LibraryRepository(db.libraryDrift);

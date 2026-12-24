@@ -48,7 +48,6 @@ class ReaderSettingsNotifier extends _$ReaderSettingsNotifier {
 
   @override
   Future<ReaderSettings> build() async {
-    log.entry<void>();
     final repo = ref.watch(settingsRepositoryProvider);
     final savedShowMacrons = await repo.get(_macronsOn, PrefBool.hint);
     final savedShowIctus = await repo.get(_ictusOn, PrefBool.hint);
@@ -70,7 +69,7 @@ class ReaderSettingsNotifier extends _$ReaderSettingsNotifier {
     final savedUvCapitals = await repo.get(_uvCapitals, PrefString.hint);
     final savedIjLowercase = await repo.get(_ijLowercase, PrefString.hint);
     final savedIjCapitals = await repo.get(_ijCapitals, PrefString.hint);
-    final settings = ReaderSettings(
+    return ReaderSettings(
       showMacrons: savedShowMacrons?.value ?? ReaderSettings._defaultShowMacrons,
       showIctus: savedShowIctus?.value ?? ReaderSettings._defaultShowIctus,
       fontFamily: savedFontFamily?.value,
@@ -97,7 +96,6 @@ class ReaderSettingsNotifier extends _$ReaderSettingsNotifier {
           _semivowelFormsByName[savedIjLowercase?.value] ?? ReaderSettings._defaultIjLowercase,
       ijCapitals: _semivowelFormsByName[savedIjCapitals?.value],
     );
-    return log.exit(r: settings)!;
   }
 
   Future<void> updateSettings(ReaderSettings newSettings) async {

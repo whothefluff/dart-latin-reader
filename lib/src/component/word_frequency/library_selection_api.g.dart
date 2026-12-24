@@ -51,7 +51,7 @@ final class LibrarySelectionNotifierProvider
 }
 
 String _$librarySelectionNotifierHash() =>
-    r'5c93b455174d6e7799f780dad11f2a35fbee0290';
+    r'ad1feb5c60b2c863b3a8c9387a04d734118cc347';
 
 /// Stores the library selection used by the word frequency report.
 ///

@@ -27,7 +27,6 @@ const _useBundledDatabase = _bundledDatabaseId != '';
 /// Provides one db connection for the lifetime of the app
 @Riverpod(keepAlive: true)
 Future<AppDb> db(Ref ref) async {
-  log.info(() => '@riverpod');
   final database = AppDb();
   // Ensure the connection closes if the provider is ever destroyed
   ref.onDispose(() {

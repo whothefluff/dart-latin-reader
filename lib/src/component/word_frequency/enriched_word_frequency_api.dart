@@ -3,7 +3,6 @@ import 'dart:collection';
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../logger.dart';
 import '../../external/provider_ext.dart';
 import 'lemma.dart';
 import 'text_coverage_api.dart' show TextCoverage, textCoverageProvider;
@@ -18,7 +17,6 @@ Future<EnrichedFrequencyReport> enrichedFrequencyReport(
   Ref ref,
   FrequencyFilter filter,
 ) async {
-  log.info(() => '@riverpod - using $filter');
   ref.cacheFor(const Duration(minutes: 5));
   final report = await ref.watch(frequencyReportProvider(filter).future);
   final textCoverage = await ref.watch(

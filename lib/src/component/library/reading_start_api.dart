@@ -15,7 +15,6 @@ part 'reading_start_api.g.dart';
 /// The token a reader page has to start at to show [tokenIndex] of [workId]
 @riverpod
 Future<int> readingStart(Ref ref, String workId, int tokenIndex) async {
-  log.info(() => '@riverpod - using $workId, $tokenIndex');
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = LibraryRepository(db.libraryDrift);

@@ -19,7 +19,6 @@ part 'dictionary_entries_api.g.dart';
 
 @riverpod
 Future<DictionaryEntries> dictionaryEntries(Ref ref, String dictionary) async {
-  log.info(() => '@riverpod - using $dictionary');
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = DictionaryRepository(db);
@@ -32,7 +31,6 @@ Future<DictionaryEntries> dictionaryEntriesSearch(
   String dictionary,
   String headword,
 ) async {
-  log.info(() => '@riverpod - using $headword in $dictionary');
   ref.cacheFor(const Duration(minutes: 2));
   final settings = await ref.watch(generalSettingsNotifierProvider.future);
   final db = await ref.watch(dbProvider.future);

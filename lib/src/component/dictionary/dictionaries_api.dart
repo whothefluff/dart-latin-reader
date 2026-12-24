@@ -16,7 +16,6 @@ part 'dictionaries_api.g.dart';
 
 @riverpod
 Future<Dictionaries> dictionaries(Ref ref) async {
-  log.info(() => '@riverpod');
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = DictionaryRepository(db);

@@ -66,4 +66,4 @@ final class ActiveFrequencyFilterProvider
 }
 
 String _$activeFrequencyFilterHash() =>
-    r'5688efb6de1491ba4acf8260cdea98c80e5ead21';
+    r'84607182b6ad2bc78581e1761a5366f90e5cf47e';

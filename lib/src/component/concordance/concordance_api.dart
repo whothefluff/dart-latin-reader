@@ -29,7 +29,6 @@ Future<ConcordanceHits> concordanceHits(
   int offset,
   int limit,
 ) async {
-  log.info(() => '@riverpod - using $query, offset $offset, limit $limit');
   ref.cacheFor(const Duration(minutes: 5));
   final catalog = await ref.watch(libraryCatalogProvider.future);
   final settings = await ref.watch(generalSettingsNotifierProvider.future);

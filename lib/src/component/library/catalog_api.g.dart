@@ -46,4 +46,4 @@ final class LibraryCatalogProvider
   }
 }
 
-String _$libraryCatalogHash() => r'd034fd909065ec4f864a9af27c83c68b63498904';
+String _$libraryCatalogHash() => r'b27da03e6ba5d41c75e0cb148c822763219f551a';

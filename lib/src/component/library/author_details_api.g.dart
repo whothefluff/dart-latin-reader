@@ -64,7 +64,7 @@ final class AuthorDetailsProvider
   }
 }
 
-String _$authorDetailsHash() => r'ed0a7abab156966a32969bead067737c47444aec';
+String _$authorDetailsHash() => r'20fc48bd269e74604983c70b60cecac5bf80bc62';
 
 final class AuthorDetailsFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<AuthorDetails>, String> {

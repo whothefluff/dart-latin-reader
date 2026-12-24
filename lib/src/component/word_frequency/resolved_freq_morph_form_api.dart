@@ -28,7 +28,6 @@ Future<FrequencyMorphCandidates> resolvedFreqMorphForms(
   String form, {
   String? macronForm,
 }) async {
-  log.info(() => '@riverpod - using $form (macronForm: $macronForm) in ${workIds.length} works');
   ref.cacheFor(const Duration(minutes: 5));
   final db = await ref.watch(dbProvider.future);
   final repo = WordFrequencyRepository(db.wordFrequencyDrift);
@@ -44,7 +43,6 @@ Future<FrequencyMorphCandidates> resolvedFreqMorphFormsOfLemma(
   WorkIds workIds,
   Lemma lemma,
 ) async {
-  log.info(() => '@riverpod - using $lemma in ${workIds.length} works');
   ref.cacheFor(const Duration(minutes: 5));
   final db = await ref.watch(dbProvider.future);
   final repo = WordFrequencyRepository(db.wordFrequencyDrift);

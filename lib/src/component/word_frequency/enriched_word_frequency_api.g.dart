@@ -68,7 +68,7 @@ final class EnrichedFrequencyReportProvider
 }
 
 String _$enrichedFrequencyReportHash() =>
-    r'044619913a39417d35100e41c406e78325046e93';
+    r'3acc08e9d4bbc1d72fb881a226b1beb5d686135d';
 
 final class EnrichedFrequencyReportFamily extends $Family
     with

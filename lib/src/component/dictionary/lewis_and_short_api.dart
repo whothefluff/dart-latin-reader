@@ -14,7 +14,6 @@ part 'lewis_and_short_api.g.dart';
 /// Any client that needs the L&S uses this provider
 @riverpod
 Future<Dictionary> lewisAndShortDictionary(Ref ref) async {
-  log.info(() => '@riverpod');
   ref.cacheFor(const Duration(minutes: 120));
   final db = await ref.watch(dbProvider.future);
   log.fine('reading the Lewis & Short dictionary from db');

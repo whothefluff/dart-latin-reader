@@ -29,7 +29,6 @@ Future<LookupFrequencies> lookupFrequencies(
   FrequencyScope scope,
   LookupForms lookupForms,
 ) async {
-  log.info(() => '@riverpod - ${lookupForms.length} forms within the ${scope.name} of $workId');
   ref.cacheFor(const Duration(minutes: 2));
   final catalog = await ref.watch(libraryCatalogProvider.future);
   final workIds = scope.workIdsFor(workId, catalog);
