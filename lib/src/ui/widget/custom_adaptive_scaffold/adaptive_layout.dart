@@ -2,7 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter/widgets.dart';
@@ -234,7 +233,7 @@ class _AdaptiveLayoutState extends State<AdaptiveLayout> with TickerProviderStat
         vsync: this,
       );
       if (widget.animateInitialLayout) {
-        unawaited(_controller.forward());
+        _controller.forward();
       } else {
         _controller.value = 1.0;
       }
@@ -249,8 +248,9 @@ class _AdaptiveLayoutState extends State<AdaptiveLayout> with TickerProviderStat
             return;
           }
           isAnimating.add(item.name);
-          _controller.reset();
-          unawaited(_controller.forward());
+          _controller
+            ..reset()
+            ..forward();
         });
     }
     _controller.addStatusListener((status) {
