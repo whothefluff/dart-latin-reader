@@ -6,8 +6,7 @@ import 'package:latin_reader/src/external/database.dart';
 import 'library_fixture.dart';
 
 Future<int> _start(AppDb db, String work, int tokenIndex) {
-  final container = ProviderContainer(overrides: [dbProvider.overrideWith((_) => db)]);
-  addTearDown(container.dispose);
+  final container = ProviderContainer.test(overrides: [dbProvider.overrideWith((_) => db)]);
   return container.listen(readingStartProvider(work, tokenIndex).future, (_, _) {}).read();
 }
 

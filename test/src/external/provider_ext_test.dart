@@ -58,8 +58,7 @@ void main() {
         ref.keepAlive();
         return await ref.watch(dependency.future) + 1;
       });
-      final container = ProviderContainer(retry: neverRetry);
-      addTearDown(container.dispose);
+      final container = ProviderContainer.test(retry: neverRetry);
 
       await expectLater(container.readRetryingFailures(dependent), throwsException);
 
@@ -82,8 +81,7 @@ void main() {
         ref.keepAlive();
         return await ref.watch(dependency.future) + 2;
       });
-      final container = ProviderContainer(retry: neverRetry);
-      addTearDown(container.dispose);
+      final container = ProviderContainer.test(retry: neverRetry);
       await expectLater(container.read(filtered.future), throwsException);
       await expectLater(container.read(all.future), throwsException);
 
@@ -103,10 +101,8 @@ void main() {
         runs++;
         return runs == 1 ? throw Exception('database is locked') : 1;
       });
-      final parent = ProviderContainer(retry: neverRetry);
-      addTearDown(parent.dispose);
-      final child = ProviderContainer(parent: parent, retry: neverRetry);
-      addTearDown(child.dispose);
+      final parent = ProviderContainer.test(retry: neverRetry);
+      final child = ProviderContainer.test(parent: parent, retry: neverRetry);
       await expectLater(child.read(failsOnce.future), throwsException);
 
       expect(await child.readRetryingFailures(failsOnce), 1);
@@ -118,8 +114,7 @@ void main() {
         ref.keepAlive();
         return ++runs;
       });
-      final container = ProviderContainer(retry: neverRetry);
-      addTearDown(container.dispose);
+      final container = ProviderContainer.test(retry: neverRetry);
       await container.readRetryingFailures(working);
 
       expect(await container.readRetryingFailures(working), 1);
@@ -136,9 +131,7 @@ void main() {
         ref.keepAlive();
         return 1;
       });
-      final container = ProviderContainer(retry: neverRetry);
-      addTearDown(container.dispose);
-      container.listen(unrelated, (_, _) {});
+      final container = ProviderContainer.test(retry: neverRetry)..listen(unrelated, (_, _) {});
       await expectLater(container.read(unrelated.future), throwsException);
 
       await container.readRetryingFailures(working);

@@ -101,13 +101,12 @@ Future<DictionaryEntries> _found(
   String dictionary = _lewisAndShort,
   SemivowelSearchRules rules = _neither,
 }) {
-  final container = ProviderContainer(
+  final container = ProviderContainer.test(
     overrides: [
       dbProvider.overrideWith((_) => db),
       generalSettingsProvider.overrideWith(() => _InMemoryGeneral(_searching(rules))),
     ],
   );
-  addTearDown(container.dispose);
   return container
       .listen(dictionaryEntriesSearchProvider(dictionary, text).future, (_, _) {})
       .read();

@@ -113,13 +113,12 @@ Future<List<(String, int)>> _found(
   String text, {
   SemivowelSearchRules rules = _neither,
 }) async {
-  final container = ProviderContainer(
+  final container = ProviderContainer.test(
     overrides: [
       dbProvider.overrideWith((_) => db),
       generalSettingsProvider.overrideWith(() => _InMemoryGeneral(_searching(rules))),
     ],
   );
-  addTearDown(container.dispose);
   final results = await container
       .listen(morphologicalSearchProvider(text).future, (_, _) {})
       .read();

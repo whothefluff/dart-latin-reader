@@ -45,7 +45,7 @@ void main() {
       final loading = Completer<LibraryCatalog>();
       final logged = <LogRecord>[];
       addTearDown(log.onRecord.where((r) => r.level >= Level.SEVERE).listen(logged.add).cancel);
-      final container = ProviderContainer(
+      final container = ProviderContainer.test(
         overrides: [
           libraryCatalogProvider.overrideWith((_) => loading.future),
           frequencyFilterSettingsProvider.overrideWith(_SavedFilters.new),
@@ -53,7 +53,6 @@ void main() {
         observers: const [ProviderFailureLogger()],
         retry: neverRetry,
       );
-      addTearDown(container.dispose);
       final filter = container.listen(activeFrequencyFilterProvider.future, (_, _) {});
       final selection = container.read(librarySelectionProvider.notifier);
 

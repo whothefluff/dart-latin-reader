@@ -16,11 +16,10 @@ void main() {
       });
       final logged = <LogRecord>[];
       addTearDown(log.onRecord.listen(logged.add).cancel);
-      final container = ProviderContainer(
+      final container = ProviderContainer.test(
         observers: const [ProviderFailureLogger()],
         retry: neverRetry,
       );
-      addTearDown(container.dispose);
 
       await expectLater(container.read(failing.future), throwsException);
       container.invalidate(failing);
@@ -45,11 +44,10 @@ void main() {
       });
       final logged = <LogRecord>[];
       addTearDown(log.onRecord.listen(logged.add).cancel);
-      final container = ProviderContainer(
+      final container = ProviderContainer.test(
         observers: const [ProviderFailureLogger()],
         retry: neverRetry,
       );
-      addTearDown(container.dispose);
 
       await expectLater(container.read(dependent.future), throwsA(same(failure)));
 

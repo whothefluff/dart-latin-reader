@@ -30,13 +30,9 @@ class _InMemorySettings implements SettingsRepository {
   //
 }
 
-ProviderContainer _containerFor(SettingsRepository repository) {
-  final container = ProviderContainer(
-    overrides: [settingsRepositoryProvider.overrideWithValue(repository)],
-  );
-  addTearDown(container.dispose);
-  return container;
-}
+ProviderContainer _containerFor(SettingsRepository repository) => ProviderContainer.test(
+  overrides: [settingsRepositoryProvider.overrideWithValue(repository)],
+);
 
 Future<GeneralSettings> _loadAfterRestart(SettingsRepository repository) =>
     _containerFor(repository).read(generalSettingsProvider.future);
