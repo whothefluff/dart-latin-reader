@@ -1,6 +1,3 @@
-// Exception for APIs
-// ignore_for_file: one_member_abstracts
-
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../logger.dart';

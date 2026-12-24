@@ -37,7 +37,6 @@ linter:
     - avoid_implementing_value_types
     - avoid_js_rounded_ints
     - avoid_positional_boolean_parameters
-    - avoid_private_typedef_functions
     - avoid_redundant_argument_values
     - avoid_returning_this
     - avoid_setters_without_getters
@@ -97,7 +96,6 @@ linter:
     - throw_in_finally
     - tighten_type_of_initializing_formals
     - unawaited_futures
-    - unnecessary_await_in_return
     - unnecessary_breaks
     - unnecessary_lambdas
     - unnecessary_library_directive
@@ -126,7 +124,6 @@ linter:
     - avoid_final_parameters #only because 'parameter_assignments' is on
     - document_ignores
     - missing_whitespace_between_adjacent_strings
-    - one_member_abstracts
     - unnecessary_ignore
     - use_null_aware_elements
     - switch_on_type

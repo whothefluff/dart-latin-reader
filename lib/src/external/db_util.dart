@@ -15,8 +15,6 @@ import 'db_oracle.dart';
 const path = 'assets/preprocessed_data/';
 
 /// A source of the CSV files that populate the database.
-// Exception for APIs
-// ignore: one_member_abstracts
 abstract interface class CsvSource {
   //
   Future<String> loadString(String fileName);
