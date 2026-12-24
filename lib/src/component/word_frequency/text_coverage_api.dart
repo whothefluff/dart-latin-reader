@@ -21,7 +21,7 @@ Future<TextCoverage> textCoverage(
   ref.cacheFor(const Duration(minutes: 5));
   final db = await ref.watch(dbProvider.future);
   final repo = WordFrequencyRepository(db.wordFrequencyDrift);
-  return GetTextCoverageUseCase(repo, workIds, basis).invoke();
+  return await GetTextCoverageUseCase(repo, workIds, basis).invoke();
 }
 
 class WordFrequencyRepository implements IWordFrequencyRepository {
@@ -67,7 +67,7 @@ class GetTextCoverageUseCase implements IGetTextCoverageUseCase {
   final CoverageBasis _basis;
 
   @override
-  Future<TextCoverage> invoke() async => _repository.getTextCoverage(_workIds, _basis);
+  Future<TextCoverage> invoke() async => await _repository.getTextCoverage(_workIds, _basis);
   //
 }
 

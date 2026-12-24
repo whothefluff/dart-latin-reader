@@ -59,7 +59,7 @@ final class MorphologicalSearchProvider
 }
 
 String _$morphologicalSearchHash() =>
-    r'b70a3ac130a4047c87015f0213c5b32d27512e06';
+    r'dd8761050b351922d6c1da8a6814108001717673';
 
 final class MorphologicalSearchFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<Results>, String> {

@@ -20,7 +20,7 @@ Future<DictionaryEntrySenses> dictionaryEntrySenses(
   ref.cacheFor(const Duration(minutes: 5));
   final db = await ref.watch(dbProvider.future);
   final repo = DictionaryRepository(db);
-  return GetEntrySensesUseCase(repo, dictionary, entryKey).invoke();
+  return await GetEntrySensesUseCase(repo, dictionary, entryKey).invoke();
 }
 
 class DictionaryRepository implements IDictionaryRepository {
@@ -61,7 +61,7 @@ class GetEntrySensesUseCase implements IGetEntrySensesUseCase {
 
   @override
   Future<DictionaryEntrySenses> invoke() async =>
-      _repository.getEntrySensesOf(_dictionary, _entryKey);
+      await _repository.getEntrySensesOf(_dictionary, _entryKey);
   //
 }
 

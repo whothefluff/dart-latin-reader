@@ -19,7 +19,7 @@ Future<Authors> authors(Ref ref) async {
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = LibraryRepository(db.libraryDrift);
-  return GetAuthorsUseCase(repo).invoke();
+  return await GetAuthorsUseCase(repo).invoke();
 }
 
 class LibraryRepository implements ILibraryRepository {
@@ -55,7 +55,7 @@ class GetAuthorsUseCase implements IGetAuthorsUseCase {
   final ILibraryRepository _repository;
 
   @override
-  Future<Authors> invoke() async => _repository.getAuthors();
+  Future<Authors> invoke() async => await _repository.getAuthors();
   //
 }
 

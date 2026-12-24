@@ -32,7 +32,7 @@ void main() {
     await seedCatalog(db);
   });
 
-  tearDown(() async => db.close());
+  tearDown(() async => await db.close());
 
   /// The first token of each hit
   Future<List<int>> starts(

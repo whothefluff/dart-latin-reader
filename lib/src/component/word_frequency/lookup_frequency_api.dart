@@ -48,7 +48,7 @@ class WordFrequencyRepository implements IWordFrequencyRepository {
   @override
   Future<List<LookupCount>> getBestCounts(workIds, lookupForms) async {
     log.fine(() => 'reading the best candidate counts of ${lookupForms.length} forms from db');
-    return _db.getLookupBestCounts(workIds: workIds, lookupForms: lookupForms).get();
+    return await _db.getLookupBestCounts(workIds: workIds, lookupForms: lookupForms).get();
   }
 
   //
@@ -74,7 +74,8 @@ class GetLookupBestCountsUseCase implements IGetLookupBestCountsUseCase {
   final LookupForms _lookupForms;
 
   @override
-  Future<List<LookupCount>> invoke() async => _repository.getBestCounts(_workIds, _lookupForms);
+  Future<List<LookupCount>> invoke() async =>
+      await _repository.getBestCounts(_workIds, _lookupForms);
   //
 }
 

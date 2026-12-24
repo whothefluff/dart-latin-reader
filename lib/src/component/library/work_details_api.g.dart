@@ -64,7 +64,7 @@ final class WorkDetailsProvider
   }
 }
 
-String _$workDetailsHash() => r'16f2f4bff200bbb504af52f336a3f0db4a2631a3';
+String _$workDetailsHash() => r'b30324bbb90283dd61c09da65f740b0ae32062d0';
 
 final class WorkDetailsFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<WorkDetails>, String> {

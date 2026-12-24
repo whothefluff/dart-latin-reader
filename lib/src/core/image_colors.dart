@@ -33,7 +33,7 @@ Future<RankedColors> colorsOfImage(Uint8List encodedImage) async {
   codec.dispose();
   final rgba = _Rgba((await image.toByteData())!);
   image.dispose();
-  return colorsOfPixels(rgba.argbPixels);
+  return await colorsOfPixels(rgba.argbPixels);
 }
 
 /// Up to four colors, picked the way Android picks a wallpaper's colors.

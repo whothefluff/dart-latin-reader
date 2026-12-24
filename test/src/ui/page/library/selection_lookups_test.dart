@@ -140,7 +140,7 @@ void main() {
       });
       final lookup = FutureProvider.autoDispose<String>((ref) async {
         ref.keepAlive();
-        return ref.watch(dependency.future);
+        return await ref.watch(dependency.future);
       });
       final pageContext = await _pumpPage(tester);
       final container = tester.container();

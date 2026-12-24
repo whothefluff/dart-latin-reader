@@ -19,7 +19,7 @@ Future<WorkContentsSegments> workContents(Ref ref, String id, int fromIndex, int
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = LibraryRepository(db.libraryDrift);
-  return GetPartialWorkContentsUseCase(repo, id, fromIndex, toIndex).invoke();
+  return await GetPartialWorkContentsUseCase(repo, id, fromIndex, toIndex).invoke();
 }
 
 class LibraryRepository implements ILibraryRepository {
@@ -62,7 +62,7 @@ class GetPartialWorkContentsUseCase implements IGetPartialWorkContentsUseCase {
 
   @override
   Future<WorkContentsSegments> invoke() async =>
-      _repository.getWorkContents(_id, _fromIndex, _toIndex);
+      await _repository.getWorkContents(_id, _fromIndex, _toIndex);
   //
 }
 

@@ -17,7 +17,7 @@ Future<AuthorDetails> authorDetails(Ref ref, String author) async {
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = LibraryRepository(db.libraryDrift);
-  return GetAuthorDetailsUseCase(repo, author).invoke();
+  return await GetAuthorDetailsUseCase(repo, author).invoke();
 }
 
 class LibraryRepository implements ILibraryRepository {
@@ -70,7 +70,7 @@ class GetAuthorDetailsUseCase implements IGetAuthorDetailsUseCase {
   final String _author;
 
   @override
-  Future<AuthorDetails> invoke() async => _repository.getAuthorDetailsOf(_author);
+  Future<AuthorDetails> invoke() async => await _repository.getAuthorDetailsOf(_author);
   //
 }
 

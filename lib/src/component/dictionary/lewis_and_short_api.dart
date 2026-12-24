@@ -17,5 +17,5 @@ Future<Dictionary> lewisAndShortDictionary(Ref ref) async {
   ref.cacheFor(const Duration(minutes: 120));
   final db = await ref.watch(dbProvider.future);
   log.fine('reading the Lewis & Short dictionary from db');
-  return db.dictionaryDrift.getLewisAndShortDictionary().getSingle();
+  return await db.dictionaryDrift.getLewisAndShortDictionary().getSingle();
 }

@@ -18,7 +18,7 @@ Future<WorkIndex> workIndex(Ref ref, String work) async {
   ref.cacheFor(const Duration(minutes: 10));
   final db = await ref.watch(dbProvider.future);
   final repo = LibraryRepository(db.libraryDrift);
-  return GetWorkIndexUseCase(repo, work).invoke();
+  return await GetWorkIndexUseCase(repo, work).invoke();
 }
 
 class LibraryRepository implements ILibraryRepository {
@@ -56,7 +56,7 @@ class GetWorkIndexUseCase implements IGetWorkIndexUseCase {
   final String _work;
 
   @override
-  Future<WorkIndex> invoke() async => _repository.getWorkIndexOf(_work);
+  Future<WorkIndex> invoke() async => await _repository.getWorkIndexOf(_work);
   //
 }
 

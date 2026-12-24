@@ -316,7 +316,7 @@ class TextPageState extends ConsumerState<TextPage> {
             onIndex: () => _closeMenu(menuContext, _openIndex),
             onSettings: () => _closeMenu(
               menuContext,
-              () async => const SettingsRoute(tab: SettingsTab.library).push<void>(context),
+              () async => await const SettingsRoute(tab: SettingsTab.library).push<void>(context),
             ),
             onBack: () => _closeMenu(menuContext, () async => context.pop()),
           ),

@@ -60,7 +60,7 @@ final class MorphologicalAnalysesProvider
 }
 
 String _$morphologicalAnalysesHash() =>
-    r'6bf881867e71968d18879d4e3ed6e96d8a868572';
+    r'e453eabd33e716246c53b7a1b7dd4bd5c0259a4b';
 
 final class MorphologicalAnalysesFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<Analyses>, AnalysisKeys> {
@@ -137,7 +137,7 @@ final class MorphologicalAnalysisKeysProvider
 }
 
 String _$morphologicalAnalysisKeysHash() =>
-    r'73321deb15955baae5e6195410d532774bb9a796';
+    r'f6262f64bb4cfedffcaa52335d9b33d570ec113d';
 
 final class MorphologicalAnalysisKeysFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<AnalysisKeys>, String> {
@@ -215,7 +215,7 @@ final class LookupFormCandidateAnalysisKeysProvider
 }
 
 String _$lookupFormCandidateAnalysisKeysHash() =>
-    r'1fa298b22b05c0bf552b5a62bf0c5d9069772b95';
+    r'419a6cbf331e261420a788279b71b80dc7da4790';
 
 final class LookupFormCandidateAnalysisKeysFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<AnalysisKeys>, (String, int)> {

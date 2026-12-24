@@ -24,7 +24,7 @@ Widget _app({SearchController? searchController}) => MaterialApp(
         Builder(
           builder: (context) => IconButton(
             icon: const Icon(Icons.settings),
-            onPressed: () async => Navigator.of(context).push(
+            onPressed: () async => await Navigator.of(context).push(
               MaterialPageRoute<void>(builder: (_) => Scaffold(appBar: AppBar())),
             ),
           ),

@@ -177,7 +177,7 @@ class _QueryEditorState extends ConsumerState<QueryEditor> {
             onRemove: _slots.length == 1
                 ? null
                 : () => setState(() => _slots = [..._slots]..removeAt(i)),
-            onSubmitted: enabled && query != null ? () async => _search(query) : null,
+            onSubmitted: enabled && query != null ? () async => await _search(query) : null,
           ),
         ),
         if (_slots.length < ConcordanceQuery.maxSlots)
@@ -272,7 +272,7 @@ class _QueryEditorState extends ConsumerState<QueryEditor> {
               child: const Text('Clear'),
             ),
             FilledButton.icon(
-              onPressed: enabled && query != null ? () async => _search(query) : null,
+              onPressed: enabled && query != null ? () async => await _search(query) : null,
               icon: const Icon(Icons.search),
               label: const Text('Search'),
             ),

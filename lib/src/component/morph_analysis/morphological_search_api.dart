@@ -22,7 +22,7 @@ Future<Results> morphologicalSearch(Ref ref, String form) async {
   final settings = await ref.watch(generalSettingsProvider.future);
   final db = await ref.watch(dbProvider.future);
   final repo = MorphologicalDataRepository(db.morphAnalysisDrift);
-  return SearchMorphologicalDataUseCase(repo, form, settings.semivowelSearchRules).invoke();
+  return await SearchMorphologicalDataUseCase(repo, form, settings.semivowelSearchRules).invoke();
 }
 
 class MorphologicalDataRepository implements IMorphologicalDataRepository {

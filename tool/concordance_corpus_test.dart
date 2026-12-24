@@ -47,7 +47,7 @@ void main() {
     workIds = catalog.map((row) => row.workId).toSet().toList();
   });
 
-  tearDownAll(() async => db.close());
+  tearDownAll(() async => await db.close());
 
   /// Hits identified by their work and the tokens of their words
   Future<List<(String, List<int>)>> hits(

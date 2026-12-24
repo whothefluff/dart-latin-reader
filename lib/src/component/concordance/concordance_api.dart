@@ -32,7 +32,7 @@ Future<ConcordanceHits> concordanceHits(
   final db = await ref.watch(dbProvider.future);
   final repo = ConcordanceRepository(db.concordanceDrift);
   final semivowelSearchRules = settings.semivowelSearchRules;
-  return GetConcordanceHitsUseCase(
+  return await GetConcordanceHitsUseCase(
     repo,
     query,
     catalog,

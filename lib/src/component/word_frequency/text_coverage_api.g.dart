@@ -64,7 +64,7 @@ final class TextCoverageProvider
   }
 }
 
-String _$textCoverageHash() => r'259364c8bba385248f898399200d07eab8e3ee43';
+String _$textCoverageHash() => r'a51fdf1bcb6c7eed084a5ae9c0b9752331d9a7b0';
 
 final class TextCoverageFamily extends $Family
     with

@@ -18,7 +18,7 @@ Future<LnsBasicInfoByRef> lnsBasicInfo(Ref ref, DictionaryRefs dictionaryRefs) a
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = DictionaryRepository(db.dictionaryDrift);
-  return GetLnsBasicInfoUseCase(repo, dictionaryRefs).invoke();
+  return await GetLnsBasicInfoUseCase(repo, dictionaryRefs).invoke();
 }
 
 class DictionaryRepository implements IDictionaryRepository {
@@ -69,7 +69,7 @@ class GetLnsBasicInfoUseCase implements IGetLnsBasicInfoUseCase {
   final Iterable<String> _dictionaryRefs;
 
   @override
-  Future<LnsBasicInfoByRef> invoke() async => _repository.getLnsInfoFor(_dictionaryRefs);
+  Future<LnsBasicInfoByRef> invoke() async => await _repository.getLnsInfoFor(_dictionaryRefs);
   //
 }
 

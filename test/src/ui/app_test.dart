@@ -171,7 +171,7 @@ void main() {
     // Opening the database imports the CSV files
     await _twoWorks.customSelect('SELECT 1').get();
   });
-  tearDownAll(() async => _twoWorks.close());
+  tearDownAll(() async => await _twoWorks.close());
   setUp(() {
     _severeLogs.clear();
     addTearDown(

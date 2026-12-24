@@ -52,7 +52,7 @@ class WordFrequencyPage extends ConsumerWidget {
             tooltip: 'Frequency settings',
             icon: const Icon(Icons.settings),
             onPressed: () async =>
-                const SettingsRoute(tab: SettingsTab.wordFrequency).push<void>(context),
+                await const SettingsRoute(tab: SettingsTab.wordFrequency).push<void>(context),
           ),
         ],
       ),
