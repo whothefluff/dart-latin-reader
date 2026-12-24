@@ -30,12 +30,11 @@ class FrequencyViewSettingsNotifier extends _$FrequencyViewSettingsNotifier {
 
   @override
   Future<FrequencySettings> build() async {
-    log.entry<void>();
     final repo = ref.watch(settingsRepositoryProvider);
     final savedShowSummary = await repo.get(_showSummary, PrefBool.hint);
     final savedFormTapAction = await repo.get(_formTapAction, PrefString.hint);
     final savedNarrowLemmaCoverage = await repo.get(_narrowLemmaCoverage, PrefString.hint);
-    final settings = FrequencySettings(
+    return FrequencySettings(
       showSummary: savedShowSummary?.value ?? FrequencySettings._defaultShowSummary,
       formTapAction:
           _formTapActionsByName[savedFormTapAction?.value] ??
@@ -44,7 +43,6 @@ class FrequencyViewSettingsNotifier extends _$FrequencyViewSettingsNotifier {
           _narrowLemmaCoveragesByName[savedNarrowLemmaCoverage?.value] ??
           FrequencySettings._defaultNarrowLemmaCoverage,
     );
-    return log.exit(r: settings)!;
   }
 
   Future<void> updateSettings(FrequencySettings newSettings) async {

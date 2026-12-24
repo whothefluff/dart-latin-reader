@@ -16,13 +16,11 @@ class ConcordanceSettingsNotifier extends _$ConcordanceSettingsNotifier {
 
   @override
   Future<ConcordanceSettings> build() async {
-    log.entry<void>();
     final repo = ref.watch(settingsRepositoryProvider);
     final savedPageSize = await repo.get(_pageSize, PrefInt.hint);
-    final settings = ConcordanceSettings(
+    return ConcordanceSettings(
       pageSize: savedPageSize?.value ?? ConcordanceSettings._defaultPageSize,
     );
-    return log.exit(r: settings)!;
   }
 
   Future<void> updateSettings(ConcordanceSettings newSettings) async {

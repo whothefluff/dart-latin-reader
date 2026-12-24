@@ -36,7 +36,7 @@ final class DictionarySettingsNotifierProvider
 }
 
 String _$dictionarySettingsNotifierHash() =>
-    r'499b024e6b0894a86be5b7f7949133967e50d110';
+    r'347b18e505721cb947f2741e747b215142270705';
 
 abstract class _$DictionarySettingsNotifier
     extends $AsyncNotifier<DictionarySettings> {

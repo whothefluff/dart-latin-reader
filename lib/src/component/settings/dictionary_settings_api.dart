@@ -16,13 +16,11 @@ class DictionarySettingsNotifier extends _$DictionarySettingsNotifier {
 
   @override
   Future<DictionarySettings> build() async {
-    log.entry<void>();
     final repo = ref.watch(settingsRepositoryProvider);
     final savedOpenFirstSense = await repo.get(_openFirstSense, PrefBool.hint);
-    final settings = DictionarySettings(
+    return DictionarySettings(
       openFirstSense: savedOpenFirstSense?.value ?? DictionarySettings._defaultOpenFirstSense,
     );
-    return log.exit(r: settings)!;
   }
 
   Future<void> updateSettings(DictionarySettings newSettings) async {

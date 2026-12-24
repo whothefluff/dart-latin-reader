@@ -67,7 +67,7 @@ final class EnrichedMorphologicalSearchProvider
 }
 
 String _$enrichedMorphologicalSearchHash() =>
-    r'c5fcc2a9ce5dc62a56c319e8975781e22f3d9395';
+    r'6f9166e4510a2b158f0feb2e358f1cbcf1a9e9b7';
 
 final class EnrichedMorphologicalSearchFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<EnrichedResults>, String> {

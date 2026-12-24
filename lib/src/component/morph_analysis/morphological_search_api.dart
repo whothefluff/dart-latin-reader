@@ -21,7 +21,6 @@ part 'morphological_search_api.g.dart';
 
 @riverpod
 Future<Results> morphologicalSearch(Ref ref, String form) async {
-  log.info(() => '@riverpod - using $form');
   ref.cacheFor(const Duration(minutes: 2));
   final settings = await ref.watch(generalSettingsNotifierProvider.future);
   final db = await ref.watch(dbProvider.future);

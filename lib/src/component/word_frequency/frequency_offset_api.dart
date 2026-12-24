@@ -1,6 +1,5 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../logger.dart';
 import '../settings/frequency_filter_settings_api.dart';
 import 'library_selection_api.dart';
 
@@ -16,11 +15,10 @@ class FrequencyOffsetNotifier extends _$FrequencyOffsetNotifier {
   //
   @override
   int build() {
-    log.entry<void>();
     ref
       ..watch(frequencyFilterSettingsNotifierProvider)
       ..watch(librarySelectionNotifierProvider);
-    return log.exit(r: 0)!;
+    return 0;
   }
 
   void next(int pageSize) => state += pageSize;

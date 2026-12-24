@@ -21,7 +21,6 @@ Future<TextCoverage> textCoverage(
   WorkIds workIds,
   CoverageBasis basis,
 ) async {
-  log.info(() => '@riverpod - by ${basis.name} in ${workIds.length} works');
   ref.cacheFor(const Duration(minutes: 5));
   final db = await ref.watch(dbProvider.future);
   final repo = WordFrequencyRepository(db.wordFrequencyDrift);

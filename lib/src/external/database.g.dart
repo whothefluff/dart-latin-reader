@@ -44,4 +44,4 @@ final class DbProvider
   }
 }
 
-String _$dbHash() => r'0ab9228ad9ddea187f88e5155c32fd04caf3920b';
+String _$dbHash() => r'3ed8595aa5168b2f287991aa7f0431012751a55b';

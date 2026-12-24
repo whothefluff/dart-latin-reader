@@ -16,10 +16,7 @@ part 'settings.g.dart';
 /// should use this service to persist their state using namespaced keys
 /// (e.g., `'app.themeMode'` or `'reader.showMacrons'`).
 @Riverpod(keepAlive: true)
-SettingsRepository settingsRepository(Ref _) {
-  log.info(() => '@riverpod');
-  return SettingsRepository(SharedPreferencesAsync());
-}
+SettingsRepository settingsRepository(Ref _) => SettingsRepository(SharedPreferencesAsync());
 
 /// A dumb key-value store wrapper. Domain logic belongs in specific AsyncNotifiers.
 class SettingsRepository {

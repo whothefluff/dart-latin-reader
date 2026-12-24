@@ -15,10 +15,7 @@ part 'library_selection_api.g.dart';
 class LibrarySelectionNotifier extends _$LibrarySelectionNotifier {
   //
   @override
-  LibrarySelection build() {
-    log.entry<void>();
-    return log.exit(r: const LibrarySelection.empty())!;
-  }
+  LibrarySelection build() => const LibrarySelection.empty();
 
   void updateSelection(LibrarySelection newSelection) {
     log.entry(args: [newSelection]);

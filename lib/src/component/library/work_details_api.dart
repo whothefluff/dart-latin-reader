@@ -16,7 +16,6 @@ part 'work_details_api.g.dart';
 
 @riverpod
 Future<WorkDetails> workDetails(Ref ref, String work) async {
-  log.info(() => '@riverpod - using $work');
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = LibraryRepository(db.libraryDrift);

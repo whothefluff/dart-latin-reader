@@ -19,19 +19,17 @@ class FrequencyFilterSettingsNotifier extends _$FrequencyFilterSettingsNotifier 
 
   @override
   Future<FrequencyFilterSettings> build() async {
-    log.entry<void>();
     final repo = ref.watch(settingsRepositoryProvider);
     final savedPageSize = await repo.get(_pageSize, PrefInt.hint);
     final savedAscending = await repo.get(_ascending, PrefBool.hint);
     final savedGroupByLemma = await repo.get(_groupByLemma, PrefBool.hint);
     final savedShowMacrons = await repo.get(_macronsOn, PrefBool.hint);
-    final settings = FrequencyFilterSettings(
+    return FrequencyFilterSettings(
       pageSize: savedPageSize?.value ?? FrequencyFilterSettings._defaultPageSize,
       ascending: savedAscending?.value ?? FrequencyFilterSettings._defaultAscending,
       groupByLemma: savedGroupByLemma?.value ?? FrequencyFilterSettings._defaultGroupByLemma,
       showMacrons: savedShowMacrons?.value ?? FrequencyFilterSettings._defaultShowMacrons,
     );
-    return log.exit(r: settings)!;
   }
 
   Future<void> updateSettings(FrequencyFilterSettings newSettings) async {

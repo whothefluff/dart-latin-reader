@@ -66,7 +66,7 @@ final class WorkContentsProvider
   }
 }
 
-String _$workContentsHash() => r'e1b5af549e2d48d4b6fdb99c9a2463d9a3136515';
+String _$workContentsHash() => r'016c2f72c16158d61dff2856c1c9556f24d09d09';
 
 final class WorkContentsFamily extends $Family
     with

@@ -18,7 +18,6 @@ part 'lewis_and_short_basic_info_api.g.dart';
 
 @riverpod
 Future<LnsBasicInfoByRef> lnsBasicInfo(Ref ref, DictionaryRefs dictionaryRefs) async {
-  log.info(() => '@riverpod - using $dictionaryRefs');
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = DictionaryRepository(db.dictionaryDrift);

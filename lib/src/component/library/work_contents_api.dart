@@ -19,7 +19,6 @@ part 'work_contents_api.g.dart';
 
 @riverpod
 Future<WorkContentsSegments> workContents(Ref ref, String id, int fromIndex, int toIndex) async {
-  log.info(() => '@riverpod - with $id, $fromIndex, $toIndex');
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = LibraryRepository(db.libraryDrift);

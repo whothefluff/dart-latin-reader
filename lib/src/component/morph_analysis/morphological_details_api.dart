@@ -20,7 +20,6 @@ part 'morphological_details_api.g.dart';
 
 @riverpod
 Future<Analyses> morphologicalAnalyses(Ref ref, AnalysisKeys keys) async {
-  log.info(() => '@riverpod - using $keys');
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = MorphologicalDataRepository(db.morphAnalysisDrift);
@@ -29,7 +28,6 @@ Future<Analyses> morphologicalAnalyses(Ref ref, AnalysisKeys keys) async {
 
 @riverpod
 Future<AnalysisKeys> morphologicalAnalysisKeys(Ref ref, String form) async {
-  log.info(() => '@riverpod - using $form');
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = MorphologicalDataRepository(db.morphAnalysisDrift);
@@ -38,7 +36,6 @@ Future<AnalysisKeys> morphologicalAnalysisKeys(Ref ref, String form) async {
 
 @riverpod
 Future<AnalysisKeys> lookupFormCandidateAnalysisKeys(Ref ref, String workId, int idx) async {
-  log.info(() => '@riverpod - using $workId, $idx');
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = MorphologicalDataRepository(db.morphAnalysisDrift);

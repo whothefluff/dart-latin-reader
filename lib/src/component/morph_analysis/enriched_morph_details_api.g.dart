@@ -67,7 +67,7 @@ final class EnrichedMorphologicalAnalysesProvider
 }
 
 String _$enrichedMorphologicalAnalysesHash() =>
-    r'79ce684f745408d0d3acfbe996c142d03dc8d670';
+    r'8e47e24a54a6872a400e0b173486a1dcbd069ec2';
 
 final class EnrichedMorphologicalAnalysesFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<EnrichedAnalyses>, AnalysisKeys> {

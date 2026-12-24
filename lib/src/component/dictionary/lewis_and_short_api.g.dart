@@ -56,4 +56,4 @@ final class LewisAndShortDictionaryProvider
 }
 
 String _$lewisAndShortDictionaryHash() =>
-    r'736ef6eb748c3cface9322fc87c2e80bb9ac82c0';
+    r'3c89c3634ddf793af4c3df38bd1095c497508449';

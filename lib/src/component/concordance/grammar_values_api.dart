@@ -18,7 +18,6 @@ part 'grammar_values_api.g.dart';
 /// What each grammatical feature can be, for the grammar criteria
 @riverpod
 Future<GrammarValues> grammarValues(Ref ref) async {
-  log.info(() => '@riverpod');
   ref.cacheFor(const Duration(minutes: 30));
   final db = await ref.watch(dbProvider.future);
   final repo = ConcordanceRepository(db.concordanceDrift);

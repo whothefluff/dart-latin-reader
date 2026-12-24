@@ -19,7 +19,6 @@ part 'authors_api.g.dart';
 
 @riverpod
 Future<Authors> authors(Ref ref) async {
-  log.info(() => '@riverpod');
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = LibraryRepository(db.libraryDrift);

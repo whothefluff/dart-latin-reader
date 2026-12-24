@@ -3,7 +3,6 @@ import 'dart:collection';
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../logger.dart';
 import '../../external/provider_ext.dart';
 import '../dictionary/lewis_and_short_basic_info_api.dart';
 import '../dictionary/lns_enricher.dart';
@@ -15,7 +14,6 @@ part 'enriched_morph_search_api.g.dart';
 
 @riverpod
 Future<EnrichedResults> enrichedMorphologicalSearch(Ref ref, String form) async {
-  log.info(() => '@riverpod - using $form');
   ref.cacheFor(const Duration(minutes: 5));
   final results = await ref.watch(morphologicalSearchProvider(form).future);
   final enrichedItems = await enrichWithLns(

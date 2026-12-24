@@ -6,6 +6,7 @@ import 'logger.dart';
 import 'src/core/licenses.dart';
 import 'src/external/provider_ext.dart';
 import 'src/external/provider_failure_logger.dart';
+import 'src/external/provider_lifecycle_logger.dart';
 import 'src/ui/app.dart';
 
 void main() async {
@@ -18,7 +19,7 @@ void main() async {
   runApp(
     const ProviderScope(
       retry: neverRetry,
-      observers: [ProviderFailureLogger()],
+      observers: [ProviderLifecycleLogger(), ProviderFailureLogger()],
       child: App(),
     ),
   );

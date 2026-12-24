@@ -20,7 +20,6 @@ Future<DictionaryEntrySenses> dictionaryEntrySenses(
   String dictionary,
   String entryKey,
 ) async {
-  log.info(() => '@riverpod - using $dictionary, $entryKey');
   ref.cacheFor(const Duration(minutes: 5));
   final db = await ref.watch(dbProvider.future);
   final repo = DictionaryRepository(db);

@@ -1,6 +1,5 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../logger.dart';
 import '../library/catalog_api.dart';
 import '../settings/frequency_filter_settings_api.dart';
 import 'frequency_offset_api.dart';
@@ -20,7 +19,6 @@ part 'active_frequency_filter_api.g.dart';
 /// An empty selection includes all works in the library.
 @riverpod
 Future<FrequencyFilter> activeFrequencyFilter(Ref ref) async {
-  log.info(() => '@riverpod');
   final selection = ref.watch(librarySelectionNotifierProvider);
   final offset = ref.watch(frequencyOffsetNotifierProvider);
   final catalog = await ref.watch(libraryCatalogProvider.future);
