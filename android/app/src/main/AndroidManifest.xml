@@ -1,8 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- No predictive back: its gesture also pops pages of the hidden tabs, and the page under an
-         open dialog (flutter/flutter#152323). -->
     <application
-        android:enableOnBackInvokedCallback="false"
         android:label="${appLabel}"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
