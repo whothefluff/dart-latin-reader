@@ -55,9 +55,10 @@ SearchableAppBar libraryListAppBar(
             ),
             LibraryView.works => SearchResults(
               provider: libraryCatalogProvider,
-              tiles: (catalog) => worksByTitle(catalog)
-                  .where((listed) => listed.work.matches(text))
-                  .map((listed) => _workTile(context, controller, listed)),
+              tiles: (catalog) =>
+                  worksByTitle(catalog)
+                      .where((listed) => listed.work.matches(text))
+                      .map((listed) => _workTile(context, controller, listed)),
             ),
           },
       ];
