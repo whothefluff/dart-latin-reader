@@ -645,6 +645,48 @@ void main() {
     });
   });
 
+  testWidgets('a page opens with a transition from the page before it', (tester) async {
+    await _launch(tester);
+
+    await tester.tap(find.text('Carmina Altera'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(find.byType(WorksPage), findsOneWidget);
+    expect(find.byType(WorkDetailsPage), findsOneWidget);
+    await _settle(tester);
+  });
+
+  testWidgets(
+    'a swipe from the left edge of a page goes back on iOS and macOS',
+    (tester) async {
+      await _launch(tester);
+      await tester.tap(find.text('Carmina Altera'));
+      await _settle(tester);
+      final page = tester.getRect(find.byType(WorkDetailsPage));
+
+      await tester.dragFrom(page.centerLeft, Offset(page.width * 0.75, 0));
+      await _settle(tester);
+
+      expect(find.byType(WorksPage), findsOneWidget);
+    },
+    variant: const TargetPlatformVariant({TargetPlatform.iOS, TargetPlatform.macOS}),
+  );
+
+  testWidgets('a restored app shows the reader again, over the page that opened it', (
+    tester,
+  ) async {
+    await _launch(tester);
+    await _read(tester, 'Carmina Altera');
+
+    await tester.restartAndRestore();
+    await _settle(tester);
+
+    expect(find.byType(TextPage), findsOneWidget);
+    await _goBack(tester);
+    expect(find.byType(WorkDetailsPage), findsOneWidget);
+  });
+
   testWidgets('Tab reaches the settings after their page drops its focus', (tester) async {
     await _launch(tester);
     await tester.tap(_settingsButton);
