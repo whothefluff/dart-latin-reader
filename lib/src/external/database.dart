@@ -64,7 +64,7 @@ class AppDb extends $AppDb {
         log.fine(() => 'DB events - creation migration started');
         await transaction(() async {
           await m.createAll();
-          // drift stores it after the population, and creates a schema without a version again
+          // without it, drift stores the version only after a successful population
           await customStatement('PRAGMA user_version = $schemaVersion;');
         });
       } else {
