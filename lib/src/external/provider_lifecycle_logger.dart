@@ -20,12 +20,9 @@ final class ProviderLifecycleLogger extends ProviderObserver {
   ) => log.fine(() => '${context.provider}: ${_nameOfState(newValue)}');
 
   @override
-  void didDisposeProvider(ProviderObserverContext context) {
-    // Riverpod reports a disposal before each rebuild too, with the provider still in its container
-    if (!context.container.read(context.provider.exists)) {
-      log.fine(() => '${context.provider}: disposed');
-    }
-  }
+  void didUnmountProvider(
+    ProviderObserverContext context,
+  ) => log.fine(() => '${context.provider}: disposed');
 
   static String _nameOfState(Object? state) => switch (state) {
     AsyncValue(isLoading: true) => 'loading',
