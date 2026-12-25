@@ -35,7 +35,7 @@ void main() {
 
     setUp(() async {
       database = sqlite3.openInMemory();
-      addTearDown(database.dispose);
+      addTearDown(database.close);
       await expectLater(
         _launchOver(database, const _CsvFilesWithoutDictionaries()),
         throwsA(isA<FileSystemException>()),

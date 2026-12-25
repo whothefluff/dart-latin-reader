@@ -45,7 +45,7 @@ abstract class _$ConcordanceSettingsNotifier
   FutureOr<ConcordanceSettings> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<AsyncValue<ConcordanceSettings>, ConcordanceSettings>;
     final element =
@@ -56,6 +56,6 @@ abstract class _$ConcordanceSettingsNotifier
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

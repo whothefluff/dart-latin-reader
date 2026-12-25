@@ -22,7 +22,7 @@ final class ProviderLifecycleLogger extends ProviderObserver {
   @override
   void didDisposeProvider(ProviderObserverContext context) {
     // Riverpod reports a disposal before each rebuild too, with the provider still in its container
-    if (!context.container.exists(context.provider)) {
+    if (!context.container.read(context.provider.exists)) {
       log.fine(() => '${context.provider}: disposed');
     }
   }

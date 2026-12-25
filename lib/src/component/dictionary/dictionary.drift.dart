@@ -3,7 +3,9 @@
 import 'package:drift/drift.dart' as i0;
 import 'package:latin_reader/src/component/dictionary/dictionary.drift.dart'
     as i1;
+
 import 'dart:typed_data' as i2;
+
 import 'package:latin_reader/src/external/uuid_converter.dart' as i3;
 import 'package:drift/internal/modular.dart' as i4;
 import 'package:latin_reader/src/component/dictionary/dictionaries_api.dart'
@@ -190,7 +192,16 @@ class $DictionariesTableManager
                 publicationDate: publicationDate,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<i1.Dictionaries, i1.Dictionary>(table),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.Dictionaries,
+                    i1.Dictionary
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -398,7 +409,16 @@ class $DictionaryEntriesTableManager
                 idx: idx,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<i1.DictionaryEntries, i1.DictionaryEntry>(table),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.DictionaryEntries,
+                    i1.DictionaryEntry
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -570,7 +590,18 @@ class $DictionaryAlphabetsTableManager
                 firstEntryIndex: firstEntryIndex,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<i1.DictionaryAlphabets, i1.DictionaryAlphabet>(
+                    table,
+                  ),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.DictionaryAlphabets,
+                    i1.DictionaryAlphabet
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -780,7 +811,16 @@ class $DictEntrySensesTableManager
                 content: content,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<i1.DictEntrySenses, i1.DictEntrySense>(table),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.DictEntrySenses,
+                    i1.DictEntrySense
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -1009,7 +1049,18 @@ class $DictEntrySenseQuotesTableManager
                 translation: translation,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<i1.DictEntrySenseQuotes, i1.DictEntrySenseQuote>(
+                    table,
+                  ),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.DictEntrySenseQuotes,
+                    i1.DictEntrySenseQuote
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -1160,7 +1211,16 @@ class $LnsRefResolutionsTableManager
                 lnsEntryKey: lnsEntryKey,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<i1.LnsRefResolutions, i1.LnsRefResolution>(table),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.LnsRefResolutions,
+                    i1.LnsRefResolution
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -1366,7 +1426,19 @@ class $SearchableDictionaryEntriesTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<
+                    i1.SearchableDictionaryEntries,
+                    i1.SearchableDictionaryEntry
+                  >(table),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.SearchableDictionaryEntries,
+                    i1.SearchableDictionaryEntry
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -1555,7 +1627,7 @@ class Dictionaries extends i0.Table
   @override
   bool get isStrict => true;
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(id)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (id)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -1923,9 +1995,9 @@ class DictionaryEntries extends i0.Table
   bool get isStrict => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(dictionary, idx)',
-    'FOREIGN KEY(dictionary)REFERENCES Dictionaries(id)',
-    'UNIQUE("key", dictionary)',
+    'PRIMARY KEY (dictionary, idx)',
+    'FOREIGN KEY (dictionary) REFERENCES Dictionaries(id)',
+    'UNIQUE ("key", dictionary)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -2267,9 +2339,9 @@ class DictionaryAlphabets extends i0.Table
   bool get isStrict => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(dictionary, letter)',
-    'FOREIGN KEY(dictionary, firstEntryIndex)REFERENCES DictionaryEntries(dictionary, idx)',
-    'UNIQUE(dictionary, firstEntryIndex)',
+    'PRIMARY KEY (dictionary, letter)',
+    'FOREIGN KEY (dictionary, firstEntryIndex) REFERENCES DictionaryEntries(dictionary, idx)',
+    'UNIQUE (dictionary, firstEntryIndex)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -2598,8 +2670,8 @@ class DictEntrySenses extends i0.Table
   bool get isStrict => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(dictionary, entryKey, lvl)',
-    'FOREIGN KEY(entryKey, dictionary)REFERENCES DictionaryEntries("key", dictionary)',
+    'PRIMARY KEY (dictionary, entryKey, lvl)',
+    'FOREIGN KEY (entryKey, dictionary) REFERENCES DictionaryEntries("key", dictionary)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -2994,8 +3066,8 @@ class DictEntrySenseQuotes extends i0.Table
   bool get isStrict => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(dictionary, entryKey, lvl, seq)',
-    'FOREIGN KEY(dictionary, entryKey, lvl)REFERENCES DictEntrySenses(dictionary, entryKey, lvl)',
+    'PRIMARY KEY (dictionary, entryKey, lvl, seq)',
+    'FOREIGN KEY (dictionary, entryKey, lvl) REFERENCES DictEntrySenses(dictionary, entryKey, lvl)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -3330,7 +3402,7 @@ class LnsRefResolutions extends i0.Table
   @override
   bool get isStrict => true;
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(dictionaryRef)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (dictionaryRef)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -3582,8 +3654,7 @@ class DictionaryDictionaries
   String get entityName => 'dictionary.Dictionaries';
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
-    i0.SqlDialect.sqlite:
-        'CREATE VIEW "dictionary.Dictionaries" AS SELECT Dictionaries.*, COALESCE(DictionaryCounts.numberOfEntries, 0) AS numberOfEntries FROM Dictionaries LEFT OUTER JOIN (SELECT dictionary, COUNT(*) AS numberOfEntries FROM DictionaryEntries GROUP BY dictionary) AS DictionaryCounts ON Dictionaries.id = DictionaryCounts.dictionary',
+    i0.SqlDialect.sqlite: 'CREATE VIEW "dictionary.Dictionaries" AS SELECT Dictionaries.*, COALESCE(DictionaryCounts.numberOfEntries, 0) AS numberOfEntries FROM Dictionaries LEFT OUTER JOIN (SELECT dictionary, COUNT(*) AS numberOfEntries FROM DictionaryEntries GROUP BY dictionary) AS DictionaryCounts ON Dictionaries.id = DictionaryCounts.dictionary',
   };
   @override
   DictionaryDictionaries get asDslTable => this;
@@ -3789,8 +3860,7 @@ class DictionaryLewisAndShortDictionary
   String get entityName => 'dictionary.LewisAndShortDictionary';
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
-    i0.SqlDialect.sqlite:
-        'CREATE VIEW "dictionary.LewisAndShortDictionary" AS SELECT id, name, language, publisher, CAST(publicationDate AS TEXT) AS publicationDate, numberOfEntries FROM "dictionary.Dictionaries" WHERE name = \'Lewis & Short\' LIMIT 1',
+    i0.SqlDialect.sqlite: 'CREATE VIEW "dictionary.LewisAndShortDictionary" AS SELECT id, name, language, publisher, CAST(publicationDate AS TEXT) AS publicationDate, numberOfEntries FROM "dictionary.Dictionaries" WHERE name = \'Lewis & Short\' LIMIT 1',
   };
   @override
   DictionaryLewisAndShortDictionary get asDslTable => this;
@@ -3996,8 +4066,7 @@ class DictionaryDictionaryEntries
   String get entityName => 'dictionary.DictionaryEntries';
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
-    i0.SqlDialect.sqlite:
-        'CREATE VIEW "dictionary.DictionaryEntries" AS SELECT DictionaryEntries.*, COALESCE((SELECT COUNT(*) FROM DictEntrySenses WHERE DictEntrySenses.dictionary = DictionaryEntries.dictionary AND DictEntrySenses.entryKey = DictionaryEntries."key" AND DictEntrySenses.lvl BETWEEN \'000\' AND \'999\'), 0) AS numberOfSenses FROM DictionaryEntries ORDER BY DictionaryEntries.dictionary, DictionaryEntries.idx',
+    i0.SqlDialect.sqlite: 'CREATE VIEW "dictionary.DictionaryEntries" AS SELECT DictionaryEntries.*, COALESCE((SELECT COUNT(*) FROM DictEntrySenses WHERE DictEntrySenses.dictionary = DictionaryEntries.dictionary AND DictEntrySenses.entryKey = DictionaryEntries."key" AND DictEntrySenses.lvl BETWEEN \'000\' AND \'999\'), 0) AS numberOfSenses FROM DictionaryEntries ORDER BY DictionaryEntries.dictionary, DictionaryEntries.idx',
   };
   @override
   DictionaryDictionaryEntries get asDslTable => this;
@@ -4083,7 +4152,11 @@ class DictionaryDictionaryEntries
   @override
   i0.Query? get query => null;
   @override
-  Set<String> get readTables => const {'DictionaryEntries', 'DictEntrySenses'};
+  Set<String> get readTables => const {
+    'DictionaryEntries',
+    'DictEntrySenses',
+    'Dictionaries',
+  };
 }
 
 class SearchableDictionaryEntries extends i0.Table
@@ -4536,8 +4609,7 @@ class DictionaryResolvedLnsRefs
   String get entityName => 'dictionary.ResolvedLnsRefs';
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
-    i0.SqlDialect.sqlite:
-        'CREATE VIEW "dictionary.ResolvedLnsRefs" AS SELECT LnsRefResolutions.dictionaryRef, DictionaryEntries."key", DictionaryEntries.inflection, DictionaryEntries.partOfSpeech FROM LnsRefResolutions INNER JOIN DictionaryEntries ON DictionaryEntries."key" = LnsRefResolutions.lnsEntryKey AND DictionaryEntries.dictionary = (SELECT id FROM Dictionaries WHERE name = \'Lewis & Short\' LIMIT 1)',
+    i0.SqlDialect.sqlite: 'CREATE VIEW "dictionary.ResolvedLnsRefs" AS SELECT LnsRefResolutions.dictionaryRef, DictionaryEntries."key", DictionaryEntries.inflection, DictionaryEntries.partOfSpeech FROM LnsRefResolutions INNER JOIN DictionaryEntries ON DictionaryEntries."key" = LnsRefResolutions.lnsEntryKey AND DictionaryEntries.dictionary = (SELECT id FROM Dictionaries WHERE name = \'Lewis & Short\' LIMIT 1)',
   };
   @override
   DictionaryResolvedLnsRefs get asDslTable => this;
@@ -4614,7 +4686,7 @@ class DictionaryDrift extends i4.ModularAccessor {
     return customInsert(
       'INSERT INTO DictionaryAlphabets SELECT dictionary, UPPER(SUBSTR("key", 1, 1)), MIN(idx) FROM DictionaryEntries GROUP BY dictionary, UPPER(SUBSTR("key", 1, 1))',
       variables: [],
-      updates: {dictionaryAlphabets},
+      updates: {this.dictionaryAlphabets},
     );
   }
 
@@ -4622,7 +4694,7 @@ class DictionaryDrift extends i4.ModularAccessor {
     return customSelect(
       'SELECT id, name, language, publisher, CAST(publicationDate AS TEXT) AS publicationDate, numberOfEntries FROM "dictionary.Dictionaries"',
       variables: [],
-      readsFrom: {dictionaries, dictionaryEntries},
+      readsFrom: {this.dictionaries, this.dictionaryEntries},
     ).map(
       (i0.QueryRow row) => i5.Dictionary(
         id: i1.Dictionaries.$converterid.fromSql(row.read<i2.Uint8List>('id')),
@@ -4639,7 +4711,7 @@ class DictionaryDrift extends i4.ModularAccessor {
     return customSelect(
       'SELECT * FROM "dictionary.LewisAndShortDictionary"',
       variables: [],
-      readsFrom: {dictionaries, dictionaryEntries},
+      readsFrom: {this.dictionaries, this.dictionaryEntries},
     ).map(
       (i0.QueryRow row) => i5.Dictionary(
         id: i1.Dictionaries.$converterid.fromSql(row.read<i2.Uint8List>('id')),
@@ -4660,7 +4732,11 @@ class DictionaryDrift extends i4.ModularAccessor {
           i1.DictionaryEntries.$converterdictionary.toSql(var1),
         ),
       ],
-      readsFrom: {dictionaryEntries, dictEntrySenses},
+      readsFrom: {
+        this.dictionaryEntries,
+        this.dictEntrySenses,
+        this.dictionaries,
+      },
     ).map(
       (i0.QueryRow row) => GetDictionaryEntriesResult(
         key: row.read<String>('key'),
@@ -4683,7 +4759,7 @@ class DictionaryDrift extends i4.ModularAccessor {
         ),
         i0.Variable<String>(var2),
       ],
-      readsFrom: {dictionaryAlphabets},
+      readsFrom: {this.dictionaryAlphabets},
     ).map((i0.QueryRow row) => row.read<int>('firstEntryIndex'));
   }
 
@@ -4699,7 +4775,7 @@ class DictionaryDrift extends i4.ModularAccessor {
         ),
         i0.Variable<String>(var2),
       ],
-      readsFrom: {dictEntrySenses, dictEntrySenseQuotes},
+      readsFrom: {this.dictEntrySenses, this.dictEntrySenseQuotes},
     ).asyncMap(
       (i0.QueryRow row) async => i6.EntrySense(
         prettyLevel: row.read<String>('prettyLevel'),
@@ -4712,7 +4788,7 @@ class DictionaryDrift extends i4.ModularAccessor {
                     i0.Variable<String>(row.read('\$n_1')),
                     i0.Variable<String>(row.read('\$n_2')),
                   ],
-                  readsFrom: {dictEntrySenseQuotes, dictEntrySenses},
+                  readsFrom: {this.dictEntrySenseQuotes, this.dictEntrySenses},
                 )
                 .map(
                   (i0.QueryRow row) => i6.EntrySenseQuote(
@@ -4730,7 +4806,7 @@ class DictionaryDrift extends i4.ModularAccessor {
     return customInsert(
       'INSERT INTO SearchableDictionaryEntries (headword, headwordInVowelLetters, dictionary, idx) SELECT headword, IIF(headword GLOB \'*[jvJV]*\', "REPLACE"("REPLACE"("REPLACE"("REPLACE"(headword, \'j\', \'i\'), \'J\', \'I\'), \'v\', \'u\'), \'V\', \'U\'), NULL), dictionary, idx FROM (SELECT RTRIM("key", \'0123456789\') AS headword, dictionary, idx FROM DictionaryEntries)',
       variables: [],
-      updates: {searchableDictionaryEntries},
+      updates: {this.searchableDictionaryEntries},
     );
   }
 
@@ -4747,9 +4823,10 @@ class DictionaryDrift extends i4.ModularAccessor {
         ),
       ],
       readsFrom: {
-        searchableDictionaryEntries,
-        dictionaryEntries,
-        dictEntrySenses,
+        this.searchableDictionaryEntries,
+        this.dictionaryEntries,
+        this.dictEntrySenses,
+        this.dictionaries,
       },
     ).map(
       (i0.QueryRow row) => i7.Entry(
@@ -4777,9 +4854,10 @@ class DictionaryDrift extends i4.ModularAccessor {
         ),
       ],
       readsFrom: {
-        searchableDictionaryEntries,
-        dictionaryEntries,
-        dictEntrySenses,
+        this.searchableDictionaryEntries,
+        this.dictionaryEntries,
+        this.dictEntrySenses,
+        this.dictionaries,
       },
     ).map(
       (i0.QueryRow row) => i7.Entry(
@@ -4807,9 +4885,10 @@ class DictionaryDrift extends i4.ModularAccessor {
         ),
       ],
       readsFrom: {
-        searchableDictionaryEntries,
-        dictionaryEntries,
-        dictEntrySenses,
+        this.searchableDictionaryEntries,
+        this.dictionaryEntries,
+        this.dictEntrySenses,
+        this.dictionaries,
       },
     ).map(
       (i0.QueryRow row) => i7.Entry(
@@ -4837,9 +4916,10 @@ class DictionaryDrift extends i4.ModularAccessor {
         ),
       ],
       readsFrom: {
-        searchableDictionaryEntries,
-        dictionaryEntries,
-        dictEntrySenses,
+        this.searchableDictionaryEntries,
+        this.dictionaryEntries,
+        this.dictEntrySenses,
+        this.dictionaries,
       },
     ).map(
       (i0.QueryRow row) => i7.Entry(
@@ -4863,54 +4943,54 @@ class DictionaryDrift extends i4.ModularAccessor {
     return customSelect(
       'SELECT * FROM "dictionary.ResolvedLnsRefs" WHERE dictionaryRef IN ($expandedvar1)',
       variables: [for (var $ in var1) i0.Variable<String>($)],
-      readsFrom: {lnsRefResolutions, dictionaryEntries, dictionaries},
-    ).asyncMap(dictionaryResolvedLnsRefs.mapFromRow);
+      readsFrom: {
+        this.lnsRefResolutions,
+        this.dictionaryEntries,
+        this.dictionaries,
+      },
+    ).asyncMap(this.dictionaryResolvedLnsRefs.mapFromRow);
   }
 
-  i1.DictionaryAlphabets get dictionaryAlphabets => i4.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.DictionaryAlphabets>('DictionaryAlphabets');
-  i1.DictionaryEntries get dictionaryEntries => i4.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.DictionaryEntries>('DictionaryEntries');
+  i1.DictionaryAlphabets get dictionaryAlphabets =>
+      i4.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.DictionaryAlphabets>('DictionaryAlphabets');
+  i1.DictionaryEntries get dictionaryEntries =>
+      i4.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.DictionaryEntries>('DictionaryEntries');
   i1.DictionaryDictionaries get dictionaryDictionaries =>
-      i4.ReadDatabaseContainer(
-        attachedDatabase,
-      ).resultSet<i1.DictionaryDictionaries>('dictionary.Dictionaries');
-  i1.Dictionaries get dictionaries => i4.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.Dictionaries>('Dictionaries');
+      i4.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.DictionaryDictionaries>('dictionary.Dictionaries');
+  i1.Dictionaries get dictionaries =>
+      i4.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.Dictionaries>('Dictionaries');
   i1.DictionaryLewisAndShortDictionary get dictionaryLewisAndShortDictionary =>
-      i4.ReadDatabaseContainer(
-        attachedDatabase,
-      ).resultSet<i1.DictionaryLewisAndShortDictionary>(
-        'dictionary.LewisAndShortDictionary',
-      );
+      i4.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.DictionaryLewisAndShortDictionary>(
+            'dictionary.LewisAndShortDictionary',
+          );
   i1.DictionaryDictionaryEntries get dictionaryDictionaryEntries =>
-      i4.ReadDatabaseContainer(
-        attachedDatabase,
-      ).resultSet<i1.DictionaryDictionaryEntries>(
-        'dictionary.DictionaryEntries',
-      );
-  i1.DictEntrySenses get dictEntrySenses => i4.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.DictEntrySenses>('DictEntrySenses');
-  i1.DictEntrySenseQuotes get dictEntrySenseQuotes => i4.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.DictEntrySenseQuotes>('DictEntrySenseQuotes');
+      i4.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.DictionaryDictionaryEntries>(
+            'dictionary.DictionaryEntries',
+          );
+  i1.DictEntrySenses get dictEntrySenses =>
+      i4.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.DictEntrySenses>('DictEntrySenses');
+  i1.DictEntrySenseQuotes get dictEntrySenseQuotes =>
+      i4.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.DictEntrySenseQuotes>('DictEntrySenseQuotes');
   i1.SearchableDictionaryEntries get searchableDictionaryEntries =>
-      i4.ReadDatabaseContainer(
-        attachedDatabase,
-      ).resultSet<i1.SearchableDictionaryEntries>(
-        'SearchableDictionaryEntries',
-      );
+      i4.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.SearchableDictionaryEntries>(
+            'SearchableDictionaryEntries',
+          );
   i1.DictionaryResolvedLnsRefs get dictionaryResolvedLnsRefs =>
       i4.ReadDatabaseContainer(
         attachedDatabase,
       ).resultSet<i1.DictionaryResolvedLnsRefs>('dictionary.ResolvedLnsRefs');
-  i1.LnsRefResolutions get lnsRefResolutions => i4.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.LnsRefResolutions>('LnsRefResolutions');
+  i1.LnsRefResolutions get lnsRefResolutions =>
+      i4.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.LnsRefResolutions>('LnsRefResolutions');
 }
 
 class GetDictionaryEntriesResult {

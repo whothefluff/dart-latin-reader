@@ -114,6 +114,6 @@ void _validateDatabase(File file, int schemaVersion, int dataVersion) {
       '(${refsWithoutLnsEntry.join(', ')})',
     );
   } finally {
-    db.dispose();
+    db.close();
   }
 }

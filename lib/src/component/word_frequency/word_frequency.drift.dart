@@ -3,7 +3,9 @@
 import 'package:drift/drift.dart' as i0;
 import 'package:latin_reader/src/component/word_frequency/word_frequency.drift.dart'
     as i1;
+
 import 'dart:typed_data' as i2;
+
 import 'package:latin_reader/src/external/uuid_converter.dart' as i3;
 import 'package:drift/internal/modular.dart' as i4;
 import 'package:latin_reader/src/component/word_frequency/word_frequency_api.dart'
@@ -175,7 +177,16 @@ class $ScopedFormFreqTableManager
                 occurrences: occurrences,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<i1.ScopedFormFreq, i1.ScopedFormFreqData>(table),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.ScopedFormFreq,
+                    i1.ScopedFormFreqData
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -425,7 +436,19 @@ class $ResolvedFreqMorphFormsTableManager
                 sublemma: sublemma,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<
+                    i1.ResolvedFreqMorphForms,
+                    i1.ResolvedFreqMorphForm
+                  >(table),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.ResolvedFreqMorphForms,
+                    i1.ResolvedFreqMorphForm
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -677,7 +700,19 @@ class $ScopedFormLemmaFreqTableManager
                 singleCandidateOccurrences: singleCandidateOccurrences,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<
+                    i1.ScopedFormLemmaFreq,
+                    i1.ScopedFormLemmaFreqData
+                  >(table),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.ScopedFormLemmaFreq,
+                    i1.ScopedFormLemmaFreqData
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -889,7 +924,18 @@ class $ScopedLemmaFreqTableManager
                 singleCandidateOccurrences: singleCandidateOccurrences,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<i1.ScopedLemmaFreq, i1.ScopedLemmaFreqData>(
+                    table,
+                  ),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.ScopedLemmaFreq,
+                    i1.ScopedLemmaFreqData
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -1165,7 +1211,16 @@ class $ScopedFreqTotalsTableManager
                 multipleCandidateTokens: multipleCandidateTokens,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<i1.ScopedFreqTotals, i1.ScopedFreqTotal>(table),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.ScopedFreqTotals,
+                    i1.ScopedFreqTotal
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -1399,7 +1454,18 @@ class $ScopedLookupFreqTableManager
                 occurrences: occurrences,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<i1.ScopedLookupFreq, i1.ScopedLookupFreqData>(
+                    table,
+                  ),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.ScopedLookupFreq,
+                    i1.ScopedLookupFreqData
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -1652,7 +1718,18 @@ class $ScopedLookupLemmasTableManager
                 sublemma: sublemma,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<i1.ScopedLookupLemmas, i1.ScopedLookupLemma>(
+                    table,
+                  ),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.ScopedLookupLemmas,
+                    i1.ScopedLookupLemma
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -1818,7 +1895,7 @@ class ScopedFormFreq extends i0.Table
   bool get isStrict => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(workId, form, macronForm)',
+    'PRIMARY KEY (workId, form, macronForm)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -2228,7 +2305,7 @@ class ResolvedFreqMorphForms extends i0.Table
   bool get isStrict => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(workId, form, macronForm, morphForm, morphItem)',
+    'PRIMARY KEY (workId, form, macronForm, morphForm, morphItem)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -2576,16 +2653,15 @@ class ScopedFormLemmaFreq extends i0.Table
       );
   static const i0.VerificationMeta _singleCandidateOccurrencesMeta =
       const i0.VerificationMeta('singleCandidateOccurrences');
-  late final i0.GeneratedColumn<int>
-  singleCandidateOccurrences = i0.GeneratedColumn<int>(
-    'singleCandidateOccurrences',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.int,
-    requiredDuringInsert: true,
-    $customConstraints:
-        'NOT NULL CHECK (singleCandidateOccurrences BETWEEN 0 AND possibleOccurrences)',
-  );
+  late final i0.GeneratedColumn<int> singleCandidateOccurrences =
+      i0.GeneratedColumn<int>(
+        'singleCandidateOccurrences',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.int,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL CHECK (singleCandidateOccurrences BETWEEN 0 AND possibleOccurrences)',
+      );
   @override
   List<i0.GeneratedColumn> get $columns => [
     workId,
@@ -2729,7 +2805,7 @@ class ScopedFormLemmaFreq extends i0.Table
   bool get isStrict => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(workId, form, macronForm, dictionaryRef, sublemma)',
+    'PRIMARY KEY (workId, form, macronForm, dictionaryRef, sublemma)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -3073,16 +3149,15 @@ class ScopedLemmaFreq extends i0.Table
       );
   static const i0.VerificationMeta _singleCandidateOccurrencesMeta =
       const i0.VerificationMeta('singleCandidateOccurrences');
-  late final i0.GeneratedColumn<int>
-  singleCandidateOccurrences = i0.GeneratedColumn<int>(
-    'singleCandidateOccurrences',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.int,
-    requiredDuringInsert: true,
-    $customConstraints:
-        'NOT NULL CHECK (singleCandidateOccurrences BETWEEN 0 AND possibleOccurrences)',
-  );
+  late final i0.GeneratedColumn<int> singleCandidateOccurrences =
+      i0.GeneratedColumn<int>(
+        'singleCandidateOccurrences',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.int,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL CHECK (singleCandidateOccurrences BETWEEN 0 AND possibleOccurrences)',
+      );
   @override
   List<i0.GeneratedColumn> get $columns => [
     workId,
@@ -3191,7 +3266,7 @@ class ScopedLemmaFreq extends i0.Table
   bool get isStrict => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(workId, dictionaryRef, sublemma)',
+    'PRIMARY KEY (workId, dictionaryRef, sublemma)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -3675,8 +3750,8 @@ class ScopedFreqTotals extends i0.Table
   bool get isStrict => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(workId)',
-    'CHECK(totalTokens = noCandidateTokens + singleCandidateTokens + multipleCandidateTokens)',
+    'PRIMARY KEY (workId)',
+    'CHECK (totalTokens = noCandidateTokens + singleCandidateTokens + multipleCandidateTokens)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -4201,7 +4276,7 @@ class ScopedLookupFreq extends i0.Table
   bool get isStrict => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(workId, lookupForm, alsoLowercase, macronLookupForm, uncertaintyBitMask)',
+    'PRIMARY KEY (workId, lookupForm, alsoLowercase, macronLookupForm, uncertaintyBitMask)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -4679,7 +4754,7 @@ class ScopedLookupLemmas extends i0.Table
   bool get isStrict => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(workId, lookupForm, alsoLowercase, macronLookupForm, uncertaintyBitMask, dictionaryRef, sublemma)',
+    'PRIMARY KEY (workId, lookupForm, alsoLowercase, macronLookupForm, uncertaintyBitMask, dictionaryRef, sublemma)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -4974,7 +5049,7 @@ class WordFrequencyDrift extends i4.ModularAccessor {
             i1.ScopedFormLemmaFreq.$converterworkId.toSql($),
           ),
       ],
-      readsFrom: {scopedFormFreq, scopedFormLemmaFreq},
+      readsFrom: {this.scopedFormFreq, this.scopedFormLemmaFreq},
     ).map(
       (i0.QueryRow row) => i5.FormFrequencyRow.fromFormSql(
         form: row.read<String>('form'),
@@ -5002,7 +5077,7 @@ class WordFrequencyDrift extends i4.ModularAccessor {
             i1.ScopedFormLemmaFreq.$converterworkId.toSql($),
           ),
       ],
-      readsFrom: {scopedFormFreq, scopedFormLemmaFreq},
+      readsFrom: {this.scopedFormFreq, this.scopedFormLemmaFreq},
     ).map(
       (i0.QueryRow row) => i5.FormFrequencyRow.fromFormSql(
         form: row.read<String>('form'),
@@ -5030,7 +5105,7 @@ class WordFrequencyDrift extends i4.ModularAccessor {
             i1.ScopedFormLemmaFreq.$converterworkId.toSql($),
           ),
       ],
-      readsFrom: {scopedFormFreq, scopedFormLemmaFreq},
+      readsFrom: {this.scopedFormFreq, this.scopedFormLemmaFreq},
     ).map(
       (i0.QueryRow row) => i5.FormFrequencyRow.fromMacronFormSql(
         macronForm: row.read<String>('macronForm'),
@@ -5059,7 +5134,7 @@ class WordFrequencyDrift extends i4.ModularAccessor {
             i1.ScopedFormLemmaFreq.$converterworkId.toSql($),
           ),
       ],
-      readsFrom: {scopedFormFreq, scopedFormLemmaFreq},
+      readsFrom: {this.scopedFormFreq, this.scopedFormLemmaFreq},
     ).map(
       (i0.QueryRow row) => i5.FormFrequencyRow.fromMacronFormSql(
         macronForm: row.read<String>('macronForm'),
@@ -5088,7 +5163,7 @@ class WordFrequencyDrift extends i4.ModularAccessor {
             i1.ScopedLemmaFreq.$converterworkId.toSql($),
           ),
       ],
-      readsFrom: {scopedLemmaFreq},
+      readsFrom: {this.scopedLemmaFreq},
     ).map(
       (i0.QueryRow row) => i5.LemmaFrequencyRow.fromLemmaSql(
         dictionaryRef: row.read<String>('dictionaryRef'),
@@ -5119,7 +5194,7 @@ class WordFrequencyDrift extends i4.ModularAccessor {
             i1.ScopedLemmaFreq.$converterworkId.toSql($),
           ),
       ],
-      readsFrom: {scopedLemmaFreq},
+      readsFrom: {this.scopedLemmaFreq},
     ).map(
       (i0.QueryRow row) => i5.LemmaFrequencyRow.fromLemmaSql(
         dictionaryRef: row.read<String>('dictionaryRef'),
@@ -5144,7 +5219,7 @@ class WordFrequencyDrift extends i4.ModularAccessor {
             i1.ScopedFreqTotals.$converterworkId.toSql($),
           ),
       ],
-      readsFrom: {scopedFreqTotals},
+      readsFrom: {this.scopedFreqTotals},
     ).map(
       (i0.QueryRow row) => i5.FrequencyCoverage(
         totalTokens: row.readNullable<int>('totalTokens'),
@@ -5169,7 +5244,7 @@ class WordFrequencyDrift extends i4.ModularAccessor {
             i1.ScopedFormFreq.$converterworkId.toSql($),
           ),
       ],
-      readsFrom: {scopedFormFreq},
+      readsFrom: {this.scopedFormFreq},
     ).map((i0.QueryRow row) => row.read<int>('totalForms'));
   }
 
@@ -5185,7 +5260,7 @@ class WordFrequencyDrift extends i4.ModularAccessor {
             i1.ScopedFormFreq.$converterworkId.toSql($),
           ),
       ],
-      readsFrom: {scopedFormFreq},
+      readsFrom: {this.scopedFormFreq},
     ).map((i0.QueryRow row) => row.read<int>('totalMacronForms'));
   }
 
@@ -5201,7 +5276,7 @@ class WordFrequencyDrift extends i4.ModularAccessor {
             i1.ScopedLemmaFreq.$converterworkId.toSql($),
           ),
       ],
-      readsFrom: {scopedLemmaFreq},
+      readsFrom: {this.scopedLemmaFreq},
     ).map((i0.QueryRow row) => row.read<int>('totalLemmas'));
   }
 
@@ -5212,14 +5287,14 @@ class WordFrequencyDrift extends i4.ModularAccessor {
     final expandedworkIds = $expandVar($arrayStartIndex, workIds.length);
     $arrayStartIndex += workIds.length;
     return customSelect(
-      'WITH Forms AS (SELECT SUM(occurrences) AS occurrences FROM ScopedFormFreq WHERE workId IN ($expandedworkIds) GROUP BY form), Steps AS (SELECT occurrences AS minOccurrences, SUM(occurrences) AS units FROM Forms GROUP BY occurrences) SELECT minOccurrences, SUM(units)OVER (ORDER BY minOccurrences DESC RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE NO OTHERS) AS coveredUnits FROM Steps ORDER BY minOccurrences DESC',
+      'WITH Forms AS (SELECT SUM(occurrences) AS occurrences FROM ScopedFormFreq WHERE workId IN ($expandedworkIds) GROUP BY form), Steps AS (SELECT occurrences AS minOccurrences, SUM(occurrences) AS units FROM Forms GROUP BY occurrences) SELECT minOccurrences, SUM(units) OVER (ORDER BY minOccurrences DESC) AS coveredUnits FROM Steps ORDER BY minOccurrences DESC',
       variables: [
         for (var $ in workIds)
           i0.Variable<i2.Uint8List>(
             i1.ScopedFormFreq.$converterworkId.toSql($),
           ),
       ],
-      readsFrom: {scopedFormFreq},
+      readsFrom: {this.scopedFormFreq},
     ).map(
       (i0.QueryRow row) => i6.TextCoverageStep(
         minOccurrences: row.readNullable<int>('minOccurrences'),
@@ -5235,14 +5310,14 @@ class WordFrequencyDrift extends i4.ModularAccessor {
     final expandedworkIds = $expandVar($arrayStartIndex, workIds.length);
     $arrayStartIndex += workIds.length;
     return customSelect(
-      'WITH Forms AS (SELECT SUM(occurrences) AS occurrences FROM ScopedFormFreq WHERE workId IN ($expandedworkIds) GROUP BY macronForm), Steps AS (SELECT occurrences AS minOccurrences, SUM(occurrences) AS units FROM Forms GROUP BY occurrences) SELECT minOccurrences, SUM(units)OVER (ORDER BY minOccurrences DESC RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE NO OTHERS) AS coveredUnits FROM Steps ORDER BY minOccurrences DESC',
+      'WITH Forms AS (SELECT SUM(occurrences) AS occurrences FROM ScopedFormFreq WHERE workId IN ($expandedworkIds) GROUP BY macronForm), Steps AS (SELECT occurrences AS minOccurrences, SUM(occurrences) AS units FROM Forms GROUP BY occurrences) SELECT minOccurrences, SUM(units) OVER (ORDER BY minOccurrences DESC) AS coveredUnits FROM Steps ORDER BY minOccurrences DESC',
       variables: [
         for (var $ in workIds)
           i0.Variable<i2.Uint8List>(
             i1.ScopedFormFreq.$converterworkId.toSql($),
           ),
       ],
-      readsFrom: {scopedFormFreq},
+      readsFrom: {this.scopedFormFreq},
     ).map(
       (i0.QueryRow row) => i6.TextCoverageStep(
         minOccurrences: row.readNullable<int>('minOccurrences'),
@@ -5258,14 +5333,18 @@ class WordFrequencyDrift extends i4.ModularAccessor {
     final expandedworkIds = $expandVar($arrayStartIndex, workIds.length);
     $arrayStartIndex += workIds.length;
     return customSelect(
-      'WITH Lemmas AS (SELECT dictionaryRef, sublemma, SUM(possibleOccurrences) AS occurrences FROM ScopedLemmaFreq WHERE workId IN ($expandedworkIds) GROUP BY dictionaryRef, sublemma), LookupMaxCounts AS (SELECT ScopedLookupLemmas.workId, ScopedLookupLemmas.lookupForm, ScopedLookupLemmas.alsoLowercase, ScopedLookupLemmas.macronLookupForm, ScopedLookupLemmas.uncertaintyBitMask, MAX(Lemmas.occurrences) AS occurrences FROM ScopedLookupLemmas INNER JOIN Lemmas ON Lemmas.dictionaryRef = ScopedLookupLemmas.dictionaryRef AND Lemmas.sublemma = ScopedLookupLemmas.sublemma WHERE ScopedLookupLemmas.workId IN ($expandedworkIds) GROUP BY ScopedLookupLemmas.workId, ScopedLookupLemmas.lookupForm, ScopedLookupLemmas.alsoLowercase, ScopedLookupLemmas.macronLookupForm, ScopedLookupLemmas.uncertaintyBitMask), Steps AS (SELECT LookupMaxCounts.occurrences AS minOccurrences, SUM(ScopedLookupFreq.occurrences) AS units FROM LookupMaxCounts INNER JOIN ScopedLookupFreq ON ScopedLookupFreq.workId = LookupMaxCounts.workId AND ScopedLookupFreq.lookupForm = LookupMaxCounts.lookupForm AND ScopedLookupFreq.alsoLowercase = LookupMaxCounts.alsoLowercase AND ScopedLookupFreq.macronLookupForm = LookupMaxCounts.macronLookupForm AND ScopedLookupFreq.uncertaintyBitMask = LookupMaxCounts.uncertaintyBitMask GROUP BY LookupMaxCounts.occurrences) SELECT minOccurrences, SUM(units)OVER (ORDER BY minOccurrences DESC RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE NO OTHERS) AS coveredUnits FROM Steps ORDER BY minOccurrences DESC',
+      'WITH Lemmas AS (SELECT dictionaryRef, sublemma, SUM(possibleOccurrences) AS occurrences FROM ScopedLemmaFreq WHERE workId IN ($expandedworkIds) GROUP BY dictionaryRef, sublemma), LookupMaxCounts AS (SELECT ScopedLookupLemmas.workId, ScopedLookupLemmas.lookupForm, ScopedLookupLemmas.alsoLowercase, ScopedLookupLemmas.macronLookupForm, ScopedLookupLemmas.uncertaintyBitMask, MAX(Lemmas.occurrences) AS occurrences FROM ScopedLookupLemmas INNER JOIN Lemmas ON Lemmas.dictionaryRef = ScopedLookupLemmas.dictionaryRef AND Lemmas.sublemma = ScopedLookupLemmas.sublemma WHERE ScopedLookupLemmas.workId IN ($expandedworkIds) GROUP BY ScopedLookupLemmas.workId, ScopedLookupLemmas.lookupForm, ScopedLookupLemmas.alsoLowercase, ScopedLookupLemmas.macronLookupForm, ScopedLookupLemmas.uncertaintyBitMask), Steps AS (SELECT LookupMaxCounts.occurrences AS minOccurrences, SUM(ScopedLookupFreq.occurrences) AS units FROM LookupMaxCounts INNER JOIN ScopedLookupFreq ON ScopedLookupFreq.workId = LookupMaxCounts.workId AND ScopedLookupFreq.lookupForm = LookupMaxCounts.lookupForm AND ScopedLookupFreq.alsoLowercase = LookupMaxCounts.alsoLowercase AND ScopedLookupFreq.macronLookupForm = LookupMaxCounts.macronLookupForm AND ScopedLookupFreq.uncertaintyBitMask = LookupMaxCounts.uncertaintyBitMask GROUP BY LookupMaxCounts.occurrences) SELECT minOccurrences, SUM(units) OVER (ORDER BY minOccurrences DESC) AS coveredUnits FROM Steps ORDER BY minOccurrences DESC',
       variables: [
         for (var $ in workIds)
           i0.Variable<i2.Uint8List>(
             i1.ScopedLookupLemmas.$converterworkId.toSql($),
           ),
       ],
-      readsFrom: {scopedLemmaFreq, scopedLookupLemmas, scopedLookupFreq},
+      readsFrom: {
+        this.scopedLemmaFreq,
+        this.scopedLookupLemmas,
+        this.scopedLookupFreq,
+      },
     ).map(
       (i0.QueryRow row) => i6.TextCoverageStep(
         minOccurrences: row.readNullable<int>('minOccurrences'),
@@ -5281,14 +5360,18 @@ class WordFrequencyDrift extends i4.ModularAccessor {
     final expandedworkIds = $expandVar($arrayStartIndex, workIds.length);
     $arrayStartIndex += workIds.length;
     return customSelect(
-      'WITH Lemmas AS (SELECT dictionaryRef, sublemma, SUM(possibleOccurrences) AS occurrences FROM ScopedLemmaFreq WHERE workId IN ($expandedworkIds) GROUP BY dictionaryRef, sublemma), LookupMinCounts AS (SELECT ScopedLookupLemmas.workId, ScopedLookupLemmas.lookupForm, ScopedLookupLemmas.alsoLowercase, ScopedLookupLemmas.macronLookupForm, ScopedLookupLemmas.uncertaintyBitMask, MIN(Lemmas.occurrences) AS occurrences FROM ScopedLookupLemmas INNER JOIN Lemmas ON Lemmas.dictionaryRef = ScopedLookupLemmas.dictionaryRef AND Lemmas.sublemma = ScopedLookupLemmas.sublemma WHERE ScopedLookupLemmas.workId IN ($expandedworkIds) GROUP BY ScopedLookupLemmas.workId, ScopedLookupLemmas.lookupForm, ScopedLookupLemmas.alsoLowercase, ScopedLookupLemmas.macronLookupForm, ScopedLookupLemmas.uncertaintyBitMask), Steps AS (SELECT LookupMinCounts.occurrences AS minOccurrences, SUM(ScopedLookupFreq.occurrences) AS units FROM LookupMinCounts INNER JOIN ScopedLookupFreq ON ScopedLookupFreq.workId = LookupMinCounts.workId AND ScopedLookupFreq.lookupForm = LookupMinCounts.lookupForm AND ScopedLookupFreq.alsoLowercase = LookupMinCounts.alsoLowercase AND ScopedLookupFreq.macronLookupForm = LookupMinCounts.macronLookupForm AND ScopedLookupFreq.uncertaintyBitMask = LookupMinCounts.uncertaintyBitMask GROUP BY LookupMinCounts.occurrences) SELECT minOccurrences, SUM(units)OVER (ORDER BY minOccurrences DESC RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE NO OTHERS) AS coveredUnits FROM Steps ORDER BY minOccurrences DESC',
+      'WITH Lemmas AS (SELECT dictionaryRef, sublemma, SUM(possibleOccurrences) AS occurrences FROM ScopedLemmaFreq WHERE workId IN ($expandedworkIds) GROUP BY dictionaryRef, sublemma), LookupMinCounts AS (SELECT ScopedLookupLemmas.workId, ScopedLookupLemmas.lookupForm, ScopedLookupLemmas.alsoLowercase, ScopedLookupLemmas.macronLookupForm, ScopedLookupLemmas.uncertaintyBitMask, MIN(Lemmas.occurrences) AS occurrences FROM ScopedLookupLemmas INNER JOIN Lemmas ON Lemmas.dictionaryRef = ScopedLookupLemmas.dictionaryRef AND Lemmas.sublemma = ScopedLookupLemmas.sublemma WHERE ScopedLookupLemmas.workId IN ($expandedworkIds) GROUP BY ScopedLookupLemmas.workId, ScopedLookupLemmas.lookupForm, ScopedLookupLemmas.alsoLowercase, ScopedLookupLemmas.macronLookupForm, ScopedLookupLemmas.uncertaintyBitMask), Steps AS (SELECT LookupMinCounts.occurrences AS minOccurrences, SUM(ScopedLookupFreq.occurrences) AS units FROM LookupMinCounts INNER JOIN ScopedLookupFreq ON ScopedLookupFreq.workId = LookupMinCounts.workId AND ScopedLookupFreq.lookupForm = LookupMinCounts.lookupForm AND ScopedLookupFreq.alsoLowercase = LookupMinCounts.alsoLowercase AND ScopedLookupFreq.macronLookupForm = LookupMinCounts.macronLookupForm AND ScopedLookupFreq.uncertaintyBitMask = LookupMinCounts.uncertaintyBitMask GROUP BY LookupMinCounts.occurrences) SELECT minOccurrences, SUM(units) OVER (ORDER BY minOccurrences DESC) AS coveredUnits FROM Steps ORDER BY minOccurrences DESC',
       variables: [
         for (var $ in workIds)
           i0.Variable<i2.Uint8List>(
             i1.ScopedLookupLemmas.$converterworkId.toSql($),
           ),
       ],
-      readsFrom: {scopedLemmaFreq, scopedLookupLemmas, scopedLookupFreq},
+      readsFrom: {
+        this.scopedLemmaFreq,
+        this.scopedLookupLemmas,
+        this.scopedLookupFreq,
+      },
     ).map(
       (i0.QueryRow row) => i6.TextCoverageStep(
         minOccurrences: row.readNullable<int>('minOccurrences'),
@@ -5318,7 +5401,7 @@ class WordFrequencyDrift extends i4.ModularAccessor {
           ),
         for (var $ in lookupForms) i0.Variable<String>($),
       ],
-      readsFrom: {scopedLookupLemmas, scopedLemmaFreq},
+      readsFrom: {this.scopedLookupLemmas, this.scopedLemmaFreq},
     ).map(
       (i0.QueryRow row) => i7.LookupCount(
         lookupForm: row.read<String>('lookupForm'),
@@ -5346,7 +5429,7 @@ class WordFrequencyDrift extends i4.ModularAccessor {
             i1.ResolvedFreqMorphForms.$converterworkId.toSql($),
           ),
       ],
-      readsFrom: {resolvedFreqMorphForms},
+      readsFrom: {this.resolvedFreqMorphForms},
     ).map(
       (i0.QueryRow row) => i8.FrequencyMorphCandidate(
         form: row.read<String>('form'),
@@ -5376,7 +5459,7 @@ class WordFrequencyDrift extends i4.ModularAccessor {
             i1.ResolvedFreqMorphForms.$converterworkId.toSql($),
           ),
       ],
-      readsFrom: {resolvedFreqMorphForms},
+      readsFrom: {this.resolvedFreqMorphForms},
     ).map(
       (i0.QueryRow row) => i8.FrequencyMorphCandidate(
         form: row.read<String>('form'),
@@ -5406,7 +5489,7 @@ class WordFrequencyDrift extends i4.ModularAccessor {
             i1.ResolvedFreqMorphForms.$converterworkId.toSql($),
           ),
       ],
-      readsFrom: {resolvedFreqMorphForms},
+      readsFrom: {this.resolvedFreqMorphForms},
     ).map(
       (i0.QueryRow row) => i8.FrequencyMorphCandidate(
         form: row.read<String>('form'),
@@ -5418,26 +5501,25 @@ class WordFrequencyDrift extends i4.ModularAccessor {
     );
   }
 
-  i1.ScopedFormFreq get scopedFormFreq => i4.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.ScopedFormFreq>('ScopedFormFreq');
-  i1.ScopedFormLemmaFreq get scopedFormLemmaFreq => i4.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.ScopedFormLemmaFreq>('ScopedFormLemmaFreq');
-  i1.ScopedLemmaFreq get scopedLemmaFreq => i4.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.ScopedLemmaFreq>('ScopedLemmaFreq');
-  i1.ScopedFreqTotals get scopedFreqTotals => i4.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.ScopedFreqTotals>('ScopedFreqTotals');
-  i1.ScopedLookupLemmas get scopedLookupLemmas => i4.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.ScopedLookupLemmas>('ScopedLookupLemmas');
-  i1.ScopedLookupFreq get scopedLookupFreq => i4.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.ScopedLookupFreq>('ScopedLookupFreq');
+  i1.ScopedFormFreq get scopedFormFreq =>
+      i4.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.ScopedFormFreq>('ScopedFormFreq');
+  i1.ScopedFormLemmaFreq get scopedFormLemmaFreq =>
+      i4.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.ScopedFormLemmaFreq>('ScopedFormLemmaFreq');
+  i1.ScopedLemmaFreq get scopedLemmaFreq =>
+      i4.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.ScopedLemmaFreq>('ScopedLemmaFreq');
+  i1.ScopedFreqTotals get scopedFreqTotals =>
+      i4.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.ScopedFreqTotals>('ScopedFreqTotals');
+  i1.ScopedLookupLemmas get scopedLookupLemmas =>
+      i4.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.ScopedLookupLemmas>('ScopedLookupLemmas');
+  i1.ScopedLookupFreq get scopedLookupFreq =>
+      i4.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.ScopedLookupFreq>('ScopedLookupFreq');
   i1.ResolvedFreqMorphForms get resolvedFreqMorphForms =>
-      i4.ReadDatabaseContainer(
-        attachedDatabase,
-      ).resultSet<i1.ResolvedFreqMorphForms>('ResolvedFreqMorphForms');
+      i4.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.ResolvedFreqMorphForms>('ResolvedFreqMorphForms');
 }

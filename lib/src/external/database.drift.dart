@@ -135,21 +135,21 @@ abstract class $AppDb extends i0.GeneratedDatabase {
   late final i6.LatestDataVersion latestDataVersion = i6.LatestDataVersion(
     this,
   );
-  i5.LibraryDrift get libraryDrift => i7.ReadDatabaseContainer(
-    this,
-  ).accessor<i5.LibraryDrift>(i5.LibraryDrift.new);
-  i4.DictionaryDrift get dictionaryDrift => i7.ReadDatabaseContainer(
-    this,
-  ).accessor<i4.DictionaryDrift>(i4.DictionaryDrift.new);
-  i3.MorphAnalysisDrift get morphAnalysisDrift => i7.ReadDatabaseContainer(
-    this,
-  ).accessor<i3.MorphAnalysisDrift>(i3.MorphAnalysisDrift.new);
-  i2.WordFrequencyDrift get wordFrequencyDrift => i7.ReadDatabaseContainer(
-    this,
-  ).accessor<i2.WordFrequencyDrift>(i2.WordFrequencyDrift.new);
-  i1.ConcordanceDrift get concordanceDrift => i7.ReadDatabaseContainer(
-    this,
-  ).accessor<i1.ConcordanceDrift>(i1.ConcordanceDrift.new);
+  i5.LibraryDrift get libraryDrift =>
+      i7.ReadDatabaseContainer(this)
+          .accessor<i5.LibraryDrift>(i5.LibraryDrift.new);
+  i4.DictionaryDrift get dictionaryDrift =>
+      i7.ReadDatabaseContainer(this)
+          .accessor<i4.DictionaryDrift>(i4.DictionaryDrift.new);
+  i3.MorphAnalysisDrift get morphAnalysisDrift =>
+      i7.ReadDatabaseContainer(this)
+          .accessor<i3.MorphAnalysisDrift>(i3.MorphAnalysisDrift.new);
+  i2.WordFrequencyDrift get wordFrequencyDrift =>
+      i7.ReadDatabaseContainer(this)
+          .accessor<i2.WordFrequencyDrift>(i2.WordFrequencyDrift.new);
+  i1.ConcordanceDrift get concordanceDrift =>
+      i7.ReadDatabaseContainer(this)
+          .accessor<i1.ConcordanceDrift>(i1.ConcordanceDrift.new);
   @override
   Iterable<i0.TableInfo<i0.Table, Object?>> get allTables =>
       allSchemaEntities.whereType<i0.TableInfo<i0.Table, Object?>>();
