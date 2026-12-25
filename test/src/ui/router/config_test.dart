@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/component/concordance/concordance_query.dart';
+import 'package:latin_reader/src/component/morph_analysis/morphological_details_api.dart';
 import 'package:latin_reader/src/ui/router/config.dart';
 
 void main() {
@@ -31,7 +32,7 @@ void main() {
       distances: const [null, 3],
       matchMacrons: true,
     );
-    final hits = Uri.parse(ConcordanceHitsRoute(search: query.toJson(), offset: 50).location);
+    final hits = Uri.parse(ConcordanceHitsRoute(search: query, offset: 50).location);
     final read = ConcordanceQuery.fromJson(hits.queryParameters['search']!);
     expect(read, query);
     expect(
@@ -39,5 +40,16 @@ void main() {
       isA<GrammarCriterion>().having((grammar) => grammar.lemma?.sublemma, 'sublemma', 'Dardanius'),
     );
     expect(hits.queryParameters['offset'], '50');
+  });
+
+  test('the URL of the morphology details keeps every analysis', () {
+    final keys = AnalysisKeys(const [
+      AnalysisKey(form: 'levis', item: 0, cnt: 0),
+      AnalysisKey(form: 'levis', item: 1, cnt: 2),
+      AnalysisKey(form: 'levi', item: 0, cnt: 1),
+    ]);
+    final details = Uri.parse(MorphologicalDataRoute(keys).location);
+    expect(details.pathSegments.first, 'morph-detail');
+    expect(AnalysisKeys.fromJson(details.pathSegments.last), keys);
   });
 }

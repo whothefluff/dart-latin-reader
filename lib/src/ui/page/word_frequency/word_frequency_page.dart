@@ -1177,7 +1177,7 @@ Future<void> _goToConcordance(
     selection: ref.read(librarySelectionProvider),
   );
   if (context.mounted) {
-    await ConcordanceHitsRoute(search: query.toJson()).push<void>(context);
+    await ConcordanceHitsRoute(search: query).push<void>(context);
   }
 }
 
@@ -1278,7 +1278,7 @@ Future<void> _openFrequencyMorphology(
     if (keys.isEmpty) {
       _notFound(context, message: 'No morphology is available for these analyses.');
     } else {
-      await MorphologicalDataRoute(keys.toJson()).push<void>(context);
+      await MorphologicalDataRoute(keys).push<void>(context);
     }
   }
 }

@@ -95,7 +95,7 @@ class _SettingsButton extends StatelessWidget {
 
 /// Shows the hits over the form, which then holds [query]
 void _search(BuildContext context, ConcordanceQuery query, {int offset = 0, bool locked = false}) {
-  final route = ConcordanceHitsRoute(search: query.toJson(), offset: offset, locked: locked);
+  final route = ConcordanceHitsRoute(search: query, offset: offset, locked: locked);
   if (locked) {
     route.replace(context);
   } else {
