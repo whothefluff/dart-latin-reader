@@ -297,13 +297,11 @@ class TextPageState extends ConsumerState<TextPage> {
         ContextMenuController.removeAny();
         final navigationShell = StatefulNavigationShell.of(context);
         //the menu closes registers what to do, but it doesn't run yet
-        final action = await showGeneralDialog<Future<void> Function()>(
+        final action = await showDialog<Future<void> Function()>(
           context: context,
-          barrierDismissible: true,
-          barrierLabel: 'Dismiss',
-          barrierColor: Theme.of(context).bottomSheetTheme.modalBarrierColor ?? Colors.black54,
-          transitionDuration: const Duration(milliseconds: 250),
-          pageBuilder: (menuContext, _, _) => _NavMenuModal(
+          useSafeArea: false,
+          animationStyle: const AnimationStyle(duration: Duration(milliseconds: 250)),
+          builder: (menuContext) => _NavMenuModal(
             scaffoldKey: customAdaptiveScaffoldKey,
             onNavigate: (index) => _closeMenu(
               menuContext,
