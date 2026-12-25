@@ -63,7 +63,11 @@ class AppDb extends $AppDb {
     onCreate: (m) async {
       if (_populateFromCsv) {
         log.fine(() => 'DB events - creation migration started');
-        await m.createAll();
+        await transaction(() async {
+          await m.createAll();
+          // drift stores it after the population, and creates a schema without a version again
+          await customStatement('PRAGMA user_version = $schemaVersion;');
+        });
       } else {
         throw StateError('The bundled database is missing its schema.');
       }
