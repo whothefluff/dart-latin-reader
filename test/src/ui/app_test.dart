@@ -484,6 +484,18 @@ void main() {
       expect(find.byType(DictionariesPage), findsOneWidget);
     });
 
+    testWidgets('dims the page as much as the contents dialog', (tester) async {
+      await _launch(tester);
+      await _read(tester, 'Carmina Altera');
+      await _openTheReaderMenu(tester);
+      final colorBehindTheMenu = _dialogBarrierColor(tester);
+
+      await tester.tap(_contentsButtonInTheReaderMenu);
+      await _settle(tester);
+
+      expect(colorBehindTheMenu, _dialogBarrierColor(tester));
+    });
+
     testWidgets('opens each tab, and the library brings the reader back', (tester) async {
       await _launch(tester);
       await _read(tester, 'Carmina Altera');
@@ -848,6 +860,13 @@ Finder get _browseEntryButton => find.byIcon(Icons.list);
 Finder get _editSearchButton => find.byIcon(Icons.edit);
 
 Finder get _contentsButtonInTheReaderMenu => find.byIcon(workIndexIcon);
+
+Color _dialogBarrierColor(WidgetTester tester) => tester
+    .widgetList<ModalBarrier>(find.byType(ModalBarrier))
+    .map((barrier) => barrier.color)
+    // A page has a barrier too, but a colorless one
+    .nonNulls
+    .single;
 
 bool _textFieldHasFocus(WidgetTester tester) => tester
     .widget<EditableText>(
