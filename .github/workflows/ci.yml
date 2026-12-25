@@ -81,11 +81,6 @@ jobs:
           cache: true
           pub-cache-key: "flutter-pub-:os:-:channel:-:version:-:arch:-${{ hashFiles('**/pubspec.lock') }}"
 
-      - name: Install SQLite for database generation
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes libsqlite3-dev
-
       - name: Install dependencies
         run: flutter pub get
 
