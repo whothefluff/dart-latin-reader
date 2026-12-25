@@ -53,7 +53,7 @@ class _MorphologyPageState extends ConsumerState<MorphologicalSearchPage> {
     );
     log.info(() => 'selecting $keys');
     _searchController.closeView(_searchController.text);
-    MorphologicalSearchRoute(keys: keys.toJson()).go(context);
+    MorphologicalSearchRoute(keys: keys).go(context);
   }
 
   @override

@@ -619,7 +619,7 @@ class _WordDetailsButton extends ContextMenuButtonItem {
     log.entry(args: [readings.keys]);
     if (readings.analyses.isNotEmpty) {
       log.exit<void>();
-      await MorphologicalDataRoute(readings.keys.toJson()).push<void>(pageContext);
+      await MorphologicalDataRoute(readings.keys).push<void>(pageContext);
     } else {
       log
         ..warning(() => 'Nothing found when using morph data button with ${readings.keys}')

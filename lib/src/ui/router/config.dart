@@ -327,31 +327,27 @@ class WordFrequencyRoute extends GoRouteData with $WordFrequencyRoute {
 /// The picked analyses are part of the location, so leaving them is going to the clean search
 class MorphologicalSearchRoute extends GoRouteData with $MorphologicalSearchRoute {
   const MorphologicalSearchRoute({
-    this.keys,
+    @TypedQueryParameter(encoder: _keysToJson, decoder: AnalysisKeys.fromJson) this.keys,
   });
 
-  /// The [AnalysisKeys] shown, as JSON. Null before a form is picked
-  final String? keys;
+  /// The analyses shown. Null before a form is picked
+  final AnalysisKeys? keys;
 
   @override
-  Widget build(context, state) => MorphologicalSearchPage(
-    keys: switch (keys) {
-      final keys? => AnalysisKeys.fromJson(keys),
-      null => null,
-    },
-  );
+  Widget build(context, state) => MorphologicalSearchPage(keys: keys);
   //
 }
 
 class MorphologicalDataRoute extends GoRouteData with $MorphologicalDataRoute {
   const MorphologicalDataRoute(
-    this.keys,
+    // It converts a part of the path too, despite its name
+    @TypedQueryParameter(encoder: _keysToJson, decoder: AnalysisKeys.fromJson) this.keys,
   );
 
-  final String keys;
+  final AnalysisKeys keys;
 
   @override
-  Widget build(context, state) => MorphologicalDataPage(AnalysisKeys.fromJson(keys));
+  Widget build(context, state) => MorphologicalDataPage(keys);
   //
 }
 
@@ -359,32 +355,27 @@ class MorphologicalDataRoute extends GoRouteData with $MorphologicalDataRoute {
 /// The searches themselves are part of [ConcordanceHitsRoute].
 class ConcordanceRoute extends GoRouteData with $ConcordanceRoute {
   const ConcordanceRoute({
-    this.search,
+    @TypedQueryParameter(encoder: _queryToJson, decoder: ConcordanceQuery.fromJson) this.search,
   });
 
-  /// A [ConcordanceQuery] as JSON to fill the form with.
+  /// The query to fill the form with.
   /// Null for a blank one
-  final String? search;
+  final ConcordanceQuery? search;
 
   @override
-  Widget build(context, state) => ConcordancePage(
-    query: switch (search) {
-      final search? => ConcordanceQuery.fromJson(search),
-      null => null,
-    },
-  );
+  Widget build(context, state) => ConcordancePage(query: search);
   //
 }
 
 class ConcordanceHitsRoute extends GoRouteData with $ConcordanceHitsRoute {
   const ConcordanceHitsRoute({
+    @TypedQueryParameter(encoder: _queryToJson, decoder: ConcordanceQuery.fromJson)
     required this.search,
     this.offset = 0,
     this.locked = true,
   });
 
-  /// A [ConcordanceQuery] as JSON
-  final String search;
+  final ConcordanceQuery search;
 
   final int offset;
 
@@ -393,9 +384,13 @@ class ConcordanceHitsRoute extends GoRouteData with $ConcordanceHitsRoute {
 
   @override
   Widget build(context, state) => ConcordanceHitsPage(
-    query: ConcordanceQuery.fromJson(search),
+    query: search,
     offset: offset,
     locked: locked,
   );
   //
 }
+
+String _keysToJson(AnalysisKeys keys) => keys.toJson();
+
+String _queryToJson(ConcordanceQuery query) => query.toJson();

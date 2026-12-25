@@ -433,14 +433,21 @@ mixin $WordFrequencyRoute on GoRouteData {
 
 mixin $MorphologicalSearchRoute on GoRouteData {
   static MorphologicalSearchRoute _fromState(GoRouterState state) =>
-      MorphologicalSearchRoute(keys: state.uri.queryParameters['keys']);
+      MorphologicalSearchRoute(
+        keys: (state.uri.queryParameters['keys'] == null
+            ? null
+            : AnalysisKeys.fromJson(state.uri.queryParameters['keys']!)),
+      );
 
   MorphologicalSearchRoute get _self => this as MorphologicalSearchRoute;
 
   @override
   String get location => GoRouteData.$location(
     '/morph-search',
-    queryParams: {if (_self.keys != null) 'keys': _self.keys},
+    queryParams: {
+      if (_self.keys != null)
+        'keys': _self.keys != null ? _keysToJson(_self.keys!) : null,
+    },
   );
 
   @override
@@ -459,13 +466,16 @@ mixin $MorphologicalSearchRoute on GoRouteData {
 
 mixin $MorphologicalDataRoute on GoRouteData {
   static MorphologicalDataRoute _fromState(GoRouterState state) =>
-      MorphologicalDataRoute(state.pathParameters['keys']!);
+      MorphologicalDataRoute(
+        AnalysisKeys.fromJson(state.pathParameters['keys']!),
+      );
 
   MorphologicalDataRoute get _self => this as MorphologicalDataRoute;
 
   @override
-  String get location =>
-      GoRouteData.$location('/morph-detail/${Uri.encodeComponent(_self.keys)}');
+  String get location => GoRouteData.$location(
+    '/morph-detail/${Uri.encodeComponent(_keysToJson(_self.keys))}',
+  );
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -482,15 +492,21 @@ mixin $MorphologicalDataRoute on GoRouteData {
 }
 
 mixin $ConcordanceRoute on GoRouteData {
-  static ConcordanceRoute _fromState(GoRouterState state) =>
-      ConcordanceRoute(search: state.uri.queryParameters['search']);
+  static ConcordanceRoute _fromState(GoRouterState state) => ConcordanceRoute(
+    search: (state.uri.queryParameters['search'] == null
+        ? null
+        : ConcordanceQuery.fromJson(state.uri.queryParameters['search']!)),
+  );
 
   ConcordanceRoute get _self => this as ConcordanceRoute;
 
   @override
   String get location => GoRouteData.$location(
     '/concordance',
-    queryParams: {if (_self.search != null) 'search': _self.search},
+    queryParams: {
+      if (_self.search != null)
+        'search': _self.search != null ? _queryToJson(_self.search!) : null,
+    },
   );
 
   @override
@@ -510,7 +526,7 @@ mixin $ConcordanceRoute on GoRouteData {
 mixin $ConcordanceHitsRoute on GoRouteData {
   static ConcordanceHitsRoute _fromState(GoRouterState state) =>
       ConcordanceHitsRoute(
-        search: state.uri.queryParameters['search']!,
+        search: ConcordanceQuery.fromJson(state.uri.queryParameters['search']!),
         offset:
             _$convertMapValue('offset', state.uri.queryParameters, int.parse) ??
             0,
@@ -529,7 +545,7 @@ mixin $ConcordanceHitsRoute on GoRouteData {
   String get location => GoRouteData.$location(
     '/concordance/hits',
     queryParams: {
-      'search': _self.search,
+      'search': _queryToJson(_self.search),
       if (_self.offset != 0) 'offset': _self.offset.toString(),
       if (_self.locked != true) 'locked': _self.locked.toString(),
     },
