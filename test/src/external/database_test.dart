@@ -45,6 +45,12 @@ void main() {
     test('leaves no token behind', () {
       expect(_countTokens(database), 0);
     });
+
+    test('runs again at the next launch', () async {
+      await _launchOver(database, const _TwoWorksCsvFiles());
+
+      expect(_countTokens(database), 43);
+    });
   });
 }
 
