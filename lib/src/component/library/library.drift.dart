@@ -2,7 +2,9 @@
 // ignore_for_file: type=lint
 import 'package:drift/drift.dart' as i0;
 import 'package:latin_reader/src/component/library/library.drift.dart' as i1;
+
 import 'dart:typed_data' as i2;
+
 import 'package:latin_reader/src/external/uuid_converter.dart' as i3;
 import 'package:latin_reader/src/component/library/semivowel_orthography.dart'
     as i4;
@@ -16,20 +18,18 @@ import 'package:latin_reader/src/component/library/work_contents_api.dart'
     as i10;
 import 'package:latin_reader/src/component/library/work_index_api.dart' as i11;
 
-typedef $AuthorsCreateCompanionBuilder =
-    i1.AuthorsCompanion Function({
-      required String id,
-      required String name,
-      required String about,
-      required i2.Uint8List image,
-    });
-typedef $AuthorsUpdateCompanionBuilder =
-    i1.AuthorsCompanion Function({
-      i0.Value<String> id,
-      i0.Value<String> name,
-      i0.Value<String> about,
-      i0.Value<i2.Uint8List> image,
-    });
+typedef $AuthorsCreateCompanionBuilder = i1.AuthorsCompanion Function({
+  required String id,
+  required String name,
+  required String about,
+  required i2.Uint8List image,
+});
+typedef $AuthorsUpdateCompanionBuilder = i1.AuthorsCompanion Function({
+  i0.Value<String> id,
+  i0.Value<String> name,
+  i0.Value<String> about,
+  i0.Value<i2.Uint8List> image,
+});
 
 class $AuthorsFilterComposer
     extends i0.Composer<i0.GeneratedDatabase, i1.Authors> {
@@ -168,7 +168,16 @@ class $AuthorsTableManager
                 image: image,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<i1.Authors, i1.Author>(table),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.Authors,
+                    i1.Author
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -331,7 +340,18 @@ class $AuthorAbbreviationsTableManager
                 val: val,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<i1.AuthorAbbreviations, i1.AuthorAbbreviation>(
+                    table,
+                  ),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.AuthorAbbreviations,
+                    i1.AuthorAbbreviation
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -359,26 +379,24 @@ typedef $AuthorAbbreviationsProcessedTableManager =
       i1.AuthorAbbreviation,
       i0.PrefetchHooks Function()
     >;
-typedef $WorksCreateCompanionBuilder =
-    i1.WorksCompanion Function({
-      required String id,
-      required String name,
-      required String about,
-      required i4.SemivowelForm uvLowercase,
-      required i4.SemivowelForm uvCapitals,
-      required i4.SemivowelForm ijLowercase,
-      required i4.SemivowelForm ijCapitals,
-    });
-typedef $WorksUpdateCompanionBuilder =
-    i1.WorksCompanion Function({
-      i0.Value<String> id,
-      i0.Value<String> name,
-      i0.Value<String> about,
-      i0.Value<i4.SemivowelForm> uvLowercase,
-      i0.Value<i4.SemivowelForm> uvCapitals,
-      i0.Value<i4.SemivowelForm> ijLowercase,
-      i0.Value<i4.SemivowelForm> ijCapitals,
-    });
+typedef $WorksCreateCompanionBuilder = i1.WorksCompanion Function({
+  required String id,
+  required String name,
+  required String about,
+  required i4.SemivowelForm uvLowercase,
+  required i4.SemivowelForm uvCapitals,
+  required i4.SemivowelForm ijLowercase,
+  required i4.SemivowelForm ijCapitals,
+});
+typedef $WorksUpdateCompanionBuilder = i1.WorksCompanion Function({
+  i0.Value<String> id,
+  i0.Value<String> name,
+  i0.Value<String> about,
+  i0.Value<i4.SemivowelForm> uvLowercase,
+  i0.Value<i4.SemivowelForm> uvCapitals,
+  i0.Value<i4.SemivowelForm> ijLowercase,
+  i0.Value<i4.SemivowelForm> ijCapitals,
+});
 
 class $WorksFilterComposer extends i0.Composer<i0.GeneratedDatabase, i1.Works> {
   $WorksFilterComposer({
@@ -582,7 +600,16 @@ class $WorksTableManager
                 ijCapitals: ijCapitals,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<i1.Works, i1.Work>(table),
+                  i0.BaseReferences<i0.GeneratedDatabase, i1.Works, i1.Work>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -721,16 +748,11 @@ class $WorkAbbreviationsTableManager
               i1.$WorkAbbreviationsOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               i1.$WorkAbbreviationsAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                i0.Value<String> workId = const i0.Value.absent(),
-                i0.Value<int> id = const i0.Value.absent(),
-                i0.Value<String> val = const i0.Value.absent(),
-              }) => i1.WorkAbbreviationsCompanion(
-                workId: workId,
-                id: id,
-                val: val,
-              ),
+          updateCompanionCallback: ({
+            i0.Value<String> workId = const i0.Value.absent(),
+            i0.Value<int> id = const i0.Value.absent(),
+            i0.Value<String> val = const i0.Value.absent(),
+          }) => i1.WorkAbbreviationsCompanion(workId: workId, id: id, val: val),
           createCompanionCallback:
               ({
                 required String workId,
@@ -742,7 +764,16 @@ class $WorkAbbreviationsTableManager
                 val: val,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<i1.WorkAbbreviations, i1.WorkAbbreviation>(table),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.WorkAbbreviations,
+                    i1.WorkAbbreviation
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -1383,7 +1414,16 @@ class $WorkContentsTableManager
                 isTitle: isTitle,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<i1.WorkContents, i1.WorkContent>(table),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.WorkContents,
+                    i1.WorkContent
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -1676,7 +1716,19 @@ class $WorkContentSubdivisionsTableManager
                 editionLabel: editionLabel,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<
+                    i1.WorkContentSubdivisions,
+                    i1.WorkContentSubdivision
+                  >(table),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.WorkContentSubdivisions,
+                    i1.WorkContentSubdivision
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -1906,7 +1958,19 @@ class $WorkContentSupplementaryTableManager
                 val: val,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<
+                    i1.WorkContentSupplementary,
+                    i1.WorkContentSupplementaryData
+                  >(table),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.WorkContentSupplementary,
+                    i1.WorkContentSupplementaryData
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -2235,7 +2299,18 @@ class $WorkContentRomanDaysTableManager
                 isAnAlternative: isAnAlternative,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<i1.WorkContentRomanDays, i1.WorkContentRomanDay>(
+                    table,
+                  ),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.WorkContentRomanDays,
+                    i1.WorkContentRomanDay
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -2388,7 +2463,19 @@ class $UnambiguousMacronizationsTableManager
                     macronizedWord: macronizedWord,
                   ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<
+                    i1.UnambiguousMacronizations,
+                    i1.UnambiguousMacronization
+                  >(table),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.UnambiguousMacronizations,
+                    i1.UnambiguousMacronization
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -2578,7 +2665,18 @@ class $WorkMacronizationsTableManager
                 uncertaintyBitMask: uncertaintyBitMask,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<i1.WorkMacronizations, i1.WorkMacronization>(
+                    table,
+                  ),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.WorkMacronizations,
+                    i1.WorkMacronization
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -2710,14 +2808,10 @@ class $AuthorsAndWorksTableManager
               i1.$AuthorsAndWorksOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               i1.$AuthorsAndWorksAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                i0.Value<String> authorId = const i0.Value.absent(),
-                i0.Value<String> workId = const i0.Value.absent(),
-              }) => i1.AuthorsAndWorksCompanion(
-                authorId: authorId,
-                workId: workId,
-              ),
+          updateCompanionCallback: ({
+            i0.Value<String> authorId = const i0.Value.absent(),
+            i0.Value<String> workId = const i0.Value.absent(),
+          }) => i1.AuthorsAndWorksCompanion(authorId: authorId, workId: workId),
           createCompanionCallback:
               ({required String authorId, required String workId}) =>
                   i1.AuthorsAndWorksCompanion.insert(
@@ -2725,7 +2819,16 @@ class $AuthorsAndWorksTableManager
                     workId: workId,
                   ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<i1.AuthorsAndWorks, i1.AuthorsAndWork>(table),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.AuthorsAndWorks,
+                    i1.AuthorsAndWork
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -2882,7 +2985,7 @@ class Authors extends i0.Table with i0.TableInfo<Authors, i1.Author> {
   @override
   bool get isStrict => true;
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(id)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (id)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -3167,8 +3270,8 @@ class AuthorAbbreviations extends i0.Table
   bool get isStrict => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(authorId, id)',
-    'FOREIGN KEY(authorId)REFERENCES Authors(id)',
+    'PRIMARY KEY (authorId, id)',
+    'FOREIGN KEY (authorId) REFERENCES Authors(id)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -3512,7 +3615,7 @@ class Works extends i0.Table with i0.TableInfo<Works, i1.Work> {
   @override
   bool get isStrict => true;
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(id)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (id)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -3903,8 +4006,8 @@ class WorkAbbreviations extends i0.Table
   bool get isStrict => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(workId, id)',
-    'FOREIGN KEY(workId)REFERENCES Works(id)',
+    'PRIMARY KEY (workId, id)',
+    'FOREIGN KEY (workId) REFERENCES Works(id)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -4273,94 +4376,89 @@ class WorkContents extends i0.Table
   );
   static const i0.VerificationMeta _auxExpansionNoMacronsMeta =
       const i0.VerificationMeta('auxExpansionNoMacrons');
-  late final i0.GeneratedColumn<String>
-  auxExpansionNoMacrons = i0.GeneratedColumn<String>(
-    'aux_expansionNoMacrons',
-    aliasedName,
-    true,
-    generatedAs: i0.GeneratedAs(
-      const i0.CustomExpression(
-        '"REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"(expansion, \'ā\', \'a\'), \'ē\', \'e\'), \'ī\', \'i\'), \'ō\', \'o\'), \'ū\', \'u\'), \'ȳ\', \'y\'), \'Ā\', \'A\'), \'Ē\', \'E\'), \'Ī\', \'I\'), \'Ō\', \'O\'), \'Ū\', \'U\'), \'Ȳ\', \'Y\')',
-      ),
-      false,
-    ),
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: false,
-    $customConstraints:
-        'GENERATED ALWAYS AS ("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"(expansion, \'ā\', \'a\'), \'ē\', \'e\'), \'ī\', \'i\'), \'ō\', \'o\'), \'ū\', \'u\'), \'ȳ\', \'y\'), \'Ā\', \'A\'), \'Ē\', \'E\'), \'Ī\', \'I\'), \'Ō\', \'O\'), \'Ū\', \'U\'), \'Ȳ\', \'Y\')) VIRTUAL',
-  );
+  late final i0.GeneratedColumn<String> auxExpansionNoMacrons =
+      i0.GeneratedColumn<String>(
+        'aux_expansionNoMacrons',
+        aliasedName,
+        true,
+        generatedAs: i0.GeneratedAs(
+          const i0.CustomExpression(
+            '"REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"(expansion, \'ā\', \'a\'), \'ē\', \'e\'), \'ī\', \'i\'), \'ō\', \'o\'), \'ū\', \'u\'), \'ȳ\', \'y\'), \'Ā\', \'A\'), \'Ē\', \'E\'), \'Ī\', \'I\'), \'Ō\', \'O\'), \'Ū\', \'U\'), \'Ȳ\', \'Y\')',
+          ),
+          false,
+        ),
+        type: i0.DriftSqlType.string,
+        requiredDuringInsert: false,
+        $customConstraints: 'GENERATED ALWAYS AS ("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"(expansion, \'ā\', \'a\'), \'ē\', \'e\'), \'ī\', \'i\'), \'ō\', \'o\'), \'ū\', \'u\'), \'ȳ\', \'y\'), \'Ā\', \'A\'), \'Ē\', \'E\'), \'Ī\', \'I\'), \'Ō\', \'O\'), \'Ū\', \'U\'), \'Ȳ\', \'Y\')) VIRTUAL',
+      );
   static const i0.VerificationMeta _auxPlainBaseMeta =
       const i0.VerificationMeta('auxPlainBase');
-  late final i0.GeneratedColumn<String>
-  auxPlainBase = i0.GeneratedColumn<String>(
-    'aux_plainBase',
-    aliasedName,
-    true,
-    generatedAs: i0.GeneratedAs(
-      const i0.CustomExpression(
-        'COALESCE(aux_expansionNoMacrons, CASE WHEN enclitic IS NOT NULL THEN SUBSTR(word, 1, LENGTH(word) - LENGTH(enclitic)) ELSE word END)',
-      ),
-      false,
-    ),
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: false,
-    $customConstraints:
-        'GENERATED ALWAYS AS (COALESCE(aux_expansionNoMacrons, CASE WHEN enclitic IS NOT NULL THEN SUBSTR(word, 1, LENGTH(word) - LENGTH(enclitic)) ELSE word END)) VIRTUAL',
-  );
+  late final i0.GeneratedColumn<String> auxPlainBase =
+      i0.GeneratedColumn<String>(
+        'aux_plainBase',
+        aliasedName,
+        true,
+        generatedAs: i0.GeneratedAs(
+          const i0.CustomExpression(
+            'COALESCE(aux_expansionNoMacrons, CASE WHEN enclitic IS NOT NULL THEN SUBSTR(word, 1, LENGTH(word) - LENGTH(enclitic)) ELSE word END)',
+          ),
+          false,
+        ),
+        type: i0.DriftSqlType.string,
+        requiredDuringInsert: false,
+        $customConstraints: 'GENERATED ALWAYS AS (COALESCE(aux_expansionNoMacrons, CASE WHEN enclitic IS NOT NULL THEN SUBSTR(word, 1, LENGTH(word) - LENGTH(enclitic)) ELSE word END)) VIRTUAL',
+      );
   static const i0.VerificationMeta _auxMacronBaseMeta =
       const i0.VerificationMeta('auxMacronBase');
-  late final i0.GeneratedColumn<String>
-  auxMacronBase = i0.GeneratedColumn<String>(
-    'aux_macronBase',
-    aliasedName,
-    true,
-    generatedAs: i0.GeneratedAs(
-      const i0.CustomExpression(
-        'COALESCE(expansion, CASE WHEN enclitic IS NOT NULL THEN SUBSTR(macronizedWord, 1, LENGTH(macronizedWord) - LENGTH(enclitic)) ELSE macronizedWord END)',
-      ),
-      false,
-    ),
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: false,
-    $customConstraints:
-        'GENERATED ALWAYS AS (COALESCE(expansion, CASE WHEN enclitic IS NOT NULL THEN SUBSTR(macronizedWord, 1, LENGTH(macronizedWord) - LENGTH(enclitic)) ELSE macronizedWord END)) VIRTUAL',
-  );
+  late final i0.GeneratedColumn<String> auxMacronBase =
+      i0.GeneratedColumn<String>(
+        'aux_macronBase',
+        aliasedName,
+        true,
+        generatedAs: i0.GeneratedAs(
+          const i0.CustomExpression(
+            'COALESCE(expansion, CASE WHEN enclitic IS NOT NULL THEN SUBSTR(macronizedWord, 1, LENGTH(macronizedWord) - LENGTH(enclitic)) ELSE macronizedWord END)',
+          ),
+          false,
+        ),
+        type: i0.DriftSqlType.string,
+        requiredDuringInsert: false,
+        $customConstraints: 'GENERATED ALWAYS AS (COALESCE(expansion, CASE WHEN enclitic IS NOT NULL THEN SUBSTR(macronizedWord, 1, LENGTH(macronizedWord) - LENGTH(enclitic)) ELSE macronizedWord END)) VIRTUAL',
+      );
   static const i0.VerificationMeta _auxMacronWordLowerMeta =
       const i0.VerificationMeta('auxMacronWordLower');
-  late final i0.GeneratedColumn<String>
-  auxMacronWordLower = i0.GeneratedColumn<String>(
-    'aux_macronWordLower',
-    aliasedName,
-    true,
-    generatedAs: i0.GeneratedAs(
-      const i0.CustomExpression(
-        '"REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"(LOWER(macronizedWord), \'Ā\', \'ā\'), \'Ē\', \'ē\'), \'Ī\', \'ī\'), \'Ō\', \'ō\'), \'Ū\', \'ū\'), \'Ȳ\', \'ȳ\')',
-      ),
-      false,
-    ),
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: false,
-    $customConstraints:
-        'GENERATED ALWAYS AS ("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"(LOWER(macronizedWord), \'Ā\', \'ā\'), \'Ē\', \'ē\'), \'Ī\', \'ī\'), \'Ō\', \'ō\'), \'Ū\', \'ū\'), \'Ȳ\', \'ȳ\')) VIRTUAL',
-  );
+  late final i0.GeneratedColumn<String> auxMacronWordLower =
+      i0.GeneratedColumn<String>(
+        'aux_macronWordLower',
+        aliasedName,
+        true,
+        generatedAs: i0.GeneratedAs(
+          const i0.CustomExpression(
+            '"REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"(LOWER(macronizedWord), \'Ā\', \'ā\'), \'Ē\', \'ē\'), \'Ī\', \'ī\'), \'Ō\', \'ō\'), \'Ū\', \'ū\'), \'Ȳ\', \'ȳ\')',
+          ),
+          false,
+        ),
+        type: i0.DriftSqlType.string,
+        requiredDuringInsert: false,
+        $customConstraints: 'GENERATED ALWAYS AS ("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"(LOWER(macronizedWord), \'Ā\', \'ā\'), \'Ē\', \'ē\'), \'Ī\', \'ī\'), \'Ō\', \'ō\'), \'Ū\', \'ū\'), \'Ȳ\', \'ȳ\')) VIRTUAL',
+      );
   static const i0.VerificationMeta _auxMacronBaseLowerMeta =
       const i0.VerificationMeta('auxMacronBaseLower');
-  late final i0.GeneratedColumn<String>
-  auxMacronBaseLower = i0.GeneratedColumn<String>(
-    'aux_macronBaseLower',
-    aliasedName,
-    true,
-    generatedAs: i0.GeneratedAs(
-      const i0.CustomExpression(
-        '"REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"(LOWER(aux_macronBase), \'Ā\', \'ā\'), \'Ē\', \'ē\'), \'Ī\', \'ī\'), \'Ō\', \'ō\'), \'Ū\', \'ū\'), \'Ȳ\', \'ȳ\')',
-      ),
-      false,
-    ),
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: false,
-    $customConstraints:
-        'GENERATED ALWAYS AS ("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"(LOWER(aux_macronBase), \'Ā\', \'ā\'), \'Ē\', \'ē\'), \'Ī\', \'ī\'), \'Ō\', \'ō\'), \'Ū\', \'ū\'), \'Ȳ\', \'ȳ\')) VIRTUAL',
-  );
+  late final i0.GeneratedColumn<String> auxMacronBaseLower =
+      i0.GeneratedColumn<String>(
+        'aux_macronBaseLower',
+        aliasedName,
+        true,
+        generatedAs: i0.GeneratedAs(
+          const i0.CustomExpression(
+            '"REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"(LOWER(aux_macronBase), \'Ā\', \'ā\'), \'Ē\', \'ē\'), \'Ī\', \'ī\'), \'Ō\', \'ō\'), \'Ū\', \'ū\'), \'Ȳ\', \'ȳ\')',
+          ),
+          false,
+        ),
+        type: i0.DriftSqlType.string,
+        requiredDuringInsert: false,
+        $customConstraints: 'GENERATED ALWAYS AS ("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"(LOWER(aux_macronBase), \'Ā\', \'ā\'), \'Ē\', \'ē\'), \'Ī\', \'ī\'), \'Ō\', \'ō\'), \'Ū\', \'ū\'), \'Ȳ\', \'ȳ\')) VIRTUAL',
+      );
   static const i0.VerificationMeta _normFormMeta = const i0.VerificationMeta(
     'normForm',
   );
@@ -4376,63 +4474,59 @@ class WorkContents extends i0.Table
     ),
     type: i0.DriftSqlType.string,
     requiredDuringInsert: false,
-    $customConstraints:
-        'GENERATED ALWAYS AS (CASE WHEN properNounState IN (1, 2) THEN UPPER(SUBSTR(word, 1, 1)) || LOWER(SUBSTR(word, 2)) ELSE LOWER(word) END) VIRTUAL',
+    $customConstraints: 'GENERATED ALWAYS AS (CASE WHEN properNounState IN (1, 2) THEN UPPER(SUBSTR(word, 1, 1)) || LOWER(SUBSTR(word, 2)) ELSE LOWER(word) END) VIRTUAL',
   );
   static const i0.VerificationMeta _macronNormFormMeta =
       const i0.VerificationMeta('macronNormForm');
-  late final i0.GeneratedColumn<String>
-  macronNormForm = i0.GeneratedColumn<String>(
-    'macronNormForm',
-    aliasedName,
-    true,
-    generatedAs: i0.GeneratedAs(
-      const i0.CustomExpression(
-        'CASE WHEN properNounState IN (1, 2) THEN CASE SUBSTR(macronizedWord, 1, 1) WHEN \'ā\' THEN \'Ā\' WHEN \'ē\' THEN \'Ē\' WHEN \'ī\' THEN \'Ī\' WHEN \'ō\' THEN \'Ō\' WHEN \'ū\' THEN \'Ū\' WHEN \'ȳ\' THEN \'Ȳ\' ELSE UPPER(SUBSTR(macronizedWord, 1, 1)) END || SUBSTR(aux_macronWordLower, 2) ELSE aux_macronWordLower END',
-      ),
-      false,
-    ),
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: false,
-    $customConstraints:
-        'GENERATED ALWAYS AS (CASE WHEN properNounState IN (1, 2) THEN CASE SUBSTR(macronizedWord, 1, 1) WHEN \'ā\' THEN \'Ā\' WHEN \'ē\' THEN \'Ē\' WHEN \'ī\' THEN \'Ī\' WHEN \'ō\' THEN \'Ō\' WHEN \'ū\' THEN \'Ū\' WHEN \'ȳ\' THEN \'Ȳ\' ELSE UPPER(SUBSTR(macronizedWord, 1, 1)) END || SUBSTR(aux_macronWordLower, 2) ELSE aux_macronWordLower END) VIRTUAL',
-  );
+  late final i0.GeneratedColumn<String> macronNormForm =
+      i0.GeneratedColumn<String>(
+        'macronNormForm',
+        aliasedName,
+        true,
+        generatedAs: i0.GeneratedAs(
+          const i0.CustomExpression(
+            'CASE WHEN properNounState IN (1, 2) THEN CASE SUBSTR(macronizedWord, 1, 1) WHEN \'ā\' THEN \'Ā\' WHEN \'ē\' THEN \'Ē\' WHEN \'ī\' THEN \'Ī\' WHEN \'ō\' THEN \'Ō\' WHEN \'ū\' THEN \'Ū\' WHEN \'ȳ\' THEN \'Ȳ\' ELSE UPPER(SUBSTR(macronizedWord, 1, 1)) END || SUBSTR(aux_macronWordLower, 2) ELSE aux_macronWordLower END',
+          ),
+          false,
+        ),
+        type: i0.DriftSqlType.string,
+        requiredDuringInsert: false,
+        $customConstraints: 'GENERATED ALWAYS AS (CASE WHEN properNounState IN (1, 2) THEN CASE SUBSTR(macronizedWord, 1, 1) WHEN \'ā\' THEN \'Ā\' WHEN \'ē\' THEN \'Ē\' WHEN \'ī\' THEN \'Ī\' WHEN \'ō\' THEN \'Ō\' WHEN \'ū\' THEN \'Ū\' WHEN \'ȳ\' THEN \'Ȳ\' ELSE UPPER(SUBSTR(macronizedWord, 1, 1)) END || SUBSTR(aux_macronWordLower, 2) ELSE aux_macronWordLower END) VIRTUAL',
+      );
   static const i0.VerificationMeta _baseNormFormMeta =
       const i0.VerificationMeta('baseNormForm');
-  late final i0.GeneratedColumn<String>
-  baseNormForm = i0.GeneratedColumn<String>(
-    'baseNormForm',
-    aliasedName,
-    true,
-    generatedAs: i0.GeneratedAs(
-      const i0.CustomExpression(
-        'CASE WHEN properNounState IN (1, 2) THEN UPPER(SUBSTR(aux_plainBase, 1, 1)) || LOWER(SUBSTR(aux_plainBase, 2)) ELSE LOWER(aux_plainBase) END',
-      ),
-      false,
-    ),
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: false,
-    $customConstraints:
-        'GENERATED ALWAYS AS (CASE WHEN properNounState IN (1, 2) THEN UPPER(SUBSTR(aux_plainBase, 1, 1)) || LOWER(SUBSTR(aux_plainBase, 2)) ELSE LOWER(aux_plainBase) END) VIRTUAL',
-  );
+  late final i0.GeneratedColumn<String> baseNormForm =
+      i0.GeneratedColumn<String>(
+        'baseNormForm',
+        aliasedName,
+        true,
+        generatedAs: i0.GeneratedAs(
+          const i0.CustomExpression(
+            'CASE WHEN properNounState IN (1, 2) THEN UPPER(SUBSTR(aux_plainBase, 1, 1)) || LOWER(SUBSTR(aux_plainBase, 2)) ELSE LOWER(aux_plainBase) END',
+          ),
+          false,
+        ),
+        type: i0.DriftSqlType.string,
+        requiredDuringInsert: false,
+        $customConstraints: 'GENERATED ALWAYS AS (CASE WHEN properNounState IN (1, 2) THEN UPPER(SUBSTR(aux_plainBase, 1, 1)) || LOWER(SUBSTR(aux_plainBase, 2)) ELSE LOWER(aux_plainBase) END) VIRTUAL',
+      );
   static const i0.VerificationMeta _macronBaseNormFormMeta =
       const i0.VerificationMeta('macronBaseNormForm');
-  late final i0.GeneratedColumn<String>
-  macronBaseNormForm = i0.GeneratedColumn<String>(
-    'macronBaseNormForm',
-    aliasedName,
-    true,
-    generatedAs: i0.GeneratedAs(
-      const i0.CustomExpression(
-        'CASE WHEN properNounState IN (1, 2) THEN CASE SUBSTR(aux_macronBase, 1, 1) WHEN \'ā\' THEN \'Ā\' WHEN \'ē\' THEN \'Ē\' WHEN \'ī\' THEN \'Ī\' WHEN \'ō\' THEN \'Ō\' WHEN \'ū\' THEN \'Ū\' WHEN \'ȳ\' THEN \'Ȳ\' ELSE UPPER(SUBSTR(aux_macronBase, 1, 1)) END || SUBSTR(aux_macronBaseLower, 2) ELSE aux_macronBaseLower END',
-      ),
-      false,
-    ),
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: false,
-    $customConstraints:
-        'GENERATED ALWAYS AS (CASE WHEN properNounState IN (1, 2) THEN CASE SUBSTR(aux_macronBase, 1, 1) WHEN \'ā\' THEN \'Ā\' WHEN \'ē\' THEN \'Ē\' WHEN \'ī\' THEN \'Ī\' WHEN \'ō\' THEN \'Ō\' WHEN \'ū\' THEN \'Ū\' WHEN \'ȳ\' THEN \'Ȳ\' ELSE UPPER(SUBSTR(aux_macronBase, 1, 1)) END || SUBSTR(aux_macronBaseLower, 2) ELSE aux_macronBaseLower END) VIRTUAL',
-  );
+  late final i0.GeneratedColumn<String> macronBaseNormForm =
+      i0.GeneratedColumn<String>(
+        'macronBaseNormForm',
+        aliasedName,
+        true,
+        generatedAs: i0.GeneratedAs(
+          const i0.CustomExpression(
+            'CASE WHEN properNounState IN (1, 2) THEN CASE SUBSTR(aux_macronBase, 1, 1) WHEN \'ā\' THEN \'Ā\' WHEN \'ē\' THEN \'Ē\' WHEN \'ī\' THEN \'Ī\' WHEN \'ō\' THEN \'Ō\' WHEN \'ū\' THEN \'Ū\' WHEN \'ȳ\' THEN \'Ȳ\' ELSE UPPER(SUBSTR(aux_macronBase, 1, 1)) END || SUBSTR(aux_macronBaseLower, 2) ELSE aux_macronBaseLower END',
+          ),
+          false,
+        ),
+        type: i0.DriftSqlType.string,
+        requiredDuringInsert: false,
+        $customConstraints: 'GENERATED ALWAYS AS (CASE WHEN properNounState IN (1, 2) THEN CASE SUBSTR(aux_macronBase, 1, 1) WHEN \'ā\' THEN \'Ā\' WHEN \'ē\' THEN \'Ē\' WHEN \'ī\' THEN \'Ī\' WHEN \'ō\' THEN \'Ō\' WHEN \'ū\' THEN \'Ū\' WHEN \'ȳ\' THEN \'Ȳ\' ELSE UPPER(SUBSTR(aux_macronBase, 1, 1)) END || SUBSTR(aux_macronBaseLower, 2) ELSE aux_macronBaseLower END) VIRTUAL',
+      );
   static const i0.VerificationMeta _lookupFormMeta = const i0.VerificationMeta(
     'lookupForm',
   );
@@ -4448,27 +4542,25 @@ class WorkContents extends i0.Table
     ),
     type: i0.DriftSqlType.string,
     requiredDuringInsert: false,
-    $customConstraints:
-        'GENERATED ALWAYS AS (CASE WHEN expansion IS NOT NULL THEN baseNormForm WHEN tokenType = 1 THEN normForm END) VIRTUAL',
+    $customConstraints: 'GENERATED ALWAYS AS (CASE WHEN expansion IS NOT NULL THEN baseNormForm WHEN tokenType = 1 THEN normForm END) VIRTUAL',
   );
   static const i0.VerificationMeta _macronLookupFormMeta =
       const i0.VerificationMeta('macronLookupForm');
-  late final i0.GeneratedColumn<String>
-  macronLookupForm = i0.GeneratedColumn<String>(
-    'macronLookupForm',
-    aliasedName,
-    true,
-    generatedAs: i0.GeneratedAs(
-      const i0.CustomExpression(
-        'CASE WHEN expansion IS NOT NULL THEN macronBaseNormForm WHEN tokenType = 1 THEN macronNormForm END',
-      ),
-      false,
-    ),
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: false,
-    $customConstraints:
-        'GENERATED ALWAYS AS (CASE WHEN expansion IS NOT NULL THEN macronBaseNormForm WHEN tokenType = 1 THEN macronNormForm END) VIRTUAL',
-  );
+  late final i0.GeneratedColumn<String> macronLookupForm =
+      i0.GeneratedColumn<String>(
+        'macronLookupForm',
+        aliasedName,
+        true,
+        generatedAs: i0.GeneratedAs(
+          const i0.CustomExpression(
+            'CASE WHEN expansion IS NOT NULL THEN macronBaseNormForm WHEN tokenType = 1 THEN macronNormForm END',
+          ),
+          false,
+        ),
+        type: i0.DriftSqlType.string,
+        requiredDuringInsert: false,
+        $customConstraints: 'GENERATED ALWAYS AS (CASE WHEN expansion IS NOT NULL THEN macronBaseNormForm WHEN tokenType = 1 THEN macronNormForm END) VIRTUAL',
+      );
   @override
   List<i0.GeneratedColumn> get $columns => [
     workId,
@@ -4891,17 +4983,17 @@ class WorkContents extends i0.Table
   bool get isStrict => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(workId, idx)',
-    'FOREIGN KEY(workId)REFERENCES Works(id)',
-    'CHECK((wordIdx IS NULL)=(tokenType >= 4))',
-    'CHECK(expansion IS NULL OR enclitic IS NULL)',
-    'CHECK(properNounState IS NULL OR tokenType <= 3)',
-    'CHECK(expansion IS NULL OR tokenType <= 3)',
-    'CHECK(enclitic IS NULL OR(LENGTH(enclitic) > 0 AND LENGTH(enclitic) < LENGTH(word) AND LOWER(SUBSTR(word, LENGTH(word) - LENGTH(enclitic) + 1)) = LOWER(enclitic)))',
-    'CHECK(enclitic IS NULL OR tokenType = 1)',
-    'CHECK(expansion IS NULL OR macronizedWord = \'\' OR uncertaintyBitMask = 0)',
-    'CHECK(macronizedWord = \'\' OR "REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"(macronizedWord, \'ā\', \'a\'), \'ē\', \'e\'), \'ī\', \'i\'), \'ō\', \'o\'), \'ū\', \'u\'), \'ȳ\', \'y\'), \'Ā\', \'A\'), \'Ē\', \'E\'), \'Ī\', \'I\'), \'Ō\', \'O\'), \'Ū\', \'U\'), \'Ȳ\', \'Y\') = word)',
-    'CHECK(enclitic IS NULL OR macronizedWord = \'\' OR((uncertaintyBitMask >>(LENGTH(word) - LENGTH(enclitic)))= 0 AND LOWER(SUBSTR(macronizedWord, LENGTH(macronizedWord) - LENGTH(enclitic) + 1)) = LOWER(enclitic)))',
+    'PRIMARY KEY (workId, idx)',
+    'FOREIGN KEY (workId) REFERENCES Works(id)',
+    'CHECK ((wordIdx IS NULL) = (tokenType >= 4))',
+    'CHECK (expansion IS NULL OR enclitic IS NULL)',
+    'CHECK (properNounState IS NULL OR tokenType <= 3)',
+    'CHECK (expansion IS NULL OR tokenType <= 3)',
+    'CHECK (enclitic IS NULL OR (LENGTH(enclitic) > 0 AND LENGTH(enclitic) < LENGTH(word) AND LOWER(SUBSTR(word, LENGTH(word) - LENGTH(enclitic) + 1)) = LOWER(enclitic)))',
+    'CHECK (enclitic IS NULL OR tokenType = 1)',
+    'CHECK (expansion IS NULL OR macronizedWord = \'\' OR uncertaintyBitMask = 0)',
+    'CHECK (macronizedWord = \'\' OR "REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"(macronizedWord, \'ā\', \'a\'), \'ē\', \'e\'), \'ī\', \'i\'), \'ō\', \'o\'), \'ū\', \'u\'), \'ȳ\', \'y\'), \'Ā\', \'A\'), \'Ē\', \'E\'), \'Ī\', \'I\'), \'Ō\', \'O\'), \'Ū\', \'U\'), \'Ȳ\', \'Y\') = word)',
+    'CHECK (enclitic IS NULL OR macronizedWord = \'\' OR ((uncertaintyBitMask >> (LENGTH(word) - LENGTH(enclitic))) = 0 AND LOWER(SUBSTR(macronizedWord, LENGTH(macronizedWord) - LENGTH(enclitic) + 1)) = LOWER(enclitic)))',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -5599,8 +5691,7 @@ class WorkContentSubdivisions extends i0.Table
     false,
     type: i0.DriftSqlType.string,
     requiredDuringInsert: true,
-    $customConstraints:
-        'NOT NULL CHECK (typ IN (\'VERS\', \'BOOK\', \'POEM\', \'PROL\', \'EPIL\', \'CHAP\', \'SECT\', \'ACT\', \'SCEN\', \'LETT\', \'ORAT\', \'LGRP\', \'SPCH\', \'TITL\', \'PARA\'))',
+    $customConstraints: 'NOT NULL CHECK (typ IN (\'VERS\', \'BOOK\', \'POEM\', \'PROL\', \'EPIL\', \'CHAP\', \'SECT\', \'ACT\', \'SCEN\', \'LETT\', \'ORAT\', \'LGRP\', \'SPCH\', \'TITL\', \'PARA\'))',
   ).withConverter<i6.SubdivisionType>(i1.WorkContentSubdivisions.$convertertyp);
   static const i0.VerificationMeta _cntMeta = const i0.VerificationMeta('cnt');
   late final i0.GeneratedColumn<int> cnt = i0.GeneratedColumn<int>(
@@ -5809,15 +5900,15 @@ class WorkContentSubdivisions extends i0.Table
   bool get isStrict => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(workId, node)',
-    'FOREIGN KEY(workId, fromIndex)REFERENCES WorkContents(workId, idx)',
-    'FOREIGN KEY(workId, toIndex)REFERENCES WorkContents(workId, idx)',
-    'FOREIGN KEY(workId, parent)REFERENCES WorkContentSubdivisions(workId, node)DEFERRABLE INITIALLY DEFERRED',
-    'CHECK(fromIndex <= toIndex)',
-    'CHECK(typ NOT IN (\'BOOK\', \'ACT\', \'ORAT\') OR parent IS NULL)',
-    'CHECK(parent IS NOT NULL OR typ IN (\'BOOK\', \'POEM\', \'PROL\', \'EPIL\', \'CHAP\', \'SECT\', \'ACT\', \'LETT\', \'ORAT\', \'VERS\', \'SPCH\'))',
-    'CHECK(typ IN (\'VERS\', \'BOOK\', \'POEM\', \'PROL\', \'EPIL\', \'CHAP\', \'SECT\', \'ACT\', \'SCEN\', \'LETT\', \'ORAT\', \'LGRP\', \'SPCH\', \'PARA\') OR LENGTH(TRIM(name)) > 0)',
-    'CHECK(typ = \'VERS\' OR(editionLabel IS NOT NULL)=(typ IN (\'BOOK\', \'POEM\', \'PROL\', \'EPIL\', \'CHAP\', \'SECT\', \'ACT\', \'SCEN\', \'LETT\', \'ORAT\')))',
+    'PRIMARY KEY (workId, node)',
+    'FOREIGN KEY (workId, fromIndex) REFERENCES WorkContents(workId, idx)',
+    'FOREIGN KEY (workId, toIndex) REFERENCES WorkContents(workId, idx)',
+    'FOREIGN KEY (workId, parent) REFERENCES WorkContentSubdivisions(workId, node) DEFERRABLE INITIALLY DEFERRED',
+    'CHECK (fromIndex <= toIndex)',
+    'CHECK (typ NOT IN (\'BOOK\', \'ACT\', \'ORAT\') OR parent IS NULL)',
+    'CHECK (parent IS NOT NULL OR typ IN (\'BOOK\', \'POEM\', \'PROL\', \'EPIL\', \'CHAP\', \'SECT\', \'ACT\', \'LETT\', \'ORAT\', \'VERS\', \'SPCH\'))',
+    'CHECK (typ IN (\'VERS\', \'BOOK\', \'POEM\', \'PROL\', \'EPIL\', \'CHAP\', \'SECT\', \'ACT\', \'SCEN\', \'LETT\', \'ORAT\', \'LGRP\', \'SPCH\', \'PARA\') OR LENGTH(TRIM(name)) > 0)',
+    'CHECK (typ = \'VERS\' OR (editionLabel IS NOT NULL) = (typ IN (\'BOOK\', \'POEM\', \'PROL\', \'EPIL\', \'CHAP\', \'SECT\', \'ACT\', \'SCEN\', \'LETT\', \'ORAT\')))',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -6191,8 +6282,7 @@ class WorkContentSupplementary extends i0.Table
     false,
     type: i0.DriftSqlType.string,
     requiredDuringInsert: true,
-    $customConstraints:
-        'NOT NULL CHECK (typ IN (\'NOTE\', \'GAP\', \'ABBR\', \'LANG\', \'REND\', \'WORK\', \'DATE\', \'BIBL\', \'EDIT\', \'MLST\'))',
+    $customConstraints: 'NOT NULL CHECK (typ IN (\'NOTE\', \'GAP\', \'ABBR\', \'LANG\', \'REND\', \'WORK\', \'DATE\', \'BIBL\', \'EDIT\', \'MLST\'))',
   );
   static const i0.VerificationMeta _cntMeta = const i0.VerificationMeta('cnt');
   late final i0.GeneratedColumn<int> cnt = i0.GeneratedColumn<int>(
@@ -6349,9 +6439,9 @@ class WorkContentSupplementary extends i0.Table
   bool get isStrict => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(workId, typ, cnt)',
-    'FOREIGN KEY(workId)REFERENCES Works(id)',
-    'CHECK(fromIndex <= toIndex)',
+    'PRIMARY KEY (workId, typ, cnt)',
+    'FOREIGN KEY (workId) REFERENCES Works(id)',
+    'CHECK (fromIndex <= toIndex)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -6644,8 +6734,7 @@ class WorkContentRomanDays extends i0.Table
     false,
     type: i0.DriftSqlType.string,
     requiredDuringInsert: true,
-    $customConstraints:
-        'NOT NULL CHECK (reference IN (\'kalends\', \'nones\', \'ides\', \'terminalia\', \'quinquatrus\', \'parilia\', \'compitalia\', \'ludi apollinares\'))',
+    $customConstraints: 'NOT NULL CHECK (reference IN (\'kalends\', \'nones\', \'ides\', \'terminalia\', \'quinquatrus\', \'parilia\', \'compitalia\', \'ludi apollinares\'))',
   );
   static const i0.VerificationMeta _referenceMonthMeta =
       const i0.VerificationMeta('referenceMonth');
@@ -6891,9 +6980,9 @@ class WorkContentRomanDays extends i0.Table
   bool get isStrict => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(workId, fromIndex, position)',
-    'FOREIGN KEY(workId)REFERENCES Works(id)',
-    'CHECK(fromIndex <= toIndex)',
+    'PRIMARY KEY (workId, fromIndex, position)',
+    'FOREIGN KEY (workId) REFERENCES Works(id)',
+    'CHECK (fromIndex <= toIndex)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -7373,7 +7462,7 @@ class UnambiguousMacronizations extends i0.Table
   @override
   bool get isStrict => true;
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(word)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (word)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -7650,8 +7739,8 @@ class WorkMacronizations extends i0.Table
   bool get isStrict => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(workId, idx)',
-    'FOREIGN KEY(workId, idx)REFERENCES WorkContents(workId, idx)',
+    'PRIMARY KEY (workId, idx)',
+    'FOREIGN KEY (workId, idx) REFERENCES WorkContents(workId, idx)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -7911,9 +8000,9 @@ class AuthorsAndWorks extends i0.Table
   bool get isStrict => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(authorId, workId)',
-    'FOREIGN KEY(authorId)REFERENCES Authors(id)',
-    'FOREIGN KEY(workId)REFERENCES Works(id)',
+    'PRIMARY KEY (authorId, workId)',
+    'FOREIGN KEY (authorId) REFERENCES Authors(id)',
+    'FOREIGN KEY (workId) REFERENCES Works(id)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -8152,8 +8241,7 @@ class LibraryStagingResolvedMacronizations
   String get entityName => 'library.staging.ResolvedMacronizations';
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
-    i0.SqlDialect.sqlite:
-        'CREATE VIEW "library.staging.ResolvedMacronizations" AS WITH RawResolution AS (SELECT WorkContents.workId, WorkContents.idx, WorkContents.word, WorkContents.tokenType, COALESCE(WorkMacronizations.macronizedWord, RawMatches.macronizedWord, ProperNounMatches.macronizedWord, CommonWordMatches.macronizedWord, WorkContents.word) AS rawMacron, CASE WHEN WorkContents.tokenType > 1 THEN 0 WHEN WorkMacronizations.macronizedWord IS NOT NULL THEN WorkMacronizations.uncertaintyBitMask WHEN ProperNounMatches.macronizedWord IS NOT NULL OR CommonWordMatches.macronizedWord IS NOT NULL THEN 0 ELSE -1 END AS finalMask FROM WorkContents LEFT JOIN WorkMacronizations ON WorkContents.workId = WorkMacronizations.workId AND WorkContents.idx = WorkMacronizations.idx LEFT JOIN UnambiguousMacronizations AS RawMatches ON WorkContents.tokenType BETWEEN 2 AND 5 AND WorkContents.word = RawMatches.word LEFT JOIN UnambiguousMacronizations AS ProperNounMatches ON WorkContents.tokenType = 1 AND(WorkContents.properNounState IN (1, 2) OR WorkContents.properNounState IS NULL)AND UPPER(SUBSTR(WorkContents.word, 1, 1)) || LOWER(SUBSTR(WorkContents.word, 2)) = ProperNounMatches.word LEFT JOIN UnambiguousMacronizations AS CommonWordMatches ON WorkContents.tokenType = 1 AND(WorkContents.properNounState IN (0, 2) OR WorkContents.properNounState IS NULL)AND LOWER(WorkContents.word) = CommonWordMatches.word), Lowered AS (SELECT *, "REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"(LOWER(rawMacron), \'Ā\', \'ā\'), \'Ē\', \'ē\'), \'Ī\', \'ī\'), \'Ō\', \'ō\'), \'Ū\', \'ū\'), \'Ȳ\', \'ȳ\') AS lowerCaseMacron FROM RawResolution) SELECT workId, idx, finalMask AS uncertaintyBitMask, CASE WHEN word = UPPER(word) AND LENGTH(word) > 1 THEN "REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"(UPPER(lowerCaseMacron), \'ā\', \'Ā\'), \'ē\', \'Ē\'), \'ī\', \'Ī\'), \'ō\', \'Ō\'), \'ū\', \'Ū\'), \'ȳ\', \'Ȳ\') WHEN SUBSTR(word, 1, 1) = UPPER(SUBSTR(word, 1, 1)) AND SUBSTR(word, 1, 1) <> LOWER(SUBSTR(word, 1, 1)) AND SUBSTR(word, 2) = LOWER(SUBSTR(word, 2)) THEN(CASE SUBSTR(lowerCaseMacron, 1, 1) WHEN \'ā\' THEN \'Ā\' WHEN \'ē\' THEN \'Ē\' WHEN \'ī\' THEN \'Ī\' WHEN \'ō\' THEN \'Ō\' WHEN \'ū\' THEN \'Ū\' WHEN \'ȳ\' THEN \'Ȳ\' ELSE UPPER(SUBSTR(lowerCaseMacron, 1, 1)) END)|| SUBSTR(lowerCaseMacron, 2) WHEN word = LOWER(word) THEN lowerCaseMacron ELSE rawMacron END AS finalMacronizedWord FROM Lowered',
+    i0.SqlDialect.sqlite: 'CREATE VIEW "library.staging.ResolvedMacronizations" AS WITH RawResolution AS (SELECT WorkContents.workId, WorkContents.idx, WorkContents.word, WorkContents.tokenType, COALESCE(WorkMacronizations.macronizedWord, RawMatches.macronizedWord, ProperNounMatches.macronizedWord, CommonWordMatches.macronizedWord, WorkContents.word) AS rawMacron, CASE WHEN WorkContents.tokenType > 1 THEN 0 WHEN WorkMacronizations.macronizedWord IS NOT NULL THEN WorkMacronizations.uncertaintyBitMask WHEN ProperNounMatches.macronizedWord IS NOT NULL OR CommonWordMatches.macronizedWord IS NOT NULL THEN 0 ELSE -1 END AS finalMask FROM WorkContents LEFT JOIN WorkMacronizations ON WorkContents.workId = WorkMacronizations.workId AND WorkContents.idx = WorkMacronizations.idx LEFT JOIN UnambiguousMacronizations AS RawMatches ON WorkContents.tokenType BETWEEN 2 AND 5 AND WorkContents.word = RawMatches.word LEFT JOIN UnambiguousMacronizations AS ProperNounMatches ON WorkContents.tokenType = 1 AND (WorkContents.properNounState IN (1, 2) OR WorkContents.properNounState IS NULL) AND UPPER(SUBSTR(WorkContents.word, 1, 1)) || LOWER(SUBSTR(WorkContents.word, 2)) = ProperNounMatches.word LEFT JOIN UnambiguousMacronizations AS CommonWordMatches ON WorkContents.tokenType = 1 AND (WorkContents.properNounState IN (0, 2) OR WorkContents.properNounState IS NULL) AND LOWER(WorkContents.word) = CommonWordMatches.word), Lowered AS (SELECT *, "REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"(LOWER(rawMacron), \'Ā\', \'ā\'), \'Ē\', \'ē\'), \'Ī\', \'ī\'), \'Ō\', \'ō\'), \'Ū\', \'ū\'), \'Ȳ\', \'ȳ\') AS lowerCaseMacron FROM RawResolution) SELECT workId, idx, finalMask AS uncertaintyBitMask, CASE WHEN word = UPPER(word) AND LENGTH(word) > 1 THEN "REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"("REPLACE"(UPPER(lowerCaseMacron), \'ā\', \'Ā\'), \'ē\', \'Ē\'), \'ī\', \'Ī\'), \'ō\', \'Ō\'), \'ū\', \'Ū\'), \'ȳ\', \'Ȳ\') WHEN SUBSTR(word, 1, 1) = UPPER(SUBSTR(word, 1, 1)) AND SUBSTR(word, 1, 1) <> LOWER(SUBSTR(word, 1, 1)) AND SUBSTR(word, 2) = LOWER(SUBSTR(word, 2)) THEN (CASE SUBSTR(lowerCaseMacron, 1, 1) WHEN \'ā\' THEN \'Ā\' WHEN \'ē\' THEN \'Ē\' WHEN \'ī\' THEN \'Ī\' WHEN \'ō\' THEN \'Ō\' WHEN \'ū\' THEN \'Ū\' WHEN \'ȳ\' THEN \'Ȳ\' ELSE UPPER(SUBSTR(lowerCaseMacron, 1, 1)) END) || SUBSTR(lowerCaseMacron, 2) WHEN word = LOWER(word) THEN lowerCaseMacron ELSE rawMacron END AS finalMacronizedWord FROM Lowered',
   };
   @override
   LibraryStagingResolvedMacronizations get asDslTable => this;
@@ -8224,6 +8312,7 @@ class LibraryStagingResolvedMacronizations
     'WorkContents',
     'WorkMacronizations',
     'UnambiguousMacronizations',
+    'Works',
   };
 }
 
@@ -8394,8 +8483,7 @@ class LibraryWorkContentSubdivisionsHierarchy
   String get entityName => 'library.WorkContentSubdivisionsHierarchy';
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
-    i0.SqlDialect.sqlite:
-        'CREATE VIEW "library.WorkContentSubdivisionsHierarchy" AS WITH RECURSIVE Subsets AS (SELECT *, 0 AS depth, CASE WHEN typ IN (\'POEM\', \'PROL\', \'EPIL\', \'CHAP\', \'SCEN\', \'LETT\') THEN node ELSE NULL END AS piece FROM WorkContentSubdivisions WHERE parent IS NULL UNION ALL SELECT s.*, Subsets.depth + 1, CASE WHEN s.typ IN (\'POEM\', \'PROL\', \'EPIL\', \'CHAP\', \'SCEN\', \'LETT\') THEN s.node WHEN Subsets.typ IN (\'BOOK\', \'ORAT\') THEN Subsets.node ELSE Subsets.piece END FROM WorkContentSubdivisions AS s INNER JOIN Subsets ON s.workId = Subsets.workId AND s.parent = Subsets.node) SELECT * FROM Subsets ORDER BY fromindex, depth, toindex',
+    i0.SqlDialect.sqlite: 'CREATE VIEW "library.WorkContentSubdivisionsHierarchy" AS WITH RECURSIVE Subsets AS (SELECT *, 0 AS depth, CASE WHEN typ IN (\'POEM\', \'PROL\', \'EPIL\', \'CHAP\', \'SCEN\', \'LETT\') THEN node ELSE NULL END AS piece FROM WorkContentSubdivisions WHERE parent IS NULL UNION ALL SELECT s.*, Subsets.depth + 1, CASE WHEN s.typ IN (\'POEM\', \'PROL\', \'EPIL\', \'CHAP\', \'SCEN\', \'LETT\') THEN s.node WHEN Subsets.typ IN (\'BOOK\', \'ORAT\') THEN Subsets.node ELSE Subsets.piece END FROM WorkContentSubdivisions AS s INNER JOIN Subsets ON s.workId = Subsets.workId AND s.parent = Subsets.node) SELECT * FROM Subsets ORDER BY fromindex, depth, toindex',
   };
   @override
   LibraryWorkContentSubdivisionsHierarchy get asDslTable => this;
@@ -8545,7 +8633,11 @@ class LibraryWorkContentSubdivisionsHierarchy
   @override
   i0.Query? get query => null;
   @override
-  Set<String> get readTables => const {'WorkContentSubdivisions'};
+  Set<String> get readTables => const {
+    'WorkContentSubdivisions',
+    'WorkContents',
+    'Works',
+  };
 }
 
 class LibraryAuthor extends i0.DataClass {
@@ -8662,8 +8754,7 @@ class LibraryAuthors extends i0.ViewInfo<i1.LibraryAuthors, i1.LibraryAuthor>
   String get entityName => 'library.Authors';
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
-    i0.SqlDialect.sqlite:
-        'CREATE VIEW "library.Authors" AS WITH AuthorWorks AS (SELECT authorId, COUNT(workId) AS numberOfWorks FROM AuthorsAndWorks GROUP BY authorId) SELECT Authors.id, Authors.name, Authors.about, Authors.image, COALESCE(AuthorWorks.numberOfWorks, 0) AS numberOfWorks, (SELECT GROUP_CONCAT(AuthorAbbreviations.val) FROM AuthorAbbreviations WHERE AuthorAbbreviations.authorId = Authors.id) AS abbreviations FROM Authors LEFT JOIN AuthorWorks ON Authors.id = AuthorWorks.authorId',
+    i0.SqlDialect.sqlite: 'CREATE VIEW "library.Authors" AS WITH AuthorWorks AS (SELECT authorId, COUNT(workId) AS numberOfWorks FROM AuthorsAndWorks GROUP BY authorId) SELECT Authors.id, Authors.name, Authors.about, Authors.image, COALESCE(AuthorWorks.numberOfWorks, 0) AS numberOfWorks, (SELECT GROUP_CONCAT(AuthorAbbreviations.val) FROM AuthorAbbreviations WHERE AuthorAbbreviations.authorId = Authors.id) AS abbreviations FROM Authors LEFT JOIN AuthorWorks ON Authors.id = AuthorWorks.authorId',
   };
   @override
   LibraryAuthors get asDslTable => this;
@@ -8751,6 +8842,7 @@ class LibraryAuthors extends i0.ViewInfo<i1.LibraryAuthors, i1.LibraryAuthor>
     'AuthorsAndWorks',
     'Authors',
     'AuthorAbbreviations',
+    'Works',
   };
 }
 
@@ -8877,8 +8969,7 @@ class LibraryAuthorDetails
   String get entityName => 'library.AuthorDetails';
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
-    i0.SqlDialect.sqlite:
-        'CREATE VIEW "library.AuthorDetails" AS WITH Aux AS (SELECT Authors.id, Authors.name, Authors.about, Authors.image, AuthorsAndWorks.workId, Works.name AS workName FROM Authors INNER JOIN AuthorsAndWorks ON Authors.id = AuthorsAndWorks.authorId INNER JOIN Works ON AuthorsAndWorks.workId = Works.id), WorksContents AS (SELECT workId, COUNT(*) AS numberOfWords FROM WorkContents WHERE tokenType <= 3 GROUP BY workId) SELECT Aux.*, WorksContents.numberOfWords FROM Aux INNER JOIN WorksContents ON Aux.workId = WorksContents.workId',
+    i0.SqlDialect.sqlite: 'CREATE VIEW "library.AuthorDetails" AS WITH Aux AS (SELECT Authors.id, Authors.name, Authors.about, Authors.image, AuthorsAndWorks.workId, Works.name AS workName FROM Authors INNER JOIN AuthorsAndWorks ON Authors.id = AuthorsAndWorks.authorId INNER JOIN Works ON AuthorsAndWorks.workId = Works.id), WorksContents AS (SELECT workId, COUNT(*) AS numberOfWords FROM WorkContents WHERE tokenType <= 3 GROUP BY workId) SELECT Aux.*, WorksContents.numberOfWords FROM Aux INNER JOIN WorksContents ON Aux.workId = WorksContents.workId',
   };
   @override
   LibraryAuthorDetails get asDslTable => this;
@@ -9145,8 +9236,7 @@ class LibraryWorkDetails
   String get entityName => 'library.WorkDetails';
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
-    i0.SqlDialect.sqlite:
-        'CREATE VIEW "library.WorkDetails" AS WITH Aux AS (SELECT id, name, about, uvLowercase, uvCapitals, ijLowercase, ijCapitals FROM Works), WorksContents AS (SELECT WorkContents.workId, COUNT(*)FILTER (WHERE WorkContents.tokenType <= 3) AS numberOfWords, COALESCE(MAX(WorkContents.idx), -1) AS lastIndex FROM Aux INNER JOIN WorkContents ON Aux.id = WorkContents.workId GROUP BY WorkContents.workId) SELECT Aux.*, WorksContents.numberOfWords, WorksContents.lastIndex, AuthorsAndWorks.authorId, Authors.name AS authorName FROM Aux INNER JOIN WorksContents ON Aux.id = WorksContents.workId LEFT OUTER JOIN AuthorsAndWorks ON Aux.id = AuthorsAndWorks.workId LEFT OUTER JOIN Authors ON AuthorsAndWorks.authorId = Authors.id',
+    i0.SqlDialect.sqlite: 'CREATE VIEW "library.WorkDetails" AS WITH Aux AS (SELECT id, name, about, uvLowercase, uvCapitals, ijLowercase, ijCapitals FROM Works), WorksContents AS (SELECT WorkContents.workId, COUNT(*) FILTER (WHERE WorkContents.tokenType <= 3) AS numberOfWords, COALESCE(MAX(WorkContents.idx), -1) AS lastIndex FROM Aux INNER JOIN WorkContents ON Aux.id = WorkContents.workId GROUP BY WorkContents.workId) SELECT Aux.*, WorksContents.numberOfWords, WorksContents.lastIndex, AuthorsAndWorks.authorId, Authors.name AS authorName FROM Aux INNER JOIN WorksContents ON Aux.id = WorksContents.workId LEFT OUTER JOIN AuthorsAndWorks ON Aux.id = AuthorsAndWorks.workId LEFT OUTER JOIN Authors ON AuthorsAndWorks.authorId = Authors.id',
   };
   @override
   LibraryWorkDetails get asDslTable => this;
@@ -9606,8 +9696,7 @@ class LibraryWorkContents
   String get entityName => 'library.WorkContents';
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
-    i0.SqlDialect.sqlite:
-        'CREATE VIEW "library.WorkContents" AS WITH ClosestSubdivision AS (SELECT WorkContents.workId, WorkContents.idx, WorkContents.word, WorkContents.macronizedWord, WorkContents.uncertaintyBitMask, WorkContents.ictusBitMask, WorkContents.sourceReference, WorkContents.lookupForm, WorkContents.macronLookupForm, WorkContents.baseNormForm, WorkContents.properNounState, COALESCE(Languages.val, \'la\') AS language, WorkContents.tokenType = 3 AS isNumeral, WorkContents.tokenType = 2 AS isAbbreviation, WorkContents.tokenType = 1 AND WorkContents.expansion IS NOT NULL AS isPrintedShort, Blockquotes.workId IS NOT NULL AS isUnderBlockquote, SubdivsHierarchy.node, SubdivsHierarchy.typ, SubdivsHierarchy.parent, SubdivsHierarchy.depth, SubdivsHierarchy.piece, SubdivsHierarchy.editionLabel, WorkContents.idx = SubdivsHierarchy.fromIndex AS startsNodeRow, ROW_NUMBER()OVER (PARTITION BY WorkContents.workId, WorkContents.idx ORDER BY SubdivsHierarchy.fromIndex DESC, SubdivsHierarchy.depth DESC, SubdivsHierarchy.toIndex ASC, SubdivsHierarchy.node RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE NO OTHERS) AS rn FROM WorkContents LEFT JOIN WorkContentSupplementary AS Languages ON WorkContents.workId = Languages.workId AND Languages.typ = \'LANG\' AND WorkContents.idx BETWEEN Languages.fromIndex AND Languages.toIndex LEFT JOIN WorkContentSupplementary AS Blockquotes ON WorkContents.workId = Blockquotes.workId AND Blockquotes.typ = \'REND\' AND Blockquotes.val = \'blockquote\' AND WorkContents.idx BETWEEN Blockquotes.fromIndex AND Blockquotes.toIndex INNER JOIN "library.WorkContentSubdivisionsHierarchy" AS SubdivsHierarchy ON WorkContents.workId = SubdivsHierarchy.workId AND WorkContents.idx BETWEEN SubdivsHierarchy.fromIndex AND SubdivsHierarchy.toIndex AND SubdivsHierarchy.typ <> \'TITL\') SELECT workId, parent, node, idx, word, macronizedWord, uncertaintyBitMask, ictusBitMask, typ, depth, piece, editionLabel, startsNodeRow, lookupForm, macronLookupForm, baseNormForm, properNounState, language, isNumeral, isAbbreviation, language = \'la\' AS isLatin, isPrintedShort, isUnderBlockquote, sourceReference FROM ClosestSubdivision WHERE rn = 1 ORDER BY idx',
+    i0.SqlDialect.sqlite: 'CREATE VIEW "library.WorkContents" AS WITH ClosestSubdivision AS (SELECT WorkContents.workId, WorkContents.idx, WorkContents.word, WorkContents.macronizedWord, WorkContents.uncertaintyBitMask, WorkContents.ictusBitMask, WorkContents.sourceReference, WorkContents.lookupForm, WorkContents.macronLookupForm, WorkContents.baseNormForm, WorkContents.properNounState, COALESCE(Languages.val, \'la\') AS language, WorkContents.tokenType = 3 AS isNumeral, WorkContents.tokenType = 2 AS isAbbreviation, WorkContents.tokenType = 1 AND WorkContents.expansion IS NOT NULL AS isPrintedShort, Blockquotes.workId IS NOT NULL AS isUnderBlockquote, SubdivsHierarchy.node, SubdivsHierarchy.typ, SubdivsHierarchy.parent, SubdivsHierarchy.depth, SubdivsHierarchy.piece, SubdivsHierarchy.editionLabel, WorkContents.idx = SubdivsHierarchy.fromIndex AS startsNodeRow, ROW_NUMBER() OVER (PARTITION BY WorkContents.workId, WorkContents.idx ORDER BY SubdivsHierarchy.fromIndex DESC, SubdivsHierarchy.depth DESC, SubdivsHierarchy.toIndex ASC, SubdivsHierarchy.node) AS rn FROM WorkContents LEFT JOIN WorkContentSupplementary AS Languages ON WorkContents.workId = Languages.workId AND Languages.typ = \'LANG\' AND WorkContents.idx BETWEEN Languages.fromIndex AND Languages.toIndex LEFT JOIN WorkContentSupplementary AS Blockquotes ON WorkContents.workId = Blockquotes.workId AND Blockquotes.typ = \'REND\' AND Blockquotes.val = \'blockquote\' AND WorkContents.idx BETWEEN Blockquotes.fromIndex AND Blockquotes.toIndex INNER JOIN "library.WorkContentSubdivisionsHierarchy" AS SubdivsHierarchy ON WorkContents.workId = SubdivsHierarchy.workId AND WorkContents.idx BETWEEN SubdivsHierarchy.fromIndex AND SubdivsHierarchy.toIndex AND SubdivsHierarchy.typ <> \'TITL\') SELECT workId, parent, node, idx, word, macronizedWord, uncertaintyBitMask, ictusBitMask, typ, depth, piece, editionLabel, startsNodeRow, lookupForm, macronLookupForm, baseNormForm, properNounState, language, isNumeral, isAbbreviation, language = \'la\' AS isLatin, isPrintedShort, isUnderBlockquote, sourceReference FROM ClosestSubdivision WHERE rn = 1 ORDER BY idx',
   };
   @override
   LibraryWorkContents get asDslTable => this;
@@ -9918,6 +10007,7 @@ class LibraryWorkContents
     'WorkContents',
     'WorkContentSupplementary',
     'WorkContentSubdivisions',
+    'Works',
   };
 }
 
@@ -9993,8 +10083,7 @@ class LibraryReadingStarts
   String get entityName => 'library.ReadingStarts';
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
-    i0.SqlDialect.sqlite:
-        'CREATE VIEW "library.ReadingStarts" AS SELECT WorkContents.workId, WorkContents.idx, COALESCE((SELECT MAX(Lines.fromIndex) FROM WorkContentSubdivisions AS Lines WHERE Lines.workId = WorkContents.workId AND Lines.typ IN (\'VERS\', \'TITL\') AND WorkContents.idx BETWEEN Lines.fromIndex AND Lines.toIndex), (SELECT MIN(COALESCE(Lines.fromIndex, Sentence.idx)) FROM WorkContents AS Sentence LEFT JOIN WorkContentSubdivisions AS Lines ON Sentence.workId = Lines.workId AND Lines.typ IN (\'VERS\', \'TITL\') AND Sentence.idx BETWEEN Lines.fromIndex AND Lines.toIndex WHERE Sentence.workId = WorkContents.workId AND Sentence.idx BETWEEN WorkContents.idx - 30 AND WorkContents.idx AND Sentence.sentenceIdx = WorkContents.sentenceIdx), WorkContents.idx) AS startIdx FROM WorkContents',
+    i0.SqlDialect.sqlite: 'CREATE VIEW "library.ReadingStarts" AS SELECT WorkContents.workId, WorkContents.idx, COALESCE((SELECT MAX(Lines.fromIndex) FROM WorkContentSubdivisions AS Lines WHERE Lines.workId = WorkContents.workId AND Lines.typ IN (\'VERS\', \'TITL\') AND WorkContents.idx BETWEEN Lines.fromIndex AND Lines.toIndex), (SELECT MIN(COALESCE(Lines.fromIndex, Sentence.idx)) FROM WorkContents AS Sentence LEFT JOIN WorkContentSubdivisions AS Lines ON Sentence.workId = Lines.workId AND Lines.typ IN (\'VERS\', \'TITL\') AND Sentence.idx BETWEEN Lines.fromIndex AND Lines.toIndex WHERE Sentence.workId = WorkContents.workId AND Sentence.idx BETWEEN WorkContents.idx - 30 AND WorkContents.idx AND Sentence.sentenceIdx = WorkContents.sentenceIdx), WorkContents.idx) AS startIdx FROM WorkContents',
   };
   @override
   LibraryReadingStarts get asDslTable => this;
@@ -10049,6 +10138,7 @@ class LibraryReadingStarts
   Set<String> get readTables => const {
     'WorkContents',
     'WorkContentSubdivisions',
+    'Works',
   };
 }
 
@@ -10239,8 +10329,7 @@ class LibraryWorkIndexes
   String get entityName => 'library.WorkIndexes';
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
-    i0.SqlDialect.sqlite:
-        'CREATE VIEW "library.WorkIndexes" AS SELECT SubdivsHierarchy.workId, SubdivsHierarchy.parent, SubdivsHierarchy.node, SubdivsHierarchy.depth, SubdivsHierarchy.typ, SubdivsHierarchy.cnt, SubdivsHierarchy.fromIndex, SubdivsHierarchy.toIndex, COALESCE(SubdivsHierarchy.editionLabel, \'\') AS editionLabel, Titles.name AS title, (SELECT GROUP_CONCAT((SELECT COUNT(*) FROM WorkContents AS Words WHERE Words.workId = Numerals.workId AND Words.idx >= Titles.fromIndex AND Words.idx < Numerals.idx AND Words.tokenType <= 3)) FROM WorkContents AS Numerals WHERE Numerals.workId = Titles.workId AND Numerals.idx BETWEEN Titles.fromIndex AND Titles.toIndex AND Numerals.tokenType = 3) AS numeralWordIndexes, StartToken.sourceReference AS startReference, EndToken.sourceReference AS endReference FROM "library.WorkContentSubdivisionsHierarchy" AS SubdivsHierarchy LEFT JOIN WorkContentSubdivisions AS Titles ON SubdivsHierarchy.workId = Titles.workId AND SubdivsHierarchy.node = Titles.parent AND \'TITL\' = Titles.typ INNER JOIN WorkContents AS StartToken ON SubdivsHierarchy.workId = StartToken.workId AND SubdivsHierarchy.fromIndex = StartToken.idx INNER JOIN WorkContents AS EndToken ON SubdivsHierarchy.workId = EndToken.workId AND SubdivsHierarchy.toIndex = EndToken.idx WHERE SubdivsHierarchy.typ IN (\'BOOK\', \'POEM\', \'PROL\', \'EPIL\', \'CHAP\', \'ACT\', \'SCEN\', \'LETT\', \'ORAT\') OR(SubdivsHierarchy.typ = \'SECT\' AND NOT EXISTS (SELECT 1 FROM WorkContentSubdivisions AS ChaptersAndLetters WHERE ChaptersAndLetters.workId = SubdivsHierarchy.workId AND ChaptersAndLetters.node = SubdivsHierarchy.parent AND ChaptersAndLetters.typ IN (\'CHAP\', \'LETT\')))ORDER BY SubdivsHierarchy.fromIndex, SubdivsHierarchy.toIndex DESC, SubdivsHierarchy.depth, SubdivsHierarchy.cnt, SubdivsHierarchy.node',
+    i0.SqlDialect.sqlite: 'CREATE VIEW "library.WorkIndexes" AS SELECT SubdivsHierarchy.workId, SubdivsHierarchy.parent, SubdivsHierarchy.node, SubdivsHierarchy.depth, SubdivsHierarchy.typ, SubdivsHierarchy.cnt, SubdivsHierarchy.fromIndex, SubdivsHierarchy.toIndex, COALESCE(SubdivsHierarchy.editionLabel, \'\') AS editionLabel, Titles.name AS title, (SELECT GROUP_CONCAT((SELECT COUNT(*) FROM WorkContents AS Words WHERE Words.workId = Numerals.workId AND Words.idx >= Titles.fromIndex AND Words.idx < Numerals.idx AND Words.tokenType <= 3)) FROM WorkContents AS Numerals WHERE Numerals.workId = Titles.workId AND Numerals.idx BETWEEN Titles.fromIndex AND Titles.toIndex AND Numerals.tokenType = 3) AS numeralWordIndexes, StartToken.sourceReference AS startReference, EndToken.sourceReference AS endReference FROM "library.WorkContentSubdivisionsHierarchy" AS SubdivsHierarchy LEFT JOIN WorkContentSubdivisions AS Titles ON SubdivsHierarchy.workId = Titles.workId AND SubdivsHierarchy.node = Titles.parent AND \'TITL\' = Titles.typ INNER JOIN WorkContents AS StartToken ON SubdivsHierarchy.workId = StartToken.workId AND SubdivsHierarchy.fromIndex = StartToken.idx INNER JOIN WorkContents AS EndToken ON SubdivsHierarchy.workId = EndToken.workId AND SubdivsHierarchy.toIndex = EndToken.idx WHERE SubdivsHierarchy.typ IN (\'BOOK\', \'POEM\', \'PROL\', \'EPIL\', \'CHAP\', \'ACT\', \'SCEN\', \'LETT\', \'ORAT\') OR (SubdivsHierarchy.typ = \'SECT\' AND NOT EXISTS (SELECT 1 FROM WorkContentSubdivisions AS ChaptersAndLetters WHERE ChaptersAndLetters.workId = SubdivsHierarchy.workId AND ChaptersAndLetters.node = SubdivsHierarchy.parent AND ChaptersAndLetters.typ IN (\'CHAP\', \'LETT\'))) ORDER BY SubdivsHierarchy.fromIndex, SubdivsHierarchy.toIndex DESC, SubdivsHierarchy.depth, SubdivsHierarchy.cnt, SubdivsHierarchy.node',
   };
   @override
   LibraryWorkIndexes get asDslTable => this;
@@ -10408,6 +10497,7 @@ class LibraryWorkIndexes
   Set<String> get readTables => const {
     'WorkContentSubdivisions',
     'WorkContents',
+    'Works',
   };
 }
 
@@ -10532,8 +10622,7 @@ class LibraryCatalog
   String get entityName => 'library.Catalog';
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
-    i0.SqlDialect.sqlite:
-        'CREATE VIEW "library.Catalog" AS SELECT Works.id AS workId, Works.name AS workName, Authors.id AS authorId, Authors.name AS authorName, (SELECT GROUP_CONCAT(WorkAbbreviations.val) FROM WorkAbbreviations WHERE WorkAbbreviations.workId = Works.id) AS workAbbreviations, (SELECT GROUP_CONCAT(AuthorAbbreviations.val) FROM AuthorAbbreviations WHERE AuthorAbbreviations.authorId = Authors.id) AS authorAbbreviations FROM Works LEFT OUTER JOIN AuthorsAndWorks ON Works.id = AuthorsAndWorks.workId LEFT OUTER JOIN Authors ON AuthorsAndWorks.authorId = Authors.id ORDER BY Authors.name, Works.name',
+    i0.SqlDialect.sqlite: 'CREATE VIEW "library.Catalog" AS SELECT Works.id AS workId, Works.name AS workName, Authors.id AS authorId, Authors.name AS authorName, (SELECT GROUP_CONCAT(WorkAbbreviations.val) FROM WorkAbbreviations WHERE WorkAbbreviations.workId = Works.id) AS workAbbreviations, (SELECT GROUP_CONCAT(AuthorAbbreviations.val) FROM AuthorAbbreviations WHERE AuthorAbbreviations.authorId = Authors.id) AS authorAbbreviations FROM Works LEFT OUTER JOIN AuthorsAndWorks ON Works.id = AuthorsAndWorks.workId LEFT OUTER JOIN Authors ON AuthorsAndWorks.authorId = Authors.id ORDER BY Authors.name, Works.name',
   };
   @override
   LibraryCatalog get asDslTable => this;
@@ -10639,7 +10728,12 @@ class LibraryDrift extends i7.ModularAccessor {
     return customSelect(
       'SELECT * FROM "library.Authors"',
       variables: [],
-      readsFrom: {authorsAndWorks, authors, authorAbbreviations},
+      readsFrom: {
+        this.authorsAndWorks,
+        this.authors,
+        this.authorAbbreviations,
+        this.works,
+      },
     ).map(
       (i0.QueryRow row) => i8.Author.fromSql(
         id: i1.Authors.$converterid.fromSql(row.read<i2.Uint8List>('id')),
@@ -10658,15 +10752,25 @@ class LibraryDrift extends i7.ModularAccessor {
       variables: [
         i0.Variable<i2.Uint8List>(i1.Authors.$converterid.toSql(var1)),
       ],
-      readsFrom: {authors, authorsAndWorks, works, workContents},
-    ).asyncMap(libraryAuthorDetails.mapFromRow);
+      readsFrom: {
+        this.authors,
+        this.authorsAndWorks,
+        this.works,
+        this.workContents,
+      },
+    ).asyncMap(this.libraryAuthorDetails.mapFromRow);
   }
 
   i0.Selectable<i9.WorkDetails> getLibraryWorkDetails(String var1) {
     return customSelect(
       'SELECT * FROM "library.WorkDetails" WHERE id = ?1',
       variables: [i0.Variable<i2.Uint8List>(i1.Works.$converterid.toSql(var1))],
-      readsFrom: {works, workContents, authorsAndWorks, authors},
+      readsFrom: {
+        this.works,
+        this.workContents,
+        this.authorsAndWorks,
+        this.authors,
+      },
     ).map(
       (i0.QueryRow row) => i9.WorkDetails(
         id: i1.Works.$converterid.fromSql(row.read<i2.Uint8List>('id')),
@@ -10708,9 +10812,10 @@ class LibraryDrift extends i7.ModularAccessor {
         i0.Variable<int>(var3),
       ],
       readsFrom: {
-        workContents,
-        workContentSupplementary,
-        workContentSubdivisions,
+        this.workContents,
+        this.workContentSupplementary,
+        this.workContentSubdivisions,
+        this.works,
       },
     ).map(
       (i0.QueryRow row) => i10.WorkContentsSegment(
@@ -10769,7 +10874,7 @@ class LibraryDrift extends i7.ModularAccessor {
         ),
         i0.Variable<int>(idx),
       ],
-      readsFrom: {workContents, workContentSubdivisions},
+      readsFrom: {this.workContents, this.workContentSubdivisions, this.works},
     ).map((i0.QueryRow row) => row.read<int>('startIdx'));
   }
 
@@ -10781,7 +10886,7 @@ class LibraryDrift extends i7.ModularAccessor {
           i1.WorkContentSubdivisions.$converterworkId.toSql(var1),
         ),
       ],
-      readsFrom: {workContentSubdivisions, workContents},
+      readsFrom: {this.workContentSubdivisions, this.workContents, this.works},
     ).map(
       (i0.QueryRow row) => i11.WorkIndexEntry.fromSql(
         workId: i1.WorkContentSubdivisions.$converterworkId.fromSql(
@@ -10815,59 +10920,57 @@ class LibraryDrift extends i7.ModularAccessor {
       'SELECT * FROM "library.Catalog"',
       variables: [],
       readsFrom: {
-        works,
-        authorsAndWorks,
-        authors,
-        workAbbreviations,
-        authorAbbreviations,
+        this.works,
+        this.authorsAndWorks,
+        this.authors,
+        this.workAbbreviations,
+        this.authorAbbreviations,
       },
-    ).asyncMap(libraryCatalog.mapFromRow);
+    ).asyncMap(this.libraryCatalog.mapFromRow);
   }
 
-  i1.LibraryAuthors get libraryAuthors => i7.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.LibraryAuthors>('library.Authors');
-  i1.AuthorsAndWorks get authorsAndWorks => i7.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.AuthorsAndWorks>('AuthorsAndWorks');
-  i1.Authors get authors => i7.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.Authors>('Authors');
-  i1.AuthorAbbreviations get authorAbbreviations => i7.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.AuthorAbbreviations>('AuthorAbbreviations');
-  i1.LibraryAuthorDetails get libraryAuthorDetails => i7.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.LibraryAuthorDetails>('library.AuthorDetails');
+  i1.LibraryAuthors get libraryAuthors =>
+      i7.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.LibraryAuthors>('library.Authors');
+  i1.AuthorsAndWorks get authorsAndWorks =>
+      i7.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.AuthorsAndWorks>('AuthorsAndWorks');
+  i1.Authors get authors =>
+      i7.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.Authors>('Authors');
+  i1.AuthorAbbreviations get authorAbbreviations =>
+      i7.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.AuthorAbbreviations>('AuthorAbbreviations');
   i1.Works get works =>
       i7.ReadDatabaseContainer(attachedDatabase).resultSet<i1.Works>('Works');
-  i1.WorkContents get workContents => i7.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.WorkContents>('WorkContents');
-  i1.LibraryWorkDetails get libraryWorkDetails => i7.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.LibraryWorkDetails>('library.WorkDetails');
-  i1.LibraryWorkContents get libraryWorkContents => i7.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.LibraryWorkContents>('library.WorkContents');
+  i1.LibraryAuthorDetails get libraryAuthorDetails =>
+      i7.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.LibraryAuthorDetails>('library.AuthorDetails');
+  i1.WorkContents get workContents =>
+      i7.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.WorkContents>('WorkContents');
+  i1.LibraryWorkDetails get libraryWorkDetails =>
+      i7.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.LibraryWorkDetails>('library.WorkDetails');
+  i1.LibraryWorkContents get libraryWorkContents =>
+      i7.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.LibraryWorkContents>('library.WorkContents');
   i1.WorkContentSupplementary get workContentSupplementary =>
-      i7.ReadDatabaseContainer(
-        attachedDatabase,
-      ).resultSet<i1.WorkContentSupplementary>('WorkContentSupplementary');
+      i7.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.WorkContentSupplementary>('WorkContentSupplementary');
   i1.WorkContentSubdivisions get workContentSubdivisions =>
-      i7.ReadDatabaseContainer(
-        attachedDatabase,
-      ).resultSet<i1.WorkContentSubdivisions>('WorkContentSubdivisions');
-  i1.LibraryReadingStarts get libraryReadingStarts => i7.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.LibraryReadingStarts>('library.ReadingStarts');
-  i1.LibraryWorkIndexes get libraryWorkIndexes => i7.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.LibraryWorkIndexes>('library.WorkIndexes');
-  i1.LibraryCatalog get libraryCatalog => i7.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.LibraryCatalog>('library.Catalog');
-  i1.WorkAbbreviations get workAbbreviations => i7.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.WorkAbbreviations>('WorkAbbreviations');
+      i7.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.WorkContentSubdivisions>('WorkContentSubdivisions');
+  i1.LibraryReadingStarts get libraryReadingStarts =>
+      i7.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.LibraryReadingStarts>('library.ReadingStarts');
+  i1.LibraryWorkIndexes get libraryWorkIndexes =>
+      i7.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.LibraryWorkIndexes>('library.WorkIndexes');
+  i1.LibraryCatalog get libraryCatalog =>
+      i7.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.LibraryCatalog>('library.Catalog');
+  i1.WorkAbbreviations get workAbbreviations =>
+      i7.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.WorkAbbreviations>('WorkAbbreviations');
 }

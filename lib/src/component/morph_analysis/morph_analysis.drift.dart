@@ -3,7 +3,9 @@
 import 'package:drift/drift.dart' as i0;
 import 'package:latin_reader/src/component/morph_analysis/morph_analysis.drift.dart'
     as i1;
+
 import 'dart:typed_data' as i2;
+
 import 'package:latin_reader/src/external/uuid_converter.dart' as i3;
 import 'package:latin_reader/src/component/morph_analysis/morphological_details_api.dart'
     as i4;
@@ -170,7 +172,18 @@ class $MorphologicalDetailsTableManager
                 sublemma: sublemma,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<i1.MorphologicalDetails, i1.MorphologicalDetail>(
+                    table,
+                  ),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.MorphologicalDetails,
+                    i1.MorphologicalDetail
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -597,7 +610,19 @@ class $MorphologicalDetailInflectionsTableManager
                 person: person,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<
+                    i1.MorphologicalDetailInflections,
+                    i1.MorphologicalDetailInflection
+                  >(table),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.MorphologicalDetailInflections,
+                    i1.MorphologicalDetailInflection
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -816,7 +841,19 @@ class $CountableWordCandidateAnalysesTableManager
                 item: item,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<
+                    i1.CountableWordCandidateAnalyses,
+                    i1.CountableWordCandidateAnalyse
+                  >(table),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.CountableWordCandidateAnalyses,
+                    i1.CountableWordCandidateAnalyse
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -1068,7 +1105,19 @@ class $SearchableMorphDetInflectionsTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<
+                    i1.SearchableMorphDetInflections,
+                    i1.SearchableMorphDetInflection
+                  >(table),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.SearchableMorphDetInflections,
+                    i1.SearchableMorphDetInflection
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -1239,7 +1288,7 @@ class MorphologicalDetails extends i0.Table
   @override
   bool get isStrict => true;
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(form, item)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (form, item)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -1445,20 +1494,21 @@ class MorphologicalDetailInflections extends i0.Table
   );
   static const i0.VerificationMeta _macronizedFormMeta =
       const i0.VerificationMeta('macronizedForm');
-  late final i0.GeneratedColumn<String>
-  macronizedForm = i0.GeneratedColumn<String>(
-    'macronizedForm',
-    aliasedName,
-    false,
-    generatedAs: i0.GeneratedAs(
-      const i0.CustomExpression('CONCAT("REPLACE"(stem, \'-\', \'\'), suffix)'),
-      false,
-    ),
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: false,
-    $customConstraints:
-        'NOT NULL GENERATED ALWAYS AS (CONCAT("REPLACE"(stem, \'-\', \'\'), suffix)) VIRTUAL',
-  );
+  late final i0.GeneratedColumn<String> macronizedForm =
+      i0.GeneratedColumn<String>(
+        'macronizedForm',
+        aliasedName,
+        false,
+        generatedAs: i0.GeneratedAs(
+          const i0.CustomExpression(
+            'CONCAT("REPLACE"(stem, \'-\', \'\'), suffix)',
+          ),
+          false,
+        ),
+        type: i0.DriftSqlType.string,
+        requiredDuringInsert: false,
+        $customConstraints: 'NOT NULL GENERATED ALWAYS AS (CONCAT("REPLACE"(stem, \'-\', \'\'), suffix)) VIRTUAL',
+      );
   static const i0.VerificationMeta _itemMeta = const i0.VerificationMeta(
     'item',
   );
@@ -1481,16 +1531,15 @@ class MorphologicalDetailInflections extends i0.Table
   );
   static const i0.VerificationMeta _partOfSpeechMeta =
       const i0.VerificationMeta('partOfSpeech');
-  late final i0.GeneratedColumn<String>
-  partOfSpeech = i0.GeneratedColumn<String>(
-    'partOfSpeech',
-    aliasedName,
-    false,
-    type: i0.DriftSqlType.string,
-    requiredDuringInsert: true,
-    $customConstraints:
-        'NOT NULL CHECK (partOfSpeech IN (\'adjective\', \'adverb\', \'conjunction\', \'interjection\', \'irregular\', \'noun\', \'numeral\', \'preposition\', \'pronoun\', \'verb\'))',
-  );
+  late final i0.GeneratedColumn<String> partOfSpeech =
+      i0.GeneratedColumn<String>(
+        'partOfSpeech',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.string,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL CHECK (partOfSpeech IN (\'adjective\', \'adverb\', \'conjunction\', \'interjection\', \'irregular\', \'noun\', \'numeral\', \'preposition\', \'pronoun\', \'verb\'))',
+      );
   static const i0.VerificationMeta _stemMeta = const i0.VerificationMeta(
     'stem',
   );
@@ -1848,8 +1897,8 @@ class MorphologicalDetailInflections extends i0.Table
   bool get isStrict => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(form, item, cnt)',
-    'FOREIGN KEY(form, item)REFERENCES MorphologicalDetails(form, item)',
+    'PRIMARY KEY (form, item, cnt)',
+    'FOREIGN KEY (form, item) REFERENCES MorphologicalDetails(form, item)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -2492,8 +2541,8 @@ class CountableWordCandidateAnalyses extends i0.Table
   bool get isStrict => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(workId, idx, componentOrdinal, form, item)',
-    'FOREIGN KEY(form, item)REFERENCES MorphologicalDetails(form, item)',
+    'PRIMARY KEY (workId, idx, componentOrdinal, form, item)',
+    'FOREIGN KEY (form, item) REFERENCES MorphologicalDetails(form, item)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -3319,8 +3368,7 @@ class MorphologyPeek
   String get entityName => 'morphology.Peek';
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
-    i0.SqlDialect.sqlite:
-        'CREATE VIEW "morphology.Peek" AS SELECT Infl.form AS form, CASE WHEN Infl.partOfSpeech IN (\'adjective\', \'noun\') AND Infl.verbForm IS NOT NULL THEN NULL ELSE Infl.partOfSpeech END AS partOfSpeech, MorphologicalDetails.dictionaryRef AS dictionaryRef, MorphologicalDetails.sublemma AS sublemma, CASE Infl.partOfSpeech WHEN \'adjective\' THEN COALESCE(IIF(Infl.verbForm IS NULL AND Infl.segmentsInfo IN (\'irregular\', \'indeclinable\'), Infl.segmentsInfo, NULL), Infl.verbForm) WHEN \'adverb\' THEN IIF(Infl.suffix IS NOT NULL, \'-\' || Infl.suffix || \' suffix\', NULL) WHEN \'conjunction\' THEN NULL WHEN \'interjection\' THEN NULL WHEN \'irregular\' THEN Infl.segmentsInfo WHEN \'noun\' THEN COALESCE(Infl.verbForm, Infl.declension || \' declension\') WHEN \'numeral\' THEN NULL WHEN \'preposition\' THEN NULL WHEN \'pronoun\' THEN NULL WHEN \'verb\' THEN Infl.segmentsInfo END AS additional, Infl.item AS item, Infl.cnt AS cnt FROM MorphologicalDetailInflections AS Infl INNER JOIN MorphologicalDetails ON Infl.form = MorphologicalDetails.form AND Infl.item = MorphologicalDetails.item ORDER BY Infl.form, Infl.item, Infl.cnt',
+    i0.SqlDialect.sqlite: 'CREATE VIEW "morphology.Peek" AS SELECT Infl.form AS form, CASE WHEN Infl.partOfSpeech IN (\'adjective\', \'noun\') AND Infl.verbForm IS NOT NULL THEN NULL ELSE Infl.partOfSpeech END AS partOfSpeech, MorphologicalDetails.dictionaryRef AS dictionaryRef, MorphologicalDetails.sublemma AS sublemma, CASE Infl.partOfSpeech WHEN \'adjective\' THEN COALESCE(IIF(Infl.verbForm IS NULL AND Infl.segmentsInfo IN (\'irregular\', \'indeclinable\'), Infl.segmentsInfo, NULL), Infl.verbForm) WHEN \'adverb\' THEN IIF(Infl.suffix IS NOT NULL, \'-\' || Infl.suffix || \' suffix\', NULL) WHEN \'conjunction\' THEN NULL WHEN \'interjection\' THEN NULL WHEN \'irregular\' THEN Infl.segmentsInfo WHEN \'noun\' THEN COALESCE(Infl.verbForm, Infl.declension || \' declension\') WHEN \'numeral\' THEN NULL WHEN \'preposition\' THEN NULL WHEN \'pronoun\' THEN NULL WHEN \'verb\' THEN Infl.segmentsInfo END AS additional, Infl.item AS item, Infl.cnt AS cnt FROM MorphologicalDetailInflections AS Infl INNER JOIN MorphologicalDetails ON Infl.form = MorphologicalDetails.form AND Infl.item = MorphologicalDetails.item ORDER BY Infl.form, Infl.item, Infl.cnt',
   };
   @override
   MorphologyPeek get asDslTable => this;
@@ -3515,8 +3563,7 @@ class MorphologyLookupFormCandidateInflections
   String get entityName => 'morphology.LookupFormCandidateInflections';
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
-    i0.SqlDialect.sqlite:
-        'CREATE VIEW "morphology.LookupFormCandidateInflections" AS SELECT Candidate.workId, Candidate.idx, Infl.form, Infl.item, Infl.cnt FROM CountableWordCandidateAnalyses AS Candidate INNER JOIN MorphologicalDetailInflections AS Infl ON Infl.form = Candidate.form AND Infl.item = Candidate.item WHERE Candidate.componentOrdinal = 0',
+    i0.SqlDialect.sqlite: 'CREATE VIEW "morphology.LookupFormCandidateInflections" AS SELECT Candidate.workId, Candidate.idx, Infl.form, Infl.item, Infl.cnt FROM CountableWordCandidateAnalyses AS Candidate INNER JOIN MorphologicalDetailInflections AS Infl ON Infl.form = Candidate.form AND Infl.item = Candidate.item WHERE Candidate.componentOrdinal = 0',
   };
   @override
   MorphologyLookupFormCandidateInflections get asDslTable => this;
@@ -3596,6 +3643,7 @@ class MorphologyLookupFormCandidateInflections
   Set<String> get readTables => const {
     'CountableWordCandidateAnalyses',
     'MorphologicalDetailInflections',
+    'MorphologicalDetails',
   };
 }
 
@@ -3633,8 +3681,7 @@ class MorphologyAnalyses extends i0.ViewInfo<i1.MorphologyAnalyses, i4.Analysis>
   String get entityName => 'morphology.Analyses';
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
-    i0.SqlDialect.sqlite:
-        'CREATE VIEW "morphology.Analyses" AS SELECT Infl.form, Infl.item, Infl.cnt, Infl.macronizedForm, MorphologicalDetails.dictionaryRef, MorphologicalDetails.sublemma, Infl.partOfSpeech, Infl.stem, Infl.suffix, Infl.segmentsInfo, Infl.gender, Infl.number, Infl.declension, Infl.gramCase, Infl.verbForm, Infl.tense, Infl.voice, Infl.person, Peek.additional FROM MorphologicalDetailInflections AS Infl INNER JOIN MorphologicalDetails ON Infl.form = MorphologicalDetails.form AND Infl.item = MorphologicalDetails.item INNER JOIN "morphology.Peek" AS Peek ON Infl.form = Peek.form AND Infl.item = Peek.item AND Infl.cnt = Peek.cnt',
+    i0.SqlDialect.sqlite: 'CREATE VIEW "morphology.Analyses" AS SELECT Infl.form, Infl.item, Infl.cnt, Infl.macronizedForm, MorphologicalDetails.dictionaryRef, MorphologicalDetails.sublemma, Infl.partOfSpeech, Infl.stem, Infl.suffix, Infl.segmentsInfo, Infl.gender, Infl.number, Infl.declension, Infl.gramCase, Infl.verbForm, Infl.tense, Infl.voice, Infl.person, Peek.additional FROM MorphologicalDetailInflections AS Infl INNER JOIN MorphologicalDetails ON Infl.form = MorphologicalDetails.form AND Infl.item = MorphologicalDetails.item INNER JOIN "morphology.Peek" AS Peek ON Infl.form = Peek.form AND Infl.item = Peek.item AND Infl.cnt = Peek.cnt',
   };
   @override
   MorphologyAnalyses get asDslTable => this;
@@ -3859,7 +3906,7 @@ class MorphAnalysisDrift extends i5.ModularAccessor {
     return customInsert(
       'INSERT INTO SearchableMorphDetInflections (form, macronizedForm, formInVowelLetters, macronizedFormInVowelLetters, item, cnt) SELECT form, macronizedForm, IIF(form GLOB \'*[jvJV]*\', "REPLACE"("REPLACE"("REPLACE"("REPLACE"(form, \'j\', \'i\'), \'J\', \'I\'), \'v\', \'u\'), \'V\', \'U\'), NULL), IIF(macronizedForm GLOB \'*[jvJV]*\', "REPLACE"("REPLACE"("REPLACE"("REPLACE"(macronizedForm, \'j\', \'i\'), \'J\', \'I\'), \'v\', \'u\'), \'V\', \'U\'), NULL), item, cnt FROM MorphologicalDetailInflections',
       variables: [],
-      updates: {searchableMorphDetInflections},
+      updates: {this.searchableMorphDetInflections},
     );
   }
 
@@ -3868,9 +3915,9 @@ class MorphAnalysisDrift extends i5.ModularAccessor {
       'SELECT Peek.*, Search.macronizedForm FROM SearchableMorphDetInflections AS Search INNER JOIN "morphology.Peek" AS Peek ON Search.form = Peek.form AND Search.item = Peek.item AND Search.cnt = Peek.cnt WHERE Search.form MATCH ?1 ORDER BY BM25(SearchableMorphDetInflections), Peek.form, Peek.item, Peek.cnt',
       variables: [i0.Variable<String>(var1)],
       readsFrom: {
-        searchableMorphDetInflections,
-        morphologicalDetailInflections,
-        morphologicalDetails,
+        this.searchableMorphDetInflections,
+        this.morphologicalDetailInflections,
+        this.morphologicalDetails,
       },
     ).map(
       (i0.QueryRow row) => i6.Result(
@@ -3891,9 +3938,9 @@ class MorphAnalysisDrift extends i5.ModularAccessor {
       'SELECT Peek.*, Search.macronizedForm FROM SearchableMorphDetInflections AS Search INNER JOIN "morphology.Peek" AS Peek ON Search.form = Peek.form AND Search.item = Peek.item AND Search.cnt = Peek.cnt WHERE Search.form LIKE ?1 ORDER BY Peek.form, Peek.item, Peek.cnt',
       variables: [i0.Variable<String>(var1)],
       readsFrom: {
-        searchableMorphDetInflections,
-        morphologicalDetailInflections,
-        morphologicalDetails,
+        this.searchableMorphDetInflections,
+        this.morphologicalDetailInflections,
+        this.morphologicalDetails,
       },
     ).map(
       (i0.QueryRow row) => i6.Result(
@@ -3916,9 +3963,9 @@ class MorphAnalysisDrift extends i5.ModularAccessor {
       'SELECT Peek.*, Search.macronizedForm FROM SearchableMorphDetInflections AS Search INNER JOIN "morphology.Peek" AS Peek ON Search.form = Peek.form AND Search.item = Peek.item AND Search.cnt = Peek.cnt WHERE Search.macronizedForm MATCH ?1 ORDER BY BM25(SearchableMorphDetInflections), Peek.form, Peek.item, Peek.cnt',
       variables: [i0.Variable<String>(var1)],
       readsFrom: {
-        searchableMorphDetInflections,
-        morphologicalDetailInflections,
-        morphologicalDetails,
+        this.searchableMorphDetInflections,
+        this.morphologicalDetailInflections,
+        this.morphologicalDetails,
       },
     ).map(
       (i0.QueryRow row) => i6.Result(
@@ -3941,9 +3988,9 @@ class MorphAnalysisDrift extends i5.ModularAccessor {
       'SELECT Peek.*, Search.macronizedForm FROM SearchableMorphDetInflections AS Search INNER JOIN "morphology.Peek" AS Peek ON Search.form = Peek.form AND Search.item = Peek.item AND Search.cnt = Peek.cnt WHERE Search.macronizedForm LIKE ?1 ORDER BY Peek.form, Peek.item, Peek.cnt',
       variables: [i0.Variable<String>(var1)],
       readsFrom: {
-        searchableMorphDetInflections,
-        morphologicalDetailInflections,
-        morphologicalDetails,
+        this.searchableMorphDetInflections,
+        this.morphologicalDetailInflections,
+        this.morphologicalDetails,
       },
     ).map(
       (i0.QueryRow row) => i6.Result(
@@ -3966,9 +4013,9 @@ class MorphAnalysisDrift extends i5.ModularAccessor {
       'SELECT Peek.*, Search.macronizedForm FROM SearchableMorphDetInflections AS Search INNER JOIN "morphology.Peek" AS Peek ON Search.form = Peek.form AND Search.item = Peek.item AND Search.cnt = Peek.cnt WHERE Search.formInVowelLetters MATCH ?1 ORDER BY BM25(SearchableMorphDetInflections), Peek.form, Peek.item, Peek.cnt',
       variables: [i0.Variable<String>(var1)],
       readsFrom: {
-        searchableMorphDetInflections,
-        morphologicalDetailInflections,
-        morphologicalDetails,
+        this.searchableMorphDetInflections,
+        this.morphologicalDetailInflections,
+        this.morphologicalDetails,
       },
     ).map(
       (i0.QueryRow row) => i6.Result(
@@ -3991,9 +4038,9 @@ class MorphAnalysisDrift extends i5.ModularAccessor {
       'SELECT Peek.*, Search.macronizedForm FROM SearchableMorphDetInflections AS Search INNER JOIN "morphology.Peek" AS Peek ON Search.form = Peek.form AND Search.item = Peek.item AND Search.cnt = Peek.cnt WHERE Search.formInVowelLetters LIKE ?1 ORDER BY Peek.form, Peek.item, Peek.cnt',
       variables: [i0.Variable<String>(var1)],
       readsFrom: {
-        searchableMorphDetInflections,
-        morphologicalDetailInflections,
-        morphologicalDetails,
+        this.searchableMorphDetInflections,
+        this.morphologicalDetailInflections,
+        this.morphologicalDetails,
       },
     ).map(
       (i0.QueryRow row) => i6.Result(
@@ -4015,9 +4062,9 @@ class MorphAnalysisDrift extends i5.ModularAccessor {
       'SELECT Peek.*, Search.macronizedForm FROM SearchableMorphDetInflections AS Search INNER JOIN "morphology.Peek" AS Peek ON Search.form = Peek.form AND Search.item = Peek.item AND Search.cnt = Peek.cnt WHERE Search.macronizedFormInVowelLetters MATCH ?1 ORDER BY BM25(SearchableMorphDetInflections), Peek.form, Peek.item, Peek.cnt',
       variables: [i0.Variable<String>(var1)],
       readsFrom: {
-        searchableMorphDetInflections,
-        morphologicalDetailInflections,
-        morphologicalDetails,
+        this.searchableMorphDetInflections,
+        this.morphologicalDetailInflections,
+        this.morphologicalDetails,
       },
     ).map(
       (i0.QueryRow row) => i6.Result(
@@ -4039,9 +4086,9 @@ class MorphAnalysisDrift extends i5.ModularAccessor {
       'SELECT Peek.*, Search.macronizedForm FROM SearchableMorphDetInflections AS Search INNER JOIN "morphology.Peek" AS Peek ON Search.form = Peek.form AND Search.item = Peek.item AND Search.cnt = Peek.cnt WHERE Search.macronizedFormInVowelLetters LIKE ?1 ORDER BY Peek.form, Peek.item, Peek.cnt',
       variables: [i0.Variable<String>(var1)],
       readsFrom: {
-        searchableMorphDetInflections,
-        morphologicalDetailInflections,
-        morphologicalDetails,
+        this.searchableMorphDetInflections,
+        this.morphologicalDetailInflections,
+        this.morphologicalDetails,
       },
     ).map(
       (i0.QueryRow row) => i6.Result(
@@ -4061,7 +4108,7 @@ class MorphAnalysisDrift extends i5.ModularAccessor {
     return customSelect(
       'SELECT form, item, cnt FROM MorphologicalDetailInflections WHERE form = ?1 ORDER BY form, item, cnt',
       variables: [i0.Variable<String>(var1)],
-      readsFrom: {morphologicalDetailInflections},
+      readsFrom: {this.morphologicalDetailInflections},
     ).map(
       (i0.QueryRow row) => i4.AnalysisKey.fromSql(
         form: row.read<String>('form'),
@@ -4084,8 +4131,9 @@ class MorphAnalysisDrift extends i5.ModularAccessor {
         i0.Variable<int>(var2),
       ],
       readsFrom: {
-        countableWordCandidateAnalyses,
-        morphologicalDetailInflections,
+        this.countableWordCandidateAnalyses,
+        this.morphologicalDetailInflections,
+        this.morphologicalDetails,
       },
     ).map(
       (i0.QueryRow row) => i4.AnalysisKey.fromSql(
@@ -4100,42 +4148,41 @@ class MorphAnalysisDrift extends i5.ModularAccessor {
     return customSelect(
       'SELECT * FROM "morphology.Analyses"',
       variables: [],
-      readsFrom: {morphologicalDetailInflections, morphologicalDetails},
-    ).asyncMap(morphologyAnalyses.mapFromRow);
+      readsFrom: {
+        this.morphologicalDetailInflections,
+        this.morphologicalDetails,
+      },
+    ).asyncMap(this.morphologyAnalyses.mapFromRow);
   }
 
   i1.SearchableMorphDetInflections get searchableMorphDetInflections =>
-      i5.ReadDatabaseContainer(
-        attachedDatabase,
-      ).resultSet<i1.SearchableMorphDetInflections>(
-        'SearchableMorphDetInflections',
-      );
+      i5.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.SearchableMorphDetInflections>(
+            'SearchableMorphDetInflections',
+          );
   i1.MorphologicalDetailInflections get morphologicalDetailInflections =>
-      i5.ReadDatabaseContainer(
-        attachedDatabase,
-      ).resultSet<i1.MorphologicalDetailInflections>(
-        'MorphologicalDetailInflections',
-      );
-  i1.MorphologyPeek get morphologyPeek => i5.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.MorphologyPeek>('morphology.Peek');
-  i1.MorphologicalDetails get morphologicalDetails => i5.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.MorphologicalDetails>('MorphologicalDetails');
+      i5.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.MorphologicalDetailInflections>(
+            'MorphologicalDetailInflections',
+          );
+  i1.MorphologyPeek get morphologyPeek =>
+      i5.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.MorphologyPeek>('morphology.Peek');
+  i1.MorphologicalDetails get morphologicalDetails =>
+      i5.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.MorphologicalDetails>('MorphologicalDetails');
   i1.MorphologyLookupFormCandidateInflections
   get morphologyLookupFormCandidateInflections =>
-      i5.ReadDatabaseContainer(
-        attachedDatabase,
-      ).resultSet<i1.MorphologyLookupFormCandidateInflections>(
-        'morphology.LookupFormCandidateInflections',
-      );
+      i5.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.MorphologyLookupFormCandidateInflections>(
+            'morphology.LookupFormCandidateInflections',
+          );
   i1.CountableWordCandidateAnalyses get countableWordCandidateAnalyses =>
-      i5.ReadDatabaseContainer(
-        attachedDatabase,
-      ).resultSet<i1.CountableWordCandidateAnalyses>(
-        'CountableWordCandidateAnalyses',
-      );
-  i1.MorphologyAnalyses get morphologyAnalyses => i5.ReadDatabaseContainer(
-    attachedDatabase,
-  ).resultSet<i1.MorphologyAnalyses>('morphology.Analyses');
+      i5.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.CountableWordCandidateAnalyses>(
+            'CountableWordCandidateAnalyses',
+          );
+  i1.MorphologyAnalyses get morphologyAnalyses =>
+      i5.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.MorphologyAnalyses>('morphology.Analyses');
 }

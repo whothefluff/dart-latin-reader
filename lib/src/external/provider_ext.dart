@@ -6,7 +6,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderBase;
 import 'package:flutter_riverpod/src/internals.dart'
-    show $FutureModifier, $ProviderBaseImpl, NodeInternal, ProviderElement;
+    show $FutureModifier, $ProviderBaseImpl, ContainerReadElement, ProviderElement;
 
 /// Leaves a failed provider to a manual retry.
 ///
@@ -55,7 +55,7 @@ extension RetryFailuresExtension on ProviderContainer {
 
   /// Returns the element of [provider], if it has one.
   Iterable<ProviderElement> _elementHereOrInAParentContainer(ProviderBase<Object?> provider) => [
-    if (exists(provider)) readProviderElement(provider as $ProviderBaseImpl<Object?>),
+    if (read(provider.exists)) readProviderElement(provider as $ProviderBaseImpl<Object?>),
   ];
 
   /// [element] and all its dependencies, each included once.

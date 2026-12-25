@@ -10,6 +10,7 @@ List<RouteBase> get $appRoutes => [$settingsRoute, $mainRoute];
 
 RouteBase get $settingsRoute => GoRouteData.$route(
   path: '/settings/:tab',
+  hasOverriddenOnExit: false,
   factory: $SettingsRoute._fromState,
 );
 
@@ -42,17 +43,24 @@ RouteBase get $mainRoute => StatefulShellRouteData.$route(
   branches: [
     StatefulShellBranchData.$branch(
       routes: [
-        GoRouteData.$route(path: '/library', factory: $LibraryRoute._fromState),
+        GoRouteData.$route(
+          path: '/library',
+          hasOverriddenOnExit: false,
+          factory: $LibraryRoute._fromState,
+        ),
         GoRouteData.$route(
           path: '/library/authors',
+          hasOverriddenOnExit: false,
           factory: $AuthorsRoute._fromState,
           routes: [
             GoRouteData.$route(
               path: ':authorId',
+              hasOverriddenOnExit: false,
               factory: $AuthorDetailsRoute._fromState,
               routes: [
                 GoRouteData.$route(
                   path: 'works/:workId',
+                  hasOverriddenOnExit: false,
                   factory: $AuthorWorkDetailsRoute._fromState,
                 ),
               ],
@@ -61,16 +69,19 @@ RouteBase get $mainRoute => StatefulShellRouteData.$route(
         ),
         GoRouteData.$route(
           path: '/library/works',
+          hasOverriddenOnExit: false,
           factory: $WorksRoute._fromState,
           routes: [
             GoRouteData.$route(
               path: ':workId',
+              hasOverriddenOnExit: false,
               factory: $WorkDetailsRoute._fromState,
             ),
           ],
         ),
         GoRouteData.$route(
           path: '/library/reader/:workId',
+          hasOverriddenOnExit: false,
           factory: $ReaderRoute._fromState,
         ),
       ],
@@ -79,14 +90,17 @@ RouteBase get $mainRoute => StatefulShellRouteData.$route(
       routes: [
         GoRouteData.$route(
           path: '/dictionaries',
+          hasOverriddenOnExit: false,
           factory: $DictionariesRoute._fromState,
           routes: [
             GoRouteData.$route(
               path: ':dictionaryId',
+              hasOverriddenOnExit: false,
               factory: $DictionaryEntriesRoute._fromState,
               routes: [
                 GoRouteData.$route(
                   path: 'entries/:entryKey',
+                  hasOverriddenOnExit: false,
                   factory: $DictionaryEntryRoute._fromState,
                 ),
               ],
@@ -99,6 +113,7 @@ RouteBase get $mainRoute => StatefulShellRouteData.$route(
       routes: [
         GoRouteData.$route(
           path: '/word-frequency',
+          hasOverriddenOnExit: false,
           factory: $WordFrequencyRoute._fromState,
         ),
       ],
@@ -107,10 +122,12 @@ RouteBase get $mainRoute => StatefulShellRouteData.$route(
       routes: [
         GoRouteData.$route(
           path: '/morph-search',
+          hasOverriddenOnExit: false,
           factory: $MorphologicalSearchRoute._fromState,
         ),
         GoRouteData.$route(
           path: '/morph-detail/:keys',
+          hasOverriddenOnExit: false,
           factory: $MorphologicalDataRoute._fromState,
         ),
       ],
@@ -119,10 +136,12 @@ RouteBase get $mainRoute => StatefulShellRouteData.$route(
       routes: [
         GoRouteData.$route(
           path: '/concordance',
+          hasOverriddenOnExit: false,
           factory: $ConcordanceRoute._fromState,
           routes: [
             GoRouteData.$route(
               path: 'hits',
+              hasOverriddenOnExit: false,
               factory: $ConcordanceHitsRoute._fromState,
             ),
           ],

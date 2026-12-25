@@ -133,6 +133,9 @@ What makes them fail, besides analyze and tests:
 - **Checks:** unformatted code. Format the files you change (format on save does it). Don't run `dart format .`: it also reformats generated files, which then fail **Generated code**.
 - **Generated code:** committed generated files that don't match what `flutter pub get` (l10n) and `dart run build_runner build --delete-conflicting-outputs` produce. Run both and commit what changes.
 - **Integration tests:** a tab that fails on the real data (see [Integration tests](#integration-tests)). The job's log has each error with its stack trace.
+- **Any job that tests or builds the app:** a failed download of SQLite.
+  The `sqlite3` package takes its library from its releases on GitHub at the first test or build of a job.
+  Re-run the failed jobs.
 
 ## Owner only: signing key and secrets
 

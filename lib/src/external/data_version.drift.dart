@@ -3,16 +3,14 @@
 import 'package:drift/drift.dart' as i0;
 import 'package:latin_reader/src/external/data_version.drift.dart' as i1;
 
-typedef $DataVersionCreateCompanionBuilder =
-    i1.DataVersionCompanion Function({
-      i0.Value<int> idx,
-      i0.Value<String> createdAt,
-    });
-typedef $DataVersionUpdateCompanionBuilder =
-    i1.DataVersionCompanion Function({
-      i0.Value<int> idx,
-      i0.Value<String> createdAt,
-    });
+typedef $DataVersionCreateCompanionBuilder = i1.DataVersionCompanion Function({
+  i0.Value<int> idx,
+  i0.Value<String> createdAt,
+});
+typedef $DataVersionUpdateCompanionBuilder = i1.DataVersionCompanion Function({
+  i0.Value<int> idx,
+  i0.Value<String> createdAt,
+});
 
 class $DataVersionFilterComposer
     extends i0.Composer<i0.GeneratedDatabase, i1.DataVersion> {
@@ -103,21 +101,25 @@ class $DataVersionTableManager
               i1.$DataVersionOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               i1.$DataVersionAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                i0.Value<int> idx = const i0.Value.absent(),
-                i0.Value<String> createdAt = const i0.Value.absent(),
-              }) => i1.DataVersionCompanion(idx: idx, createdAt: createdAt),
-          createCompanionCallback:
-              ({
-                i0.Value<int> idx = const i0.Value.absent(),
-                i0.Value<String> createdAt = const i0.Value.absent(),
-              }) => i1.DataVersionCompanion.insert(
-                idx: idx,
-                createdAt: createdAt,
-              ),
+          updateCompanionCallback: ({
+            i0.Value<int> idx = const i0.Value.absent(),
+            i0.Value<String> createdAt = const i0.Value.absent(),
+          }) => i1.DataVersionCompanion(idx: idx, createdAt: createdAt),
+          createCompanionCallback: ({
+            i0.Value<int> idx = const i0.Value.absent(),
+            i0.Value<String> createdAt = const i0.Value.absent(),
+          }) => i1.DataVersionCompanion.insert(idx: idx, createdAt: createdAt),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), i0.BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<i1.DataVersion, i1.DataVersionData>(table),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.DataVersion,
+                    i1.DataVersionData
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -227,7 +229,7 @@ class DataVersion extends i0.Table
   @override
   bool get isStrict => true;
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(idx)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (idx)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -417,8 +419,7 @@ class LatestDataVersion
   String get entityName => 'LatestDataVersion';
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
-    i0.SqlDialect.sqlite:
-        'CREATE VIEW LatestDataVersion AS SELECT * FROM DataVersion ORDER BY idx DESC LIMIT 1',
+    i0.SqlDialect.sqlite: 'CREATE VIEW LatestDataVersion AS SELECT * FROM DataVersion ORDER BY idx DESC LIMIT 1',
   };
   @override
   LatestDataVersion get asDslTable => this;

@@ -50,7 +50,7 @@ abstract class _$FrequencyViewSettingsNotifier
   FutureOr<FrequencySettings> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<AsyncValue<FrequencySettings>, FrequencySettings>;
     final element =
@@ -61,6 +61,6 @@ abstract class _$FrequencyViewSettingsNotifier
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
