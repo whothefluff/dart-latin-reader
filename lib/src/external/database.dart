@@ -8,7 +8,6 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:sqlite3/sqlite3.dart' show sqlite3;
-import 'package:sqlite3_flutter_libs/sqlite3_flutter_libs.dart';
 
 import '../../app_config.dart';
 import '../../logger.dart';
@@ -128,9 +127,6 @@ class AppDb extends $AppDb {
 LazyDatabase _openConnection() => LazyDatabase(() async {
   final file = await _databaseFile();
   log.info(() => 'Using database at ${file.path}');
-  if (Platform.isAndroid) {
-    await applyWorkaroundToOpenSqlite3OnOldAndroidVersions();
-  }
   sqlite3.tempDirectory = (await getTemporaryDirectory()).path;
   return NativeDatabase.createInBackground(
     file,
