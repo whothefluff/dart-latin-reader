@@ -29,10 +29,10 @@ class SearchTerm {
   }
 
   const SearchTerm._({
-    required String text,
+    required this._text,
     required this.useLike,
     required this.hasMacrons,
-  }) : _text = text;
+  });
 
   /// The `LIKE` pattern if [useLike], otherwise the text to find anywhere
   final String _text;

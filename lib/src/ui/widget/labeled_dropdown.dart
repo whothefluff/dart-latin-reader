@@ -9,8 +9,8 @@ class LabeledDropdown<T> extends StatelessWidget {
     required this.label,
     required this.value,
     required this.labelsByValue,
-    required ValueChanged<T>? onChanged,
-  }) : _onChanged = onChanged;
+    required this._onChanged,
+  });
 
   final String label;
   final T value;

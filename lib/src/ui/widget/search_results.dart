@@ -13,8 +13,8 @@ class SearchResults<T> extends ConsumerWidget {
   const SearchResults({
     super.key,
     required this.provider,
-    required Iterable<Widget> Function(T found) tiles,
-  }) : _tiles = tiles;
+    required this._tiles,
+  });
 
   final ProviderBase<AsyncValue<T>> provider;
 

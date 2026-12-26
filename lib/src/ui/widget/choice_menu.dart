@@ -7,9 +7,9 @@ class ChoiceMenu<T> extends StatelessWidget {
     required this.labelsByChoice,
     this.current,
     this.menuStyle,
-    required ValueChanged<T>? onPicked,
+    required this._onPicked,
     required this.buttonBuilder,
-  }) : _onPicked = onPicked;
+  });
 
   final Map<T, String> labelsByChoice;
 

@@ -8,8 +8,8 @@ class CompactDropdown<T> extends StatelessWidget {
     super.key,
     required this.value,
     required this.labelsByValue,
-    required ValueChanged<T>? onChanged,
-  }) : _onChanged = onChanged;
+    required this._onChanged,
+  });
 
   final T value;
   final Map<T, String> labelsByValue;

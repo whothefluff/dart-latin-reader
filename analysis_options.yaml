@@ -151,9 +151,6 @@ analyzer:
   # https://dart.dev/guides/language/analysis-options
 
   errors:
-    # TODO(whothefluff): remove once the generators' analyzer supports private named parameters.
-    #  The lint asks for these
-    prefer_initializing_formals: ignore
     unnecessary_this: ignore
   language:
     # no_dynamic_casts leaves out constructor initializers, indexes and asserts
