@@ -94,9 +94,6 @@ class AppState extends ConsumerState<App> {
             highContrast: true,
           ),
           themeMode: settings.themeMode,
-          // TODO(whothefluff): remove after upgrading to Flutter 3.50: it brings this scope itself.
-          //  Without it, Tab and Esc do nothing once a page has dropped its focus
-          builder: (_, router) => FocusScope(autofocus: true, child: router!),
         ),
         error: (error, stack) => MaterialApp(
           home: SafeBodyScaffold(
