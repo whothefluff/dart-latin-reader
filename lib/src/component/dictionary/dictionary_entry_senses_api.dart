@@ -86,8 +86,8 @@ class EntrySense {
   EntrySense({
     required this.prettyLevel,
     required this.content,
-    required List<EntrySenseQuote> quotes,
-  }) : _quotes = quotes;
+    required this._quotes,
+  });
 
   final String prettyLevel;
   final String content;

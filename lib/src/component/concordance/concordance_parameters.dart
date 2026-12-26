@@ -57,8 +57,8 @@ class ConcordanceParameters {
     required this.toIdx,
     required this.isTitleValues,
     required this.sortNeighbour,
-    required int workCount,
-  }) : _workCount = workCount;
+    required this._workCount,
+  });
 
   /// JSON array of work IDs
   final String works;

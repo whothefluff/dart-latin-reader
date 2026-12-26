@@ -76,14 +76,11 @@ class WorkDetails {
     required this.numberOfWords,
     required this.authorId,
     required this.authorName,
-    required SemivowelForm uvLowercase,
-    required SemivowelForm uvCapitals,
-    required SemivowelForm ijLowercase,
-    required SemivowelForm ijCapitals,
-  }) : _uvLowercase = uvLowercase,
-       _uvCapitals = uvCapitals,
-       _ijLowercase = ijLowercase,
-       _ijCapitals = ijCapitals;
+    required this._uvLowercase,
+    required this._uvCapitals,
+    required this._ijLowercase,
+    required this._ijCapitals,
+  });
 
   /// Highest WorkContents.idx in the work, counting punctuation. Inclusive.
   final int lastIndex;
