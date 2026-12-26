@@ -133,6 +133,7 @@ linter:
     - omit_obvious_property_types
     - async_return_with_no_await
     - no_dynamic_casts
+    - future_sync_value
 #experimental
     - annotate_redeclares
     - avoid_futureor_void
