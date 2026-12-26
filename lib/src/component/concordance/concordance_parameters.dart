@@ -189,9 +189,10 @@ Set<String> _spellings(String text, {required bool exactCase}) {
 }
 
 /// [text] as typed, in the alphabet of the match columns: macrons as single
-/// characters, no breves, no ligatures
+/// characters, one space between words, no breves, no ligatures
 String _typed(String text) => text
     .trim()
+    .replaceAll(RegExp(r'\s+'), ' ')
     .replaceAllMapped(
       RegExp('([aeiouyAEIOUY])\u0304'),
       (match) => _macronized[match[1]]!,

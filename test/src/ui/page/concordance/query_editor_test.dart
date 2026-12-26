@@ -114,20 +114,24 @@ void main() {
     expect(searched?.slots, [const FormCriterion('uoluit', exactCase: true)]);
   });
 
-  testWidgets('a form field takes one word, and Search waits until it has one', (tester) async {
+  testWidgets('a form field takes one word or several, and Search waits for the first', (
+    tester,
+  ) async {
     ConcordanceQuery? searched;
     await _pumpEditor(tester, null, (query) => searched = query);
     bool canSearch() => tester.widget<ButtonStyleButton>(_searchButton).enabled;
 
-    await tester.enterText(_formField, 'puellam videt');
+    await tester.enterText(_formField, ' ');
     await tester.pump();
     expect(canSearch(), isFalse);
 
-    await tester.enterText(_formField, 'puellam');
-    await tester.pump();
-    expect(canSearch(), isTrue);
-    await _tapSearch(tester);
-    expect(searched?.slots, [const FormCriterion('puellam')]);
+    for (final form in ['puellam', 'centum octoginta']) {
+      await tester.enterText(_formField, form);
+      await tester.pump();
+      expect(canSearch(), isTrue, reason: form);
+      await _tapSearch(tester);
+      expect(searched?.slots, [FormCriterion(form)]);
+    }
   });
 
   testWidgets('a picked lemma shows no suggestions when its field gets the focus again', (

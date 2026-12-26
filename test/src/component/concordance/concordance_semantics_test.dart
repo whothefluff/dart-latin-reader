@@ -90,6 +90,16 @@ void main() {
     expect(await starts([const FormCriterion('populus'), const FormCriterion('que')]), isEmpty);
   });
 
+  test('a numeral of several words is found by all of them, in one form', () async {
+    await token(db, 0, 'CLXXX', type: 3, expansion: 'centum octōgintā');
+    await token(db, 1, 'centum');
+    await token(db, 2, 'octoginta', macron: 'octōgintā');
+    expect(await starts([const FormCriterion('centum octoginta')]), [0]);
+    expect(await starts([const FormCriterion('centum  octoginta')]), [0]);
+    expect(await starts([const FormCriterion('centum octōgintā')], macrons: true), [0]);
+    expect(await starts(const [FormCriterion('centum'), FormCriterion('octoginta')]), [1]);
+  });
+
   test('with macrons on, a host is found by its own macrons', () async {
     await token(db, 0, 'rosaque', macron: 'rosāque', enclitic: 'que');
     expect(await starts([const FormCriterion('rosā')], macrons: true), [0]);
