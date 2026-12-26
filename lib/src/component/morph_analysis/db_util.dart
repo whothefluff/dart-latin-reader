@@ -16,7 +16,7 @@ final operations = [
     },
     insert: (AppDb db) async {
       final csvData = await db.csvSource.loadString('morphological_details.csv');
-      final rows = const CsvParser.withAutoDetectedSettings().convert(csvData);
+      final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
       await db.batch((b) {
         //ignore these entries, which won't have inflections anyway
         bool dictRefIsSet(List<dynamic> x) => x[2].toString().isNotEmpty;
@@ -45,7 +45,7 @@ final operations = [
     },
     insert: (AppDb db) async {
       final csvData = await db.csvSource.loadString('morphological_detail_inflections.csv');
-      final rows = const CsvParser.withAutoDetectedSettings().convert(csvData);
+      final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
       await db.batch(
         (b) => b.insertAll(
           db.morphologicalDetailInflections,
