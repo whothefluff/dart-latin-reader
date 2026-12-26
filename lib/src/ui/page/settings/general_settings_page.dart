@@ -387,7 +387,7 @@ class _ImageColorsDialog extends StatefulWidget {
 
 class _ImageColorsDialogState extends State<_ImageColorsDialog> {
   //
-  static const _shownImageHeight = 140.0;
+  static const _shownImageHeight = 140;
   late Color _chosen = widget.colors.best;
 
   @override
@@ -406,8 +406,9 @@ class _ImageColorsDialogState extends State<_ImageColorsDialog> {
               borderRadius: BorderRadius.circular(12),
               child: Image.memory(
                 widget.image,
-                height: _shownImageHeight,
-                cacheHeight: (_shownImageHeight * MediaQuery.devicePixelRatioOf(context)).round(),
+                height: _shownImageHeight.toDouble(),
+                cacheHeight: _shownImageHeight,
+                useLogicalCacheSize: true,
               ),
             ),
             const SizedBox(height: 16),
