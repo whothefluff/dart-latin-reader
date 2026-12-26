@@ -90,7 +90,6 @@ class PrefString implements Pref {
 
 class PrefBool implements Pref {
   const PrefBool(
-    // ignore: avoid_positional_boolean_parameters because it's domain-agnostic
     this.value,
   );
 
