@@ -301,3 +301,47 @@ c4c30508-a6cb-53eb-855b-3103aaa71fc9,EDIT,17,22764,22764,addition
 c4c30508-a6cb-53eb-855b-3103aaa71fc9,EDIT,18,36231,36231,addition
 c4c30508-a6cb-53eb-855b-3103aaa71fc9,EDIT,19,36823,36823,addition
 c4c30508-a6cb-53eb-855b-3103aaa71fc9,GAP,0,59143,59143,lost
+12dfa26f-8420-5a3f-b60a-791240c6d25c,GAP,0,123,123,lost
+12dfa26f-8420-5a3f-b60a-791240c6d25c,NOTE,0,123,123,Lines 10a ff are represented as poem 2a in some editions.
+12dfa26f-8420-5a3f-b60a-791240c6d25c,GAP,1,1630,1630,lost
+12dfa26f-8420-5a3f-b60a-791240c6d25c,NOTE,1,1616,1630,Labeled 14b in the print.
+12dfa26f-8420-5a3f-b60a-791240c6d25c,NOTE,2,2059,2150,Desunt cetera 18-20.
+12dfa26f-8420-5a3f-b60a-791240c6d25c,GAP,2,4893,4893,lost
+12dfa26f-8420-5a3f-b60a-791240c6d25c,NOTE,3,4914,4921,Lines 13-16 are  labeled as poem 51a or 51b in some editions. Merrill does not make that distinction.
+12dfa26f-8420-5a3f-b60a-791240c6d25c,GAP,3,5002,5002,lost
+12dfa26f-8420-5a3f-b60a-791240c6d25c,NOTE,4,5002,5002,Lacunam proposuit Merrill; MSS have 50.16-17
+12dfa26f-8420-5a3f-b60a-791240c6d25c,GAP,4,5015,5015,lost
+12dfa26f-8420-5a3f-b60a-791240c6d25c,GAP,5,5028,5028,lost
+12dfa26f-8420-5a3f-b60a-791240c6d25c,NOTE,5,5029,5032,Lines 6-7 (with or without a gap preceding) are labeled as 54a or 54b in some editions.
+12dfa26f-8420-5a3f-b60a-791240c6d25c,GAP,6,5110,5110,lost
+12dfa26f-8420-5a3f-b60a-791240c6d25c,NOTE,6,5128,5134,Lines 23-32 are labeled as 58b in the print edition but are presented as part of poem 55 here.
+12dfa26f-8420-5a3f-b60a-791240c6d25c,GAP,7,5775,5775,lost
+12dfa26f-8420-5a3f-b60a-791240c6d25c,GAP,8,5776,5776,lost
+12dfa26f-8420-5a3f-b60a-791240c6d25c,GAP,9,5777,5777,lost
+12dfa26f-8420-5a3f-b60a-791240c6d25c,GAP,10,5778,5778,lost
+12dfa26f-8420-5a3f-b60a-791240c6d25c,GAP,11,5908,5908,lost
+12dfa26f-8420-5a3f-b60a-791240c6d25c,GAP,12,5909,5909,lost
+12dfa26f-8420-5a3f-b60a-791240c6d25c,GAP,13,5910,5910,lost
+12dfa26f-8420-5a3f-b60a-791240c6d25c,NOTE,7,6443,6484,Youths
+12dfa26f-8420-5a3f-b60a-791240c6d25c,NOTE,8,6485,6527,Maidens
+12dfa26f-8420-5a3f-b60a-791240c6d25c,NOTE,9,6528,6603,Youths
+12dfa26f-8420-5a3f-b60a-791240c6d25c,NOTE,10,6604,6646,Maidens
+12dfa26f-8420-5a3f-b60a-791240c6d25c,NOTE,11,6647,6695,Youths
+12dfa26f-8420-5a3f-b60a-791240c6d25c,GAP,14,6704,6704,lost
+12dfa26f-8420-5a3f-b60a-791240c6d25c,NOTE,12,6696,6704,Maidens
+12dfa26f-8420-5a3f-b60a-791240c6d25c,NOTE,13,6705,6754,Youths
+12dfa26f-8420-5a3f-b60a-791240c6d25c,NOTE,14,6755,6838,Maidens
+12dfa26f-8420-5a3f-b60a-791240c6d25c,NOTE,15,6839,6921,Youths
+12dfa26f-8420-5a3f-b60a-791240c6d25c,NOTE,16,6922,6999,Youths and Maidens
+12dfa26f-8420-5a3f-b60a-791240c6d25c,GAP,15,7928,7928,lost
+12dfa26f-8420-5a3f-b60a-791240c6d25c,GAP,16,9552,9552,lost
+12dfa26f-8420-5a3f-b60a-791240c6d25c,GAP,17,10645,10645,lost
+12dfa26f-8420-5a3f-b60a-791240c6d25c,NOTE,17,11807,12122,68a in print edition. Renamed 68 here.
+12dfa26f-8420-5a3f-b60a-791240c6d25c,GAP,18,12167,12167,lost
+12dfa26f-8420-5a3f-b60a-791240c6d25c,GAP,19,12793,12793,lost
+12dfa26f-8420-5a3f-b60a-791240c6d25c,GAP,20,12794,12794,lost
+12dfa26f-8420-5a3f-b60a-791240c6d25c,NOTE,18,12123,12945,68b in print edition. Renamed 68a here.
+12dfa26f-8420-5a3f-b60a-791240c6d25c,GAP,21,13617,13617,lost
+12dfa26f-8420-5a3f-b60a-791240c6d25c,NOTE,19,13617,13617,Lines 7a ff are presented as part of poem 78b in the print edition. They are appended to poem 78 here.
+12dfa26f-8420-5a3f-b60a-791240c6d25c,GAP,22,13618,13618,lost
+12dfa26f-8420-5a3f-b60a-791240c6d25c,GAP,23,14402,14402,lost
