@@ -645,12 +645,12 @@ class _FormFieldState extends State<_FormField> {
       decoration: InputDecoration(
         labelText: 'Word form',
         hintText: 'e.g. puellam, Marcus, que',
-        helperText: draft.exactCase
+        helperText: FormCriterion(draft.text).hasSeveralWords
+            ? 'One form in several words (centum octoginta). For a phrase, add a word after it'
+            : draft.exactCase
             ? 'Only this capitalization'
             : 'Capitalized (proper nouns) or not',
-        errorText: FormCriterion(draft.text).isPhrase
-            ? 'One word only. For a phrase, add a word after it'
-            : null,
+        helperMaxLines: 3,
         border: const OutlineInputBorder(),
         isDense: true,
         suffixIcon: IconButton(

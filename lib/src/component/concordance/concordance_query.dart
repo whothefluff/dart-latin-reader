@@ -193,11 +193,10 @@ final class FormCriterion extends ConcordanceCriterion {
 
   static final _space = RegExp(r'\s');
 
-  /// Whether [text] is several words
-  bool get isPhrase => _space.hasMatch(text.trim());
+  bool get hasSeveralWords => _space.hasMatch(text.trim());
 
   @override
-  bool get isComplete => text.trim().isNotEmpty && !isPhrase;
+  bool get isComplete => text.trim().isNotEmpty;
 
   @override
   Map<String, Object?> toJsonMap() => {
