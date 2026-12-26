@@ -1310,7 +1310,7 @@ Future<void> _goToDictionaryForForm(
 
 Future<T?> _pickLemma<T>(BuildContext context, List<T> lemmas, String Function(T) labelOf) =>
     lemmas.length == 1
-    ? Future.value(lemmas.first)
+    ? Future.syncValue(lemmas.first)
     : showDialog<T>(
         context: context,
         builder: (context) => SimpleDialog(

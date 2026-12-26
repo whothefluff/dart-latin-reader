@@ -107,7 +107,7 @@ Future<void> _runOracles(AppDb db) async {
     ...conc_util.oracles,
   ];
   final checks = await oracles.fold(
-    Future<List<_Result>>.value(const []),
+    Future<List<_Result>>.syncValue(const []),
     (previous, oracle) async => [...await previous, await _check(db, oracle)],
   );
   final violated = checks.where((check) => check.violations > 0).toList()..forEach(_report);
