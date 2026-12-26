@@ -171,3 +171,7 @@ analyzer:
 formatter:
   page_width: 100
   trailing_commas: preserve
+
+plugins:
+  # Plugins have no lock, so a range here would move with each release
+  riverpod_lint: 3.2.0
