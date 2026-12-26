@@ -34,7 +34,7 @@ final class ReaderSettingsNotifierProvider
 }
 
 String _$readerSettingsNotifierHash() =>
-    r'6a5251b17c686714452b6ed16140f7df8f276288';
+    r'b8889d5af68d289754f898ae024163bc9d1e8a80';
 
 abstract class _$ReaderSettingsNotifier extends $AsyncNotifier<ReaderSettings> {
   FutureOr<ReaderSettings> build();

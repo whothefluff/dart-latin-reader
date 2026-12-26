@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart' show immutable;
-import 'package:google_fonts/google_fonts.dart';
+import 'package:google_fonts/google_fonts_lite.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../logger.dart';
@@ -35,7 +35,7 @@ class ReaderSettingsNotifier extends _$ReaderSettingsNotifier {
 
   /// Stored by name.
   /// A family that google_fonts no longer has falls back to the default.
-  static final Set<String> _fontFamiliesOfGoogleFonts = GoogleFonts.asMap().keys.toSet();
+  static final Set<String> _fontFamiliesOfGoogleFonts = GoogleFontsLite.fontsMap.keys.toSet();
 
   /// Stored by name.
   /// A renamed value falls back to the default.

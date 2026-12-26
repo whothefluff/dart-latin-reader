@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:google_fonts/google_fonts_lite.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../component/library/semivowel_orthography.dart';
@@ -516,7 +516,7 @@ class _FontPicker extends StatefulWidget {
 
 class _FontPickerState extends State<_FontPicker> {
   //
-  late final Set<String> _supportedByPackage = GoogleFonts.asMap().keys.toSet();
+  late final Set<String> _supportedByPackage = GoogleFontsLite.fontsMap.keys.toSet();
   late final List<String> _safeLatinExtFonts = latinExtFonts
       .where((font) => _supportedByPackage.contains(font))
       .toList();
@@ -530,7 +530,7 @@ class _FontPickerState extends State<_FontPicker> {
       title: const Text('Font Family'),
       subtitle: Text(
         widget.currentFont ?? 'System Default',
-        style: widget.currentFont != null ? GoogleFonts.getFont(widget.currentFont!) : null,
+        style: widget.currentFont != null ? GoogleFontsLite.getFont(widget.currentFont!) : null,
       ),
       trailing: const Icon(Icons.arrow_drop_down),
       onTap: () => controller
@@ -567,7 +567,7 @@ class _FontPickerState extends State<_FontPicker> {
             return ListTile(
               title: Text(
                 fontName,
-                style: fontName == 'System Default' ? null : GoogleFonts.getFont(fontName),
+                style: fontName == 'System Default' ? null : GoogleFontsLite.getFont(fontName),
               ),
               onTap: () {
                 widget.onFontSelected(fontName == 'System Default' ? null : fontName);

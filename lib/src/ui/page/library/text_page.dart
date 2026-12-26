@@ -5,7 +5,7 @@ import 'package:collection/collection.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:google_fonts/google_fonts_lite.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -460,7 +460,7 @@ class _TextRenderer {
       final blockThemeStyle = _themeStyle(currStyle);
       final mergedStyle = blockThemeStyle.merge(baseTextStyle);
       final finalStyle = readerSettings.fontFamily != null
-          ? GoogleFonts.getFont(readerSettings.fontFamily!, textStyle: mergedStyle)
+          ? GoogleFontsLite.getFont(readerSettings.fontFamily!, textStyle: mergedStyle)
           : mergedStyle;
       // Pagination expects one outer span per segment
       return TextSpan(
