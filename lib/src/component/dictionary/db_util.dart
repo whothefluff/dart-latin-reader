@@ -16,7 +16,7 @@ final operations = [
     },
     insert: (AppDb db) async {
       final csvData = await db.csvSource.loadString('dictionaries.csv');
-      final rows = const CsvParser.withAutoDetectedSettings().convert(csvData);
+      final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
       await db.batch(
         (b) => b.insertAll(
           db.dictionaries,
@@ -43,7 +43,7 @@ final operations = [
     },
     insert: (AppDb db) async {
       final csvData = await db.csvSource.loadString('dictionary_entries.csv');
-      final rows = const CsvParser.withAutoDetectedSettings().convert(csvData);
+      final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
       await db.batch(
         (b) => b.insertAll(
           db.dictionaryEntries,
@@ -71,10 +71,7 @@ final operations = [
     },
     insert: (AppDb db) async {
       final csvData = await db.csvSource.loadString('dict_entry_senses.csv');
-      final rows = const CsvParser.withAutoDetectedSettings().convert(
-        csvData,
-        shouldParseNumbers: false,
-      );
+      final rows = const CsvParser.withEveryCellAsText().convert(csvData);
       await db.batch(
         (b) => b.insertAll(
           db.dictEntrySenses,
@@ -101,7 +98,7 @@ final operations = [
     },
     insert: (AppDb db) async {
       final csvData = await db.csvSource.loadString('dict_entry_sense_quotes.csv');
-      final rows = const CsvParser.withAutoDetectedSettings().convert(csvData);
+      final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
       await db.batch(
         (b) => b.insertAll(
           db.dictEntrySenseQuotes,

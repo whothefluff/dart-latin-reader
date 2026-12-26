@@ -21,7 +21,7 @@ final operations = [
     },
     insert: (AppDb db) async {
       final csvData = await db.csvSource.loadString('authors.csv');
-      final rows = const CsvParser.withAutoDetectedSettings().convert(csvData);
+      final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
       await db.batch(
         (b) => b.insertAll(
           db.authors,
@@ -47,7 +47,7 @@ final operations = [
     },
     insert: (AppDb db) async {
       final csvData = await db.csvSource.loadString('author_abbreviations.csv');
-      final rows = const CsvParser.withAutoDetectedSettings().convert(csvData);
+      final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
       await db.batch(
         (b) => b.insertAll(
           db.authorAbbreviations,
@@ -72,7 +72,7 @@ final operations = [
     },
     insert: (AppDb db) async {
       final csvData = await db.csvSource.loadString('works.csv');
-      final rows = const CsvParser.withAutoDetectedSettings().convert(csvData);
+      final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
       await db.batch(
         (b) => b.insertAll(
           db.works,
@@ -101,7 +101,7 @@ final operations = [
     },
     insert: (AppDb db) async {
       final csvData = await db.csvSource.loadString('work_abbreviations.csv');
-      final rows = const CsvParser.withAutoDetectedSettings().convert(csvData);
+      final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
       await db.batch(
         (b) => b.insertAll(
           db.workAbbreviations,
@@ -126,10 +126,7 @@ final operations = [
     },
     insert: (AppDb db) async {
       final csvData = await db.csvSource.loadString('work_contents.csv');
-      final rows = const CsvParser.withAutoDetectedSettings().convert(
-        csvData,
-        shouldParseNumbers: false,
-      );
+      final rows = const CsvParser.withEveryCellAsText().convert(csvData);
       await db.batch(
         (b) => b.insertAll(
           db.workContents,
@@ -170,10 +167,7 @@ final operations = [
     },
     insert: (AppDb db) async {
       final csvData = await db.csvSource.loadString('work_content_subdivisions.csv');
-      final rows = const CsvParser.withAutoDetectedSettings().convert(
-        csvData,
-        shouldParseNumbers: false,
-      );
+      final rows = const CsvParser.withEveryCellAsText().convert(csvData);
       await db.batch(
         (b) => b.insertAll(
           db.workContentSubdivisions,
@@ -219,10 +213,7 @@ final operations = [
     },
     insert: (AppDb db) async {
       final csvData = await db.csvSource.loadString('work_content_supplementary.csv');
-      final rows = const CsvParser.withAutoDetectedSettings().convert(
-        csvData,
-        shouldParseNumbers: false,
-      );
+      final rows = const CsvParser.withEveryCellAsText().convert(csvData);
       await db.batch(
         (b) => b.insertAll(
           db.workContentSupplementary,
@@ -250,10 +241,7 @@ final operations = [
     },
     insert: (AppDb db) async {
       final csvData = await db.csvSource.loadString('work_content_roman_days.csv');
-      final rows = const CsvParser.withAutoDetectedSettings().convert(
-        csvData,
-        shouldParseNumbers: false,
-      );
+      final rows = const CsvParser.withEveryCellAsText().convert(csvData);
       await db.batch(
         (b) => b.insertAll(
           db.workContentRomanDays,
@@ -286,7 +274,7 @@ final operations = [
     },
     insert: (AppDb db) async {
       final csvData = await db.csvSource.loadString('unambiguous_macronizations.csv');
-      final rows = const CsvParser.withAutoDetectedSettings().convert(csvData);
+      final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
       await db.batch(
         (b) => b.insertAll(
           db.unambiguousMacronizations,
@@ -310,7 +298,7 @@ final operations = [
     },
     insert: (AppDb db) async {
       final csvData = await db.csvSource.loadString('work_macronizations.csv');
-      final rows = const CsvParser.withAutoDetectedSettings().convert(csvData);
+      final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
       await db.batch(
         (b) => b.insertAll(
           db.workMacronizations,
@@ -351,7 +339,7 @@ final operations = [
     },
     insert: (AppDb db) async {
       final csvData = await db.csvSource.loadString('authors_and_works.csv');
-      final rows = const CsvParser.withAutoDetectedSettings().convert(csvData);
+      final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
       await db.batch(
         (b) => b.insertAll(
           db.authorsAndWorks,
