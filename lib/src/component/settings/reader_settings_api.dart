@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart' show immutable;
+import 'package:google_fonts/google_fonts.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../logger.dart';
@@ -31,6 +32,10 @@ class ReaderSettingsNotifier extends _$ReaderSettingsNotifier {
   static const _uvCapitals = '${_prefix}uvCapitals';
   static const _ijLowercase = '${_prefix}ijLowercase';
   static const _ijCapitals = '${_prefix}ijCapitals';
+
+  /// Stored by name.
+  /// A family that google_fonts no longer has falls back to the default.
+  static final Set<String> _fontFamiliesOfGoogleFonts = GoogleFonts.asMap().keys.toSet();
 
   /// Stored by name.
   /// A renamed value falls back to the default.
@@ -72,7 +77,9 @@ class ReaderSettingsNotifier extends _$ReaderSettingsNotifier {
     return ReaderSettings(
       showMacrons: savedShowMacrons?.value ?? ReaderSettings._defaultShowMacrons,
       showIctus: savedShowIctus?.value ?? ReaderSettings._defaultShowIctus,
-      fontFamily: savedFontFamily?.value,
+      fontFamily: _fontFamiliesOfGoogleFonts.contains(savedFontFamily?.value)
+          ? savedFontFamily?.value
+          : ReaderSettings._defaultFontFamily,
       fontSize: savedFontSize?.value ?? ReaderSettings._defaultFontSize,
       lineHeight: savedLineHeight?.value ?? ReaderSettings._defaultLineHeight,
       letterSpacing: savedLetterSpacing?.value ?? ReaderSettings._defaultLetterSpacing,

@@ -1,7 +1,9 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/component/library/semivowel_orthography.dart';
 import 'package:latin_reader/src/component/settings/reader_settings_api.dart';
 import 'package:latin_reader/src/component/word_frequency/lookup_frequency_api.dart';
+import 'package:latin_reader/src/external/settings.dart';
 
 /// Set explicitly so the tests don't depend on the defaults
 const _uOnlyAndCapitalJ = ReaderSettings(
@@ -31,7 +33,68 @@ const _vAndJOnlyEdition = SemivowelOrthography(
   ijCapitals: SemivowelForm.consonantal,
 );
 
+const _familyInNoVersionOfGoogleFonts = 'No Such Family';
+
+class _InMemorySettings implements SettingsRepository {
+  _InMemorySettings(
+    this._values,
+  );
+
+  final Map<String, Pref> _values;
+
+  @override
+  Future<T?> get<T extends Pref>(String key, T typeHint) async => _values[key] as T?;
+
+  @override
+  Future<void> set(String key, Pref? value) async {
+    if (value == null) {
+      _values.remove(key);
+    } else {
+      _values[key] = value;
+    }
+  }
+
+  @override
+  Future<void> clearAll() async => _values.clear();
+
+  //
+}
+
+ProviderContainer _containerFor(SettingsRepository repository) => ProviderContainer.test(
+  overrides: [settingsRepositoryProvider.overrideWithValue(repository)],
+);
+
+Future<ReaderSettings> _loadAfterRestart(SettingsRepository repository) =>
+    _containerFor(repository).read(readerSettingsProvider.future);
+
+Future<void> _save(SettingsRepository repository, ReaderSettings settings) async {
+  final container = _containerFor(repository);
+  await container.read(readerSettingsProvider.future);
+  await container.read(readerSettingsProvider.notifier).updateSettings(settings);
+}
+
 void main() {
+  group('ReaderSettingsNotifier', () {
+    test('a font of google_fonts is kept after a restart', () async {
+      final repository = _InMemorySettings({});
+      final inLora = _uOnlyAndCapitalJ.copyWith(fontFamily: 'Lora');
+
+      await _save(repository, inLora);
+
+      expect(await _loadAfterRestart(repository), inLora);
+    });
+
+    test("a saved font that google_fonts lacks gives way to the system's font", () async {
+      final repository = _InMemorySettings({
+        'reader.fontFamily': const PrefString(_familyInNoVersionOfGoogleFonts),
+      });
+
+      final settings = await _loadAfterRestart(repository);
+
+      expect(settings.fontFamily, isNull);
+    });
+  });
+
   group('ReaderSettings.semivowelOrthographyFor', () {
     test("the original edition is the edition's orthography", () {
       final edition = _uOnlyAndCapitalJ.copyWith(
