@@ -17,15 +17,11 @@ import 'package:material_ui/material_ui.dart';
 /// ```
 class const SettingsSection({
   super.key,
-  required this.title,
-  required this.icon,
-  required this.groups,
+  required final String title,
+  required final IconData icon,
+  required final List<SettingsGroup> groups,
 }) extends StatelessWidget {
   //
-  final String title;
-  final IconData icon;
-  final List<SettingsGroup> groups;
-
   @override
   Widget build(context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -92,17 +88,14 @@ class const SettingsSection({
 /// will defeat the shrink and snap the card back to full width
 class const SettingsGroup({
   super.key,
-  required this.rows,
-  this.fitContent = false,
-}) extends StatelessWidget {
-  //
-  final List<Widget> rows;
+  required final List<Widget> rows,
 
   /// When true, the card shrinks to the intrinsic width of its widest row
   /// (still capped at the available width). When false (default) it stretches
   /// to fill the available width.
-  final bool fitContent;
-
+  final bool fitContent = false,
+}) extends StatelessWidget {
+  //
   /// Column hugs its widest child so the surrounding Align can shrink the card
   static const CrossAxisAlignment _hugWidestRow = CrossAxisAlignment.start;
 
@@ -134,15 +127,11 @@ class const SettingsGroup({
 /// The chips wrap on narrow screens.
 class const ChipChoice({
   super.key,
-  required this.title,
-  required this.subtitle,
-  required this.chips,
+  required final String title,
+  required final String subtitle,
+  required final List<ChoiceChip> chips,
 }) extends StatelessWidget {
   //
-  final String title;
-  final String subtitle;
-  final List<ChoiceChip> chips;
-
   @override
   Widget build(context) {
     final theme = Theme.of(context);

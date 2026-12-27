@@ -22,11 +22,9 @@ Future<WorkIndex> workIndex(Ref ref, String work) async {
 }
 
 class LibraryRepository(
-  this._db,
+  final LibraryDrift _db,
 ) implements ILibraryRepository {
   //
-  final LibraryDrift _db;
-
   @override
   Future<WorkIndex> getWorkIndexOf(String work) async {
     log.fine('reading index of work "$work" from db');
@@ -46,13 +44,10 @@ abstract interface class ILibraryRepository() {
 }
 
 class GetWorkIndexUseCase(
-  this._repository,
-  this._work,
+  final ILibraryRepository _repository,
+  final String _work,
 ) implements IGetWorkIndexUseCase {
   //
-  final ILibraryRepository _repository;
-  final String _work;
-
   @override
   Future<WorkIndex> invoke() async => await _repository.getWorkIndexOf(_work);
   //
@@ -70,19 +65,35 @@ abstract interface class IGetWorkIndexUseCase() {
 /// outside a chapter or a letter
 @immutable
 class const WorkIndexEntry({
-  required this.workId,
-  required this.node,
-  required this.parent,
-  required this.depth,
-  required this.typ,
-  required this.cnt,
-  required this.fromIndex,
-  required this.toIndex,
-  required this.editionLabel,
-  required this.title,
-  required this.numeralWordIndexes,
-  required this.startReference,
-  required this.endReference,
+  required final String workId,
+  required final String node,
+  required final String? parent,
+
+  /// 0 for works (the root)
+  required final int depth,
+  required final SubdivisionType typ,
+
+  /// Position among the siblings of the same type. Zero-based.
+  required final int cnt,
+
+  /// First WorkContents.idx of the subdivision. Inclusive.
+  required final int fromIndex,
+
+  /// Last WorkContents.idx of the subdivision. Inclusive.
+  required final int toIndex,
+
+  /// Its TEI n, such as 1, 14a, prologus or appendix.
+  required final String editionLabel,
+
+  /// `null` when the edition gives it none.
+  required final String? title,
+  required final LabelWordIndexes numeralWordIndexes,
+
+  /// Source reference of its first token (e.g. 1.3). Display only.
+  required final String startReference,
+
+  /// Source reference of its last token. Display only.
+  required final String endReference,
 }) {
   WorkIndexEntry.fromSql({
     required String workId,
@@ -113,38 +124,6 @@ class const WorkIndexEntry({
          startReference: startReference,
          endReference: endReference,
        );
-
-  final String workId;
-  final String node;
-  final String? parent;
-
-  /// 0 for works (the root)
-  final int depth;
-
-  final SubdivisionType typ;
-
-  /// Position among the siblings of the same type. Zero-based.
-  final int cnt;
-
-  /// First WorkContents.idx of the subdivision. Inclusive.
-  final int fromIndex;
-
-  /// Last WorkContents.idx of the subdivision. Inclusive.
-  final int toIndex;
-
-  /// Its TEI n, such as 1, 14a, prologus or appendix.
-  final String editionLabel;
-
-  /// `null` when the edition gives it none.
-  final String? title;
-
-  final LabelWordIndexes numeralWordIndexes;
-
-  /// Source reference of its first token (e.g. 1.3). Display only.
-  final String startReference;
-
-  /// Source reference of its last token. Display only.
-  final String endReference;
 
   String get referenceLabel =>
       startReference == endReference ? startReference : '$startReference – $endReference';
@@ -223,7 +202,8 @@ extension type const LabelWordIndexes._(UnmodifiableSetView<int> unm)
 // Wrong report: the initializers of _byNode and _children are no constants
 // ignore: prefer_const_constructors_in_immutables
 class WorkIndex._(
-  this.entries,
+  /// Every entry in reading order
+  final UnmodifiableListView<WorkIndexEntry> entries,
 ) {
   WorkIndex(
     Iterable<WorkIndexEntry> source,
@@ -232,9 +212,6 @@ class WorkIndex._(
   this
     : _byNode = Map.fromEntries(entries.map((entry) => MapEntry(entry.node, entry))),
       _children = groupBy(entries, (entry) => entry.parent);
-
-  /// Every entry in reading order
-  final UnmodifiableListView<WorkIndexEntry> entries;
 
   final Map<String, WorkIndexEntry> _byNode;
   final Map<String?, List<WorkIndexEntry>> _children;

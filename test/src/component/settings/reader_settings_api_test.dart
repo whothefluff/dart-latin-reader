@@ -36,11 +36,9 @@ const _vAndJOnlyEdition = SemivowelOrthography(
 const _familyInNoVersionOfGoogleFonts = 'No Such Family';
 
 class _InMemorySettings(
-  this._values,
+  final Map<String, Pref> _values,
 ) implements SettingsRepository {
   //
-  final Map<String, Pref> _values;
-
   @override
   Future<T?> get<T extends Pref>(String key, T typeHint) async => _values[key] as T?;
 

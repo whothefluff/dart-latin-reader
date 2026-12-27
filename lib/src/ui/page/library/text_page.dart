@@ -47,21 +47,17 @@ enum _PageFlow() {
 }
 
 class const TextPage(
-  this.workId, {
+  final String workId, {
   super.key,
-  this.startingPoint,
-  this.highlights = const [],
-}) extends ConsumerStatefulWidget {
-  //
-  final String workId;
 
   /// Where the first page starts at.
   /// The beginning of the work when `null`.
-  final int? startingPoint;
+  final int? startingPoint,
 
   /// Tokens marked on a page
-  final List<int> highlights;
-
+  final List<int> highlights = const [],
+}) extends ConsumerStatefulWidget {
+  //
   @override
   TextPageState createState() => TextPageState();
   //
@@ -386,25 +382,18 @@ class TextPageState() extends ConsumerState<TextPage> {
 }
 
 class _TextRenderer(
-  this.theme,
-  this.workSegments,
-  this.readerSettings,
-  this.semivowelOrthography,
-  this.highlights,
-  this.bands,
-) {
-  //
-  final ThemeData theme;
-  final WorkContentsSegments workSegments;
-  final ReaderSettings readerSettings;
-  final SemivowelOrthography semivowelOrthography;
+  final ThemeData theme,
+  final WorkContentsSegments workSegments,
+  final ReaderSettings readerSettings,
+  final SemivowelOrthography semivowelOrthography,
 
   /// Token indices to mark
-  final List<int> highlights;
+  final List<int> highlights,
 
   /// `null` unless common or uncommon words are marked
-  final FrequencyBands? bands;
-
+  final FrequencyBands? bands,
+) {
+  //
   static const _empty = '';
 
   /// Keeps faded text above 4.5:1 contrast on the page, in both themes
@@ -684,9 +673,12 @@ class _WiktionaryButton({
 }
 
 class const _VisibleSegmentRange._({
-  required this.first,
-  required this.last,
-  required this.fitsWholeBuffer,
+  required final int first,
+  required final int last,
+
+  /// The page could hold more than the buffer, so its edge at the cut may not
+  /// be a real break
+  required final bool fitsWholeBuffer,
 }) {
   factory _VisibleSegmentRange.build(
     List<TextSpan> allSpans,
@@ -713,12 +705,6 @@ class const _VisibleSegmentRange._({
     }
   }
 
-  /// The page could hold more than the buffer, so its edge at the cut may not
-  /// be a real break
-  final bool fitsWholeBuffer;
-
-  final int first;
-  final int last;
   //
 }
 
@@ -728,17 +714,12 @@ class const _VisibleSegmentRange._({
 /// punctuation after it) and never separates a heading from the start of the
 /// text it introduces. Neither rule may leave the page empty
 class _PageBreaks(
-  this._painter,
-  this._spans,
-  this._segments,
-  this._constraints,
+  final TextPainter _painter,
+  final List<TextSpan> _spans,
+  final WorkContentsSegments _segments,
+  final BoxConstraints _constraints,
 ) {
   //
-  final TextPainter _painter;
-  final List<TextSpan> _spans;
-  final WorkContentsSegments _segments;
-  final BoxConstraints _constraints;
-
   int get _length => _segments.length;
 
   /// The page that starts the buffer
@@ -787,30 +768,20 @@ class _PageBreaks(
 
 class const _StyledWordList({
   super.key,
-  required this.segments,
-  required this.frequencies,
-  required this.editionSemivowelOrthography,
-  required this.highlights,
-  required this.onNavigateNext,
-  required this.onNavigatePrevious,
-  required this.onOpenMenu,
-  required this.onVisibleIndicesChanged,
-  required this.pageFlow,
-  required this.geometry,
+  required final WorkContentsSegments segments,
+
+  /// `null` unless common or uncommon words are marked
+  required final LookupFrequencies? frequencies,
+  required final SemivowelOrthography editionSemivowelOrthography,
+  required final List<int> highlights,
+  required final VoidCallback onNavigateNext,
+  required final VoidCallback onNavigatePrevious,
+  required final VoidCallback onOpenMenu,
+  required final void Function(int, int, {required bool fitsWholeBuffer}) onVisibleIndicesChanged,
+  required final _PageFlow pageFlow,
+  required final ReaderGeometry geometry,
 }) extends ConsumerStatefulWidget {
   //
-  /// `null` unless common or uncommon words are marked
-  final LookupFrequencies? frequencies;
-  final SemivowelOrthography editionSemivowelOrthography;
-  final WorkContentsSegments segments;
-  final List<int> highlights;
-  final VoidCallback onNavigateNext;
-  final VoidCallback onNavigatePrevious;
-  final VoidCallback onOpenMenu;
-  final void Function(int, int, {required bool fitsWholeBuffer}) onVisibleIndicesChanged;
-  final _PageFlow pageFlow;
-  final ReaderGeometry geometry;
-
   @override
   _StyledWordListState createState() => _StyledWordListState();
   //
@@ -1235,19 +1206,13 @@ class _StyledWordListState() extends ConsumerState<_StyledWordList> {
 }
 
 class const _NavMenuModal({
-  required this.scaffoldKey,
-  required this.onNavigate,
-  required this.onIndex,
-  required this.onSettings,
-  required this.onBack,
+  required final GlobalKey<CustomAdaptiveScaffoldState> scaffoldKey,
+  required final ValueChanged<int> onNavigate,
+  required final VoidCallback onIndex,
+  required final VoidCallback onSettings,
+  required final VoidCallback onBack,
 }) extends StatelessWidget {
   //
-  final GlobalKey<CustomAdaptiveScaffoldState> scaffoldKey;
-  final ValueChanged<int> onNavigate;
-  final VoidCallback onIndex;
-  final VoidCallback onSettings;
-  final VoidCallback onBack;
-
   @override
   Widget build(context) {
     final state = scaffoldKey.currentState;

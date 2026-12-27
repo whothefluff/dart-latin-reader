@@ -37,15 +37,12 @@ extension type const EnrichedAnalyses._(UnmodifiableListView<EnrichedAnalysis> u
 
 @immutable
 class const EnrichedAnalysis({
-  required this.base,
-  required this.lns,
-}) {
-  //
-  final Analysis base;
+  required final Analysis base,
 
   /// `null` when no L&S entry matches [dictionaryRef].
-  final LnsBasicInfoEntry? lns;
-
+  required final LnsBasicInfoEntry? lns,
+}) {
+  //
   // Delegate properties for easier access
   String get form => base.form;
   int get item => base.item;

@@ -78,11 +78,9 @@ const List<String> pagesWithoutNavRail = [...pagesWithoutNavBar];
 
 @TypedGoRoute<SettingsRoute>(path: '/settings/:tab')
 class const SettingsRoute({
-  this.tab = 'general',
+  final String tab = 'general',
 }) extends GoRouteData with $SettingsRoute {
   //
-  final String tab;
-
   @override
   Widget build(context, state) => SettingsShellPage(tab: tab);
   //
@@ -191,11 +189,9 @@ class const AuthorsRoute() extends GoRouteData with $AuthorsRoute {
 }
 
 class const AuthorDetailsRoute(
-  this.authorId,
+  final String authorId,
 ) extends GoRouteData with $AuthorDetailsRoute {
   //
-  final String authorId;
-
   @override
   Widget build(context, state) => AuthorDetailsPage(authorId);
   //
@@ -203,13 +199,10 @@ class const AuthorDetailsRoute(
 
 /// Work details opened from the author details page
 class const AuthorWorkDetailsRoute(
-  this.authorId,
-  this.workId,
+  final String authorId,
+  final String workId,
 ) extends GoRouteData with $AuthorWorkDetailsRoute {
   //
-  final String authorId;
-  final String workId;
-
   @override
   Widget build(context, state) => WorkDetailsPage(workId, underAuthor: authorId);
   //
@@ -224,31 +217,25 @@ class const WorksRoute() extends GoRouteData with $WorksRoute {
 
 /// Work details opened from anywhere except the author details page.
 class const WorkDetailsRoute(
-  this.workId,
+  final String workId,
 ) extends GoRouteData with $WorkDetailsRoute {
   //
-  final String workId;
-
   @override
   Widget build(context, state) => WorkDetailsPage(workId);
   //
 }
 
 class const ReaderRoute(
-  this.workId, {
-  this.startingPoint,
-  this.highlights = const [],
-}) extends GoRouteData with $ReaderRoute {
-  //
-  final String workId;
+  final String workId, {
 
   /// Where the first page starts at.
   /// The beginning of the work when `null`.
-  final int? startingPoint;
+  final int? startingPoint,
 
   /// Tokens marked on the page
-  final List<int> highlights;
-
+  final List<int> highlights = const [],
+}) extends GoRouteData with $ReaderRoute {
+  //
   @override
   Page<void> buildPage(context, state) => MaterialPage(
     fullscreenDialog: true,
@@ -269,24 +256,19 @@ class const DictionariesRoute() extends GoRouteData with $DictionariesRoute {
 }
 
 class const DictionaryEntriesRoute(
-  this.dictionaryId,
+  final String dictionaryId,
 ) extends GoRouteData with $DictionaryEntriesRoute {
   //
-  final String dictionaryId;
-
   @override
   Page<void> buildPage(context, state) => MaterialPage(child: DictionaryEntriesPage(dictionaryId));
   //
 }
 
 class const DictionaryEntryRoute(
-  this.dictionaryId,
-  this.entryKey,
+  final String dictionaryId,
+  final String entryKey,
 ) extends GoRouteData with $DictionaryEntryRoute {
   //
-  final String dictionaryId;
-  final String entryKey;
-
   @override
   Page<void> buildPage(context, state) =>
       MaterialPage(child: DictionaryEntryPage(dictionaryId, entryKey));
@@ -302,12 +284,11 @@ class const WordFrequencyRoute() extends GoRouteData with $WordFrequencyRoute {
 
 /// The picked analyses are part of the location, so leaving them is going to the clean search
 class const MorphologicalSearchRoute({
-  @TypedQueryParameter(encoder: _keysToJson, decoder: AnalysisKeys.fromJson) this.keys,
+  /// The analyses shown. Null before a form is picked
+  @TypedQueryParameter(encoder: _keysToJson, decoder: AnalysisKeys.fromJson)
+  final AnalysisKeys? keys,
 }) extends GoRouteData with $MorphologicalSearchRoute {
   //
-  /// The analyses shown. Null before a form is picked
-  final AnalysisKeys? keys;
-
   @override
   Widget build(context, state) => MorphologicalSearchPage(keys: keys);
   //
@@ -315,11 +296,10 @@ class const MorphologicalSearchRoute({
 
 class const MorphologicalDataRoute(
   // It converts a part of the path too, despite its name
-  @TypedQueryParameter(encoder: _keysToJson, decoder: AnalysisKeys.fromJson) this.keys,
+  @TypedQueryParameter(encoder: _keysToJson, decoder: AnalysisKeys.fromJson)
+  final AnalysisKeys keys,
 ) extends GoRouteData with $MorphologicalDataRoute {
   //
-  final AnalysisKeys keys;
-
   @override
   Widget build(context, state) => MorphologicalDataPage(keys);
   //
@@ -328,13 +308,12 @@ class const MorphologicalDataRoute(
 /// The Concordance tab's first page (the search).
 /// The searches themselves are part of [ConcordanceHitsRoute].
 class const ConcordanceRoute({
-  @TypedQueryParameter(encoder: _queryToJson, decoder: ConcordanceQuery.fromJson) this.search,
-}) extends GoRouteData with $ConcordanceRoute {
-  //
   /// The query to fill the form with.
   /// Null for a blank one
-  final ConcordanceQuery? search;
-
+  @TypedQueryParameter(encoder: _queryToJson, decoder: ConcordanceQuery.fromJson)
+  final ConcordanceQuery? search,
+}) extends GoRouteData with $ConcordanceRoute {
+  //
   @override
   Widget build(context, state) => ConcordancePage(query: search);
   //
@@ -342,18 +321,13 @@ class const ConcordanceRoute({
 
 class const ConcordanceHitsRoute({
   @TypedQueryParameter(encoder: _queryToJson, decoder: ConcordanceQuery.fromJson)
-  required this.search,
-  this.offset = 0,
-  this.locked = true,
-}) extends GoRouteData with $ConcordanceHitsRoute {
-  //
-  final ConcordanceQuery search;
-
-  final int offset;
+  required final ConcordanceQuery search,
+  final int offset = 0,
 
   /// Whether the cannot be edited
-  final bool locked;
-
+  final bool locked = true,
+}) extends GoRouteData with $ConcordanceHitsRoute {
+  //
   @override
   Widget build(context, state) => ConcordanceHitsPage(
     query: search,

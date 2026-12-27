@@ -5,21 +5,16 @@ import 'compact_dropdown.dart';
 /// Dropdown with a label beside the selected value
 class const LabeledDropdown<T>({
   super.key,
-  required this.label,
-  required this.value,
-  required this.labelsByValue,
-  required this._onChanged,
-}) extends StatelessWidget {
-  //
-  final String label;
-  final T value;
-  final Map<T, String> labelsByValue;
+  required final String label,
+  required final T value,
+  required final Map<T, String> labelsByValue,
 
   /// Null disables the dropdown
+  // Contravariant in T.
   // Safe because this field is only read through this instance, with its original T
-  // ignore: unsafe_variance
-  final ValueChanged<T>? _onChanged;
-
+  required final ValueChanged<T>? _onChanged,
+}) extends StatelessWidget {
+  //
   @override
   Widget build(context) => Row(
     mainAxisSize: MainAxisSize.min,

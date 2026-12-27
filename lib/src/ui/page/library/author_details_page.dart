@@ -10,12 +10,10 @@ import '../../widget/show_error.dart';
 import '../../widget/show_loading.dart';
 
 class const AuthorDetailsPage(
-  this.authorId, {
+  final String authorId, {
   super.key,
 }) extends ConsumerWidget {
   //
-  final String authorId;
-
   @override
   Widget build(context, ref) {
     final authorDetailsAsync = ref.watch(authorDetailsProvider(authorId));

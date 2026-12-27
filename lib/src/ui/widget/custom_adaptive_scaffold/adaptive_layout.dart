@@ -111,20 +111,14 @@ enum _SlotIds() {
 ///  * [Material Design 3 Specifications](https://m3.material.io/foundations/adaptive-design/overview).
 class const AdaptiveLayout({
   super.key,
-  this.topNavigation,
-  this.primaryNavigation,
-  this.secondaryNavigation,
-  this.bottomNavigation,
-  this.body,
-  this.secondaryBody,
-  this.bodyRatio,
-  this.transitionDuration = const Duration(seconds: 1),
-  this.internalAnimations = true,
-  this.animateInitialLayout = true,
-  this.bodyOrientation = Axis.horizontal,
-}) extends StatefulWidget {
-  /// Creates a const [AdaptiveLayout] widget.
-  this;
+
+  /// The slot placed on the top part of the app window.
+  ///
+  /// If the content is a flexibly sized Widget like [Container], wrap the
+  /// content in a [SizedBox] or limit its size (width and height) by another
+  /// method. See the builder in [AdaptiveScaffold.standardNavigationRail] for
+  /// an example.
+  final SlotLayout? topNavigation,
 
   /// The slot placed on the beginning side of the app window.
   ///
@@ -135,7 +129,7 @@ class const AdaptiveLayout({
   /// content in a [SizedBox] or limit its size (width and height) by another
   /// method. See the builder in [AdaptiveScaffold.standardNavigationRail] for
   /// an example.
-  final SlotLayout? primaryNavigation;
+  final SlotLayout? primaryNavigation,
 
   /// The slot placed on the end side of the app window.
   ///
@@ -146,15 +140,7 @@ class const AdaptiveLayout({
   /// content in a [SizedBox] or limit its size (width and height) by another
   /// method. See the builder in [AdaptiveScaffold.standardNavigationRail] for
   /// an example.
-  final SlotLayout? secondaryNavigation;
-
-  /// The slot placed on the top part of the app window.
-  ///
-  /// If the content is a flexibly sized Widget like [Container], wrap the
-  /// content in a [SizedBox] or limit its size (width and height) by another
-  /// method. See the builder in [AdaptiveScaffold.standardNavigationRail] for
-  /// an example.
-  final SlotLayout? topNavigation;
+  final SlotLayout? secondaryNavigation,
 
   /// The slot placed on the bottom part of the app window.
   ///
@@ -162,10 +148,10 @@ class const AdaptiveLayout({
   /// content in a [SizedBox] or limit its size (width and height) by another
   /// method. See the builder in [AdaptiveScaffold.standardNavigationRail] for
   /// an example.
-  final SlotLayout? bottomNavigation;
+  final SlotLayout? bottomNavigation,
 
   /// The slot that fills the rest of the space in the center.
-  final SlotLayout? body;
+  final SlotLayout? body,
 
   /// A supporting slot for [body].
   ///
@@ -174,7 +160,7 @@ class const AdaptiveLayout({
   /// The default ratio for the split between [body] and [secondaryBody] is so
   /// that the split axis is in the center of the app window when there is no
   /// hinge and surrounding the hinge when there is one.
-  final SlotLayout? secondaryBody;
+  final SlotLayout? secondaryBody,
 
   /// Defines the fractional ratio of [body] to the [secondaryBody].
   ///
@@ -184,28 +170,31 @@ class const AdaptiveLayout({
   /// If this value is null, the ratio is defined so that the split axis is in
   /// the center of the app window when there is no hinge and surrounding the
   /// hinge when there is one.
-  final double? bodyRatio;
+  final double? bodyRatio,
 
   /// Defines the duration of transition between layouts.
   ///
   /// Defaults to [Duration(seconds: 1)].
-  final Duration transitionDuration;
+  final Duration transitionDuration = const Duration(seconds: 1),
 
   /// Whether or not the developer wants the smooth entering slide transition on
   /// [secondaryBody].
   ///
   /// Defaults to true.
-  final bool internalAnimations;
+  final bool internalAnimations = true,
 
   /// Whether the very first layout animates in, or appears already settled.
   /// Subsequent breakpoint transitions always animate.
-  final bool animateInitialLayout;
+  final bool animateInitialLayout = true,
 
   /// The orientation of the body and secondaryBody. Either horizontal (side by
   /// side) or vertical (top to bottom).
   ///
   /// Defaults to Axis.horizontal.
-  final Axis bodyOrientation;
+  final Axis bodyOrientation = Axis.horizontal,
+}) extends StatefulWidget {
+  /// Creates a const [AdaptiveLayout] widget.
+  this;
 
   @override
   State<AdaptiveLayout> createState() => _AdaptiveLayoutState();
@@ -364,31 +353,19 @@ class _AdaptiveLayoutState() extends State<AdaptiveLayout> with TickerProviderSt
 /// The delegate responsible for laying out the slots in their correct
 /// positions.
 class _AdaptiveLayoutDelegate({
-  required this.slots,
-  required this.chosenWidgets,
-  required this.slotSizes,
-  required this.controller,
-  required this.bodyRatio,
-  required this.isAnimating,
-  required this.internalAnimations,
-  required this.bodyOrientation,
-  required this.textDirection,
-  required this.sizeAnimation,
-  this.hinge,
+  required final Map<String, SlotLayout?> slots,
+  required final Map<String, SlotLayoutConfig?> chosenWidgets,
+  required final Map<String, Size?> slotSizes,
+  required final AnimationController controller,
+  required final double? bodyRatio,
+  required final Set<String> isAnimating,
+  required final bool internalAnimations,
+  required final Axis bodyOrientation,
+  required final bool textDirection,
+  required final Animation<double> sizeAnimation,
+  final Rect? hinge,
 }) extends MultiChildLayoutDelegate {
   this : super(relayout: controller);
-
-  final Map<String, SlotLayout?> slots;
-  final Map<String, SlotLayoutConfig?> chosenWidgets;
-  final Map<String, Size?> slotSizes;
-  final Set<String> isAnimating;
-  final AnimationController controller;
-  final double? bodyRatio;
-  final bool internalAnimations;
-  final Axis bodyOrientation;
-  final bool textDirection;
-  final Animation<double> sizeAnimation;
-  final Rect? hinge;
 
   @override
   void performLayout(Size size) {

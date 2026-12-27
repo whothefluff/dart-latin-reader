@@ -41,11 +41,9 @@ Future<DictionaryEntries> dictionaryEntriesSearch(
 }
 
 class DictionaryRepository(
-  this._db,
+  final AppDb _db,
 ) implements IDictionaryRepository {
   //
-  final AppDb _db;
-
   @override
   Future<DictionaryEntries> getEntriesOf(String dictionary) async {
     log.fine('reading all entries of dictionary "$dictionary" from db');
@@ -110,29 +108,22 @@ abstract interface class IDictionaryRepository() {
 }
 
 class GetEntriesUseCase(
-  this._repository,
-  this._dictionary,
+  final IDictionaryRepository _repository,
+  final String _dictionary,
 ) implements IGetEntriesUseCase {
   //
-  final IDictionaryRepository _repository;
-  final String _dictionary;
-
   @override
   Future<DictionaryEntries> invoke() async => await _repository.getEntriesOf(_dictionary);
   //
 }
 
 class SearchEntriesUseCase(
-  this._repository,
-  this._dictionary,
-  this._headword,
-  this._semivowelSearchRules,
+  final IDictionaryRepository _repository,
+  final String _dictionary,
+  final String _headword,
+  final SemivowelSearchRules _semivowelSearchRules,
 ) implements ISearchEntriesUseCase {
   //
-  final IDictionaryRepository _repository;
-  final String _dictionary;
-  final String _headword;
-  final SemivowelSearchRules _semivowelSearchRules;
   static final _homographNumber = RegExp(r'\d+$');
 
   @override
@@ -184,20 +175,15 @@ extension type const DictionaryEntries._(UnmodifiableListView<Entry> unm)
 
 @immutable
 class const Entry({
-  required this.dictionary,
-  required this.key,
-  required this.inflection,
-  required this.partOfSpeech,
-  required this.numberOfSenses,
+  required final String dictionary,
+
+  /// The entry's key, unique within [dictionary]
+  required final String key,
+  required final String? inflection,
+  required final String? partOfSpeech,
+  required final int numberOfSenses,
 }) {
   //
-  /// The entry's key, unique within [dictionary]
-  final String key;
-  final String dictionary;
-  final String? inflection;
-  final String? partOfSpeech;
-  final int numberOfSenses;
-
   @override
   String toString() => 'Entry{key: $key}';
 

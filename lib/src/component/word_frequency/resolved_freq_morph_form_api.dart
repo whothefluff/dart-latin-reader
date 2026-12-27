@@ -47,11 +47,9 @@ Future<FrequencyMorphCandidates> resolvedFreqMorphFormsOfLemma(
 }
 
 class WordFrequencyRepository(
-  this._db,
+  final WordFrequencyDrift _db,
 ) implements IWordFrequencyRepository {
   //
-  final WordFrequencyDrift _db;
-
   /// A null [macronForm] allows all macronized spellings of [form].
   /// Otherwise, both [form] and [macronForm] must match.
   @override
@@ -98,17 +96,12 @@ abstract interface class IWordFrequencyRepository() {
 }
 
 class GetFormMorphCandidatesUseCase(
-  this._repository,
-  this._workIds,
-  this._form,
-  this._macronForm,
+  final IWordFrequencyRepository _repository,
+  final WorkIds _workIds,
+  final String _form,
+  final String? _macronForm,
 ) implements IGetFormMorphCandidatesUseCase {
   //
-  final IWordFrequencyRepository _repository;
-  final WorkIds _workIds;
-  final String _form;
-  final String? _macronForm;
-
   @override
   Future<FrequencyMorphCandidates> invoke() async =>
       await _repository.getCandidatesOfForm(_workIds, _form, _macronForm);
@@ -116,15 +109,11 @@ class GetFormMorphCandidatesUseCase(
 }
 
 class GetLemmaMorphCandidatesUseCase(
-  this._repository,
-  this._workIds,
-  this._lemma,
+  final IWordFrequencyRepository _repository,
+  final WorkIds _workIds,
+  final Lemma _lemma,
 ) implements IGetLemmaMorphCandidatesUseCase {
   //
-  final IWordFrequencyRepository _repository;
-  final WorkIds _workIds;
-  final Lemma _lemma;
-
   @override
   Future<FrequencyMorphCandidates> invoke() async =>
       await _repository.getCandidatesOfLemma(_workIds, _lemma);
@@ -164,26 +153,22 @@ extension type const FrequencyMorphCandidates._(UnmodifiableListView<FrequencyMo
 /// A stored morphological match for a form counted in the frequency report.
 @immutable
 class const FrequencyMorphCandidate({
-  required this.form,
-  required this.morphForm,
-  required this.morphItem,
+  /// The plain form counted in the report.
+  /// When counting `populus` from `populusque`, this is `populus`
+  /// and [morphForm] is `populusque`.
+  required final String form,
+
+  /// The spelling stored in the matching `MorphologicalDetails` record.
+  /// When counting `populus` from `populusque`, this is `populusque`
+  /// and [form] is `populus`.
+  required final String morphForm,
+  required final int morphItem,
   required String dictionaryRef,
   required String sublemma,
 }) {
   this : lemma = (dictionaryRef: dictionaryRef, sublemma: sublemma);
 
-  final int morphItem;
   final Lemma lemma;
-
-  /// The plain form counted in the report.
-  /// When counting `populus` from `populusque`, this is `populus`
-  /// and [morphForm] is `populusque`.
-  final String form;
-
-  /// The spelling stored in the matching `MorphologicalDetails` record.
-  /// When counting `populus` from `populusque`, this is `populusque`
-  /// and [form] is `populus`.
-  final String morphForm;
 
   @override
   String toString() =>

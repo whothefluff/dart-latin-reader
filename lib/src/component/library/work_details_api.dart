@@ -20,11 +20,9 @@ Future<WorkDetails> workDetails(Ref ref, String work) async {
 }
 
 class LibraryRepository(
-  this._db,
+  final LibraryDrift _db,
 ) implements ILibraryRepository {
   //
-  final LibraryDrift _db;
-
   @override
   Future<WorkDetails> getWorkDetailsOf(String work) async {
     log.fine('reading details of work "$work" from db');
@@ -44,13 +42,10 @@ abstract interface class ILibraryRepository() {
 }
 
 class GetWorkDetailsUseCase(
-  this._repository,
-  this._work,
+  final ILibraryRepository _repository,
+  final String _work,
 ) implements IGetWorkDetailsUseCase {
   //
-  final ILibraryRepository _repository;
-  final String _work;
-
   @override
   Future<WorkDetails> invoke() async => await _repository.getWorkDetailsOf(_work);
   //
@@ -66,32 +61,21 @@ abstract interface class IGetWorkDetailsUseCase() {
 
 @immutable
 class const WorkDetails({
-  required this.id,
-  required this.name,
-  required this.about,
-  required this.lastIndex,
-  required this.numberOfWords,
-  required this.authorId,
-  required this.authorName,
-  required this._uvLowercase,
-  required this._uvCapitals,
-  required this._ijLowercase,
-  required this._ijCapitals,
+  required final String id,
+  required final String name,
+  required final String about,
+
+  /// Highest WorkContents.idx in the work, counting punctuation. Inclusive.
+  required final int lastIndex,
+  required final int numberOfWords, // display only
+  required final String? authorId,
+  required final String? authorName,
+  required final SemivowelForm _uvLowercase,
+  required final SemivowelForm _uvCapitals,
+  required final SemivowelForm _ijLowercase,
+  required final SemivowelForm _ijCapitals,
 }) {
   //
-  /// Highest WorkContents.idx in the work, counting punctuation. Inclusive.
-  final int lastIndex;
-  final String id;
-  final String name;
-  final String about;
-  final int numberOfWords; // display only
-  final String? authorId;
-  final String? authorName;
-  final SemivowelForm _uvLowercase;
-  final SemivowelForm _uvCapitals;
-  final SemivowelForm _ijLowercase;
-  final SemivowelForm _ijCapitals;
-
   SemivowelOrthography get editionSemivowelOrthography => SemivowelOrthography(
     uvLowercase: _uvLowercase,
     uvCapitals: _uvCapitals,

@@ -62,17 +62,15 @@ enum LibraryView() {
 /// Holds the settings for the library's lists
 @immutable
 class const LibrarySettings({
-  required this.view,
+  /// Current library view.
+  ///
+  /// The button in the app bar saves it, so the library opens with whichever was shown last
+  required final LibraryView view,
 }) {
   const LibrarySettings.defaults()
     : this(
         view: _defaultView,
       );
-
-  /// Current library view.
-  ///
-  /// The button in the app bar saves it, so the library opens with whichever was shown last
-  final LibraryView view;
 
   static const LibraryView _defaultView = LibraryView.authors;
 

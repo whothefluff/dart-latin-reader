@@ -6,11 +6,9 @@ import 'package:latin_reader/src/ui/page/settings/general_settings_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _InMemoryGeneral(
-  this._initial,
+  final GeneralSettings _initial,
 ) extends GeneralSettingsNotifier {
   //
-  final GeneralSettings _initial;
-
   @override
   Future<GeneralSettings> build() async => _initial;
 

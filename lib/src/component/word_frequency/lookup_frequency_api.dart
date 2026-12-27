@@ -39,11 +39,9 @@ Future<LookupFrequencies> lookupFrequencies(
 }
 
 class WordFrequencyRepository(
-  this._db,
+  final WordFrequencyDrift _db,
 ) implements IWordFrequencyRepository {
   //
-  final WordFrequencyDrift _db;
-
   @override
   Future<List<LookupCount>> getBestCounts(workIds, lookupForms) async {
     log.fine(() => 'reading the best candidate counts of ${lookupForms.length} forms from db');
@@ -62,15 +60,11 @@ abstract interface class IWordFrequencyRepository() {
 }
 
 class GetLookupBestCountsUseCase(
-  this._repository,
-  this._workIds,
-  this._lookupForms,
+  final IWordFrequencyRepository _repository,
+  final WorkIds _workIds,
+  final LookupForms _lookupForms,
 ) implements IGetLookupBestCountsUseCase {
   //
-  final IWordFrequencyRepository _repository;
-  final WorkIds _workIds;
-  final LookupForms _lookupForms;
-
   @override
   Future<List<LookupCount>> invoke() async =>
       await _repository.getBestCounts(_workIds, _lookupForms);
@@ -132,9 +126,11 @@ typedef MacronizedForm = ({String form, int uncertaintyBitMask});
 /// How a word is looked up in the analyses, which decides its candidate lemmas
 @immutable
 class const Lookup({
-  required this.lookupForm,
-  required this.alsoLowercase,
-  required this.macronized,
+  required final String lookupForm,
+  required final bool alsoLowercase,
+
+  /// [lookupForm] as the text macronizes it
+  required final MacronizedForm macronized,
 }) {
   /// Creates a lookup that also searches lowercase when [properNounState] is
   /// [ProperNounState.either].
@@ -147,12 +143,6 @@ class const Lookup({
          alsoLowercase: properNounState == ProperNounState.either,
          macronized: macronized,
        );
-
-  final String lookupForm;
-  final bool alsoLowercase;
-
-  /// [lookupForm] as the text macronizes it
-  final MacronizedForm macronized;
 
   @override
   String toString() =>
@@ -174,8 +164,8 @@ class const Lookup({
 /// A lookup and the occurrence count of its most frequent candidate lemma.
 @immutable
 class const LookupCount({
-  required this.lookupForm,
-  required this.alsoLowercase,
+  required final String lookupForm,
+  required final bool alsoLowercase,
   required String macronLookupForm,
   required int uncertaintyBitMask,
   // nullable: drift types the MAX as nullable
@@ -185,8 +175,6 @@ class const LookupCount({
     : macronized = (form: macronLookupForm, uncertaintyBitMask: uncertaintyBitMask),
       occurrences = occurrences ?? 0;
 
-  final String lookupForm;
-  final bool alsoLowercase;
   final MacronizedForm macronized;
   final int occurrences;
 
@@ -215,7 +203,7 @@ class const LookupCount({
 // ignore: prefer_const_constructors_in_immutables
 class LookupFrequencies({
   required Iterable<LookupCount> counts,
-  required this.coverage,
+  required final TextCoverage coverage,
 }) {
   this
     : _counts = Map.unmodifiable(
@@ -234,7 +222,6 @@ class LookupFrequencies({
       );
 
   final Map<Lookup, int> _counts;
-  final TextCoverage coverage;
 
   /// Cutoffs for at least [commonPercent]% and [uncommonPercent]% of the text, computed once.
   /// A band left out gets no cutoff, so it never takes words from the other.
@@ -268,21 +255,17 @@ class LookupFrequencies({
 /// the common and uncommon cutoffs.
 @immutable
 class const FrequencyBands._(
-  this._counts, {
-  required this.commonCutoff,
-  required this.uncommonCutoff,
-}) {
-  //
-  final Map<Lookup, int> _counts;
+  final Map<Lookup, int> _counts, {
 
   /// Minimum count for a common lookup.
   /// `null` if the band is left out or the requested coverage cannot be reached.
-  final int? commonCutoff;
+  required final int? commonCutoff,
 
   /// Maximum count for an uncommon lookup.
   /// `null` if the band is left out or the requested coverage cannot be reached.
-  final int? uncommonCutoff;
-
+  required final int? uncommonCutoff,
+}) {
+  //
   /// Returns [lookup]'s band, or `null` if it has no count or falls outside both bands.
   /// Returns [FrequencyBand.common] if both bands match.
   FrequencyBand? bandOf(Lookup lookup) {

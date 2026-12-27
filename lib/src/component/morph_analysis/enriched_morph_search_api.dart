@@ -38,15 +38,12 @@ extension type const EnrichedResults._(UnmodifiableListView<EnrichedResult> unm)
 
 @immutable
 class const EnrichedResult({
-  required this.base,
-  required this.lns,
-}) {
-  //
-  final Result base;
+  required final Result base,
 
   /// `null` when no L&S entry matches [dictionaryRef].
-  final LnsBasicInfoEntry? lns;
-
+  required final LnsBasicInfoEntry? lns,
+}) {
+  //
   // Delegate properties for easier access
   String get form => base.form;
   int get item => base.item;

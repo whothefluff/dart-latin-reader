@@ -57,13 +57,10 @@ extension type const EnrichedFrequencyRows._(UnmodifiableListView<EnrichedFreque
 
 @immutable
 class const EnrichedFrequencyRow({
-  required this.base,
-  required this.possibleLemmas,
+  required final FrequencyRow base,
+  required final Lemmas possibleLemmas,
 }) {
   //
-  final FrequencyRow base;
-  final Lemmas possibleLemmas;
-
   int get occurrences => base.occurrences;
 
   @override
@@ -80,22 +77,17 @@ class const EnrichedFrequencyRow({
 
 @immutable
 class const EnrichedFrequencyReport({
-  required this.base,
-  required this.textCoverage,
-  required this.certainCoverage,
-  required this.rows,
-}) {
-  //
-  final FrequencyReport base;
+  required final FrequencyReport base,
 
   /// Coverage for the full work selection, independent of pagination.
-  final TextCoverage textCoverage;
+  required final TextCoverage textCoverage,
 
   /// Lower bound for lemma reports.
   /// Null for form reports.
-  final TextCoverage? certainCoverage;
-  final EnrichedFrequencyRows rows;
-
+  required final TextCoverage? certainCoverage,
+  required final EnrichedFrequencyRows rows,
+}) {
+  //
   int get totalForms => base.totalForms;
   int get totalTokens => base.totalTokens;
   int get totalLemmas => base.totalLemmas;

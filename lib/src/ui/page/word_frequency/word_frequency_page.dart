@@ -68,11 +68,9 @@ class const WordFrequencyPage({
 }
 
 class const _WordFrequencyBody({
-  required this.filter,
+  required final FrequencyFilter filter,
 }) extends ConsumerWidget {
   //
-  final FrequencyFilter filter;
-
   @override
   Widget build(context, ref) {
     final reportAsync = ref.watch(enrichedFrequencyReportProvider(filter));
@@ -104,11 +102,9 @@ class const _WordFrequencyBody({
 
 class const _FilterSummaryBar({
   super.key,
-  required this.layout,
+  required final _Layout layout,
 }) extends ConsumerWidget {
   //
-  final _Layout layout;
-
   @override
   Widget build(context, ref) {
     final selection = ref.watch(librarySelectionProvider);
@@ -208,15 +204,11 @@ String _selectionSummary(LibrarySelection selection, NumberFormat count) {
 typedef _FilterEdit = ({LibrarySelection selection, FrequencyFilterSettings settings});
 
 class const _FilterSheet({
-  required this.catalog,
-  required this.selection,
-  required this.settings,
+  required final LibraryCatalog catalog,
+  required final LibrarySelection selection,
+  required final FrequencyFilterSettings settings,
 }) extends StatefulWidget {
   //
-  final LibraryCatalog catalog;
-  final LibrarySelection selection;
-  final FrequencyFilterSettings settings;
-
   @override
   State<_FilterSheet> createState() => _FilterSheetState();
   //
@@ -326,15 +318,12 @@ class _FilterSheetState() extends State<_FilterSheet> {
 
 /// Opens the [LibraryFilterDialog] from a dropdown-style field
 class const _LibraryFilterField({
-  required this.summary,
-  required this.onTap,
-}) extends StatelessWidget {
-  //
-  final String summary;
+  required final String summary,
 
   /// Null while the catalog is loading
-  final VoidCallback? onTap;
-
+  required final VoidCallback? onTap,
+}) extends StatelessWidget {
+  //
   @override
   Widget build(context) => InkWell(
     onTap: onTap,
@@ -359,13 +348,10 @@ class const _LibraryFilterField({
 ///
 /// If they no longer fit side by side, [end] wraps below [start].
 class const _OptionRow({
-  required this.start,
-  required this.end,
+  required final Widget start,
+  required final Widget end,
 }) extends StatelessWidget {
   //
-  final Widget start;
-  final Widget end;
-
   @override
   Widget build(context) => Wrap(
     alignment: WrapAlignment.spaceBetween,
@@ -379,21 +365,16 @@ class const _OptionRow({
 
 /// Checkbox with a tappable label
 class const _LabeledCheckbox({
-  required this.label,
-  required this.value,
-  required this.onChanged,
-  this.disabledReason,
-}) extends StatelessWidget {
-  //
-  final String label;
-  final bool value;
+  required final String label,
+  required final bool value,
 
   /// Null disables the checkbox
-  final ValueChanged<bool>? onChanged;
+  required final ValueChanged<bool>? onChanged,
 
   /// Tooltip shown while disabled
-  final String? disabledReason;
-
+  final String? disabledReason,
+}) extends StatelessWidget {
+  //
   @override
   Widget build(context) {
     final onChanged = this.onChanged;
@@ -447,15 +428,11 @@ class _Formats(
 }
 
 class const _ReportView({
-  required this.filter,
-  required this.report,
-  required this.layout,
+  required final FrequencyFilter filter,
+  required final EnrichedFrequencyReport report,
+  required final _Layout layout,
 }) extends ConsumerWidget {
   //
-  final FrequencyFilter filter;
-  final EnrichedFrequencyReport report;
-  final _Layout layout;
-
   @override
   Widget build(context, ref) {
     final offsetNotifier = ref.read(frequencyOffsetProvider.notifier);
@@ -566,17 +543,12 @@ class const _ReportView({
 ///
 /// Hidden when [FrequencySettings.showSummary] is off
 class const _ReportSummary({
-  required this.filter,
-  required this.report,
-  required this.formats,
-  required this.layout,
+  required final FrequencyFilter filter,
+  required final EnrichedFrequencyReport report,
+  required final _Formats formats,
+  required final _Layout layout,
 }) extends StatelessWidget {
   //
-  final FrequencyFilter filter;
-  final EnrichedFrequencyReport report;
-  final _Formats formats;
-  final _Layout layout;
-
   @override
   Widget build(context) {
     final theme = Theme.of(context);
@@ -674,14 +646,10 @@ class const _ReportSummary({
 /// Responsive report geometry based on the scaffold's [Breakpoints]
 class _Layout.of(
   BuildContext context, {
-  required this.groupByLemma,
-  required this.narrowLemmaCoverage,
+  required final bool groupByLemma,
+  required final NarrowLemmaCoverage narrowLemmaCoverage,
 }) {
   this : _withRail = Breakpoints.mediumAndUp.isActive(context);
-
-  final bool groupByLemma;
-
-  final NarrowLemmaCoverage narrowLemmaCoverage;
 
   final bool _withRail;
 
@@ -722,17 +690,13 @@ class _Layout.of(
 }
 
 class const _TableHeader({
-  required this.layout,
-  required this.ascending,
-  required this.onToggleOrder,
-}) extends StatelessWidget {
-  //
-  final _Layout layout;
+  required final _Layout layout,
 
   /// Rows are always sorted by COUNT
-  final bool ascending;
-  final VoidCallback onToggleOrder;
-
+  required final bool ascending,
+  required final VoidCallback onToggleOrder,
+}) extends StatelessWidget {
+  //
   static const _sortPadding = EdgeInsets.symmetric(horizontal: 8, vertical: 4);
 
   @override
@@ -822,23 +786,15 @@ class const _TableHeader({
 }
 
 class const _TableRow({
-  required this.layout,
-  required this.formats,
-  required this.rank,
-  required this.row,
-  required this.coverage,
-  required this.certainCoverage,
-  required this.onTap,
+  required final _Layout layout,
+  required final _Formats formats,
+  required final int rank,
+  required final EnrichedFrequencyRow row,
+  required final TextCoverage coverage,
+  required final TextCoverage? certainCoverage,
+  required final VoidCallback onTap,
 }) extends StatelessWidget {
   //
-  final _Layout layout;
-  final _Formats formats;
-  final int rank;
-  final EnrichedFrequencyRow row;
-  final TextCoverage coverage;
-  final TextCoverage? certainCoverage;
-  final VoidCallback onTap;
-
   @override
   Widget build(context) {
     final theme = Theme.of(context);
@@ -906,11 +862,9 @@ class const _TableRow({
 ///
 /// This prevents clipped table rows from reacting to hover or taps
 class const _PointerWhenFullyVisible({
-  required this.child,
+  required final Widget child,
 }) extends StatefulWidget {
   //
-  final Widget child;
-
   @override
   State<_PointerWhenFullyVisible> createState() => _PointerWhenFullyVisibleState();
   //
@@ -992,33 +946,22 @@ class _PointerWhenFullyVisibleState() extends State<_PointerWhenFullyVisible> {
 ///
 /// Cells share the first baseline; a null [lemma], [certain] or [single] hides that column
 class const _TableLine({
-  required this.layout,
-  required this.rank,
-  required this.main,
-  required this.lemma,
-  required this.coverage,
-  required this.certain,
-  required this.single,
-  required this.count,
-  this.verticalPadding = rowPadding,
-  this.countOverhang = 0,
-}) extends StatelessWidget {
-  //
-  final _Layout layout;
-  final Widget rank;
+  required final _Layout layout,
+  required final Widget rank,
 
   /// FORM, or LEMMA when grouping by lemma
-  final Widget main;
-  final Widget? lemma;
-  final Widget coverage;
-  final Widget? certain;
-  final Widget? single;
-  final Widget count;
-  final double verticalPadding;
+  required final Widget main,
+  required final Widget? lemma,
+  required final Widget coverage,
+  required final Widget? certain,
+  required final Widget? single,
+  required final Widget count,
+  final double verticalPadding = rowPadding,
 
   /// Extra width allowed past the normal end margin
-  final double countOverhang;
-
+  final double countOverhang = 0,
+}) extends StatelessWidget {
+  //
   static const double rowPadding = 8;
 
   @override

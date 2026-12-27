@@ -7,11 +7,9 @@ import 'package:latin_reader/src/ui/page/settings/library_settings_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _InMemoryReader(
-  this._initial,
+  final ReaderSettings _initial,
 ) extends ReaderSettingsNotifier {
   //
-  final ReaderSettings _initial;
-
   @override
   Future<ReaderSettings> build() async => _initial;
 

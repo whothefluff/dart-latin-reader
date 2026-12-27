@@ -57,12 +57,10 @@ class const LibrarySettingsPage({
 }
 
 class const _ReaderSettingsSection({
-  required this.settings,
-  required this.notifier,
+  required final ReaderSettings settings,
+  required final ReaderSettingsNotifier notifier,
 }) extends StatelessWidget {
   //
-  final ReaderSettings settings;
-  final ReaderSettingsNotifier notifier;
   static const _defaults = ReaderSettings.defaults();
   static const _fontSizeMin = 12.0;
   static const _fontSizeMax = 40.0;
@@ -499,13 +497,10 @@ class const _ReaderSettingsSection({
 }
 
 class const _FontPicker({
-  required this.currentFont,
-  required this.onFontSelected,
+  required final String? currentFont,
+  required final ValueChanged<String?> onFontSelected,
 }) extends StatefulWidget {
   //
-  final String? currentFont;
-  final ValueChanged<String?> onFontSelected;
-
   @override
   State<_FontPicker> createState() => _FontPickerState();
   //
@@ -580,29 +575,18 @@ class _FontPickerState() extends State<_FontPicker> {
 
 class const _LabeledSliderRow({
   super.key,
-  required this.label,
-  required this.icon,
-  required this.value,
-  required this.defaultValue,
-  required this.min,
-  required this.max,
-  this.divisions,
-  required this.divisionLabelFormatter,
-  required this.onChangeEnd,
-  required this.onReset,
+  required final String label,
+  required final IconData icon,
+  required final double value,
+  required final double defaultValue,
+  required final double min,
+  required final double max,
+  final int? divisions,
+  required final String Function(double value) divisionLabelFormatter,
+  required final ValueChanged<double> onChangeEnd,
+  required final VoidCallback onReset,
 }) extends StatefulWidget {
   //
-  final String label;
-  final IconData icon;
-  final double value;
-  final double defaultValue;
-  final double min;
-  final double max;
-  final int? divisions;
-  final String Function(double value) divisionLabelFormatter;
-  final ValueChanged<double> onChangeEnd;
-  final VoidCallback onReset;
-
   @override
   State<_LabeledSliderRow> createState() => _LabeledSliderRowState();
   //

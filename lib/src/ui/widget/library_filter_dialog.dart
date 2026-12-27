@@ -9,13 +9,10 @@ import '../../component/word_frequency/library_selection_api.dart';
 /// Closing the dialog without pressing Done discards the edits.
 class const LibraryFilterDialog({
   super.key,
-  required this.catalog,
-  required this.selection,
+  required final LibraryCatalog catalog,
+  required final LibrarySelection selection,
 }) extends StatefulWidget {
   //
-  final LibraryCatalog catalog;
-  final LibrarySelection selection;
-
   @override
   State<LibraryFilterDialog> createState() => _LibraryFilterDialogState();
   //
@@ -110,19 +107,13 @@ class _LibraryFilterDialogState() extends State<LibraryFilterDialog> {
 }
 
 class const _AuthorNode({
-  required this.author,
-  required this.works,
-  required this.selection,
-  required this.onToggle,
+  required final CatalogAuthor author,
+  required final List<CatalogWork> works,
+  required final LibrarySelection selection,
+  required final void Function(String? authorId, Set<String> workIds, {required bool selected})
+  onToggle,
 }) extends StatelessWidget {
   //
-  final CatalogAuthor author;
-
-  final List<CatalogWork> works;
-
-  final LibrarySelection selection;
-  final void Function(String? authorId, Set<String> workIds, {required bool selected}) onToggle;
-
   @override
   Widget build(context) {
     final visibleIds = works.map((w) => w.id).toSet();
@@ -154,15 +145,12 @@ class const _AuthorNode({
 }
 
 class const _AnonymousNode({
-  required this.works,
-  required this.selection,
-  required this.onToggle,
+  required final List<CatalogWork> works,
+  required final LibrarySelection selection,
+  required final void Function(String? authorId, Set<String> workIds, {required bool selected})
+  onToggle,
 }) extends StatelessWidget {
   //
-  final List<CatalogWork> works;
-  final LibrarySelection selection;
-  final void Function(String? authorId, Set<String> workIds, {required bool selected}) onToggle;
-
   @override
   Widget build(context) {
     // The "No Author" checkbox changes only the works shown by the search.

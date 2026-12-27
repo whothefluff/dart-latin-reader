@@ -43,11 +43,9 @@ Future<ConcordanceHits> concordanceHits(
 }
 
 class ConcordanceRepository(
-  this._db,
+  final ConcordanceDrift _db,
 ) implements IConcordanceRepository {
   //
-  final ConcordanceDrift _db;
-
   @override
   Future<ConcordanceHits> getHits(
     query,
@@ -137,21 +135,14 @@ abstract interface class IConcordanceRepository() {
 }
 
 class GetConcordanceHitsUseCase(
-  this._repository,
-  this._query,
-  this._catalog,
-  this._offset,
-  this._limit,
-  this._semivowelSearchRules,
+  final IConcordanceRepository _repository,
+  final ConcordanceQuery _query,
+  final LibraryCatalog _catalog,
+  final int _offset,
+  final int _limit,
+  final SemivowelSearchRules _semivowelSearchRules,
 ) implements IGetConcordanceHitsUseCase {
   //
-  final IConcordanceRepository _repository;
-  final ConcordanceQuery _query;
-  final LibraryCatalog _catalog;
-  final int _offset;
-  final int _limit;
-  final SemivowelSearchRules _semivowelSearchRules;
-
   @override
   Future<ConcordanceHits> invoke() async {
     final workIds = _searchedWorks();
@@ -202,18 +193,16 @@ abstract interface class IGetConcordanceHitsUseCase() {
 // ignore: prefer_const_constructors_in_immutables
 class ConcordanceHits({
   required Iterable<ConcordanceHit> hits,
-  required this.total,
-  required this.offset,
+
+  /// Hits on every page
+  required final int total,
+
+  /// Hits on the pages before this one
+  required final int offset,
 }) {
   this : hits = UnmodifiableListView(hits.toList(growable: false));
 
   final UnmodifiableListView<ConcordanceHit> hits;
-
-  /// Hits on every page
-  final int total;
-
-  /// Hits on the pages before this one
-  final int offset;
 
   bool get hasNextPage => offset + hits.length < total;
 
@@ -227,19 +216,16 @@ class ConcordanceHits({
 // Wrong report: the initializers of slotIndices and context are no constants
 // ignore: prefer_const_constructors_in_immutables
 class ConcordanceHit({
-  required this.workId,
-  required this.reference,
+  required final String workId,
+
+  /// Citation of the first word (e.g. 1.3.12). Display only
+  required final String reference,
   required Iterable<int> slotIndices,
   required Iterable<ConcordanceToken> context,
 }) {
   this
     : slotIndices = UnmodifiableListView(slotIndices.toList(growable: false)),
       context = UnmodifiableListView(context.toList(growable: false));
-
-  final String workId;
-
-  /// Citation of the first word (e.g. 1.3.12). Display only
-  final String reference;
 
   /// The token of each slot, in order
   final UnmodifiableListView<int> slotIndices;
@@ -278,22 +264,16 @@ class ConcordanceHit({
 
 @immutable
 class const ConcordanceToken({
-  required this.idx,
-  required this.word,
-  required this.macronizedWord,
-  required this.isPrintedShort,
-  required this.reference,
-}) {
-  //
-  final int idx;
-  final String word;
-  final String macronizedWord;
-  final bool isPrintedShort;
+  required final int idx,
+  required final String word,
+  required final String macronizedWord,
+  required final bool isPrintedShort,
 
   /// Citation of the token's line (a verse, a title...).
   /// Where it changes, a new line starts.
-  final String reference;
-
+  required final String reference,
+}) {
+  //
   @override
   String toString() => 'ConcordanceToken{idx: $idx, word: $word}';
   //

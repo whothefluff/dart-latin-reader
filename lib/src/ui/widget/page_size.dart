@@ -47,13 +47,10 @@ List<int> _sizes(Iterable<int> offered, int current) =>
 
 /// Keeps its text controller alive until the dialog finishes closing
 class const _CustomPageSizeDialog({
-  required this.title,
-  required this.initial,
+  required final String title,
+  required final int initial,
 }) extends StatefulWidget {
   //
-  final String title;
-  final int initial;
-
   @override
   State<_CustomPageSizeDialog> createState() => _CustomPageSizeDialogState();
   //

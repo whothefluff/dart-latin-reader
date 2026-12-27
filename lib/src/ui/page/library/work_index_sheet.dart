@@ -69,17 +69,12 @@ Future<WorkIndexEntry?> _showAsSheet(BuildContext context, Widget panel) =>
     );
 
 class const _WorkIndexPanel({
-  required this.workId,
-  required this.workName,
-  required this.semivowelOrthography,
-  required this.currentIndex,
+  required final String workId,
+  required final String workName,
+  required final SemivowelOrthography semivowelOrthography,
+  required final int currentIndex,
 }) extends ConsumerWidget {
   //
-  final String workId;
-  final String workName;
-  final SemivowelOrthography semivowelOrthography;
-  final int currentIndex;
-
   @override
   Widget build(context, ref) {
     final provider = workIndexProvider(workId);
@@ -143,15 +138,11 @@ class const _WorkIndexPanel({
 
 class const _WorkIndexTree({
   super.key,
-  required this.index,
-  required this.semivowelOrthography,
-  required this.currentIndex,
+  required final WorkIndex index,
+  required final SemivowelOrthography semivowelOrthography,
+  required final int currentIndex,
 }) extends StatefulWidget {
   //
-  final WorkIndex index;
-  final SemivowelOrthography semivowelOrthography;
-  final int currentIndex;
-
   @override
   State<_WorkIndexTree> createState() => _WorkIndexTreeState();
   //

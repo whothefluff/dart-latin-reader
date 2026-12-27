@@ -9,16 +9,13 @@ import '../../widget/show_error.dart';
 import '../../widget/show_loading.dart';
 
 class const WorkDetailsPage(
-  this.workId, {
+  final String workId, {
   super.key,
-  this.underAuthor,
-}) extends ConsumerWidget {
-  //
-  final String workId;
 
   /// The author's ID, **if** this page was opened from that author's details page
-  final String? underAuthor;
-
+  final String? underAuthor,
+}) extends ConsumerWidget {
+  //
   @override
   Widget build(context, ref) {
     final workDetailsAsync = ref.watch(workDetailsProvider(workId));
@@ -66,20 +63,14 @@ class const WorkDetailsPage(
 
 class const BookThingy({
   super.key,
-  required this.id,
-  required this.title,
-  required this.numberOfWords,
-  required this.authorId,
-  required this.authorName,
-  required this.underAuthor,
+  required final String id,
+  required final String title,
+  required final int numberOfWords,
+  required final String? authorId,
+  required final String? authorName,
+  required final String? underAuthor,
 }) extends StatelessWidget {
   //
-  final String id;
-  final String title;
-  final int numberOfWords;
-  final String? authorId;
-  final String? authorName;
-  final String? underAuthor;
   static const boxConstraints = BoxConstraints(maxWidth: 200, maxHeight: 400);
 
   @override
@@ -125,12 +116,10 @@ class const BookThingy({
 
 class const PseudoCover({
   super.key,
-  required this.bookTitle,
-  required this.bookAuthor,
+  required final String bookTitle,
+  required final String? bookAuthor,
 }) extends StatelessWidget {
   //
-  final String bookTitle;
-  final String? bookAuthor;
   static const proportion = (2, 3);
 
   @override
@@ -183,20 +172,15 @@ class const PseudoCover({
 
 class const Details({
   super.key,
-  required this.workId,
-  required this.authorId,
-  required this.numberOfWords,
-  required this.underAuthor,
-}) extends StatelessWidget {
-  //
-  final String workId;
-  final String? authorId;
-  final int numberOfWords;
+  required final String workId,
+  required final String? authorId,
+  required final int numberOfWords,
 
   /// If this is the work's author, 'Go to author' goes back to their page
   /// instead of opening a new one
-  final String? underAuthor;
-
+  required final String? underAuthor,
+}) extends StatelessWidget {
+  //
   @override
   Widget build(context) => ConstrainedBox(
     constraints: BookThingy.boxConstraints,

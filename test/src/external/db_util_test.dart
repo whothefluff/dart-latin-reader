@@ -615,9 +615,8 @@ void main() {
 }
 
 /// CSV files in a directory, and the names of the files that population asked for.
-class _FixtureCsvSource(this._directory) implements util.CsvSource {
+class _FixtureCsvSource(final Directory _directory) implements util.CsvSource {
   //
-  final Directory _directory;
   final Set<String> servedFileNames = {};
 
   @override

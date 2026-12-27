@@ -14,13 +14,20 @@ import 'concordance_query.dart';
 /// spelling the match columns can have for it
 @immutable
 class const ConcordanceParameters._({
-  required this.works,
-  required this.phrase,
-  required this.fromIdx,
-  required this.toIdx,
-  required this.isTitleValues,
-  required this.sortNeighbour,
-  required this._workCount,
+  /// JSON array of work IDs
+  required final String works,
+
+  /// JSON array with an object per word
+  required final String phrase,
+  required final int fromIdx,
+  required final int toIdx,
+
+  /// What [ConcordanceTitles] leaves in, as the isTitle values a hit may have
+  required final List<bool> isTitleValues,
+
+  /// The word [ConcordanceSort] sorts by, counted from the hit (0 for none)
+  required final int sortNeighbour,
+  required final int _workCount,
 }) {
   /// [workIds] in the order of the hits, never empty
   factory ConcordanceParameters.of(
@@ -58,23 +65,6 @@ class const ConcordanceParameters._({
     );
   }
 
-  /// JSON array of work IDs
-  final String works;
-
-  /// JSON array with an object per word
-  final String phrase;
-
-  final int fromIdx;
-  final int toIdx;
-
-  /// What [ConcordanceTitles] leaves in, as the isTitle values a hit may have
-  final List<bool> isTitleValues;
-
-  /// The word [ConcordanceSort] sorts by, counted from the hit (0 for none)
-  final int sortNeighbour;
-
-  final int _workCount;
-
   /// The whole work, when there's no part
   static const _pastAnyToken = 0x7FFFFFFF;
 
@@ -88,17 +78,14 @@ class const ConcordanceParameters._({
 
 @immutable
 class const SpellingsWithSemivowels(
-  this._spellings,
-  this._semivowelSearchRules,
+  final Set<String> _spellings,
+  final SemivowelSearchRules _semivowelSearchRules,
 ) {
   //
   static const none = SpellingsWithSemivowels(
     {},
     SemivowelSearchRules(iFindsJ: false, uFindsV: false),
   );
-
-  final Set<String> _spellings;
-  final SemivowelSearchRules _semivowelSearchRules;
 
   Iterable<String> foundBy(String typedSpelling) =>
       _spellings.where((spelling) => _semivowelSearchRules.allows(typedSpelling, spelling));

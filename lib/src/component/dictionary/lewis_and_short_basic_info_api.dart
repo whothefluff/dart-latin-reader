@@ -22,11 +22,9 @@ Future<LnsBasicInfoByRef> lnsBasicInfo(Ref ref, DictionaryRefs dictionaryRefs) a
 }
 
 class DictionaryRepository(
-  this._db,
+  final DictionaryDrift _db,
 ) implements IDictionaryRepository {
   //
-  final DictionaryDrift _db;
-
   @override
   Future<LnsBasicInfoByRef> getLnsInfoFor(dictionaryRefs) async {
     log.fine('reading L&S info for dictionary refs $dictionaryRefs from db');
@@ -59,13 +57,10 @@ abstract interface class IDictionaryRepository() {
 }
 
 class GetLnsBasicInfoUseCase(
-  this._repository,
-  this._dictionaryRefs,
+  final IDictionaryRepository _repository,
+  final Iterable<String> _dictionaryRefs,
 ) implements IGetLnsBasicInfoUseCase {
   //
-  final IDictionaryRepository _repository;
-  final Iterable<String> _dictionaryRefs;
-
   @override
   Future<LnsBasicInfoByRef> invoke() async => await _repository.getLnsInfoFor(_dictionaryRefs);
   //
@@ -91,16 +86,12 @@ extension type const LnsBasicInfoByRef._(UnmodifiableMapView<String, LnsBasicInf
 /// Represents a pure L&S entry
 @immutable
 class const LnsBasicInfoEntry({
-  required this.key,
-  this.inflection,
-  this.partOfSpeech,
+  /// The key of the entry that a dictionaryRef resolves to: attingo for ad-tingo.
+  required final String key,
+  final String? inflection,
+  final String? partOfSpeech,
 }) {
   //
-  /// The key of the entry that a dictionaryRef resolves to: attingo for ad-tingo.
-  final String key;
-  final String? inflection;
-  final String? partOfSpeech;
-
   @override
   String toString() => 'LnsBasicInfoEntry{key: $key}';
 

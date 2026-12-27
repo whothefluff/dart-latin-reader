@@ -129,15 +129,11 @@ class AppState() extends ConsumerState<App> {
 
 class const ScaffoldWithNavBar({
   super.key,
-  required this.navigationShell,
-  this.createBottomNavBar = true,
-  this.createNavRail = true,
+  required final StatefulNavigationShell navigationShell,
+  final bool createBottomNavBar = true,
+  final bool createNavRail = true,
 }) extends StatelessWidget {
   //
-  final StatefulNavigationShell navigationShell;
-  final bool createBottomNavBar;
-  final bool createNavRail;
-
   @override
   Widget build(context) => MediaQuery(
     key: ValueKey('${MediaQuery.sizeOf(context).width}_${MediaQuery.sizeOf(context).height}'),

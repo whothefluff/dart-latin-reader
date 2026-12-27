@@ -30,12 +30,10 @@ const ({Duration hold, Duration fade}) searchResultHighlight = (
 );
 
 class const DictionaryEntriesPage(
-  this.dictionary, {
+  final String dictionary, {
   super.key,
 }) extends ConsumerStatefulWidget {
   //
-  final String dictionary;
-
   @override
   ConsumerState<DictionaryEntriesPage> createState() => _DictionaryEntriesPageState();
   //
@@ -166,21 +164,14 @@ class _DictionaryEntriesPageState() extends ConsumerState<DictionaryEntriesPage>
 
 class const ScrollableEntries({
   super.key,
-  required this.dictId,
-  required this.data,
-  required this.highlighted,
-  required this.scrollController,
-  required this.prototypeKey,
-  required this.onHeightCalculated,
+  required final String dictId,
+  required final DictionaryEntries data,
+  required final Entry? highlighted,
+  required final ScrollController scrollController,
+  required final GlobalKey prototypeKey,
+  required final ValueChanged<double> onHeightCalculated,
 }) extends ConsumerStatefulWidget {
   //
-  final String dictId;
-  final DictionaryEntries data;
-  final Entry? highlighted;
-  final ScrollController scrollController;
-  final GlobalKey prototypeKey;
-  final ValueChanged<double> onHeightCalculated;
-
   @override
   ConsumerState<ScrollableEntries> createState() => _ScrollableEntriesState();
   //
@@ -279,15 +270,11 @@ Text _entryTitle(Entry entry, TextStyle? titleStyle, TextStyle subtitleStyle) =>
 
 class const AlphabetNavigation({
   super.key,
-  required this.dictId,
-  required this.scrollController,
-  required this.getListTileHeight,
+  required final String dictId,
+  required final ScrollController scrollController,
+  required final double Function() getListTileHeight,
 }) extends ConsumerStatefulWidget {
   //
-  final String dictId;
-  final ScrollController scrollController;
-  final double Function() getListTileHeight;
-
   @override
   ConsumerState<AlphabetNavigation> createState() => _AlphabetNavigationState();
   //
@@ -335,14 +322,11 @@ class _AlphabetNavigationState() extends ConsumerState<AlphabetNavigation> {
 }
 
 class const TappableAlphabetSidebar(
-  this.alphabet, {
+  final Alphabet alphabet, {
   super.key,
-  required this.onLetterSelected,
+  required final void Function(String letter) onLetterSelected,
 }) extends StatelessWidget {
   //
-  final Alphabet alphabet;
-  final void Function(String letter) onLetterSelected;
-
   @override
   Widget build(context) => SizedBox(
     width: 30,
@@ -368,16 +352,12 @@ class const TappableAlphabetSidebar(
 }
 
 class const ScrubbableAlphabetSidebar(
-  this.alphabet,
-  this.constraints, {
+  final Alphabet alphabet,
+  final BoxConstraints constraints, {
   super.key,
-  required this.onLetterSelected,
+  required final void Function(String letter) onLetterSelected,
 }) extends StatefulWidget {
   //
-  final BoxConstraints constraints;
-  final Alphabet alphabet;
-  final void Function(String letter) onLetterSelected;
-
   @override
   State<ScrubbableAlphabetSidebar> createState() => _ScrubbableAlphabetSidebarState();
   //
@@ -484,14 +464,11 @@ class _ScrubbableAlphabetSidebarState() extends State<ScrubbableAlphabetSidebar>
 }
 
 class const AlphabetDropdown(
-  this.alphabet, {
+  final Alphabet alphabet, {
   super.key,
-  required this.onLetterSelected,
+  required final void Function(String letter) onLetterSelected,
 }) extends StatelessWidget {
   //
-  final Alphabet alphabet;
-  final void Function(String letter) onLetterSelected;
-
   @override
   Widget build(context) => Align(
     alignment: Alignment.bottomRight,
@@ -548,7 +525,7 @@ const alphabet = Alphabet([
 // Wrong report: a class with a late final field has no const constructor
 // ignore: prefer_const_constructors_in_immutables
 class _LisTileDefaultsM3(
-  this.context,
+  final BuildContext context,
 ) extends ListTileThemeData {
   this
     : super(
@@ -558,7 +535,6 @@ class _LisTileDefaultsM3(
         shape: const RoundedRectangleBorder(),
       );
 
-  final BuildContext context;
   late final ThemeData _theme = Theme.of(context);
   late final ColorScheme _colors = _theme.colorScheme;
   late final TextTheme _textTheme = _theme.textTheme;

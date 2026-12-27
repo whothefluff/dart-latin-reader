@@ -93,9 +93,10 @@ enum NarrowLemmaCoverage() {
 /// Holds the settings for the word frequency
 @immutable
 class const FrequencySettings({
-  required this.showSummary,
-  required this.formTapAction,
-  required this.narrowLemmaCoverage,
+  /// Whether the notes between the filters and the table are shown
+  required final bool showSummary,
+  required final FormTapAction formTapAction,
+  required final NarrowLemmaCoverage narrowLemmaCoverage,
 }) {
   const FrequencySettings.defaults()
     : this(
@@ -104,10 +105,6 @@ class const FrequencySettings({
         narrowLemmaCoverage: _defaultNarrowLemmaCoverage,
       );
 
-  /// Whether the notes between the filters and the table are shown
-  final bool showSummary;
-  final FormTapAction formTapAction;
-  final NarrowLemmaCoverage narrowLemmaCoverage;
   static const _defaultShowSummary = true;
   static const FormTapAction _defaultFormTapAction = FormTapAction.ask;
   static const NarrowLemmaCoverage _defaultNarrowLemmaCoverage = NarrowLemmaCoverage.anyCandidate;

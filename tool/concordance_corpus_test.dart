@@ -316,16 +316,13 @@ void main() {
 /// Where the query puts a hit: by its sort word (none goes last), then by work and by its words'
 /// tokens (first, last, then second and third, as ORDER BY has them)
 class _SortKey({
-  required this.word,
-  required this.work,
+  required final String? word,
+
+  /// Position in the searched works
+  required final int work,
   required List<int> slots,
 }) implements Comparable<_SortKey> {
   this : tokens = [slots.first, slots.last, ...slots.skip(1)];
-
-  final String? word;
-
-  /// Position in the searched works
-  final int work;
 
   final List<int> tokens;
 

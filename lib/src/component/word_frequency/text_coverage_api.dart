@@ -25,11 +25,9 @@ Future<TextCoverage> textCoverage(
 }
 
 class WordFrequencyRepository(
-  this._db,
+  final WordFrequencyDrift _db,
 ) implements IWordFrequencyRepository {
   //
-  final WordFrequencyDrift _db;
-
   @override
   Future<TextCoverage> getTextCoverage(workIds, basis) async {
     log.fine(() => 'reading the text coverage by ${basis.name} from db');
@@ -55,15 +53,11 @@ abstract interface class IWordFrequencyRepository() {
 }
 
 class GetTextCoverageUseCase(
-  this._repository,
-  this._workIds,
-  this._basis,
+  final IWordFrequencyRepository _repository,
+  final WorkIds _workIds,
+  final CoverageBasis _basis,
 ) implements IGetTextCoverageUseCase {
   //
-  final IWordFrequencyRepository _repository;
-  final WorkIds _workIds;
-  final CoverageBasis _basis;
-
   @override
   Future<TextCoverage> invoke() async => await _repository.getTextCoverage(_workIds, _basis);
   //
@@ -123,14 +117,13 @@ class const TextCoverageStep({
 // ignore: prefer_const_constructors_in_immutables
 class TextCoverage({
   required Iterable<TextCoverageStep> steps,
-  required this.totalUnits,
+
+  /// Includes units with no candidate lemma.
+  required final int totalUnits,
 }) {
   this : _steps = List.unmodifiable(steps.sortedBy<num>((s) => s.minOccurrences));
 
   final List<TextCoverageStep> _steps;
-
-  /// Includes units with no candidate lemma.
-  final int totalUnits;
 
   /// Units covered by items occurring at least [atLeast] times.
   int unitsCovered({required int atLeast}) =>

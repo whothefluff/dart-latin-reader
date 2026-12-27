@@ -22,11 +22,9 @@ Future<LibraryCatalog> libraryCatalog(Ref ref) async {
 }
 
 class LibraryRepository(
-  this._db,
+  final LibraryDrift _db,
 ) implements ILibraryRepository {
   //
-  final LibraryDrift _db;
-
   @override
   Future<LibraryCatalog> getCatalog() async {
     log.fine('reading library catalog from db');
@@ -67,11 +65,9 @@ abstract interface class ILibraryRepository() {
 }
 
 class GetLibraryCatalogUseCase(
-  this._repo,
+  final ILibraryRepository _repo,
 ) implements IGetLibraryCatalogUseCase {
   //
-  final ILibraryRepository _repo;
-
   @override
   Future<LibraryCatalog> invoke() => _repo.getCatalog();
   //
@@ -87,15 +83,11 @@ abstract interface class IGetLibraryCatalogUseCase() {
 
 @immutable
 class const CatalogWork({
-  required this.id,
-  required this.name,
-  this.abbreviations = const [],
+  required final String id,
+  required final String name,
+  final List<String> abbreviations = const [],
 }) {
   //
-  final String id;
-  final String name;
-  final List<String> abbreviations;
-
   /// Whether [text] is part of the title or of an abbreviation, whatever the case
   bool matches(String text) => containsText([name, ...abbreviations], text);
 
@@ -113,17 +105,12 @@ class const CatalogWork({
 
 @immutable
 class const CatalogAuthor({
-  required this.id,
-  required this.name,
-  required this.works,
-  this.abbreviations = const [],
+  required final String id,
+  required final String name,
+  required final UnmodifiableListView<CatalogWork> works,
+  final List<String> abbreviations = const [],
 }) {
   //
-  final String id;
-  final String name;
-  final UnmodifiableListView<CatalogWork> works;
-  final List<String> abbreviations;
-
   /// Whether [text] is part of the name or of an abbreviation, whatever the case
   bool matches(String text) => containsText([name, ...abbreviations], text);
 
@@ -141,13 +128,10 @@ class const CatalogAuthor({
 
 @immutable
 class const LibraryCatalog({
-  required this.authors,
-  required this.anonymousWorks,
+  required final UnmodifiableListView<CatalogAuthor> authors,
+  required final UnmodifiableListView<CatalogWork> anonymousWorks,
 }) {
   //
-  final UnmodifiableListView<CatalogAuthor> authors;
-  final UnmodifiableListView<CatalogWork> anonymousWorks;
-
   Iterable<String> get allWorkIds =>
       authors.expand((a) => a.works).followedBy(anonymousWorks).map((w) => w.id).toList();
 

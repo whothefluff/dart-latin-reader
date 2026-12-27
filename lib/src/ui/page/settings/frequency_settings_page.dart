@@ -53,13 +53,10 @@ class const FrequencySettingsPage({
 }
 
 class const _ReportSettingsSection({
-  required this.settings,
-  required this.notifier,
+  required final FrequencySettings settings,
+  required final FrequencyViewSettingsNotifier notifier,
 }) extends StatelessWidget {
   //
-  final FrequencySettings settings;
-  final FrequencyViewSettingsNotifier notifier;
-
   @override
   Widget build(context) => SettingsSection(
     //generic title and icon because there are no proper subsections here

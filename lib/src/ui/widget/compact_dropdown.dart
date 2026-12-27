@@ -5,19 +5,15 @@ import 'choice_menu.dart';
 /// Dropdown with the width of its widest label
 class const CompactDropdown<T>({
   super.key,
-  required this.value,
-  required this.labelsByValue,
-  required this._onChanged,
-}) extends StatelessWidget {
-  //
-  final T value;
-  final Map<T, String> labelsByValue;
+  required final T value,
+  required final Map<T, String> labelsByValue,
 
   /// Null disables the dropdown
+  // Contravariant in T.
   // Safe because this field is only read through this instance, with its original T
-  // ignore: unsafe_variance
-  final ValueChanged<T>? _onChanged;
-
+  required final ValueChanged<T>? _onChanged,
+}) extends StatelessWidget {
+  //
   @override
   Widget build(context) => ChoiceMenu<T>(
     labelsByChoice: labelsByValue,

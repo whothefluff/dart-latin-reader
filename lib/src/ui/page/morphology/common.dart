@@ -39,11 +39,9 @@ consolidatedForm() =>
 /// Loads and displays the morphological analyses identified by [keys]
 class const MorphologicalDataView({
   super.key,
-  required this.keys,
+  required final AnalysisKeys keys,
 }) extends ConsumerWidget {
   //
-  final AnalysisKeys keys;
-
   @override
   Widget build(context, ref) => ref
       .watch(enrichedMorphologicalAnalysesProvider(keys))
@@ -68,11 +66,9 @@ class const MorphologicalDataView({
 /// platforms the user will use the buttons
 class const _MorphDataSlides({
   super.key,
-  required this.analyses,
+  required final EnrichedAnalyses analyses,
 }) extends StatefulWidget {
   //
-  final EnrichedAnalyses analyses;
-
   @override
   State<_MorphDataSlides> createState() => _MorphDataSlidesState();
   //
@@ -189,11 +185,9 @@ bool _isOnDesktopOrWeb() {
 
 /// One will be used inside each PageView element
 class const _MorphEntryCard({
-  required this.analyses,
+  required final EnrichedAnalyses analyses,
 }) extends ConsumerWidget {
   //
-  final EnrichedAnalyses analyses;
-
   CrossAxisAlignment get _cardContentAlignment => CrossAxisAlignment.start;
 
   @override
@@ -333,13 +327,12 @@ class const _MorphEntryCard({
 ///
 /// Separates the properties shared by all readings from their differences
 class _GroupedAnalysisData(
-  this.analyses,
+  final EnrichedAnalyses analyses,
 ) {
   this {
     _computeGroupedProperties();
   }
 
-  final EnrichedAnalyses analyses;
   late final Map<String, String> commonProperties;
   late final List<Map<String, String>> differences;
 
@@ -401,20 +394,15 @@ class _GroupedAnalysisData(
 /// Shows page dots when there is more than one page.
 /// Desktop and web also show previous and next buttons.
 class const _PageIndicator({
-  required this.tabController,
-  required this.currentPageIndex,
-  required this.onPageChangeRequestedByButton,
-  required this.isOnDesktopOrWeb,
-  required this.totalPages,
+  required final TabController tabController,
+  required final int currentPageIndex,
+  required final void Function(int) onPageChangeRequestedByButton,
+  required final bool isOnDesktopOrWeb,
+
+  /// To handle page boundaries
+  required final int totalPages,
 }) extends StatelessWidget {
   //
-  /// To handle page boundaries
-  final int totalPages;
-  final int currentPageIndex;
-  final TabController tabController;
-  final void Function(int) onPageChangeRequestedByButton;
-  final bool isOnDesktopOrWeb;
-
   @override
   Widget build(context) => totalPages <= 1
       ? const SizedBox.shrink()

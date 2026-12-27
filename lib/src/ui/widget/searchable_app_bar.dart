@@ -7,11 +7,12 @@ import 'search_results.dart';
 
 class SearchableAppBar({
   super.key,
-  this.onFilterPressed,
-  this.searchHintText,
-  required this.searchSuggestionsBuilder,
-  required this.onSortPressed,
-  required this.onSettingsPressed,
+  final VoidCallback? onFilterPressed,
+  final String? searchHintText,
+  required final FutureOr<Iterable<Widget>> Function(BuildContext, SearchController)
+  searchSuggestionsBuilder,
+  required final VoidCallback onSortPressed,
+  required final VoidCallback onSettingsPressed,
   List<Widget> extraActions = const [],
 }) extends AppBar {
   this
@@ -38,12 +39,5 @@ class SearchableAppBar({
         ],
       );
 
-  final VoidCallback? onFilterPressed;
-  final String? searchHintText;
-  final VoidCallback onSortPressed;
-  final VoidCallback onSettingsPressed;
-
-  final FutureOr<Iterable<Widget>> Function(BuildContext, SearchController)
-  searchSuggestionsBuilder;
   //
 }

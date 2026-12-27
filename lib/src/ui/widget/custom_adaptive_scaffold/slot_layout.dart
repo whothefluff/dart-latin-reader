@@ -14,7 +14,19 @@ import 'breakpoints.dart';
 /// * [AdaptiveLayout], where [SlotLayout]s are assigned to placements on the
 ///   screen called "slots".
 class const SlotLayout({
-  required this.config,
+  /// Maps [Breakpoint]s to [SlotLayoutConfig]s to determine what Widget to
+  /// display on which condition of screens.
+  ///
+  /// The [SlotLayoutConfig]s in this map are nullable since some breakpoints
+  /// apply to more open ranges and the nullability allows one to override the
+  /// value at that Breakpoint to be null.
+  ///
+  /// [SlotLayout] picks the last [SlotLayoutConfig] whose corresponding
+  /// [Breakpoint.isActive] returns true.
+  ///
+  /// If two [Breakpoint]s are active concurrently then the latter one defined
+  /// in the map takes priority.
+  required final Map<Breakpoint, SlotLayoutConfig?> config,
   super.key,
 }) extends StatefulWidget {
   /// Creates a [SlotLayout] widget.
@@ -32,20 +44,6 @@ class const SlotLayout({
     );
     return breakpoint != null && config.containsKey(breakpoint) ? config[breakpoint] : null;
   }
-
-  /// Maps [Breakpoint]s to [SlotLayoutConfig]s to determine what Widget to
-  /// display on which condition of screens.
-  ///
-  /// The [SlotLayoutConfig]s in this map are nullable since some breakpoints
-  /// apply to more open ranges and the nullability allows one to override the
-  /// value at that Breakpoint to be null.
-  ///
-  /// [SlotLayout] picks the last [SlotLayoutConfig] whose corresponding
-  /// [Breakpoint.isActive] returns true.
-  ///
-  /// If two [Breakpoint]s are active concurrently then the latter one defined
-  /// in the map takes priority.
-  final Map<Breakpoint, SlotLayoutConfig?> config;
 
   /// A wrapper for the children passed to [SlotLayout] to provide appropriate
   /// config information.
@@ -145,13 +143,43 @@ class _SlotLayoutState() extends State<SlotLayout> with SingleTickerProviderStat
 /// Defines how [SlotLayout] should display under a certain [Breakpoint].
 class const SlotLayoutConfig._({
   super.key,
-  required this.builder,
-  this.inAnimation,
-  this.outAnimation,
-  this.inDuration,
-  this.outDuration,
-  this.inCurve,
-  this.outCurve,
+
+  /// The child Widget that [SlotLayout] eventually returns with an animation.
+  required final WidgetBuilder? builder,
+
+  /// A function that provides the animation to be wrapped around the builder
+  /// child as it is being moved in during a switch in [SlotLayout].
+  ///
+  /// See also:
+  ///
+  ///  * [AnimatedWidget] and [ImplicitlyAnimatedWidget], which are commonly used
+  ///   as the returned widget.
+  final Widget Function(Widget, Animation<double>)? inAnimation,
+
+  /// A function that provides the animation to be wrapped around the builder
+  /// child as it is being moved in during a switch in [SlotLayout].
+  ///
+  /// See also:
+  ///
+  ///  * [AnimatedWidget] and [ImplicitlyAnimatedWidget], which are commonly used
+  ///   as the returned widget.
+  final Widget Function(Widget, Animation<double>)? outAnimation,
+
+  /// The duration of the transition from the old child to the new one during
+  /// a switch in [SlotLayout].
+  final Duration? inDuration,
+
+  /// The duration of the transition from the new child to the old one during
+  /// a switch in [SlotLayout].
+  final Duration? outDuration,
+
+  /// The animation curve to use when transitioning in a new child during a
+  /// switch in [SlotLayout].
+  final Curve? inCurve,
+
+  /// The animation curve to use when transitioning a previous slot out during
+  /// a switch in [SlotLayout].
+  final Curve? outCurve,
 }) extends StatelessWidget {
   /// Creates a new [SlotLayoutConfig].
   ///
@@ -166,43 +194,6 @@ class const SlotLayoutConfig._({
         key: const Key(''),
         builder: null,
       );
-
-  /// The child Widget that [SlotLayout] eventually returns with an animation.
-  final WidgetBuilder? builder;
-
-  /// A function that provides the animation to be wrapped around the builder
-  /// child as it is being moved in during a switch in [SlotLayout].
-  ///
-  /// See also:
-  ///
-  ///  * [AnimatedWidget] and [ImplicitlyAnimatedWidget], which are commonly used
-  ///   as the returned widget.
-  final Widget Function(Widget, Animation<double>)? inAnimation;
-
-  /// A function that provides the animation to be wrapped around the builder
-  /// child as it is being moved in during a switch in [SlotLayout].
-  ///
-  /// See also:
-  ///
-  ///  * [AnimatedWidget] and [ImplicitlyAnimatedWidget], which are commonly used
-  ///   as the returned widget.
-  final Widget Function(Widget, Animation<double>)? outAnimation;
-
-  /// The duration of the transition from the old child to the new one during
-  /// a switch in [SlotLayout].
-  final Duration? inDuration;
-
-  /// The duration of the transition from the new child to the old one during
-  /// a switch in [SlotLayout].
-  final Duration? outDuration;
-
-  /// The animation curve to use when transitioning in a new child during a
-  /// switch in [SlotLayout].
-  final Curve? inCurve;
-
-  /// The animation curve to use when transitioning a previous slot out during
-  /// a switch in [SlotLayout].
-  final Curve? outCurve;
 
   @override
   Widget build(context) => (builder != null) ? builder!(context) : const SizedBox.shrink();

@@ -21,11 +21,9 @@ Future<AuthorDetails> authorDetails(Ref ref, String author) async {
 }
 
 class LibraryRepository(
-  this._db,
+  final LibraryDrift _db,
 ) implements ILibraryRepository {
   //
-  final LibraryDrift _db;
-
   @override
   Future<AuthorDetails> getAuthorDetailsOf(String author) async {
     log.fine(() => 'reading details of author "$author" from db');
@@ -60,13 +58,10 @@ abstract interface class ILibraryRepository() {
 }
 
 class GetAuthorDetailsUseCase(
-  this._repository,
-  this._author,
+  final ILibraryRepository _repository,
+  final String _author,
 ) implements IGetAuthorDetailsUseCase {
   //
-  final ILibraryRepository _repository;
-  final String _author;
-
   @override
   Future<AuthorDetails> invoke() async => await _repository.getAuthorDetailsOf(_author);
   //
@@ -82,19 +77,13 @@ abstract interface class IGetAuthorDetailsUseCase() {
 
 @immutable
 class const AuthorDetails({
-  required this.id,
-  required this.name,
-  required this.about,
-  required this.image,
-  required this.works,
+  required final String id,
+  required final String name,
+  required final String about,
+  required final Uint8List image,
+  required final UnmodifiableListView<({String id, String name, int numberOfWords})> works,
 }) {
   //
-  final String id;
-  final String name;
-  final String about;
-  final Uint8List image;
-  final UnmodifiableListView<({String id, String name, int numberOfWords})> works;
-
   @override
   String toString() => 'AuthorDetails{name: $name}';
 
