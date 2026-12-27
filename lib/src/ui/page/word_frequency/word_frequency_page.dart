@@ -410,8 +410,7 @@ class const _LabeledCheckbox({
 class _Formats(
   Locale locale,
 ) {
-  this;
-
+  //
   final count = NumberFormat.decimalPattern(locale.toString());
   final _percentage = NumberFormat.decimalPercentPattern(
     locale: locale.toString(),
@@ -650,8 +649,7 @@ class _Layout.of(
   required final bool groupByLemma,
   required final NarrowLemmaCoverage narrowLemmaCoverage,
 }) {
-  this;
-
+  //
   final bool _withRail = Breakpoints.mediumAndUp.isActive(context);
 
   Breakpoint get _breakpoint => _withRail ? Breakpoints.mediumAndUp : Breakpoints.small;

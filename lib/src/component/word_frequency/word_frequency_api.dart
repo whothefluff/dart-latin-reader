@@ -268,8 +268,7 @@ final class const LemmaFrequencyRow.fromLemmaSql({
   required int? possibleOccurrences,
   required int? singleCandidateOccurrences,
 }) extends FrequencyRow {
-  this;
-
+  //
   final Lemma lemma = (dictionaryRef: dictionaryRef, sublemma: sublemma);
 
   /// Occurrences that could belong to this lemma.
@@ -318,8 +317,7 @@ class const FrequencyCoverage({
   required int? singleCandidateTokens,
   required int? multipleCandidateTokens,
 }) {
-  this;
-
+  //
   final int totalTokens = totalTokens ?? 0;
   final int noCandidateTokens = noCandidateTokens ?? 0;
   final int singleCandidateTokens = singleCandidateTokens ?? 0;

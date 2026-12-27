@@ -28,8 +28,6 @@ class ConcordanceQuery({
   final ConcordanceTitles titles = ConcordanceTitles.included,
   final ConcordanceSort sort = ConcordanceSort.textOrder,
 }) {
-  this;
-
   /// Reads a query written by [toJson]
   factory fromJson(String source) {
     final map = jsonDecode(source) as Map<String, Object?>;
@@ -279,8 +277,6 @@ class LemmaChoice({
   final String? partOfSpeech,
   final String? inflection,
 }) {
-  this;
-
   new fromSql({
     required String entryRef,
     required String dictionaryRefs,

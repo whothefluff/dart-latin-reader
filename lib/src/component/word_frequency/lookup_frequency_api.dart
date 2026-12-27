@@ -171,8 +171,7 @@ class const LookupCount({
   // nullable: drift types the MAX as nullable
   required int? occurrences,
 }) {
-  this;
-
+  //
   final MacronizedForm macronized = (
     form: macronLookupForm,
     uncertaintyBitMask: uncertaintyBitMask,
@@ -206,8 +205,7 @@ class LookupFrequencies({
   required Iterable<LookupCount> counts,
   required final TextCoverage coverage,
 }) {
-  this;
-
+  //
   final Map<Lookup, int> _counts = Map.unmodifiable(
     Map.fromEntries(
       counts.map(

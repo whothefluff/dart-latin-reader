@@ -322,8 +322,7 @@ class _SortKey({
   required final int work,
   required List<int> slots,
 }) implements Comparable<_SortKey> {
-  this;
-
+  //
   final List<int> tokens = [slots.first, slots.last, ...slots.skip(1)];
 
   // Dart compares by UTF-16 units and SQLite by UTF-8 bytes: the same order for these letters

@@ -166,8 +166,7 @@ class const FrequencyMorphCandidate({
   required String dictionaryRef,
   required String sublemma,
 }) {
-  this;
-
+  //
   final Lemma lemma = (dictionaryRef: dictionaryRef, sublemma: sublemma);
 
   @override

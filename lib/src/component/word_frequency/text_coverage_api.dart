@@ -90,8 +90,7 @@ class const TextCoverageStep({
   required int? minOccurrences,
   required int? coveredUnits,
 }) {
-  this;
-
+  //
   final int minOccurrences = minOccurrences ?? 0;
   final int coveredUnits = coveredUnits ?? 0;
 
@@ -121,8 +120,7 @@ class TextCoverage({
   /// Includes units with no candidate lemma.
   required final int totalUnits,
 }) {
-  this;
-
+  //
   final List<TextCoverageStep> _steps = List.unmodifiable(
     steps.sortedBy<num>((s) => s.minOccurrences),
   );
