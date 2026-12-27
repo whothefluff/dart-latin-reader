@@ -131,6 +131,9 @@ linter:
     - simplify_variable_pattern
     - simple_directive_paths
     - omit_obvious_property_types
+    - omit_obvious_local_variable_types
+    - specify_nonobvious_property_types
+    - unnecessary_null_checks
     - async_return_with_no_await
     - no_dynamic_casts
     - future_sync_value
@@ -138,12 +141,9 @@ linter:
     - annotate_redeclares
     - avoid_futureor_void
     - invalid_case_patterns
-    - omit_obvious_local_variable_types
-    - unnecessary_null_checks
     - use_late_for_private_fields_and_variables
     - implicit_reopen
     - no_default_cases
-    - specify_nonobvious_property_types
     - unsafe_variance
 
 analyzer:
