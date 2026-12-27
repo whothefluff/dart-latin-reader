@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/component/library/semivowel_orthography.dart';
@@ -124,18 +125,88 @@ Future<AppDb> _dialogue() async {
   return db;
 }
 
-Future<String> _fablesPageText(WidgetTester tester, AppDb db, {required int startingPoint}) async {
+/// [fables] as a paragraph with an abbreviation, a word printed in full, two numerals and the
+/// first half of a word that its poet divides between two verses.
+Future<AppDb> _expansions() async {
+  final db = await smallLibrary();
+  await db.customStatement(
+    '''
+    INSERT INTO WorkContents( workId, idx, word, sourceReference, properNounState, tokenType, sentenceIdx,
+                              wordIdx, expansion, macronizedWord, uncertaintyBitMask, isTitle )
+        VALUES ( unhex( ?, '-' ), 0, 'L', '1', 1, 2, 0, 0, 'Lūciō', 'L', 0, FALSE ),
+               ( unhex( ?, '-' ), 1, '.', '1', NULL, 4, 0, NULL, NULL, '.', 0, FALSE ),
+               ( unhex( ?, '-' ), 2, 'Pisone', '1', 1, 1, 0, 1, NULL, 'Pīsōne', 0, FALSE ),
+               ( unhex( ?, '-' ), 3, 'XXV', '1', 0, 3, 0, 2, 'vīgintī quīnque', 'XXV', 0, FALSE ),
+               ( unhex( ?, '-' ), 4, 'ulti', '1', 0, 1, 0, 3, 'ultimōsque', 'ulti', 0, FALSE ),
+               ( unhex( ?, '-' ), 5, '-', '1', NULL, 4, 0, NULL, NULL, '-', 0, FALSE ),
+               ( unhex( ?, '-' ), 6, 'CCLXIII', '1', 0, 3, 0, 4, 'ducentōrum sexāgintā trium', 'CCLXIII', 0,
+                 FALSE )
+    ''',
+    List.filled(7, fables),
+  );
+  await db.customStatement(
+    '''
+    INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex, toIndex,
+                                         editionLabel )
+        VALUES ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000a1', '-' ), 'SECT', 0, '', NULL, 0, 6, '1' ),
+               ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000a2', '-' ), 'PARA', 0,
+                 'L. Pisone XXV ulti- CCLXIII', unhex( '00000000-0000-0000-0000-0000000000a1', '-' ), 0, 6, NULL )
+    ''',
+    List.filled(2, fables),
+  );
+  return db;
+}
+
+Future<void> _openFables(
+  WidgetTester tester,
+  AppDb db, {
+  required int startingPoint,
+  ReaderSettings settings = _withoutMacronsOrMarks,
+}) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         dbProvider.overrideWith((_) => db),
-        readerSettingsProvider.overrideWithBuild((_, _) async => _withoutMacronsOrMarks),
+        readerSettingsProvider.overrideWithBuild((_, _) async => settings),
       ],
       child: MaterialApp(home: TextPage(fables, startingPoint: startingPoint)),
     ),
   );
   await tester.pumpAndSettle();
+}
+
+Future<String> _fablesPageText(WidgetTester tester, AppDb db, {required int startingPoint}) async {
+  await _openFables(tester, db, startingPoint: startingPoint);
   return tester.widget<SelectableText>(find.byType(SelectableText)).textSpan!.toPlainText();
+}
+
+/// Selects the first [text] on the page and opens the menu of the selection.
+Future<void> _select(WidgetTester tester, String text) async {
+  final page = tester.state<EditableTextState>(find.byType(EditableText));
+  final start = page.textEditingValue.text.indexOf(text);
+  page
+    ..userUpdateTextEditingValue(
+      page.textEditingValue.copyWith(
+        selection: TextSelection(baseOffset: start, extentOffset: start + text.length),
+      ),
+      SelectionChangedCause.toolbar,
+    )
+    ..showToolbar();
+  await tester.pumpAndSettle();
+}
+
+Finder _menuButtonNaming(String word) => find.descendant(
+  of: find.byType(AdaptiveTextSelectionToolbar),
+  matching: find.textContaining(word),
+);
+
+RenderParagraph _visibleLabelNaming(WidgetTester tester, String word) =>
+    tester.renderObject(_menuButtonNaming(word).hitTestable());
+
+/// Scales the text by [scale], where 0.5 gives the test font about the width of Roboto.
+void _scaleText(WidgetTester tester, double scale) {
+  tester.platformDispatcher.textScaleFactorTestValue = scale;
+  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 }
 
 void main() {
@@ -188,5 +259,84 @@ void main() {
         '\nS. Quid ',
       );
     });
+  });
+
+  group('TextPage with expansions', () {
+    setUp(() async {
+      db = await _expansions();
+    });
+
+    testWidgets("an abbreviation's menu names its expansion, with its period selected or not", (
+      tester,
+    ) async {
+      await _openFables(tester, db, startingPoint: 0);
+
+      await _select(tester, 'L');
+      expect(_menuButtonNaming('Lucio'), findsOneWidget);
+
+      await _select(tester, 'L.');
+      expect(_menuButtonNaming('Lucio'), findsOneWidget);
+    }, variant: TargetPlatformVariant.all());
+
+    testWidgets("a numeral's menu names its expansion with the page's macrons and letters", (
+      tester,
+    ) async {
+      await _openFables(
+        tester,
+        db,
+        startingPoint: 0,
+        settings: _withoutMacronsOrMarks.copyWith(
+          showMacrons: true,
+          uvLowercase: SemivowelForm.vocalic,
+        ),
+      );
+
+      await _select(tester, 'XXV');
+      expect(_menuButtonNaming('uīgintī quīnque'), findsOneWidget);
+    }, variant: TargetPlatformVariant.all());
+
+    testWidgets("a divided word's menu names the whole word", (tester) async {
+      await _openFables(tester, db, startingPoint: 0);
+
+      await _select(tester, 'ulti');
+      expect(_menuButtonNaming('ultimosque'), findsOneWidget);
+    }, variant: TargetPlatformVariant.all());
+
+    testWidgets("a computer's menu shows the whole of a long expansion", (tester) async {
+      _scaleText(tester, 0.53);
+      await _openFables(tester, db, startingPoint: 0);
+
+      await _select(tester, 'CCLXIII');
+      final label = _visibleLabelNaming(tester, 'ducentorum sexaginta trium');
+      expect(label.didExceedMaxLines, isFalse);
+    }, variant: TargetPlatformVariant.desktop());
+
+    testWidgets("a small phone's menu shows the whole of a long expansion", (tester) async {
+      tester.view.physicalSize = const Size(320, 640) * tester.view.devicePixelRatio;
+      addTearDown(tester.view.resetPhysicalSize);
+      _scaleText(tester, 0.5);
+      await _openFables(tester, db, startingPoint: 0);
+
+      await _select(tester, 'CCLXIII');
+      final label = _visibleLabelNaming(tester, 'ducentorum sexaginta trium');
+      expect(label.didExceedMaxLines, isFalse);
+    }, variant: TargetPlatformVariant.mobile());
+
+    testWidgets("an expansion in large text fits the height of a phone's menu", (tester) async {
+      _scaleText(tester, 2);
+      await _openFables(tester, db, startingPoint: 0);
+
+      await _select(tester, 'L');
+      final label = _visibleLabelNaming(tester, 'Lucio');
+      expect(label.textSize.height, lessThanOrEqualTo(label.size.height));
+    }, variant: TargetPlatformVariant.mobile());
+
+    testWidgets("a phone's menu doesn't repeat a word printed in full", (tester) async {
+      await _openFables(tester, db, startingPoint: 0);
+
+      await _select(tester, 'Pisone');
+      expect(find.byType(AdaptiveTextSelectionToolbar), findsOneWidget);
+      expect(_menuButtonNaming('Pisone'), findsNothing);
+    }, variant: TargetPlatformVariant.mobile());
   });
 }

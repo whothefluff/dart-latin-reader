@@ -50,6 +50,20 @@ class LookupMenuButton({
   //
 }
 
+/// Returns the toolbar button of Windows and Linux with its label over as many lines as it needs,
+/// and any other [button] unchanged.
+Widget withWrappedLabel(Widget button) => switch (button) {
+  DesktopTextSelectionToolbarButton(:final onPressed, child: Text(:final data?, :final style)) =>
+    DesktopTextSelectionToolbarButton(
+      onPressed: onPressed,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Text(data, style: style),
+      ),
+    ),
+  _ => button,
+};
+
 /// Calls [open] with the result of [lookUp], or shows a lookup error with a Retry action.
 /// Does neither if [pageContext] has been unmounted.
 Future<void> lookUpThenOpen<T>(

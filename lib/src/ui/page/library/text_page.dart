@@ -561,6 +561,7 @@ typedef _WordReadings = ({AnalysisKeys keys, EnrichedAnalyses analyses});
 /// Candidate readings have not been ruled out by the word's certain macrons.
 typedef _WordLookups = ({
   Set<String> wiktionaryPages,
+  bool hasExpansion,
   String shownLookupForm,
   Future<_WordReadings> Function() lookUpReadings,
   Future<_WordReadings> Function() lookUpCandidateReadings,
@@ -572,6 +573,8 @@ typedef _WordLookups = ({
 // ignore: prefer_const_constructors_in_immutables
 class _WordDetailsButton({
   required String word,
+  String? expansion,
+  bool expansionStartsALine = false,
   required Future<_WordReadings> Function() lookUp,
   required BuildContext pageContext,
   required bool compact,
@@ -579,17 +582,33 @@ class _WordDetailsButton({
 }) extends ContextMenuButtonItem {
   this
     : super(
-        label: labelFor(word, compact: compact, ignoreMacrons: ignoreMacrons),
+        label: labelFor(
+          word,
+          expansion: expansion,
+          expansionStartsALine: expansionStartsALine,
+          compact: compact,
+          ignoreMacrons: ignoreMacrons,
+        ),
         onPressed: () => open(lookUp, pageContext),
       );
 
-  static String labelFor(String word, {required bool compact, required bool ignoreMacrons}) =>
-      switch ((compact, ignoreMacrons)) {
-        (true, false) => 'Morph',
-        (true, true) => 'Morph (plain)',
-        (false, false) => 'See details for "$word"',
-        (false, true) => 'See details ignoring macrons',
-      };
+  static String labelFor(
+    String word, {
+    String? expansion,
+    bool expansionStartsALine = false,
+    required bool compact,
+    required bool ignoreMacrons,
+  }) {
+    final gap = expansionStartsALine ? '\n' : ' ';
+    return switch ((compact, ignoreMacrons)) {
+      (true, false) when expansion != null => 'Morph:$gap$expansion',
+      (true, false) => 'Morph',
+      (true, true) => 'Morph (plain)',
+      (false, false) when expansion != null => 'See details for$gap$expansion',
+      (false, false) => 'See details for "$word"',
+      (false, true) => 'See details ignoring macrons',
+    };
+  }
 
   static Future<void> open(
     Future<_WordReadings> Function() lookUp,
@@ -890,16 +909,19 @@ class _StyledWordListState() extends ConsumerState<_StyledWordList> {
         .toList();
     return lookups.any((lookup) => lookup.macronComparison.pending)
         ? const SizedBox.shrink()
-        : AdaptiveTextSelectionToolbar.buttonItems(
+        : AdaptiveTextSelectionToolbar(
             anchors: state.contextMenuAnchors,
-            buttonItems: _arrangeButtonItems(
-              state.contextMenuButtonItems,
-              _buildWordLookupButtons(
-                state.contextMenuAnchors.primaryAnchor,
-                value.selection.textInside(value.text).trim(),
-                lookups,
+            children: AdaptiveTextSelectionToolbar.getAdaptiveButtons(
+              context,
+              _arrangeButtonItems(
+                state.contextMenuButtonItems,
+                _buildWordLookupButtons(
+                  state.contextMenuAnchors.primaryAnchor,
+                  value.selection.textInside(value.text).trim(),
+                  lookups,
+                ),
               ),
-            ),
+            ).map(withWrappedLabel).toList(),
           );
   }
 
@@ -947,11 +969,11 @@ class _StyledWordListState() extends ConsumerState<_StyledWordList> {
     String lookupForm,
   ) {
     final macronized = macronizedFormToMatch(segment, showMacrons: page.showMacrons);
-    final orthography = semivowelOrthographyOf(segment, page.semivowelOrthography);
     Future<_WordReadings> lookUpCandidateReadings() => _lookUpCandidateReadings(segment);
     return (
       wiktionaryPages: wiktionaryPagesOf(segment, widget.segments),
-      shownLookupForm: orthography.respell(macronized ?? lookupForm),
+      hasExpansion: segment.isNumeral || segment.isAbbreviation || segment.isPrintedShort,
+      shownLookupForm: page.semivowelOrthography.respell(macronized ?? lookupForm),
       lookUpReadings: switch ((page.showMacrons, macronized)) {
         (false, _) => () => _lookUpAllReadings(segment, lookupForm),
         (true, null) => lookUpCandidateReadings,
@@ -1060,6 +1082,9 @@ class _StyledWordListState() extends ConsumerState<_StyledWordList> {
       [final word] => [
         _WordDetailsButton(
           word: selected,
+          expansion: word.hasExpansion ? word.shownLookupForm : null,
+          // Flutter's buttons wrap no label on iOS and macOS, and Android's bar has a fixed height
+          expansionStartsALine: Theme.of(context).platform != TargetPlatform.android,
           lookUp: word.lookUpReadings,
           pageContext: context,
           compact: compact,
