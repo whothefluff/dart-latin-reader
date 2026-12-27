@@ -18,7 +18,7 @@ class const ReaderGeometry._({
   /// Zero when the text takes the whole page
   required final double marginWidth,
 }) {
-  factory ReaderGeometry(
+  factory(
     double pageWidth, {
     required bool withMargins,
   }) {
@@ -28,7 +28,7 @@ class const ReaderGeometry._({
 
   /// Uses margins from the medium breakpoint up, matching the navigation rail
   /// and contents dialog.
-  factory ReaderGeometry.inWindow(BuildContext context, double pageWidth) =>
+  factory inWindow(BuildContext context, double pageWidth) =>
       ReaderGeometry(pageWidth, withMargins: Breakpoints.mediumAndUp.isActive(context));
 
   /// Matches an A4 page at 72 dpi

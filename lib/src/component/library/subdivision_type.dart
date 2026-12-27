@@ -38,5 +38,5 @@ enum SubdivisionType(
   ;
 
   /// Throws a [StateError] for a code the table's CHECK would reject
-  factory SubdivisionType.fromCode(String code) => values.firstWhere((type) => type.code == code);
+  factory fromCode(String code) => values.firstWhere((type) => type.code == code);
 }

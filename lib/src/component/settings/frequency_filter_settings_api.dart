@@ -70,7 +70,7 @@ class const FrequencyFilterSettings({
   required final bool groupByLemma,
   required final bool showMacrons,
 }) {
-  const FrequencyFilterSettings.defaults()
+  const new defaults()
     : this(
         pageSize: _defaultPageSize,
         ascending: _defaultAscending,

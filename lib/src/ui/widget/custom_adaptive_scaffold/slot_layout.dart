@@ -189,7 +189,7 @@ class const SlotLayoutConfig._({
 
   /// An empty [SlotLayoutConfig] to be placed in a slot to indicate that the slot
   /// should show nothing.
-  const SlotLayoutConfig.empty()
+  const new empty()
     : this._(
         key: const Key(''),
         builder: null,

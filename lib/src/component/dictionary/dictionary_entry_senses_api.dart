@@ -68,7 +68,7 @@ abstract interface class IGetEntrySensesUseCase() {
 @immutable
 extension type const DictionaryEntrySenses._(UnmodifiableListView<EntrySense> unm)
     implements UnmodifiableListView<EntrySense> {
-  DictionaryEntrySenses(
+  new(
     Iterable<EntrySense> iter,
   ) : this._(UnmodifiableListView(iter));
 }

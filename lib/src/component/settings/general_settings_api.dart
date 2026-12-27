@@ -87,7 +87,7 @@ class const GeneralSettings({
   required final Color? accentColor,
   required final SemivowelSearchRules semivowelSearchRules,
 }) {
-  const GeneralSettings.defaults()
+  const new defaults()
     : this(
         themeMode: _defaultThemeMode,
         accentColor: _defaultAccentColor,

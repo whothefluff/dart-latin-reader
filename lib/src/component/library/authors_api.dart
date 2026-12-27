@@ -64,7 +64,7 @@ abstract interface class IGetAuthorsUseCase() {
 @immutable
 extension type const Authors._(UnmodifiableListView<Author> unm)
     implements UnmodifiableListView<Author> {
-  Authors(
+  new(
     Iterable<Author> iter,
   ) : this._(UnmodifiableListView(iter));
 }
@@ -78,7 +78,7 @@ class const Author({
   required final int numberOfWorks,
   final List<String> abbreviations = const [],
 }) {
-  Author.fromSql({
+  new fromSql({
     required String id,
     required String name,
     required String about,

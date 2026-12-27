@@ -16,7 +16,7 @@ const _maxColorsBeforeScoring = 128;
 @immutable
 extension type const RankedColors._(UnmodifiableListView<ui.Color> unm)
     implements UnmodifiableListView<ui.Color> {
-  RankedColors(
+  new(
     Iterable<ui.Color> iter,
   ) : this._(UnmodifiableListView(iter));
 

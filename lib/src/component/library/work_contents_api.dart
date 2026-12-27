@@ -68,7 +68,7 @@ abstract interface class IGetPartialWorkContentsUseCase() {
 @immutable
 extension type const WorkContentsSegments._(UnmodifiableListView<WorkContentsSegment> unm)
     implements UnmodifiableListView<WorkContentsSegment> {
-  WorkContentsSegments(
+  new(
     Iterable<WorkContentsSegment> iter,
   ) : this._(UnmodifiableListView(iter));
 }

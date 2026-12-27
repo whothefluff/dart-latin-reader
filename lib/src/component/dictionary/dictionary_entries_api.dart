@@ -168,7 +168,7 @@ abstract interface class ISearchEntriesUseCase() {
 @immutable
 extension type const DictionaryEntries._(UnmodifiableListView<Entry> unm)
     implements UnmodifiableListView<Entry> {
-  DictionaryEntries(
+  new(
     Iterable<Entry> iter,
   ) : this._(UnmodifiableListView(iter));
 }

@@ -185,7 +185,7 @@ class PageSegments {
   /// [spans] and [segments] must have the same length and order.
   /// Each span's [TextSpan.text] contains only the line breaks and the indent before it;
   /// its children contain the segment's text.
-  PageSegments(
+  new(
     List<TextSpan> spans,
     Iterable<WorkContentsSegment> segments, {
     required bool showMacrons,
@@ -200,7 +200,7 @@ class PageSegments {
          semivowelOrthography: semivowelOrthography,
        );
 
-  PageSegments._(
+  new _(
     this.text,
     this._segments,
     this._byTextStart, {
@@ -209,7 +209,7 @@ class PageSegments {
     required this.semivowelOrthography,
   }) : _plainText = text.toPlainText();
 
-  const PageSegments.empty()
+  const new empty()
     : text = const TextSpan(text: ''),
       _plainText = '',
       _segments = const [],

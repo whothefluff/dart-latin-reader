@@ -29,7 +29,7 @@ class const SearchTerm._({
   /// the typed ones are dropped ([withoutMacrons])
   required final bool hasMacrons,
 }) {
-  factory SearchTerm(String text) {
+  factory(String text) {
     final trimmed = text.trim();
     final unquoted = _quoted.firstMatch(trimmed)?[2] ?? trimmed;
     final useLike = unquoted != trimmed || trimmed.contains(_wildcards) || trimmed.length < 3;

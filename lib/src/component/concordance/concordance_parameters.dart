@@ -30,7 +30,7 @@ class const ConcordanceParameters._({
   required final int _workCount,
 }) {
   /// [workIds] in the order of the hits, never empty
-  factory ConcordanceParameters.of(
+  factory of(
     ConcordanceQuery query,
     List<String> workIds, {
     required SpellingsWithSemivowels spellingsWithSemivowels,

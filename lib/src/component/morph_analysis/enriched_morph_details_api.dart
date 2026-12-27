@@ -30,7 +30,7 @@ Future<EnrichedAnalyses> enrichedMorphologicalAnalyses(Ref ref, AnalysisKeys key
 @immutable
 extension type const EnrichedAnalyses._(UnmodifiableListView<EnrichedAnalysis> unm)
     implements UnmodifiableListView<EnrichedAnalysis> {
-  EnrichedAnalyses(
+  new(
     Iterable<EnrichedAnalysis> iter,
   ) : this._(UnmodifiableListView(iter));
 }

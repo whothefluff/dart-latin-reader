@@ -680,7 +680,7 @@ class const _VisibleSegmentRange._({
   /// be a real break
   required final bool fitsWholeBuffer,
 }) {
-  factory _VisibleSegmentRange.build(
+  factory build(
     List<TextSpan> allSpans,
     WorkContentsSegments segments,
     _PageFlow pageFlow,

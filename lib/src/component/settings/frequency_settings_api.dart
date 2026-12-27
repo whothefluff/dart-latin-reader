@@ -98,7 +98,7 @@ class const FrequencySettings({
   required final FormTapAction formTapAction,
   required final NarrowLemmaCoverage narrowLemmaCoverage,
 }) {
-  const FrequencySettings.defaults()
+  const new defaults()
     : this(
         showSummary: _defaultShowSummary,
         formTapAction: _defaultFormTapAction,

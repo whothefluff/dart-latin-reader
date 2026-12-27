@@ -31,7 +31,7 @@ class ConcordanceQuery({
   this : slots = ValueList(slots), distances = ValueList(distances);
 
   /// Reads a query written by [toJson]
-  factory ConcordanceQuery.fromJson(String source) {
+  factory fromJson(String source) {
     final map = jsonDecode(source) as Map<String, Object?>;
     final part = map['part'] as Map<String, Object?>?;
     return ConcordanceQuery(
@@ -139,7 +139,7 @@ enum ConcordanceSort() {
 /// What a single word of the phrase has to be
 @immutable
 sealed class const ConcordanceCriterion() {
-  factory ConcordanceCriterion.fromJsonMap(Map<String, Object?> map) => switch (map) {
+  factory fromJsonMap(Map<String, Object?> map) => switch (map) {
     {'form': final String text} => FormCriterion(
       text,
       exactCase: map['exactCase'] == true,
@@ -281,7 +281,7 @@ class LemmaChoice({
 }) {
   this : dictionaryRefs = ValueList(dictionaryRefs.toSet().sorted((a, b) => a.compareTo(b)));
 
-  LemmaChoice.fromSql({
+  new fromSql({
     required String entryRef,
     required String dictionaryRefs,
     required String sublemma,
@@ -296,7 +296,7 @@ class LemmaChoice({
          inflection: inflection,
        );
 
-  LemmaChoice.fromJsonMap(
+  new fromJsonMap(
     Map<String, Object?> map,
   ) : this(
         entryRef: map['entryRef']! as String,
@@ -350,15 +350,15 @@ enum GrammarFeature() {
 /// anything
 @immutable
 class GrammarFilter {
-  GrammarFilter(
+  new(
     Map<GrammarFeature, String> values,
   ) : values = UnmodifiableMapView(
         Map.fromEntries(values.entries.where((entry) => entry.value.isNotEmpty)),
       );
 
-  const GrammarFilter.empty() : values = const {};
+  const new empty() : values = const {};
 
-  GrammarFilter.fromJsonMap(
+  new fromJsonMap(
     Map<String, Object?> map,
   ) : this(
         map.map((name, value) => MapEntry(GrammarFeature.values.byName(name), value! as String)),
@@ -400,7 +400,7 @@ class const WorkPart({
   required final int toIndex,
   required final String label,
 }) {
-  WorkPart.fromJsonMap(
+  new fromJsonMap(
     Map<String, Object?> map,
   ) : this(
         workId: map['work']! as String,

@@ -9,12 +9,12 @@ typedef Lemma = ({String dictionaryRef, String sublemma});
 @immutable
 extension type const Lemmas._(UnmodifiableListView<Lemma> unm)
     implements UnmodifiableListView<Lemma> {
-  Lemmas(
+  new(
     Iterable<Lemma> iter,
   ) : this._(UnmodifiableListView(iter));
 
   /// Reads a JSON array of `[dictionaryRef, sublemma]` pairs.
-  Lemmas.fromSql(
+  new fromSql(
     String column,
   ) : this((jsonDecode(column) as List).map(_lemmaOf));
 

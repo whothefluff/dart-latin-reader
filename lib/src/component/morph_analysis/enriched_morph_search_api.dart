@@ -31,7 +31,7 @@ Future<EnrichedResults> enrichedMorphologicalSearch(Ref ref, String form) async 
 @immutable
 extension type const EnrichedResults._(UnmodifiableListView<EnrichedResult> unm)
     implements UnmodifiableListView<EnrichedResult> {
-  EnrichedResults(
+  new(
     Iterable<EnrichedResult> iter,
   ) : this._(UnmodifiableListView(iter));
 }

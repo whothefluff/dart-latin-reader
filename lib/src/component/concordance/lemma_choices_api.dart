@@ -89,7 +89,7 @@ abstract interface class ISearchLemmaChoicesUseCase() {
 @immutable
 extension type const LemmaChoices._(UnmodifiableListView<LemmaChoice> unm)
     implements UnmodifiableListView<LemmaChoice> {
-  LemmaChoices(
+  new(
     Iterable<LemmaChoice> iter,
   ) : this._(UnmodifiableListView(iter));
 }

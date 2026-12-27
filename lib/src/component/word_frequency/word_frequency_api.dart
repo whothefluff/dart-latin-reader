@@ -203,7 +203,7 @@ class const FrequencyFilter({
 @immutable
 extension type const FrequencyRows._(UnmodifiableListView<FrequencyRow> unm)
     implements UnmodifiableListView<FrequencyRow> {
-  FrequencyRows(
+  new(
     Iterable<FrequencyRow> iter,
   ) : this._(UnmodifiableListView(iter));
 }
@@ -223,7 +223,7 @@ final class const FormFrequencyRow({
   @override required final int occurrences,
   required final Lemmas possibleLemmas,
 }) extends FrequencyRow {
-  FormFrequencyRow.fromFormSql({
+  new fromFormSql({
     required String form,
     required int? occurrences,
     required String possibleLemmas,
@@ -234,7 +234,7 @@ final class const FormFrequencyRow({
          possibleLemmas: Lemmas.fromSql(possibleLemmas),
        );
 
-  FormFrequencyRow.fromMacronFormSql({
+  new fromMacronFormSql({
     required String macronForm,
     required String? form,
     required int? occurrences,

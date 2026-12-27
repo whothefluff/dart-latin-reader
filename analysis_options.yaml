@@ -140,6 +140,7 @@ linter:
     - unnecessary_const_in_enum_constructor
     - empty_container_bodies
     - use_declaring_parameters
+    - unnecessary_type_name_in_constructor
 #experimental
     - annotate_redeclares
     - avoid_futureor_void

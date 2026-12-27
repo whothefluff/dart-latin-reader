@@ -61,7 +61,7 @@ abstract interface class IGetDictionariesUseCase() {
 @immutable
 extension type const Dictionaries._(UnmodifiableListView<Dictionary> unm)
     implements UnmodifiableListView<Dictionary> {
-  Dictionaries(
+  new(
     Iterable<Dictionary> iter,
   ) : this._(UnmodifiableListView(iter));
 }

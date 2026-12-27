@@ -148,7 +148,7 @@ abstract interface class IGetLookupFormCandidateAnalysisKeysUseCase() {
 @immutable
 extension type const Analyses._(UnmodifiableListView<Analysis> unm)
     implements UnmodifiableListView<Analysis> {
-  Analyses(
+  new(
     Iterable<Analysis> iter,
   ) : this._(UnmodifiableListView(iter));
 }
@@ -193,11 +193,11 @@ class const Analysis({
 
 @immutable
 extension type const AnalysisKeys._(ValueList<AnalysisKey> unm) implements ValueList<AnalysisKey> {
-  AnalysisKeys(
+  new(
     Iterable<AnalysisKey> iter,
   ) : this._(ValueList(iter));
 
-  AnalysisKeys.fromJson(
+  new fromJson(
     String source,
   ) : this(
         (jsonDecode(source) as List).expand((formEntry) {
@@ -243,13 +243,13 @@ extension type const AnalysisKeys._(ValueList<AnalysisKey> unm) implements Value
 
 @immutable
 extension type const AnalysisKey._(({String form, int item, int cnt}) _record) {
-  const AnalysisKey({
+  const new({
     required String form,
     required int item,
     required int cnt,
   }) : this._((form: form, item: item, cnt: cnt));
 
-  AnalysisKey.fromSql({
+  new fromSql({
     required String? form,
     required int? item,
     required int? cnt,

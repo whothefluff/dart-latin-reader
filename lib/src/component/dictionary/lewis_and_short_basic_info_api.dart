@@ -78,7 +78,7 @@ abstract interface class IGetLnsBasicInfoUseCase() {
 @immutable
 extension type const LnsBasicInfoByRef._(UnmodifiableMapView<String, LnsBasicInfoEntry> unm)
     implements UnmodifiableMapView<String, LnsBasicInfoEntry> {
-  LnsBasicInfoByRef(
+  new(
     Map<String, LnsBasicInfoEntry> map,
   ) : this._(UnmodifiableMapView(Map.of(map)));
 }
@@ -106,7 +106,7 @@ class const LnsBasicInfoEntry({
 
 @immutable
 extension type const DictionaryRefs._(ValueList<String> unm) implements ValueList<String> {
-  DictionaryRefs(
+  new(
     Iterable<String> iter,
   ) : this._(ValueList(iter));
 }

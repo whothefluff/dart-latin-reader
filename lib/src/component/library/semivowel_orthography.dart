@@ -28,7 +28,7 @@ enum SemivowelForm {
   consonantal,
   ;
 
-  factory SemivowelForm.fromIndicator(String graphemes) => switch (graphemes.toLowerCase()) {
+  factory fromIndicator(String graphemes) => switch (graphemes.toLowerCase()) {
     'uv' || 'ij' => vocalicConsonantal,
     'u' || 'i' => vocalic,
     'v' || 'j' => consonantal,

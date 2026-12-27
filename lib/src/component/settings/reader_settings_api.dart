@@ -192,7 +192,7 @@ class const ReaderSettings({
   /// `null` for the same letters as [ijLowercase].
   required final SemivowelForm? ijCapitals,
 }) {
-  const ReaderSettings.defaults()
+  const new defaults()
     : this(
         showMacrons: _defaultShowMacrons,
         showIctus: _defaultShowIctus,
