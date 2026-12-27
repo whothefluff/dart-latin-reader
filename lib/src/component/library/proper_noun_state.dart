@@ -22,7 +22,7 @@ enum ProperNounState {
   either(2),
   ;
 
-  const ProperNounState(this.code);
+  ProperNounState(this.code);
 
   /// Throws a [StateError] for a code the table's CHECK would reject
   factory ProperNounState.fromCode(int code) => values.firstWhere((state) => state.code == code);

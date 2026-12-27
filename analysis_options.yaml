@@ -137,6 +137,7 @@ linter:
     - async_return_with_no_await
     - no_dynamic_casts
     - future_sync_value
+    - unnecessary_const_in_enum_constructor
 #experimental
     - annotate_redeclares
     - avoid_futureor_void

@@ -11,7 +11,7 @@ enum DbOracleSeverity {
   warning(Level.WARNING),
   ;
 
-  const DbOracleSeverity(
+  DbOracleSeverity(
     this.level,
   );
 

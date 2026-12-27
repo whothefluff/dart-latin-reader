@@ -12,7 +12,7 @@ enum _Layout {
   extended(960, left: 208, bottomInset: 0),
   ;
 
-  const _Layout(
+  _Layout(
     this.width, {
     required this.left,
     required this.bottomInset,
