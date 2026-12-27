@@ -142,6 +142,7 @@ linter:
     - use_declaring_parameters
     - unnecessary_type_name_in_constructor
     - initialize_in_field_declaration
+    - unnecessary_primary_constructor_body
 #experimental
     - annotate_redeclares
     - avoid_futureor_void

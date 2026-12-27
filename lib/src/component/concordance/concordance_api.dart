@@ -200,8 +200,7 @@ class ConcordanceHits({
   /// Hits on the pages before this one
   required final int offset,
 }) {
-  this;
-
+  //
   final UnmodifiableListView<ConcordanceHit> hits = UnmodifiableListView(
     hits.toList(growable: false),
   );
@@ -225,8 +224,7 @@ class ConcordanceHit({
   required Iterable<int> slotIndices,
   required Iterable<ConcordanceToken> context,
 }) {
-  this;
-
+  //
   /// The token of each slot, in order
   final UnmodifiableListView<int> slotIndices = UnmodifiableListView(
     slotIndices.toList(growable: false),

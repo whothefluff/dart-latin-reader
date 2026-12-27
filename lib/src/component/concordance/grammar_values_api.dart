@@ -81,8 +81,7 @@ class const GrammarValueRow.fromSql({
 class GrammarValues(
   Iterable<GrammarValueRow> rows,
 ) {
-  this;
-
+  //
   final Map<String, Map<GrammarFeature, Set<String>>> _byPartOfSpeech = UnmodifiableMapView(
     _index(rows),
   );

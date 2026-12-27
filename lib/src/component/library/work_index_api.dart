@@ -209,8 +209,6 @@ class WorkIndex._(
     Iterable<WorkIndexEntry> source,
   ) : this._(UnmodifiableListView(source.toList(growable: false)));
 
-  this;
-
   final Map<String, WorkIndexEntry> _byNode = Map.fromEntries(
     entries.map((entry) => MapEntry(entry.node, entry)),
   );
