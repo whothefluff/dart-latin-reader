@@ -171,12 +171,13 @@ class const LookupCount({
   // nullable: drift types the MAX as nullable
   required int? occurrences,
 }) {
-  this
-    : macronized = (form: macronLookupForm, uncertaintyBitMask: uncertaintyBitMask),
-      occurrences = occurrences ?? 0;
+  this;
 
-  final MacronizedForm macronized;
-  final int occurrences;
+  final MacronizedForm macronized = (
+    form: macronLookupForm,
+    uncertaintyBitMask: uncertaintyBitMask,
+  );
+  final int occurrences = occurrences ?? 0;
 
   @override
   String toString() =>
@@ -205,23 +206,22 @@ class LookupFrequencies({
   required Iterable<LookupCount> counts,
   required final TextCoverage coverage,
 }) {
-  this
-    : _counts = Map.unmodifiable(
-        Map.fromEntries(
-          counts.map(
-            (count) => MapEntry(
-              Lookup(
-                lookupForm: count.lookupForm,
-                alsoLowercase: count.alsoLowercase,
-                macronized: count.macronized,
-              ),
-              count.occurrences,
-            ),
-          ),
-        ),
-      );
+  this;
 
-  final Map<Lookup, int> _counts;
+  final Map<Lookup, int> _counts = Map.unmodifiable(
+    Map.fromEntries(
+      counts.map(
+        (count) => MapEntry(
+          Lookup(
+            lookupForm: count.lookupForm,
+            alsoLowercase: count.alsoLowercase,
+            macronized: count.macronized,
+          ),
+          count.occurrences,
+        ),
+      ),
+    ),
+  );
 
   /// Cutoffs for at least [commonPercent]% and [uncommonPercent]% of the text, computed once.
   /// A band left out gets no cutoff, so it never takes words from the other.

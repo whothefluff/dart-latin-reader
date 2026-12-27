@@ -209,12 +209,12 @@ class WorkIndex._(
     Iterable<WorkIndexEntry> source,
   ) : this._(UnmodifiableListView(source.toList(growable: false)));
 
-  this
-    : _byNode = Map.fromEntries(entries.map((entry) => MapEntry(entry.node, entry))),
-      _children = groupBy(entries, (entry) => entry.parent);
+  this;
 
-  final Map<String, WorkIndexEntry> _byNode;
-  final Map<String?, List<WorkIndexEntry>> _children;
+  final Map<String, WorkIndexEntry> _byNode = Map.fromEntries(
+    entries.map((entry) => MapEntry(entry.node, entry)),
+  );
+  final Map<String?, List<WorkIndexEntry>> _children = groupBy(entries, (entry) => entry.parent);
 
   /// The works
   UnmodifiableListView<WorkIndexEntry> get roots => childrenOf(null);

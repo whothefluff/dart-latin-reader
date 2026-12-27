@@ -200,9 +200,11 @@ class ConcordanceHits({
   /// Hits on the pages before this one
   required final int offset,
 }) {
-  this : hits = UnmodifiableListView(hits.toList(growable: false));
+  this;
 
-  final UnmodifiableListView<ConcordanceHit> hits;
+  final UnmodifiableListView<ConcordanceHit> hits = UnmodifiableListView(
+    hits.toList(growable: false),
+  );
 
   bool get hasNextPage => offset + hits.length < total;
 
@@ -223,16 +225,18 @@ class ConcordanceHit({
   required Iterable<int> slotIndices,
   required Iterable<ConcordanceToken> context,
 }) {
-  this
-    : slotIndices = UnmodifiableListView(slotIndices.toList(growable: false)),
-      context = UnmodifiableListView(context.toList(growable: false));
+  this;
 
   /// The token of each slot, in order
-  final UnmodifiableListView<int> slotIndices;
+  final UnmodifiableListView<int> slotIndices = UnmodifiableListView(
+    slotIndices.toList(growable: false),
+  );
 
   /// Up to 12 tokens before the first slot, every token up to the last slot,
   /// and as many after it
-  final UnmodifiableListView<ConcordanceToken> context;
+  final UnmodifiableListView<ConcordanceToken> context = UnmodifiableListView(
+    context.toList(growable: false),
+  );
 
   int get firstIdx => slotIndices.first;
   int get lastIdx => slotIndices.last;

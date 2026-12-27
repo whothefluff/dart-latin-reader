@@ -90,10 +90,10 @@ class const TextCoverageStep({
   required int? minOccurrences,
   required int? coveredUnits,
 }) {
-  this : minOccurrences = minOccurrences ?? 0, coveredUnits = coveredUnits ?? 0;
+  this;
 
-  final int minOccurrences;
-  final int coveredUnits;
+  final int minOccurrences = minOccurrences ?? 0;
+  final int coveredUnits = coveredUnits ?? 0;
 
   @override
   String toString() =>
@@ -121,9 +121,11 @@ class TextCoverage({
   /// Includes units with no candidate lemma.
   required final int totalUnits,
 }) {
-  this : _steps = List.unmodifiable(steps.sortedBy<num>((s) => s.minOccurrences));
+  this;
 
-  final List<TextCoverageStep> _steps;
+  final List<TextCoverageStep> _steps = List.unmodifiable(
+    steps.sortedBy<num>((s) => s.minOccurrences),
+  );
 
   /// Units covered by items occurring at least [atLeast] times.
   int unitsCovered({required int atLeast}) =>
