@@ -41,19 +41,18 @@ const _lineTerminator = '\n';
 
 const _blank = ' ';
 
-enum _PageFlow {
+enum _PageFlow() {
   previous,
   next,
 }
 
-class TextPage extends ConsumerStatefulWidget {
-  const TextPage(
-    this.workId, {
-    super.key,
-    this.startingPoint,
-    this.highlights = const [],
-  });
-
+class const TextPage(
+  this.workId, {
+  super.key,
+  this.startingPoint,
+  this.highlights = const [],
+}) extends ConsumerStatefulWidget {
+  //
   final String workId;
 
   /// Where the first page starts at.
@@ -68,7 +67,7 @@ class TextPage extends ConsumerStatefulWidget {
   //
 }
 
-class TextPageState extends ConsumerState<TextPage> {
+class TextPageState() extends ConsumerState<TextPage> {
   //
   /// Fetch buffer for pagination. Grows when necessary to be reused by later pages
   static const _initialBufferSize = 250;
@@ -386,16 +385,15 @@ class TextPageState extends ConsumerState<TextPage> {
   //
 }
 
-class _TextRenderer {
-  _TextRenderer(
-    this.theme,
-    this.workSegments,
-    this.readerSettings,
-    this.semivowelOrthography,
-    this.highlights,
-    this.bands,
-  );
-
+class _TextRenderer(
+  this.theme,
+  this.workSegments,
+  this.readerSettings,
+  this.semivowelOrthography,
+  this.highlights,
+  this.bands,
+) {
+  //
   final ThemeData theme;
   final WorkContentsSegments workSegments;
   final ReaderSettings readerSettings;
@@ -581,17 +579,20 @@ typedef _WordLookups = ({
 });
 
 /// A context menu button that opens a word's morphological analyses.
-class _WordDetailsButton extends ContextMenuButtonItem {
-  _WordDetailsButton({
-    required String word,
-    required Future<_WordReadings> Function() lookUp,
-    required BuildContext pageContext,
-    required bool compact,
-    bool ignoreMacrons = false,
-  }) : super(
-         label: labelFor(word, compact: compact, ignoreMacrons: ignoreMacrons),
-         onPressed: () => open(lookUp, pageContext),
-       );
+// Wrong report: the arguments of super are no constants
+// ignore: prefer_const_constructors_in_immutables
+class _WordDetailsButton({
+  required String word,
+  required Future<_WordReadings> Function() lookUp,
+  required BuildContext pageContext,
+  required bool compact,
+  bool ignoreMacrons = false,
+}) extends ContextMenuButtonItem {
+  this
+    : super(
+        label: labelFor(word, compact: compact, ignoreMacrons: ignoreMacrons),
+        onPressed: () => open(lookUp, pageContext),
+      );
 
   static String labelFor(String word, {required bool compact, required bool ignoreMacrons}) =>
       switch ((compact, ignoreMacrons)) {
@@ -635,15 +636,18 @@ class _WordDetailsButton extends ContextMenuButtonItem {
 }
 
 /// A context menu button that opens an English Wiktionary entry.
-class _WiktionaryButton extends ContextMenuButtonItem {
-  _WiktionaryButton({
-    required String page,
-    required BuildContext pageContext,
-    required bool compact,
-  }) : super(
-         label: labelFor(compact: compact),
-         onPressed: () => open(page, pageContext),
-       );
+// Wrong report: the arguments of super are no constants
+// ignore: prefer_const_constructors_in_immutables
+class _WiktionaryButton({
+  required String page,
+  required BuildContext pageContext,
+  required bool compact,
+}) extends ContextMenuButtonItem {
+  this
+    : super(
+        label: labelFor(compact: compact),
+        onPressed: () => open(page, pageContext),
+      );
 
   static String labelFor({required bool compact}) =>
       compact ? 'Wiktionary' : 'Look up in Wiktionary';
@@ -679,13 +683,11 @@ class _WiktionaryButton extends ContextMenuButtonItem {
   //
 }
 
-class _VisibleSegmentRange {
-  const _VisibleSegmentRange._({
-    required this.first,
-    required this.last,
-    required this.fitsWholeBuffer,
-  });
-
+class const _VisibleSegmentRange._({
+  required this.first,
+  required this.last,
+  required this.fitsWholeBuffer,
+}) {
   factory _VisibleSegmentRange.build(
     List<TextSpan> allSpans,
     WorkContentsSegments segments,
@@ -725,14 +727,13 @@ class _VisibleSegmentRange {
 /// A page never splits a unit (a verse, a heading, or a word and the
 /// punctuation after it) and never separates a heading from the start of the
 /// text it introduces. Neither rule may leave the page empty
-class _PageBreaks {
-  _PageBreaks(
-    this._painter,
-    this._spans,
-    this._segments,
-    this._constraints,
-  );
-
+class _PageBreaks(
+  this._painter,
+  this._spans,
+  this._segments,
+  this._constraints,
+) {
+  //
   final TextPainter _painter;
   final List<TextSpan> _spans;
   final WorkContentsSegments _segments;
@@ -784,21 +785,20 @@ class _PageBreaks {
   //
 }
 
-class _StyledWordList extends ConsumerStatefulWidget {
-  const _StyledWordList({
-    super.key,
-    required this.segments,
-    required this.frequencies,
-    required this.editionSemivowelOrthography,
-    required this.highlights,
-    required this.onNavigateNext,
-    required this.onNavigatePrevious,
-    required this.onOpenMenu,
-    required this.onVisibleIndicesChanged,
-    required this.pageFlow,
-    required this.geometry,
-  });
-
+class const _StyledWordList({
+  super.key,
+  required this.segments,
+  required this.frequencies,
+  required this.editionSemivowelOrthography,
+  required this.highlights,
+  required this.onNavigateNext,
+  required this.onNavigatePrevious,
+  required this.onOpenMenu,
+  required this.onVisibleIndicesChanged,
+  required this.pageFlow,
+  required this.geometry,
+}) extends ConsumerStatefulWidget {
+  //
   /// `null` unless common or uncommon words are marked
   final LookupFrequencies? frequencies;
   final SemivowelOrthography editionSemivowelOrthography;
@@ -816,7 +816,7 @@ class _StyledWordList extends ConsumerStatefulWidget {
   //
 }
 
-class _StyledWordListState extends ConsumerState<_StyledWordList> {
+class _StyledWordListState() extends ConsumerState<_StyledWordList> {
   //
 
   // TODO(whothefluff): add test that only passes with the mirrored gaps match
@@ -1234,15 +1234,14 @@ class _StyledWordListState extends ConsumerState<_StyledWordList> {
   //
 }
 
-class _NavMenuModal extends StatelessWidget {
-  const _NavMenuModal({
-    required this.scaffoldKey,
-    required this.onNavigate,
-    required this.onIndex,
-    required this.onSettings,
-    required this.onBack,
-  });
-
+class const _NavMenuModal({
+  required this.scaffoldKey,
+  required this.onNavigate,
+  required this.onIndex,
+  required this.onSettings,
+  required this.onBack,
+}) extends StatelessWidget {
+  //
   final GlobalKey<CustomAdaptiveScaffoldState> scaffoldKey;
   final ValueChanged<int> onNavigate;
   final VoidCallback onIndex;

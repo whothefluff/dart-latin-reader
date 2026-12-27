@@ -56,12 +56,11 @@ extension type const EnrichedFrequencyRows._(UnmodifiableListView<EnrichedFreque
 }
 
 @immutable
-class EnrichedFrequencyRow {
-  const EnrichedFrequencyRow({
-    required this.base,
-    required this.possibleLemmas,
-  });
-
+class const EnrichedFrequencyRow({
+  required this.base,
+  required this.possibleLemmas,
+}) {
+  //
   final FrequencyRow base;
   final Lemmas possibleLemmas;
 
@@ -80,14 +79,13 @@ class EnrichedFrequencyRow {
 }
 
 @immutable
-class EnrichedFrequencyReport {
-  const EnrichedFrequencyReport({
-    required this.base,
-    required this.textCoverage,
-    required this.certainCoverage,
-    required this.rows,
-  });
-
+class const EnrichedFrequencyReport({
+  required this.base,
+  required this.textCoverage,
+  required this.certainCoverage,
+  required this.rows,
+}) {
+  //
   final FrequencyReport base;
 
   /// Coverage for the full work selection, independent of pagination.

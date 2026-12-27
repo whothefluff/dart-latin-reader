@@ -45,11 +45,10 @@ final _compact = ThemeData(visualDensity: VisualDensity.compact);
 final Matcher _highlighted = isNot(Colors.transparent);
 
 /// A minimal definition page that records the route's entry key.
-class _Definition extends StatelessWidget {
-  const _Definition(
-    this.entryKey,
-  );
-
+class const _Definition(
+  this.entryKey,
+) extends StatelessWidget {
+  //
   final String entryKey;
 
   @override

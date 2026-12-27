@@ -15,14 +15,13 @@ import 'package:material_ui/material_ui.dart';
 ///   ],
 /// )
 /// ```
-class SettingsSection extends StatelessWidget {
-  const SettingsSection({
-    super.key,
-    required this.title,
-    required this.icon,
-    required this.groups,
-  });
-
+class const SettingsSection({
+  super.key,
+  required this.title,
+  required this.icon,
+  required this.groups,
+}) extends StatelessWidget {
+  //
   final String title;
   final IconData icon;
   final List<SettingsGroup> groups;
@@ -91,13 +90,12 @@ class SettingsSection extends StatelessWidget {
 /// Shrink-to-fit relies on every descendant being happy with *loose* width
 /// constraints. Any child that greedily expands to fill the available width
 /// will defeat the shrink and snap the card back to full width
-class SettingsGroup extends StatelessWidget {
-  const SettingsGroup({
-    super.key,
-    required this.rows,
-    this.fitContent = false,
-  });
-
+class const SettingsGroup({
+  super.key,
+  required this.rows,
+  this.fitContent = false,
+}) extends StatelessWidget {
+  //
   final List<Widget> rows;
 
   /// When true, the card shrinks to the intrinsic width of its widest row
@@ -134,14 +132,13 @@ class SettingsGroup extends StatelessWidget {
 
 /// Title, subtitle and [chips].
 /// The chips wrap on narrow screens.
-class ChipChoice extends StatelessWidget {
-  const ChipChoice({
-    super.key,
-    required this.title,
-    required this.subtitle,
-    required this.chips,
-  });
-
+class const ChipChoice({
+  super.key,
+  required this.title,
+  required this.subtitle,
+  required this.chips,
+}) extends StatelessWidget {
+  //
   final String title;
   final String subtitle;
   final List<ChoiceChip> chips;

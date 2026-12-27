@@ -13,12 +13,12 @@ import 'breakpoints.dart';
 /// See also:
 /// * [AdaptiveLayout], where [SlotLayout]s are assigned to placements on the
 ///   screen called "slots".
-class SlotLayout extends StatefulWidget {
+class const SlotLayout({
+  required this.config,
+  super.key,
+}) extends StatefulWidget {
   /// Creates a [SlotLayout] widget.
-  const SlotLayout({
-    required this.config,
-    super.key,
-  });
+  this;
 
   /// Given a context and a config, it returns the [SlotLayoutConfig] that will
   /// be chosen from the config under the context's conditions.
@@ -100,7 +100,7 @@ class SlotLayout extends StatefulWidget {
   //
 }
 
-class _SlotLayoutState extends State<SlotLayout> with SingleTickerProviderStateMixin {
+class _SlotLayoutState() extends State<SlotLayout> with SingleTickerProviderStateMixin {
   //
   SlotLayoutConfig? chosenWidget;
 
@@ -143,21 +143,21 @@ class _SlotLayoutState extends State<SlotLayout> with SingleTickerProviderStateM
 }
 
 /// Defines how [SlotLayout] should display under a certain [Breakpoint].
-class SlotLayoutConfig extends StatelessWidget {
+class const SlotLayoutConfig._({
+  super.key,
+  required this.builder,
+  this.inAnimation,
+  this.outAnimation,
+  this.inDuration,
+  this.outDuration,
+  this.inCurve,
+  this.outCurve,
+}) extends StatelessWidget {
   /// Creates a new [SlotLayoutConfig].
   ///
   /// Returns the child widget as is but holds properties to be accessed by other
   /// classes.
-  const SlotLayoutConfig._({
-    super.key,
-    required this.builder,
-    this.inAnimation,
-    this.outAnimation,
-    this.inDuration,
-    this.outDuration,
-    this.inCurve,
-    this.outCurve,
-  });
+  this;
 
   /// An empty [SlotLayoutConfig] to be placed in a slot to indicate that the slot
   /// should show nothing.

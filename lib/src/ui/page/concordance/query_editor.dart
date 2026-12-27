@@ -43,12 +43,11 @@ Future<void> showQueryDetails(BuildContext context, ConcordanceQuery query) => s
 );
 
 /// A dialog with a title and a close button over a scrolling [child]
-class _QueryDialog extends StatelessWidget {
-  const _QueryDialog({
-    required this.title,
-    required this.child,
-  });
-
+class const _QueryDialog({
+  required this.title,
+  required this.child,
+}) extends StatelessWidget {
+  //
   final String title;
   final Widget child;
 
@@ -90,13 +89,12 @@ class _QueryDialog extends StatelessWidget {
 /// form, a lemma or a grammatical description, and where to look for them
 ///
 /// Nothing is searched until [onSearch]; without it, the query can only be seen
-class QueryEditor extends ConsumerStatefulWidget {
-  const QueryEditor({
-    super.key,
-    required this.initial,
-    required this.onSearch,
-  });
-
+class const QueryEditor({
+  super.key,
+  required this.initial,
+  required this.onSearch,
+}) extends ConsumerStatefulWidget {
+  //
   /// Null for a new search
   final ConcordanceQuery? initial;
 
@@ -108,7 +106,7 @@ class QueryEditor extends ConsumerStatefulWidget {
   //
 }
 
-class _QueryEditorState extends ConsumerState<QueryEditor> {
+class _QueryEditorState() extends ConsumerState<QueryEditor> {
   //
   late List<_SlotDraft> _slots = _initialSlots(widget.initial);
   late int _nextSlotId = _slots.length;
@@ -362,23 +360,25 @@ class _QueryEditorState extends ConsumerState<QueryEditor> {
   //
 }
 
-enum _SlotKind { form, lemma, grammar }
+enum _SlotKind() {
+  form,
+  lemma,
+  grammar,
+}
 
 /// A slot as it's being edited. Every kind keeps its input, so switching kinds
 /// back and forth loses nothing
 @immutable
-class _SlotDraft {
-  const _SlotDraft({
-    required this.id,
-    this.kind = _SlotKind.form,
-    this.text = '',
-    this.exactCase = false,
-    this.exactLetters = false,
-    this.lemma,
-    this.grammar = const GrammarFilter.empty(),
-    this.distance = 1,
-  });
-
+class const _SlotDraft({
+  required this.id,
+  this.kind = _SlotKind.form,
+  this.text = '',
+  this.exactCase = false,
+  this.exactLetters = false,
+  this.lemma,
+  this.grammar = const GrammarFilter.empty(),
+  this.distance = 1,
+}) {
   factory _SlotDraft.of(int id, ConcordanceCriterion criterion, int? distance) =>
       switch (criterion) {
         FormCriterion(:final text, :final exactCase, :final exactLetters) => _SlotDraft(
@@ -485,16 +485,15 @@ class _SlotDraft {
   //
 }
 
-class _SlotEditor extends StatelessWidget {
-  const _SlotEditor({
-    super.key,
-    required this.number,
-    required this.draft,
-    required this.onChanged,
-    required this.onRemove,
-    required this.onSubmitted,
-  });
-
+class const _SlotEditor({
+  super.key,
+  required this.number,
+  required this.draft,
+  required this.onChanged,
+  required this.onRemove,
+  required this.onSubmitted,
+}) extends StatelessWidget {
+  //
   /// Position in the phrase, from 1
   final int number;
 
@@ -603,13 +602,12 @@ class _SlotEditor extends StatelessWidget {
   //
 }
 
-class _FormField extends StatefulWidget {
-  const _FormField({
-    required this.draft,
-    required this.onChanged,
-    required this.onSubmitted,
-  });
-
+class const _FormField({
+  required this.draft,
+  required this.onChanged,
+  required this.onSubmitted,
+}) extends StatefulWidget {
+  //
   final _SlotDraft draft;
 
   /// Null disables the field
@@ -622,7 +620,7 @@ class _FormField extends StatefulWidget {
   //
 }
 
-class _FormFieldState extends State<_FormField> {
+class _FormFieldState() extends State<_FormField> {
   //
   late final _controller = TextEditingController(text: widget.draft.text);
 
@@ -672,13 +670,12 @@ class _FormFieldState extends State<_FormField> {
 }
 
 /// Picks a lemma among those with forms in the corpus
-class _LemmaField extends ConsumerStatefulWidget {
-  const _LemmaField({
-    required this.lemma,
-    required this.label,
-    required this.onChanged,
-  });
-
+class const _LemmaField({
+  required this.lemma,
+  required this.label,
+  required this.onChanged,
+}) extends ConsumerStatefulWidget {
+  //
   final LemmaChoice? lemma;
   final String label;
 
@@ -690,7 +687,7 @@ class _LemmaField extends ConsumerStatefulWidget {
   //
 }
 
-class _LemmaFieldState extends ConsumerState<_LemmaField> {
+class _LemmaFieldState() extends ConsumerState<_LemmaField> {
   //
   late final _controller = TextEditingController(text: _pickedLemmaLabel);
   final _focusNode = FocusNode();
@@ -778,13 +775,12 @@ class _LemmaFieldState extends ConsumerState<_LemmaField> {
 }
 
 /// One choice in the list under a lemma field, in view from the moment of its highlight on
-class _LemmaSuggestion extends StatefulWidget {
-  const _LemmaSuggestion({
-    required this.choice,
-    required this.highlighted,
-    required this.onTap,
-  });
-
+class const _LemmaSuggestion({
+  required this.choice,
+  required this.highlighted,
+  required this.onTap,
+}) extends StatefulWidget {
+  //
   final LemmaChoice choice;
   final bool highlighted;
   final VoidCallback onTap;
@@ -794,7 +790,7 @@ class _LemmaSuggestion extends StatefulWidget {
   //
 }
 
-class _LemmaSuggestionState extends State<_LemmaSuggestion> {
+class _LemmaSuggestionState() extends State<_LemmaSuggestion> {
   //
   @override
   void didUpdateWidget(_LemmaSuggestion oldWidget) {
@@ -827,12 +823,11 @@ class _LemmaSuggestionState extends State<_LemmaSuggestion> {
 }
 
 /// Part of speech and the features it has in the analyses, plus a lemma
-class _GrammarFields extends ConsumerWidget {
-  const _GrammarFields({
-    required this.draft,
-    required this.onChanged,
-  });
-
+class const _GrammarFields({
+  required this.draft,
+  required this.onChanged,
+}) extends ConsumerWidget {
+  //
   final _SlotDraft draft;
 
   /// Null disables the fields
@@ -912,15 +907,14 @@ class _GrammarFields extends ConsumerWidget {
   //
 }
 
-class _FeatureDropdown extends StatelessWidget {
-  const _FeatureDropdown({
-    super.key,
-    required this.feature,
-    required this.value,
-    required this.options,
-    required this.onChanged,
-  });
-
+class const _FeatureDropdown({
+  super.key,
+  required this.feature,
+  required this.value,
+  required this.options,
+  required this.onChanged,
+}) extends StatelessWidget {
+  //
   final GrammarFeature feature;
 
   /// Null for any
@@ -982,15 +976,14 @@ class _FeatureDropdown extends StatelessWidget {
 }
 
 /// A field that opens a picker, with an optional button to clear it
-class _FieldButton extends StatelessWidget {
-  const _FieldButton({
-    required this.label,
-    required this.icon,
-    required this.value,
-    required this.onTap,
-    this.onClear,
-  });
-
+class const _FieldButton({
+  required this.label,
+  required this.icon,
+  required this.value,
+  required this.onTap,
+  this.onClear,
+}) extends StatelessWidget {
+  //
   final String label;
   final IconData icon;
   final String value;

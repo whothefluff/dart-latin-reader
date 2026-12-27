@@ -12,11 +12,10 @@ import 'common.dart';
 ///
 /// When a user changes a setting, the [DictionarySettingsNotifier] is updated and
 /// widgets that listen to [dictionarySettingsProvider] are rebuilt.
-class DictionarySettingsPage extends ConsumerWidget {
-  const DictionarySettingsPage({
-    super.key,
-  });
-
+class const DictionarySettingsPage({
+  super.key,
+}) extends ConsumerWidget {
+  //
   @override
   Widget build(context, ref) => SafeBodyScaffold(
     appBar: AppBar(title: const Text('Dictionary Settings')),
@@ -47,12 +46,11 @@ class DictionarySettingsPage extends ConsumerWidget {
   //
 }
 
-class _EntrySettingsSection extends StatelessWidget {
-  const _EntrySettingsSection({
-    required this.settings,
-    required this.notifier,
-  });
-
+class const _EntrySettingsSection({
+  required this.settings,
+  required this.notifier,
+}) extends StatelessWidget {
+  //
   final DictionarySettings settings;
   final DictionarySettingsNotifier notifier;
 

@@ -22,11 +22,10 @@ Future<Authors> authors(Ref ref) async {
   return await GetAuthorsUseCase(repo).invoke();
 }
 
-class LibraryRepository implements ILibraryRepository {
-  LibraryRepository(
-    this._db,
-  );
-
+class LibraryRepository(
+  this._db,
+) implements ILibraryRepository {
+  //
   final LibraryDrift _db;
 
   @override
@@ -41,17 +40,16 @@ class LibraryRepository implements ILibraryRepository {
 
 //interactors
 
-abstract interface class ILibraryRepository {
+abstract interface class ILibraryRepository() {
   //
   Future<Authors> getAuthors();
   //
 }
 
-class GetAuthorsUseCase implements IGetAuthorsUseCase {
-  GetAuthorsUseCase(
-    this._repository,
-  );
-
+class GetAuthorsUseCase(
+  this._repository,
+) implements IGetAuthorsUseCase {
+  //
   final ILibraryRepository _repository;
 
   @override
@@ -61,7 +59,7 @@ class GetAuthorsUseCase implements IGetAuthorsUseCase {
 
 //domain
 
-abstract interface class IGetAuthorsUseCase {
+abstract interface class IGetAuthorsUseCase() {
   //
   Future<Authors> invoke();
   //
@@ -76,16 +74,14 @@ extension type const Authors._(UnmodifiableListView<Author> unm)
 }
 
 @immutable
-class Author {
-  const Author({
-    required this.id,
-    required this.name,
-    required this.about,
-    required this.image,
-    required this.numberOfWorks,
-    this.abbreviations = const [],
-  });
-
+class const Author({
+  required this.id,
+  required this.name,
+  required this.about,
+  required this.image,
+  required this.numberOfWorks,
+  this.abbreviations = const [],
+}) {
   Author.fromSql({
     required String id,
     required String name,

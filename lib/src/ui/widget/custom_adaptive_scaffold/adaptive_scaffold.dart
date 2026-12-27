@@ -87,51 +87,52 @@ typedef NavigationRailDestinationBuilder = NavigationRailDestination Function(
 ///   desired way to animate between switches. Often used within [SlotLayout].
 ///  * [Design Doc](https://flutter.dev/go/adaptive-layout-foldables).
 ///  * [Material Design 3 Specifications] (https://m3.material.io/foundations/adaptive-design/overview).
-class AdaptiveScaffold extends StatefulWidget {
+class const AdaptiveScaffold({
+  super.key,
+  required this.destinations,
+  this.selectedIndex = 0,
+  this.leadingUnextendedNavRail,
+  this.leadingExtendedNavRail,
+  this.trailingNavRail,
+  this.navigationRailPadding = const EdgeInsets.all(
+    kNavigationRailDefaultPadding,
+  ),
+  this.smallBody,
+  this.body,
+  this.mediumLargeBody,
+  this.largeBody,
+  this.extraLargeBody,
+  this.smallSecondaryBody,
+  this.secondaryBody,
+  this.mediumLargeSecondaryBody,
+  this.largeSecondaryBody,
+  this.extraLargeSecondaryBody,
+  this.bodyRatio,
+  this.smallBreakpoint = Breakpoints.small,
+  this.mediumBreakpoint = Breakpoints.medium,
+  this.mediumLargeBreakpoint = Breakpoints.mediumLarge,
+  this.largeBreakpoint = Breakpoints.large,
+  this.extraLargeBreakpoint = Breakpoints.extraLarge,
+  this.drawerBreakpoint = Breakpoints.smallDesktop,
+  this.internalAnimations = true,
+  this.transitionDuration = const Duration(seconds: 1),
+  this.bodyOrientation = Axis.horizontal,
+  this.onSelectedIndexChange,
+  this.useDrawer = true,
+  this.appBar,
+  this.navigationRailWidth = 72,
+  this.extendedNavigationRailWidth = 192,
+  this.appBarBreakpoint,
+  this.navigationRailDestinationBuilder,
+  this.groupAlignment,
+}) extends StatefulWidget {
   /// Returns a const [AdaptiveScaffold] by passing information down to an
   /// [AdaptiveLayout].
-  const AdaptiveScaffold({
-    super.key,
-    required this.destinations,
-    this.selectedIndex = 0,
-    this.leadingUnextendedNavRail,
-    this.leadingExtendedNavRail,
-    this.trailingNavRail,
-    this.navigationRailPadding = const EdgeInsets.all(
-      kNavigationRailDefaultPadding,
-    ),
-    this.smallBody,
-    this.body,
-    this.mediumLargeBody,
-    this.largeBody,
-    this.extraLargeBody,
-    this.smallSecondaryBody,
-    this.secondaryBody,
-    this.mediumLargeSecondaryBody,
-    this.largeSecondaryBody,
-    this.extraLargeSecondaryBody,
-    this.bodyRatio,
-    this.smallBreakpoint = Breakpoints.small,
-    this.mediumBreakpoint = Breakpoints.medium,
-    this.mediumLargeBreakpoint = Breakpoints.mediumLarge,
-    this.largeBreakpoint = Breakpoints.large,
-    this.extraLargeBreakpoint = Breakpoints.extraLarge,
-    this.drawerBreakpoint = Breakpoints.smallDesktop,
-    this.internalAnimations = true,
-    this.transitionDuration = const Duration(seconds: 1),
-    this.bodyOrientation = Axis.horizontal,
-    this.onSelectedIndexChange,
-    this.useDrawer = true,
-    this.appBar,
-    this.navigationRailWidth = 72,
-    this.extendedNavigationRailWidth = 192,
-    this.appBarBreakpoint,
-    this.navigationRailDestinationBuilder,
-    this.groupAlignment,
-  }) : assert(
-         destinations.length >= 2,
-         'At least two destinations are required',
-       );
+  this
+    : assert(
+        destinations.length >= 2,
+        'At least two destinations are required',
+      );
 
   /// The destinations to be used in navigation items. These are converted to
   /// [NavigationRailDestination]s and [BottomNavigationBarItem]s and inserted
@@ -544,7 +545,7 @@ class AdaptiveScaffold extends StatefulWidget {
   //
 }
 
-class _AdaptiveScaffoldState extends State<AdaptiveScaffold> {
+class _AdaptiveScaffoldState() extends State<AdaptiveScaffold> {
   // Global scaffold key that will help to manage drawer state.
   final _scaffoldKey = GlobalKey<ScaffoldState>();
 
@@ -812,15 +813,14 @@ class _AdaptiveScaffoldState extends State<AdaptiveScaffold> {
   //
 }
 
-class BrickLayout extends StatelessWidget {
-  const BrickLayout({
-    super.key,
-    this.columns = 1,
-    this.itemPadding = EdgeInsets.zero,
-    this.columnSpacing = 0,
-    required this.children,
-  });
-
+class const BrickLayout({
+  super.key,
+  this.columns = 1,
+  this.itemPadding = EdgeInsets.zero,
+  this.columnSpacing = 0,
+  required this.children,
+}) extends StatelessWidget {
+  //
   final int columns;
   final double columnSpacing;
   final EdgeInsetsGeometry itemPadding;
@@ -849,13 +849,12 @@ class BrickLayout extends StatelessWidget {
   //
 }
 
-class _BrickLayoutDelegate extends MultiChildLayoutDelegate {
-  _BrickLayoutDelegate({
-    this.columns = 1,
-    this.columnSpacing = 0,
-    this.itemPadding = EdgeInsets.zero,
-  });
-
+class _BrickLayoutDelegate({
+  this.columns = 1,
+  this.columnSpacing = 0,
+  this.itemPadding = EdgeInsets.zero,
+}) extends MultiChildLayoutDelegate {
+  //
   final int columns;
   final EdgeInsetsGeometry itemPadding;
   final double columnSpacing;

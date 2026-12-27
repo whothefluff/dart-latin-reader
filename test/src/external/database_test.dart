@@ -7,9 +7,8 @@ import 'package:latin_reader/src/external/db_util.dart' as util;
 import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart' show Database, sqlite3;
 
-class _TwoWorksCsvFiles implements util.CsvSource {
-  const _TwoWorksCsvFiles();
-
+class const _TwoWorksCsvFiles() implements util.CsvSource {
+  //
   @override
   Future<String> loadString(String fileName) =>
       File(p.join('test', 'fixtures', 'two_works_by_one_author', fileName)).readAsString();
@@ -17,9 +16,8 @@ class _TwoWorksCsvFiles implements util.CsvSource {
 }
 
 /// The files of the works and their morphology, and none of the dictionaries that come after them.
-class _CsvFilesWithoutDictionaries extends _TwoWorksCsvFiles {
-  const _CsvFilesWithoutDictionaries();
-
+class const _CsvFilesWithoutDictionaries() extends _TwoWorksCsvFiles {
+  //
   @override
   Future<String> loadString(String fileName) => fileName == 'dictionaries.csv'
       ? throw FileSystemException('Missing on purpose', fileName)

@@ -3,17 +3,15 @@ import 'package:logging/logging.dart';
 /// Column name the oracle runner uses for a result set
 const oracleViolationsColumn = 'oracleViolations';
 
-enum DbOracleSeverity {
+enum DbOracleSeverity(
+  this.level,
+) {
   /// For unacceptable findings
   error(Level.SEVERE),
 
   /// For results that must be checked manually
   warning(Level.WARNING),
   ;
-
-  DbOracleSeverity(
-    this.level,
-  );
 
   final Level level;
 }
@@ -25,11 +23,10 @@ enum DbOracleSeverity {
 typedef DbOracle = ({String id, String sql, DbOracleSeverity severity});
 
 /// Thrown when at least one [DbOracleSeverity.error] oracle returns
-class DbIntegrityError extends Error {
-  DbIntegrityError(
-    this.failed,
-  );
-
+class DbIntegrityError(
+  this.failed,
+) extends Error {
+  //
   final List<String> failed;
 
   @override

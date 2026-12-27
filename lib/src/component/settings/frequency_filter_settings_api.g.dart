@@ -39,7 +39,7 @@ final class FrequencyFilterSettingsNotifierProvider
 }
 
 String _$frequencyFilterSettingsNotifierHash() =>
-    r'2bb465935e566dcba4fb25c8db7a48d4d1e12a38';
+    r'67da0c59fd026b819cb9cb00417d9135e0f0aaa3';
 
 abstract class _$FrequencyFilterSettingsNotifier
     extends $AsyncNotifier<FrequencyFilterSettings> {

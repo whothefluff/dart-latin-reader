@@ -21,11 +21,10 @@ Future<LnsBasicInfoByRef> lnsBasicInfo(Ref ref, DictionaryRefs dictionaryRefs) a
   return await GetLnsBasicInfoUseCase(repo, dictionaryRefs).invoke();
 }
 
-class DictionaryRepository implements IDictionaryRepository {
-  DictionaryRepository(
-    this._db,
-  );
-
+class DictionaryRepository(
+  this._db,
+) implements IDictionaryRepository {
+  //
   final DictionaryDrift _db;
 
   @override
@@ -53,18 +52,17 @@ class DictionaryRepository implements IDictionaryRepository {
 
 //interactors
 
-abstract interface class IDictionaryRepository {
+abstract interface class IDictionaryRepository() {
   //
   Future<LnsBasicInfoByRef> getLnsInfoFor(Iterable<String> dictionaryRefs);
   //
 }
 
-class GetLnsBasicInfoUseCase implements IGetLnsBasicInfoUseCase {
-  GetLnsBasicInfoUseCase(
-    this._repository,
-    this._dictionaryRefs,
-  );
-
+class GetLnsBasicInfoUseCase(
+  this._repository,
+  this._dictionaryRefs,
+) implements IGetLnsBasicInfoUseCase {
+  //
   final IDictionaryRepository _repository;
   final Iterable<String> _dictionaryRefs;
 
@@ -75,7 +73,7 @@ class GetLnsBasicInfoUseCase implements IGetLnsBasicInfoUseCase {
 
 //domain
 
-abstract interface class IGetLnsBasicInfoUseCase {
+abstract interface class IGetLnsBasicInfoUseCase() {
   //
   Future<LnsBasicInfoByRef> invoke();
   //
@@ -92,13 +90,12 @@ extension type const LnsBasicInfoByRef._(UnmodifiableMapView<String, LnsBasicInf
 
 /// Represents a pure L&S entry
 @immutable
-class LnsBasicInfoEntry {
-  const LnsBasicInfoEntry({
-    required this.key,
-    this.inflection,
-    this.partOfSpeech,
-  });
-
+class const LnsBasicInfoEntry({
+  required this.key,
+  this.inflection,
+  this.partOfSpeech,
+}) {
+  //
   /// The key of the entry that a dictionaryRef resolves to: attingo for ad-tingo.
   final String key;
   final String? inflection;

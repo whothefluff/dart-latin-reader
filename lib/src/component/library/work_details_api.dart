@@ -19,11 +19,10 @@ Future<WorkDetails> workDetails(Ref ref, String work) async {
   return await GetWorkDetailsUseCase(repo, work).invoke();
 }
 
-class LibraryRepository implements ILibraryRepository {
-  LibraryRepository(
-    this._db,
-  );
-
+class LibraryRepository(
+  this._db,
+) implements ILibraryRepository {
+  //
   final LibraryDrift _db;
 
   @override
@@ -38,18 +37,17 @@ class LibraryRepository implements ILibraryRepository {
 
 //interactors
 
-abstract interface class ILibraryRepository {
+abstract interface class ILibraryRepository() {
   //
   Future<WorkDetails> getWorkDetailsOf(String work);
   //
 }
 
-class GetWorkDetailsUseCase implements IGetWorkDetailsUseCase {
-  GetWorkDetailsUseCase(
-    this._repository,
-    this._work,
-  );
-
+class GetWorkDetailsUseCase(
+  this._repository,
+  this._work,
+) implements IGetWorkDetailsUseCase {
+  //
   final ILibraryRepository _repository;
   final String _work;
 
@@ -60,28 +58,27 @@ class GetWorkDetailsUseCase implements IGetWorkDetailsUseCase {
 
 //domain
 
-abstract interface class IGetWorkDetailsUseCase {
+abstract interface class IGetWorkDetailsUseCase() {
   //
   Future<WorkDetails> invoke();
   //
 }
 
 @immutable
-class WorkDetails {
-  const WorkDetails({
-    required this.id,
-    required this.name,
-    required this.about,
-    required this.lastIndex,
-    required this.numberOfWords,
-    required this.authorId,
-    required this.authorName,
-    required this._uvLowercase,
-    required this._uvCapitals,
-    required this._ijLowercase,
-    required this._ijCapitals,
-  });
-
+class const WorkDetails({
+  required this.id,
+  required this.name,
+  required this.about,
+  required this.lastIndex,
+  required this.numberOfWords,
+  required this.authorId,
+  required this.authorName,
+  required this._uvLowercase,
+  required this._uvCapitals,
+  required this._ijLowercase,
+  required this._ijCapitals,
+}) {
+  //
   /// Highest WorkContents.idx in the work, counting punctuation. Inclusive.
   final int lastIndex;
   final String id;

@@ -35,11 +35,10 @@ const _vAndJOnlyEdition = SemivowelOrthography(
 
 const _familyInNoVersionOfGoogleFonts = 'No Such Family';
 
-class _InMemorySettings implements SettingsRepository {
-  _InMemorySettings(
-    this._values,
-  );
-
+class _InMemorySettings(
+  this._values,
+) implements SettingsRepository {
+  //
   final Map<String, Pref> _values;
 
   @override

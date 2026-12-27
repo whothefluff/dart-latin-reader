@@ -10,11 +10,10 @@ import '../../widget/show_loading.dart';
 import 'common.dart';
 
 /// Lists all works, from every author, sorted by title
-class WorksPage extends ConsumerWidget {
-  const WorksPage({
-    super.key,
-  });
-
+class const WorksPage({
+  super.key,
+}) extends ConsumerWidget {
+  //
   @override
   Widget build(context, ref) => SafeBodyScaffold(
     appBar: libraryListAppBar(context, ref, shown: LibraryView.works),

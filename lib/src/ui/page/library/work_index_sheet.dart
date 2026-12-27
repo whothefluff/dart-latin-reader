@@ -68,14 +68,13 @@ Future<WorkIndexEntry?> _showAsSheet(BuildContext context, Widget panel) =>
       ),
     );
 
-class _WorkIndexPanel extends ConsumerWidget {
-  const _WorkIndexPanel({
-    required this.workId,
-    required this.workName,
-    required this.semivowelOrthography,
-    required this.currentIndex,
-  });
-
+class const _WorkIndexPanel({
+  required this.workId,
+  required this.workName,
+  required this.semivowelOrthography,
+  required this.currentIndex,
+}) extends ConsumerWidget {
+  //
   final String workId;
   final String workName;
   final SemivowelOrthography semivowelOrthography;
@@ -142,14 +141,13 @@ class _WorkIndexPanel extends ConsumerWidget {
   //
 }
 
-class _WorkIndexTree extends StatefulWidget {
-  const _WorkIndexTree({
-    super.key,
-    required this.index,
-    required this.semivowelOrthography,
-    required this.currentIndex,
-  });
-
+class const _WorkIndexTree({
+  super.key,
+  required this.index,
+  required this.semivowelOrthography,
+  required this.currentIndex,
+}) extends StatefulWidget {
+  //
   final WorkIndex index;
   final SemivowelOrthography semivowelOrthography;
   final int currentIndex;
@@ -159,7 +157,7 @@ class _WorkIndexTree extends StatefulWidget {
   //
 }
 
-class _WorkIndexTreeState extends State<_WorkIndexTree> {
+class _WorkIndexTreeState() extends State<_WorkIndexTree> {
   //
   static const _listPadding = 8.0;
   final _searchController = TextEditingController();

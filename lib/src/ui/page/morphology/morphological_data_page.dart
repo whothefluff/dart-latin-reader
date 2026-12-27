@@ -6,12 +6,11 @@ import '../../../component/morph_analysis/morphological_details_api.dart';
 import '../../widget/page_scaffold.dart';
 import 'common.dart';
 
-class MorphologicalDataPage extends ConsumerWidget {
-  const MorphologicalDataPage(
-    this.keys, {
-    super.key,
-  });
-
+class const MorphologicalDataPage(
+  this.keys, {
+  super.key,
+}) extends ConsumerWidget {
+  //
   final AnalysisKeys keys;
 
   @override

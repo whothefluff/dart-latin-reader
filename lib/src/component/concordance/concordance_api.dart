@@ -42,11 +42,10 @@ Future<ConcordanceHits> concordanceHits(
   ).invoke();
 }
 
-class ConcordanceRepository implements IConcordanceRepository {
-  ConcordanceRepository(
-    this._db,
-  );
-
+class ConcordanceRepository(
+  this._db,
+) implements IConcordanceRepository {
+  //
   final ConcordanceDrift _db;
 
   @override
@@ -121,7 +120,7 @@ class ConcordanceRepository implements IConcordanceRepository {
 
 //interactors
 
-abstract interface class IConcordanceRepository {
+abstract interface class IConcordanceRepository() {
   //
   /// [workIds] in the order hits are sorted by.
   /// Never empty.
@@ -137,16 +136,15 @@ abstract interface class IConcordanceRepository {
   //
 }
 
-class GetConcordanceHitsUseCase implements IGetConcordanceHitsUseCase {
-  GetConcordanceHitsUseCase(
-    this._repository,
-    this._query,
-    this._catalog,
-    this._offset,
-    this._limit,
-    this._semivowelSearchRules,
-  );
-
+class GetConcordanceHitsUseCase(
+  this._repository,
+  this._query,
+  this._catalog,
+  this._offset,
+  this._limit,
+  this._semivowelSearchRules,
+) implements IGetConcordanceHitsUseCase {
+  //
   final IConcordanceRepository _repository;
   final ConcordanceQuery _query;
   final LibraryCatalog _catalog;
@@ -192,7 +190,7 @@ class GetConcordanceHitsUseCase implements IGetConcordanceHitsUseCase {
 
 //domain
 
-abstract interface class IGetConcordanceHitsUseCase {
+abstract interface class IGetConcordanceHitsUseCase() {
   //
   Future<ConcordanceHits> invoke();
   //
@@ -200,12 +198,14 @@ abstract interface class IGetConcordanceHitsUseCase {
 
 /// A page of hits
 @immutable
-class ConcordanceHits {
-  ConcordanceHits({
-    required Iterable<ConcordanceHit> hits,
-    required this.total,
-    required this.offset,
-  }) : hits = UnmodifiableListView(hits.toList(growable: false));
+// Wrong report: the initializer of hits is no constant
+// ignore: prefer_const_constructors_in_immutables
+class ConcordanceHits({
+  required Iterable<ConcordanceHit> hits,
+  required this.total,
+  required this.offset,
+}) {
+  this : hits = UnmodifiableListView(hits.toList(growable: false));
 
   final UnmodifiableListView<ConcordanceHit> hits;
 
@@ -224,14 +224,17 @@ class ConcordanceHits {
 
 /// Where the words of a query were found, with the text around them
 @immutable
-class ConcordanceHit {
-  ConcordanceHit({
-    required this.workId,
-    required this.reference,
-    required Iterable<int> slotIndices,
-    required Iterable<ConcordanceToken> context,
-  }) : slotIndices = UnmodifiableListView(slotIndices.toList(growable: false)),
-       context = UnmodifiableListView(context.toList(growable: false));
+// Wrong report: the initializers of slotIndices and context are no constants
+// ignore: prefer_const_constructors_in_immutables
+class ConcordanceHit({
+  required this.workId,
+  required this.reference,
+  required Iterable<int> slotIndices,
+  required Iterable<ConcordanceToken> context,
+}) {
+  this
+    : slotIndices = UnmodifiableListView(slotIndices.toList(growable: false)),
+      context = UnmodifiableListView(context.toList(growable: false));
 
   final String workId;
 
@@ -274,15 +277,14 @@ class ConcordanceHit {
 }
 
 @immutable
-class ConcordanceToken {
-  const ConcordanceToken({
-    required this.idx,
-    required this.word,
-    required this.macronizedWord,
-    required this.isPrintedShort,
-    required this.reference,
-  });
-
+class const ConcordanceToken({
+  required this.idx,
+  required this.word,
+  required this.macronizedWord,
+  required this.isPrintedShort,
+  required this.reference,
+}) {
+  //
   final int idx;
   final String word;
   final String macronizedWord;

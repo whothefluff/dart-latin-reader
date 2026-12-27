@@ -46,11 +46,10 @@ final Finder _entrysInflection = find.textContaining('ōnis, m.');
 Finder get _dictionaryButton => find.byType(ActionChip);
 
 /// Stands in for the dictionary entry that the card opens
-class _OpenedEntry extends StatelessWidget {
-  const _OpenedEntry(
-    this.entryKey,
-  );
-
+class const _OpenedEntry(
+  this.entryKey,
+) extends StatelessWidget {
+  //
   final String entryKey;
 
   @override

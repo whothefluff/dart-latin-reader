@@ -8,13 +8,12 @@ import '../../widget/page_scaffold.dart';
 import '../../widget/show_error.dart';
 import '../../widget/show_loading.dart';
 
-class WorkDetailsPage extends ConsumerWidget {
-  const WorkDetailsPage(
-    this.workId, {
-    super.key,
-    this.underAuthor,
-  });
-
+class const WorkDetailsPage(
+  this.workId, {
+  super.key,
+  this.underAuthor,
+}) extends ConsumerWidget {
+  //
   final String workId;
 
   /// The author's ID, **if** this page was opened from that author's details page
@@ -65,17 +64,16 @@ class WorkDetailsPage extends ConsumerWidget {
   //
 }
 
-class BookThingy extends StatelessWidget {
-  const BookThingy({
-    super.key,
-    required this.id,
-    required this.title,
-    required this.numberOfWords,
-    required this.authorId,
-    required this.authorName,
-    required this.underAuthor,
-  });
-
+class const BookThingy({
+  super.key,
+  required this.id,
+  required this.title,
+  required this.numberOfWords,
+  required this.authorId,
+  required this.authorName,
+  required this.underAuthor,
+}) extends StatelessWidget {
+  //
   final String id;
   final String title;
   final int numberOfWords;
@@ -125,13 +123,12 @@ class BookThingy extends StatelessWidget {
   //
 }
 
-class PseudoCover extends StatelessWidget {
-  const PseudoCover({
-    super.key,
-    required this.bookTitle,
-    required this.bookAuthor,
-  });
-
+class const PseudoCover({
+  super.key,
+  required this.bookTitle,
+  required this.bookAuthor,
+}) extends StatelessWidget {
+  //
   final String bookTitle;
   final String? bookAuthor;
   static const proportion = (2, 3);
@@ -184,15 +181,14 @@ class PseudoCover extends StatelessWidget {
   //
 }
 
-class Details extends StatelessWidget {
-  const Details({
-    super.key,
-    required this.workId,
-    required this.authorId,
-    required this.numberOfWords,
-    required this.underAuthor,
-  });
-
+class const Details({
+  super.key,
+  required this.workId,
+  required this.authorId,
+  required this.numberOfWords,
+  required this.underAuthor,
+}) extends StatelessWidget {
+  //
   final String workId;
   final String? authorId;
   final int numberOfWords;

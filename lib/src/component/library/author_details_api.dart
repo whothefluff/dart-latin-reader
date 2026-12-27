@@ -20,11 +20,10 @@ Future<AuthorDetails> authorDetails(Ref ref, String author) async {
   return await GetAuthorDetailsUseCase(repo, author).invoke();
 }
 
-class LibraryRepository implements ILibraryRepository {
-  LibraryRepository(
-    this._db,
-  );
-
+class LibraryRepository(
+  this._db,
+) implements ILibraryRepository {
+  //
   final LibraryDrift _db;
 
   @override
@@ -54,18 +53,17 @@ class LibraryRepository implements ILibraryRepository {
 
 //interactors
 
-abstract interface class ILibraryRepository {
+abstract interface class ILibraryRepository() {
   //
   Future<AuthorDetails> getAuthorDetailsOf(String author);
   //
 }
 
-class GetAuthorDetailsUseCase implements IGetAuthorDetailsUseCase {
-  GetAuthorDetailsUseCase(
-    this._repository,
-    this._author,
-  );
-
+class GetAuthorDetailsUseCase(
+  this._repository,
+  this._author,
+) implements IGetAuthorDetailsUseCase {
+  //
   final ILibraryRepository _repository;
   final String _author;
 
@@ -76,22 +74,21 @@ class GetAuthorDetailsUseCase implements IGetAuthorDetailsUseCase {
 
 //domain
 
-abstract interface class IGetAuthorDetailsUseCase {
+abstract interface class IGetAuthorDetailsUseCase() {
   //
   Future<AuthorDetails> invoke();
   //
 }
 
 @immutable
-class AuthorDetails {
-  const AuthorDetails({
-    required this.id,
-    required this.name,
-    required this.about,
-    required this.image,
-    required this.works,
-  });
-
+class const AuthorDetails({
+  required this.id,
+  required this.name,
+  required this.about,
+  required this.image,
+  required this.works,
+}) {
+  //
   final String id;
   final String name;
   final String about;

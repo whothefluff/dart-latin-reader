@@ -45,14 +45,15 @@ Future<AppDb> db(Ref ref) async {
     '../component/concordance/concordance.drift',
   },
 )
-class AppDb extends $AppDb {
-  AppDb({
-    QueryExecutor? executor,
-    bool? populateFromCsv,
-    util.CsvSource? csvSource,
-  }) : _populateFromCsv = populateFromCsv ?? !_useBundledDatabase,
-       csvSource = csvSource ?? const util.BundledCsvSource(),
-       super(executor ?? _openConnection());
+class AppDb({
+  QueryExecutor? executor,
+  bool? populateFromCsv,
+  util.CsvSource? csvSource,
+}) extends $AppDb {
+  this
+    : _populateFromCsv = populateFromCsv ?? !_useBundledDatabase,
+      csvSource = csvSource ?? const util.BundledCsvSource(),
+      super(executor ?? _openConnection());
 
   final bool _populateFromCsv;
   final util.CsvSource csvSource;

@@ -12,11 +12,10 @@ const _dictionaries =
     '$_lewisAndShort,Lewis & Short,EN,Harper and Brothers,1879-07-01\n';
 
 /// CSV files written by the test, by name
-class _CsvFiles implements util.CsvSource {
-  const _CsvFiles(
-    this._files,
-  );
-
+class const _CsvFiles(
+  this._files,
+) implements util.CsvSource {
+  //
   final Map<String, String> _files;
 
   @override
@@ -25,10 +24,11 @@ class _CsvFiles implements util.CsvSource {
 }
 
 /// The app's schema, empty, to import `csvFiles` into
-class _EmptyDb extends AppDb {
-  _EmptyDb(
-    util.CsvSource csvFiles,
-  ) : super(
+class _EmptyDb(
+  util.CsvSource csvFiles,
+) extends AppDb {
+  this
+    : super(
         executor: NativeDatabase.memory(setup: util.setupRegExp),
         csvSource: csvFiles,
       );

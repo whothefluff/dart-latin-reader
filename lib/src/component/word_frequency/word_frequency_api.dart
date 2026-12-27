@@ -21,11 +21,10 @@ Future<FrequencyReport> frequencyReport(Ref ref, FrequencyFilter filter) async {
   return await GetFrequencyReportUseCase(repo, filter).invoke();
 }
 
-class WordFrequencyRepository implements IWordFrequencyRepository {
-  WordFrequencyRepository(
-    this._db,
-  );
-
+class WordFrequencyRepository(
+  this._db,
+) implements IWordFrequencyRepository {
+  //
   final WordFrequencyDrift _db;
 
   @override
@@ -110,13 +109,12 @@ class WordFrequencyRepository implements IWordFrequencyRepository {
   //
 }
 
-class _Totals {
-  const _Totals({
-    required this.totalForms,
-    required this.coverage,
-    required this.totalLemmas,
-  });
-
+class const _Totals({
+  required this.totalForms,
+  required this.coverage,
+  required this.totalLemmas,
+}) {
+  //
   final int totalForms;
   final FrequencyCoverage coverage;
   final int totalLemmas;
@@ -125,18 +123,17 @@ class _Totals {
 
 // interactors
 
-abstract interface class IWordFrequencyRepository {
+abstract interface class IWordFrequencyRepository() {
   //
   Future<FrequencyReport> getReport(FrequencyFilter filter);
   //
 }
 
-class GetFrequencyReportUseCase {
-  GetFrequencyReportUseCase(
-    this._repo,
-    this._filter,
-  );
-
+class GetFrequencyReportUseCase(
+  this._repo,
+  this._filter,
+) {
+  //
   final IWordFrequencyRepository _repo;
   final FrequencyFilter _filter;
 
@@ -147,16 +144,15 @@ class GetFrequencyReportUseCase {
 // domain
 
 @immutable
-class FrequencyFilter {
-  const FrequencyFilter({
-    required this.workIds,
-    required this.pageSize,
-    required this.offset,
-    required this.ascending,
-    required this.groupByLemma,
-    required this.showMacrons,
-  });
-
+class const FrequencyFilter({
+  required this.workIds,
+  required this.pageSize,
+  required this.offset,
+  required this.ascending,
+  required this.groupByLemma,
+  required this.showMacrons,
+}) {
+  //
   final WorkIds workIds;
   final int pageSize;
   final int offset;
@@ -231,23 +227,20 @@ extension type const FrequencyRows._(UnmodifiableListView<FrequencyRow> unm)
 }
 
 @immutable
-sealed class FrequencyRow {
-  const FrequencyRow();
-
+sealed class const FrequencyRow() {
+  //
   /// The form's occurrence count, or the lemma's possible occurrence count
   int get occurrences;
   //
 }
 
 /// A word form and its occurrence count in the selected works
-final class FormFrequencyRow extends FrequencyRow {
-  const FormFrequencyRow({
-    required this.displayForm,
-    required this.lookupForm,
-    required this.occurrences,
-    required this.possibleLemmas,
-  });
-
+final class const FormFrequencyRow({
+  required this.displayForm,
+  required this.lookupForm,
+  required this.occurrences,
+  required this.possibleLemmas,
+}) extends FrequencyRow {
   FormFrequencyRow.fromFormSql({
     required String form,
     required int? occurrences,
@@ -293,15 +286,16 @@ final class FormFrequencyRow extends FrequencyRow {
 }
 
 /// A lemma and its possible occurrence counts in the selected works
-final class LemmaFrequencyRow extends FrequencyRow {
-  const LemmaFrequencyRow.fromLemmaSql({
-    required String dictionaryRef,
-    required String sublemma,
-    required int? possibleOccurrences,
-    required int? singleCandidateOccurrences,
-  }) : lemma = (dictionaryRef: dictionaryRef, sublemma: sublemma),
-       possibleOccurrences = possibleOccurrences ?? 0,
-       singleCandidateOccurrences = singleCandidateOccurrences ?? 0;
+final class const LemmaFrequencyRow.fromLemmaSql({
+  required String dictionaryRef,
+  required String sublemma,
+  required int? possibleOccurrences,
+  required int? singleCandidateOccurrences,
+}) extends FrequencyRow {
+  this
+    : lemma = (dictionaryRef: dictionaryRef, sublemma: sublemma),
+      possibleOccurrences = possibleOccurrences ?? 0,
+      singleCandidateOccurrences = singleCandidateOccurrences ?? 0;
 
   final Lemma lemma;
 
@@ -328,15 +322,14 @@ final class LemmaFrequencyRow extends FrequencyRow {
 }
 
 @immutable
-class FrequencyReport {
-  const FrequencyReport({
-    required this.rows,
-    required this.totalForms,
-    required this.coverage,
-    required this.totalLemmas,
-    required this.offset,
-  });
-
+class const FrequencyReport({
+  required this.rows,
+  required this.totalForms,
+  required this.coverage,
+  required this.totalLemmas,
+  required this.offset,
+}) {
+  //
   final FrequencyRows rows;
   final int totalForms;
   final FrequencyCoverage coverage;
@@ -352,16 +345,17 @@ class FrequencyReport {
 }
 
 @immutable
-class FrequencyCoverage {
-  const FrequencyCoverage({
-    required int? totalTokens,
-    required int? noCandidateTokens,
-    required int? singleCandidateTokens,
-    required int? multipleCandidateTokens,
-  }) : totalTokens = totalTokens ?? 0,
-       noCandidateTokens = noCandidateTokens ?? 0,
-       singleCandidateTokens = singleCandidateTokens ?? 0,
-       multipleCandidateTokens = multipleCandidateTokens ?? 0;
+class const FrequencyCoverage({
+  required int? totalTokens,
+  required int? noCandidateTokens,
+  required int? singleCandidateTokens,
+  required int? multipleCandidateTokens,
+}) {
+  this
+    : totalTokens = totalTokens ?? 0,
+      noCandidateTokens = noCandidateTokens ?? 0,
+      singleCandidateTokens = singleCandidateTokens ?? 0,
+      multipleCandidateTokens = multipleCandidateTokens ?? 0;
 
   final int totalTokens;
   final int noCandidateTokens;

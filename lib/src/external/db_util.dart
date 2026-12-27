@@ -15,16 +15,15 @@ import 'db_oracle.dart';
 const path = 'assets/preprocessed_data/';
 
 /// A source of the CSV files that populate the database.
-abstract interface class CsvSource {
+abstract interface class CsvSource() {
   //
   Future<String> loadString(String fileName);
   //
 }
 
 /// The CSV files that come with the app.
-class BundledCsvSource implements CsvSource {
-  const BundledCsvSource();
-
+class const BundledCsvSource() implements CsvSource {
+  //
   @override
   Future<String> loadString(String fileName) => rootBundle.loadString('$path$fileName');
   //

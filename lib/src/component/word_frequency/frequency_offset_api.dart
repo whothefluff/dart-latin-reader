@@ -11,7 +11,7 @@ part 'frequency_offset_api.g.dart';
 ///
 /// Resets to zero when the frequency settings or library selection change.
 @riverpod
-class FrequencyOffsetNotifier extends _$FrequencyOffsetNotifier {
+class FrequencyOffsetNotifier() extends _$FrequencyOffsetNotifier {
   //
   @override
   int build() {

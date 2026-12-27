@@ -40,11 +40,10 @@ Future<DictionaryEntries> dictionaryEntriesSearch(
   ).invoke();
 }
 
-class DictionaryRepository implements IDictionaryRepository {
-  DictionaryRepository(
-    this._db,
-  );
-
+class DictionaryRepository(
+  this._db,
+) implements IDictionaryRepository {
+  //
   final AppDb _db;
 
   @override
@@ -100,7 +99,7 @@ class DictionaryRepository implements IDictionaryRepository {
 
 //interactors
 
-abstract interface class IDictionaryRepository {
+abstract interface class IDictionaryRepository() {
   //
   Future<DictionaryEntries> getEntriesOf(String dictionary);
 
@@ -110,12 +109,11 @@ abstract interface class IDictionaryRepository {
   //
 }
 
-class GetEntriesUseCase implements IGetEntriesUseCase {
-  GetEntriesUseCase(
-    this._repository,
-    this._dictionary,
-  );
-
+class GetEntriesUseCase(
+  this._repository,
+  this._dictionary,
+) implements IGetEntriesUseCase {
+  //
   final IDictionaryRepository _repository;
   final String _dictionary;
 
@@ -124,14 +122,13 @@ class GetEntriesUseCase implements IGetEntriesUseCase {
   //
 }
 
-class SearchEntriesUseCase implements ISearchEntriesUseCase {
-  SearchEntriesUseCase(
-    this._repository,
-    this._dictionary,
-    this._headword,
-    this._semivowelSearchRules,
-  );
-
+class SearchEntriesUseCase(
+  this._repository,
+  this._dictionary,
+  this._headword,
+  this._semivowelSearchRules,
+) implements ISearchEntriesUseCase {
+  //
   final IDictionaryRepository _repository;
   final String _dictionary;
   final String _headword;
@@ -165,13 +162,13 @@ class SearchEntriesUseCase implements ISearchEntriesUseCase {
 
 //domain
 
-abstract interface class IGetEntriesUseCase {
+abstract interface class IGetEntriesUseCase() {
   //
   Future<DictionaryEntries> invoke();
   //
 }
 
-abstract interface class ISearchEntriesUseCase {
+abstract interface class ISearchEntriesUseCase() {
   //
   Future<DictionaryEntries> invoke();
   //
@@ -186,15 +183,14 @@ extension type const DictionaryEntries._(UnmodifiableListView<Entry> unm)
 }
 
 @immutable
-class Entry {
-  const Entry({
-    required this.dictionary,
-    required this.key,
-    required this.inflection,
-    required this.partOfSpeech,
-    required this.numberOfSenses,
-  });
-
+class const Entry({
+  required this.dictionary,
+  required this.key,
+  required this.inflection,
+  required this.partOfSpeech,
+  required this.numberOfSenses,
+}) {
+  //
   /// The entry's key, unique within [dictionary]
   final String key;
   final String dictionary;

@@ -38,11 +38,10 @@ Future<LookupFrequencies> lookupFrequencies(
   return LookupFrequencies(counts: counts, coverage: coverage);
 }
 
-class WordFrequencyRepository implements IWordFrequencyRepository {
-  WordFrequencyRepository(
-    this._db,
-  );
-
+class WordFrequencyRepository(
+  this._db,
+) implements IWordFrequencyRepository {
+  //
   final WordFrequencyDrift _db;
 
   @override
@@ -56,19 +55,18 @@ class WordFrequencyRepository implements IWordFrequencyRepository {
 
 //interactors
 
-abstract interface class IWordFrequencyRepository {
+abstract interface class IWordFrequencyRepository() {
   //
   Future<List<LookupCount>> getBestCounts(WorkIds workIds, LookupForms lookupForms);
   //
 }
 
-class GetLookupBestCountsUseCase implements IGetLookupBestCountsUseCase {
-  GetLookupBestCountsUseCase(
-    this._repository,
-    this._workIds,
-    this._lookupForms,
-  );
-
+class GetLookupBestCountsUseCase(
+  this._repository,
+  this._workIds,
+  this._lookupForms,
+) implements IGetLookupBestCountsUseCase {
+  //
   final IWordFrequencyRepository _repository;
   final WorkIds _workIds;
   final LookupForms _lookupForms;
@@ -81,14 +79,14 @@ class GetLookupBestCountsUseCase implements IGetLookupBestCountsUseCase {
 
 //domain
 
-abstract interface class IGetLookupBestCountsUseCase {
+abstract interface class IGetLookupBestCountsUseCase() {
   //
   Future<List<LookupCount>> invoke();
   //
 }
 
 /// Which works frequencies are counted in.
-enum FrequencyScope {
+enum FrequencyScope() {
   work,
   author,
   library,
@@ -112,7 +110,10 @@ enum FrequencyScope {
 }
 
 /// A word's frequency category, based on its most frequent candidate lemma.
-enum FrequencyBand { common, uncommon }
+enum FrequencyBand() {
+  common,
+  uncommon,
+}
 
 /// Lookup forms that compare equal regardless of their original order or duplicates.
 @immutable
@@ -130,13 +131,11 @@ typedef MacronizedForm = ({String form, int uncertaintyBitMask});
 
 /// How a word is looked up in the analyses, which decides its candidate lemmas
 @immutable
-class Lookup {
-  const Lookup({
-    required this.lookupForm,
-    required this.alsoLowercase,
-    required this.macronized,
-  });
-
+class const Lookup({
+  required this.lookupForm,
+  required this.alsoLowercase,
+  required this.macronized,
+}) {
   /// Creates a lookup that also searches lowercase when [properNounState] is
   /// [ProperNounState.either].
   const Lookup.of(
@@ -174,16 +173,17 @@ class Lookup {
 
 /// A lookup and the occurrence count of its most frequent candidate lemma.
 @immutable
-class LookupCount {
+class const LookupCount({
+  required this.lookupForm,
+  required this.alsoLowercase,
+  required String macronLookupForm,
+  required int uncertaintyBitMask,
   // nullable: drift types the MAX as nullable
-  const LookupCount({
-    required this.lookupForm,
-    required this.alsoLowercase,
-    required String macronLookupForm,
-    required int uncertaintyBitMask,
-    required int? occurrences,
-  }) : macronized = (form: macronLookupForm, uncertaintyBitMask: uncertaintyBitMask),
-       occurrences = occurrences ?? 0;
+  required int? occurrences,
+}) {
+  this
+    : macronized = (form: macronLookupForm, uncertaintyBitMask: uncertaintyBitMask),
+      occurrences = occurrences ?? 0;
 
   final String lookupForm;
   final bool alsoLowercase;
@@ -211,24 +211,27 @@ class LookupCount {
 
 /// Lookup counts, each the one its units enter [coverage] at, so they compare with its cutoffs.
 @immutable
-class LookupFrequencies {
-  LookupFrequencies({
-    required Iterable<LookupCount> counts,
-    required this.coverage,
-  }) : _counts = Map.unmodifiable(
-         Map.fromEntries(
-           counts.map(
-             (count) => MapEntry(
-               Lookup(
-                 lookupForm: count.lookupForm,
-                 alsoLowercase: count.alsoLowercase,
-                 macronized: count.macronized,
-               ),
-               count.occurrences,
-             ),
-           ),
-         ),
-       );
+// Wrong report: the initializer of _counts is no constant
+// ignore: prefer_const_constructors_in_immutables
+class LookupFrequencies({
+  required Iterable<LookupCount> counts,
+  required this.coverage,
+}) {
+  this
+    : _counts = Map.unmodifiable(
+        Map.fromEntries(
+          counts.map(
+            (count) => MapEntry(
+              Lookup(
+                lookupForm: count.lookupForm,
+                alsoLowercase: count.alsoLowercase,
+                macronized: count.macronized,
+              ),
+              count.occurrences,
+            ),
+          ),
+        ),
+      );
 
   final Map<Lookup, int> _counts;
   final TextCoverage coverage;
@@ -264,13 +267,12 @@ class LookupFrequencies {
 /// Classifies lookups by comparing their highest candidate lemma count with
 /// the common and uncommon cutoffs.
 @immutable
-class FrequencyBands {
-  const FrequencyBands._(
-    this._counts, {
-    required this.commonCutoff,
-    required this.uncommonCutoff,
-  });
-
+class const FrequencyBands._(
+  this._counts, {
+  required this.commonCutoff,
+  required this.uncommonCutoff,
+}) {
+  //
   final Map<Lookup, int> _counts;
 
   /// Minimum count for a common lookup.

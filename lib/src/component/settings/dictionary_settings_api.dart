@@ -9,7 +9,7 @@ part 'dictionary_settings_api.g.dart';
 //infrastructure
 
 @Riverpod(keepAlive: true)
-class DictionarySettingsNotifier extends _$DictionarySettingsNotifier {
+class DictionarySettingsNotifier() extends _$DictionarySettingsNotifier {
   //
   static const _prefix = 'dictionary.';
   static const _openFirstSense = '${_prefix}openFirstSense';
@@ -52,11 +52,9 @@ class DictionarySettingsNotifier extends _$DictionarySettingsNotifier {
 
 /// Holds the settings for the dictionary
 @immutable
-class DictionarySettings {
-  const DictionarySettings({
-    required this.openFirstSense,
-  });
-
+class const DictionarySettings({
+  required this.openFirstSense,
+}) {
   const DictionarySettings.defaults()
     : this(
         openFirstSense: _defaultOpenFirstSense,

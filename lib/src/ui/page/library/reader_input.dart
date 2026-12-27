@@ -12,7 +12,10 @@ import '../../widget/custom_adaptive_scaffold/breakpoints.dart';
 /// With margins, the text is capped at A4 width and each margin keeps at least
 /// the minimum interactive width. Without margins, the text uses the full page.
 @immutable
-class ReaderGeometry {
+class const ReaderGeometry._({
+  required this.textWidth,
+  required this.marginWidth,
+}) {
   factory ReaderGeometry(
     double pageWidth, {
     required bool withMargins,
@@ -20,11 +23,6 @@ class ReaderGeometry {
     final textWidth = withMargins ? min(_maxTextWidth, pageWidth - 2 * _minMarginWidth) : pageWidth;
     return ReaderGeometry._(textWidth: textWidth, marginWidth: (pageWidth - textWidth) / 2);
   }
-
-  const ReaderGeometry._({
-    required this.textWidth,
-    required this.marginWidth,
-  });
 
   /// Uses margins from the medium breakpoint up, matching the navigation rail
   /// and contents dialog.
@@ -53,16 +51,15 @@ class ReaderGeometry {
 /// long-press/right-click. Touch, stylus and trackpad swipes turn pages, and a
 /// touch or stylus double-tap on the text opens the menu; mouse drags and
 /// double-clicks remain available for text selection.
-class ReaderGestures extends StatelessWidget {
-  const ReaderGestures({
-    super.key,
-    required this.geometry,
-    required this.onNext,
-    required this.onPrevious,
-    required this.onOpenMenu,
-    required this.textArea,
-  });
-
+class const ReaderGestures({
+  super.key,
+  required this.geometry,
+  required this.onNext,
+  required this.onPrevious,
+  required this.onOpenMenu,
+  required this.textArea,
+}) extends StatelessWidget {
+  //
   /// Pointers whose drags and double-taps are gestures. A mouse drags and
   /// double-clicks to select text instead
   static const Set<PointerDeviceKind> _touchDevices = {
@@ -149,13 +146,12 @@ class ReaderGestures extends StatelessWidget {
 /// Raw pointer events are used because SelectableText can win the gesture arena
 /// when the first move is large. A stroke that is cancelled, or that began as a
 /// long press, never turns a page
-class _Swipes extends StatefulWidget {
-  const _Swipes({
-    required this.onNext,
-    required this.onPrevious,
-    required this.child,
-  });
-
+class const _Swipes({
+  required this.onNext,
+  required this.onPrevious,
+  required this.child,
+}) extends StatefulWidget {
+  //
   final VoidCallback onNext;
   final VoidCallback onPrevious;
   final Widget child;
@@ -166,7 +162,7 @@ class _Swipes extends StatefulWidget {
   //
 }
 
-class _SwipesState extends State<_Swipes> {
+class _SwipesState() extends State<_Swipes> {
   //
 
   static const Set<PointerDeviceKind> _strokeDevices = {
@@ -231,11 +227,12 @@ class _SwipesState extends State<_Swipes> {
 }
 
 /// Tracks displacement, timing and velocity for one candidate page-turn stroke.
-class _Stroke {
-  _Stroke(
-    PointerEvent start,
-    this._origin,
-  ) : pointer = start.pointer,
+class _Stroke(
+  PointerEvent start,
+  this._origin,
+) {
+  this
+    : pointer = start.pointer,
       _isTrackpad = start.kind == PointerDeviceKind.trackpad,
       _startTime = start.timeStamp,
       _end = _origin,
@@ -303,15 +300,14 @@ class _Stroke {
 /// ←, PgUp and Shift+Space turn back; →, PgDn and Space turn forward. Esc opens
 /// the reader menu after the text has no context menu left to close. Scroll
 /// events are grouped into flicks so one flick turns at most one page.
-class ReaderKeysAndWheel extends StatefulWidget {
-  const ReaderKeysAndWheel({
-    super.key,
-    required this.onNext,
-    required this.onPrevious,
-    required this.onOpenMenu,
-    required this.child,
-  });
-
+class const ReaderKeysAndWheel({
+  super.key,
+  required this.onNext,
+  required this.onPrevious,
+  required this.onOpenMenu,
+  required this.child,
+}) extends StatefulWidget {
+  //
   final VoidCallback onNext;
   final VoidCallback onPrevious;
   final Future<void> Function() onOpenMenu;
@@ -323,7 +319,7 @@ class ReaderKeysAndWheel extends StatefulWidget {
   //
 }
 
-class _ReaderKeysAndWheelState extends State<ReaderKeysAndWheel> {
+class _ReaderKeysAndWheelState() extends State<ReaderKeysAndWheel> {
   //
 
   /// Scroll in one direction that turns a page

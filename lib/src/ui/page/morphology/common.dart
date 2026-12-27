@@ -37,12 +37,11 @@ consolidatedForm() =>
     );
 
 /// Loads and displays the morphological analyses identified by [keys]
-class MorphologicalDataView extends ConsumerWidget {
-  const MorphologicalDataView({
-    super.key,
-    required this.keys,
-  });
-
+class const MorphologicalDataView({
+  super.key,
+  required this.keys,
+}) extends ConsumerWidget {
+  //
   final AnalysisKeys keys;
 
   @override
@@ -67,12 +66,11 @@ class MorphologicalDataView extends ConsumerWidget {
 ///
 /// On mobile, the user should drag to navigate between slides, while on other
 /// platforms the user will use the buttons
-class _MorphDataSlides extends StatefulWidget {
-  const _MorphDataSlides({
-    super.key,
-    required this.analyses,
-  });
-
+class const _MorphDataSlides({
+  super.key,
+  required this.analyses,
+}) extends StatefulWidget {
+  //
   final EnrichedAnalyses analyses;
 
   @override
@@ -80,7 +78,7 @@ class _MorphDataSlides extends StatefulWidget {
   //
 }
 
-class _MorphDataSlidesState extends State<_MorphDataSlides> with TickerProviderStateMixin {
+class _MorphDataSlidesState() extends State<_MorphDataSlides> with TickerProviderStateMixin {
   //
   /// Each entry will correspond to a slide
   // dart format off
@@ -190,11 +188,10 @@ bool _isOnDesktopOrWeb() {
 }
 
 /// One will be used inside each PageView element
-class _MorphEntryCard extends ConsumerWidget {
-  const _MorphEntryCard({
-    required this.analyses,
-  });
-
+class const _MorphEntryCard({
+  required this.analyses,
+}) extends ConsumerWidget {
+  //
   final EnrichedAnalyses analyses;
 
   CrossAxisAlignment get _cardContentAlignment => CrossAxisAlignment.start;
@@ -335,10 +332,10 @@ class _MorphEntryCard extends ConsumerWidget {
 /// Meant to be used inside independent PageView elements
 ///
 /// Separates the properties shared by all readings from their differences
-class _GroupedAnalysisData {
-  _GroupedAnalysisData(
-    this.analyses,
-  ) {
+class _GroupedAnalysisData(
+  this.analyses,
+) {
+  this {
     _computeGroupedProperties();
   }
 
@@ -403,15 +400,14 @@ class _GroupedAnalysisData {
 
 /// Shows page dots when there is more than one page.
 /// Desktop and web also show previous and next buttons.
-class _PageIndicator extends StatelessWidget {
-  const _PageIndicator({
-    required this.tabController,
-    required this.currentPageIndex,
-    required this.onPageChangeRequestedByButton,
-    required this.isOnDesktopOrWeb,
-    required this.totalPages,
-  });
-
+class const _PageIndicator({
+  required this.tabController,
+  required this.currentPageIndex,
+  required this.onPageChangeRequestedByButton,
+  required this.isOnDesktopOrWeb,
+  required this.totalPages,
+}) extends StatelessWidget {
+  //
   /// To handle page boundaries
   final int totalPages;
   final int currentPageIndex;

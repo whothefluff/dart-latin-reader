@@ -23,11 +23,10 @@ Future<DictionaryEntrySenses> dictionaryEntrySenses(
   return await GetEntrySensesUseCase(repo, dictionary, entryKey).invoke();
 }
 
-class DictionaryRepository implements IDictionaryRepository {
-  DictionaryRepository(
-    this._db,
-  );
-
+class DictionaryRepository(
+  this._db,
+) implements IDictionaryRepository {
+  //
   final AppDb _db;
 
   @override
@@ -42,19 +41,18 @@ class DictionaryRepository implements IDictionaryRepository {
 
 //interactors
 
-abstract interface class IDictionaryRepository {
+abstract interface class IDictionaryRepository() {
   //
   Future<DictionaryEntrySenses> getEntrySensesOf(String dictionary, String entryKey);
   //
 }
 
-class GetEntrySensesUseCase implements IGetEntrySensesUseCase {
-  GetEntrySensesUseCase(
-    this._repository,
-    this._dictionary,
-    this._entryKey,
-  );
-
+class GetEntrySensesUseCase(
+  this._repository,
+  this._dictionary,
+  this._entryKey,
+) implements IGetEntrySensesUseCase {
+  //
   final IDictionaryRepository _repository;
   final String _dictionary;
   final String _entryKey;
@@ -67,7 +65,7 @@ class GetEntrySensesUseCase implements IGetEntrySensesUseCase {
 
 //domain
 
-abstract interface class IGetEntrySensesUseCase {
+abstract interface class IGetEntrySensesUseCase() {
   //
   Future<DictionaryEntrySenses> invoke();
   //
@@ -82,13 +80,14 @@ extension type const DictionaryEntrySenses._(UnmodifiableListView<EntrySense> un
 }
 
 @immutable
-class EntrySense {
-  EntrySense({
-    required this.prettyLevel,
-    required this.content,
-    required this._quotes,
-  });
-
+// Wrong report: a class with a late final field has no const constructor
+// ignore: prefer_const_constructors_in_immutables
+class EntrySense({
+  required this.prettyLevel,
+  required this.content,
+  required this._quotes,
+}) {
+  //
   final String prettyLevel;
   final String content;
   final List<EntrySenseQuote> _quotes;
@@ -107,13 +106,12 @@ class EntrySense {
 }
 
 @immutable
-class EntrySenseQuote {
-  const EntrySenseQuote({
-    required this.seq,
-    required this.content,
-    this.translation,
-  });
-
+class const EntrySenseQuote({
+  required this.seq,
+  required this.content,
+  this.translation,
+}) {
+  //
   final int seq;
   final String content;
   final String? translation;

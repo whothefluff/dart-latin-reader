@@ -10,10 +10,10 @@ const fables = '00000000-0000-0000-0000-0000000000b1';
 const duties = '00000000-0000-0000-0000-0000000000b2';
 const anonymous = '00000000-0000-0000-0000-0000000000b3';
 
-class _EmptyDb extends AppDb {
-  _EmptyDb({
-    super.csvSource,
-  }) : super(executor: NativeDatabase.memory(setup: util.setupRegExp));
+class _EmptyDb({
+  super.csvSource,
+}) extends AppDb {
+  this : super(executor: NativeDatabase.memory(setup: util.setupRegExp));
 
   @override
   MigrationStrategy get migration => MigrationStrategy(onCreate: (m) => m.createAll());

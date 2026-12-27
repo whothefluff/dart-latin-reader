@@ -3,9 +3,8 @@ import 'package:drift/drift.dart' show TypeConverter;
 //infrastructure
 
 /// Stores a [SubdivisionType] as its [SubdivisionType.code]
-class SubdivisionTypeConverter extends TypeConverter<SubdivisionType, String> {
-  const SubdivisionTypeConverter();
-
+class const SubdivisionTypeConverter() extends TypeConverter<SubdivisionType, String> {
+  //
   @override
   SubdivisionType fromSql(String fromDb) => SubdivisionType.fromCode(fromDb);
 
@@ -17,7 +16,7 @@ class SubdivisionTypeConverter extends TypeConverter<SubdivisionType, String> {
 //domain
 
 /// What a row of `WorkContentSubdivisions` represents
-enum SubdivisionType {
+enum SubdivisionType(this.code) {
   book('BOOK'),
   prologue('PROL'),
   poem('POEM'),
@@ -34,8 +33,6 @@ enum SubdivisionType {
   verse('VERS'),
   paragraph('PARA'),
   ;
-
-  SubdivisionType(this.code);
 
   /// Throws a [StateError] for a code the table's CHECK would reject
   factory SubdivisionType.fromCode(String code) => values.firstWhere((type) => type.code == code);

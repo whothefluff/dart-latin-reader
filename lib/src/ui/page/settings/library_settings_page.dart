@@ -18,11 +18,10 @@ import 'common.dart';
 ///
 /// When a user changes a setting, the [ReaderSettingsNotifier] is updated and
 /// widgets that listen to [readerSettingsProvider] are rebuilt.
-class LibrarySettingsPage extends ConsumerWidget {
-  const LibrarySettingsPage({
-    super.key,
-  });
-
+class const LibrarySettingsPage({
+  super.key,
+}) extends ConsumerWidget {
+  //
   static const ictusToggleKey = Key('librarySettings.ictusToggle');
   static const commonWordsToggleKey = Key('librarySettings.commonWordsToggle');
   static const wordSpaceSliderRowKey = Key('librarySettings.wordSpaceSliderRow');
@@ -57,12 +56,11 @@ class LibrarySettingsPage extends ConsumerWidget {
   //
 }
 
-class _ReaderSettingsSection extends StatelessWidget {
-  const _ReaderSettingsSection({
-    required this.settings,
-    required this.notifier,
-  });
-
+class const _ReaderSettingsSection({
+  required this.settings,
+  required this.notifier,
+}) extends StatelessWidget {
+  //
   final ReaderSettings settings;
   final ReaderSettingsNotifier notifier;
   static const _defaults = ReaderSettings.defaults();
@@ -500,12 +498,11 @@ class _ReaderSettingsSection extends StatelessWidget {
   //
 }
 
-class _FontPicker extends StatefulWidget {
-  const _FontPicker({
-    required this.currentFont,
-    required this.onFontSelected,
-  });
-
+class const _FontPicker({
+  required this.currentFont,
+  required this.onFontSelected,
+}) extends StatefulWidget {
+  //
   final String? currentFont;
   final ValueChanged<String?> onFontSelected;
 
@@ -514,7 +511,7 @@ class _FontPicker extends StatefulWidget {
   //
 }
 
-class _FontPickerState extends State<_FontPicker> {
+class _FontPickerState() extends State<_FontPicker> {
   //
   late final Set<String> _supportedByPackage = GoogleFontsLite.fontsMap.keys.toSet();
   late final List<String> _safeLatinExtFonts = latinExtFonts
@@ -581,21 +578,20 @@ class _FontPickerState extends State<_FontPicker> {
   //
 }
 
-class _LabeledSliderRow extends StatefulWidget {
-  const _LabeledSliderRow({
-    super.key,
-    required this.label,
-    required this.icon,
-    required this.value,
-    required this.defaultValue,
-    required this.min,
-    required this.max,
-    this.divisions,
-    required this.divisionLabelFormatter,
-    required this.onChangeEnd,
-    required this.onReset,
-  });
-
+class const _LabeledSliderRow({
+  super.key,
+  required this.label,
+  required this.icon,
+  required this.value,
+  required this.defaultValue,
+  required this.min,
+  required this.max,
+  this.divisions,
+  required this.divisionLabelFormatter,
+  required this.onChangeEnd,
+  required this.onReset,
+}) extends StatefulWidget {
+  //
   final String label;
   final IconData icon;
   final double value;
@@ -612,7 +608,7 @@ class _LabeledSliderRow extends StatefulWidget {
   //
 }
 
-class _LabeledSliderRowState extends State<_LabeledSliderRow> {
+class _LabeledSliderRowState() extends State<_LabeledSliderRow> {
   //
   late double _localValue;
 

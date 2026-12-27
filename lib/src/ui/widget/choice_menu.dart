@@ -1,16 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
 /// An animated menu of choices at its button, with the current choice marked.
-class ChoiceMenu<T> extends StatelessWidget {
-  const ChoiceMenu({
-    super.key,
-    required this.labelsByChoice,
-    this.current,
-    this.menuStyle,
-    required this._onPicked,
-    required this.buttonBuilder,
-  });
-
+class const ChoiceMenu<T>({
+  super.key,
+  required this.labelsByChoice,
+  this.current,
+  this.menuStyle,
+  required this._onPicked,
+  required this.buttonBuilder,
+}) extends StatelessWidget {
+  //
   final Map<T, String> labelsByChoice;
 
   /// Null for a menu without a current choice, unless null is a choice itself
@@ -65,15 +64,14 @@ class ChoiceMenu<T> extends StatelessWidget {
   //
 }
 
-class _Choice extends StatelessWidget {
-  const _Choice({
-    super.key,
-    required this.label,
-    required this.isCurrent,
-    required this.isFirstFocused,
-    required this.onPicked,
-  });
-
+class const _Choice({
+  super.key,
+  required this.label,
+  required this.isCurrent,
+  required this.isFirstFocused,
+  required this.onPicked,
+}) extends StatelessWidget {
+  //
   final String label;
   final bool isCurrent;
   final bool isFirstFocused;

@@ -15,11 +15,10 @@ import '../../widget/show_error.dart';
 import '../../widget/show_loading.dart';
 import 'common.dart';
 
-class GeneralSettingsPage extends ConsumerWidget {
-  const GeneralSettingsPage({
-    super.key,
-  });
-
+class const GeneralSettingsPage({
+  super.key,
+}) extends ConsumerWidget {
+  //
   @override
   Widget build(context, ref) => SafeBodyScaffold(
     appBar: AppBar(title: const Text('Settings')),
@@ -67,14 +66,13 @@ class GeneralSettingsPage extends ConsumerWidget {
   //
 }
 
-class _AppearanceSection extends StatelessWidget {
-  const _AppearanceSection({
-    required this.themeMode,
-    required this.onThemeModeChanged,
-    required this.accentColor,
-    required this.onAccentColorChanged,
-  });
-
+class const _AppearanceSection({
+  required this.themeMode,
+  required this.onThemeModeChanged,
+  required this.accentColor,
+  required this.onAccentColorChanged,
+}) extends StatelessWidget {
+  //
   final ThemeMode themeMode;
   final ValueChanged<ThemeMode> onThemeModeChanged;
   final Color? accentColor;
@@ -106,12 +104,11 @@ class _AppearanceSection extends StatelessWidget {
   //
 }
 
-class _ThemeModeSelector extends StatelessWidget {
-  const _ThemeModeSelector({
-    required this.current,
-    required this.onChanged,
-  });
-
+class const _ThemeModeSelector({
+  required this.current,
+  required this.onChanged,
+}) extends StatelessWidget {
+  //
   final ThemeMode current;
   final ValueChanged<ThemeMode> onChanged;
   static const List<({IconData icon, String label, ThemeMode mode})> _options = [
@@ -146,14 +143,13 @@ class _ThemeModeSelector extends StatelessWidget {
   //
 }
 
-class _ThemeTile extends StatelessWidget {
-  const _ThemeTile({
-    required this.icon,
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
+class const _ThemeTile({
+  required this.icon,
+  required this.label,
+  required this.selected,
+  required this.onTap,
+}) extends StatelessWidget {
+  //
   final IconData icon;
   final String label;
   final bool selected;
@@ -209,12 +205,11 @@ ThemeData _themeWithAccent(BuildContext context, Color? accentColor) => appTheme
   highContrast: MediaQuery.highContrastOf(context),
 );
 
-class _AccentColorSelector extends StatelessWidget {
-  const _AccentColorSelector({
-    required this.current,
-    required this.onChanged,
-  });
-
+class const _AccentColorSelector({
+  required this.current,
+  required this.onChanged,
+}) extends StatelessWidget {
+  //
   final Color? current;
   final ValueChanged<Color?> onChanged;
 
@@ -312,17 +307,16 @@ class _AccentColorSelector extends StatelessWidget {
   //
 }
 
-class _ColorSwatch extends StatelessWidget {
-  const _ColorSwatch({
-    super.key,
-    required this.color,
-    required this.iconColor,
-    required this.label,
-    required this.selected,
-    required this.onTap,
-    this.icon,
-  });
-
+class const _ColorSwatch({
+  super.key,
+  required this.color,
+  required this.iconColor,
+  required this.label,
+  required this.selected,
+  required this.onTap,
+  this.icon,
+}) extends StatelessWidget {
+  //
   final Color color;
   final Color iconColor;
   final String label;
@@ -371,12 +365,11 @@ class _ColorSwatch extends StatelessWidget {
 ///
 /// The dialog takes on the chosen color, as a preview. Pressing Apply returns the color to the
 /// caller; closing the dialog any other way returns nothing.
-class _ImageColorsDialog extends StatefulWidget {
-  const _ImageColorsDialog({
-    required this.image,
-    required this.colors,
-  });
-
+class const _ImageColorsDialog({
+  required this.image,
+  required this.colors,
+}) extends StatefulWidget {
+  //
   final Uint8List image;
   final RankedColors colors;
 
@@ -385,7 +378,7 @@ class _ImageColorsDialog extends StatefulWidget {
   //
 }
 
-class _ImageColorsDialogState extends State<_ImageColorsDialog> {
+class _ImageColorsDialogState() extends State<_ImageColorsDialog> {
   //
   static const _shownImageHeight = 140;
   late Color _chosen = widget.colors.best;
@@ -448,12 +441,11 @@ class _ImageColorsDialogState extends State<_ImageColorsDialog> {
   //
 }
 
-class _SearchSection extends StatelessWidget {
-  const _SearchSection({
-    required this.semivowelSearchRules,
-    required this.onSemivowelSearchChanged,
-  });
-
+class const _SearchSection({
+  required this.semivowelSearchRules,
+  required this.onSemivowelSearchChanged,
+}) extends StatelessWidget {
+  //
   final SemivowelSearchRules semivowelSearchRules;
   final ValueChanged<SemivowelSearchRules> onSemivowelSearchChanged;
 

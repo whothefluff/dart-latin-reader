@@ -10,16 +10,19 @@ import '../../../component/library/work_contents_api.dart';
 typedef LookupChoice = ({String label, Future<void> Function() open});
 
 /// A context menu button that replaces the selection toolbar with lookup choices.
-class LookupMenuButton extends ContextMenuButtonItem {
-  LookupMenuButton({
-    required String label,
-    required List<LookupChoice> choices,
-    required Offset anchor,
-    required BuildContext pageContext,
-  }) : super(
-         label: '$label ›',
-         onPressed: () => _open(choices, anchor, pageContext),
-       );
+// Wrong report: the arguments of super are no constants
+// ignore: prefer_const_constructors_in_immutables
+class LookupMenuButton({
+  required String label,
+  required List<LookupChoice> choices,
+  required Offset anchor,
+  required BuildContext pageContext,
+}) extends ContextMenuButtonItem {
+  this
+    : super(
+        label: '$label ›',
+        onPressed: () => _open(choices, anchor, pageContext),
+      );
 
   static Future<void> _open(
     List<LookupChoice> choices,

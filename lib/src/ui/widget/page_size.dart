@@ -46,12 +46,11 @@ List<int> _sizes(Iterable<int> offered, int current) =>
     {...offered, current}.sorted((a, b) => a - b);
 
 /// Keeps its text controller alive until the dialog finishes closing
-class _CustomPageSizeDialog extends StatefulWidget {
-  const _CustomPageSizeDialog({
-    required this.title,
-    required this.initial,
-  });
-
+class const _CustomPageSizeDialog({
+  required this.title,
+  required this.initial,
+}) extends StatefulWidget {
+  //
   final String title;
   final int initial;
 
@@ -60,7 +59,7 @@ class _CustomPageSizeDialog extends StatefulWidget {
   //
 }
 
-class _CustomPageSizeDialogState extends State<_CustomPageSizeDialog> {
+class _CustomPageSizeDialogState() extends State<_CustomPageSizeDialog> {
   //
   late final _controller = TextEditingController(text: '${widget.initial}');
 

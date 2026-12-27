@@ -22,11 +22,10 @@ Future<WorkContentsSegments> workContents(Ref ref, String id, int fromIndex, int
   return await GetPartialWorkContentsUseCase(repo, id, fromIndex, toIndex).invoke();
 }
 
-class LibraryRepository implements ILibraryRepository {
-  LibraryRepository(
-    this._db,
-  );
-
+class LibraryRepository(
+  this._db,
+) implements ILibraryRepository {
+  //
   final LibraryDrift _db;
 
   @override
@@ -41,20 +40,19 @@ class LibraryRepository implements ILibraryRepository {
 
 //interactors
 
-abstract interface class ILibraryRepository {
+abstract interface class ILibraryRepository() {
   //
   Future<WorkContentsSegments> getWorkContents(String id, int fromIndex, int toIndex);
   //
 }
 
-class GetPartialWorkContentsUseCase implements IGetPartialWorkContentsUseCase {
-  GetPartialWorkContentsUseCase(
-    this._repository,
-    this._id,
-    this._fromIndex,
-    this._toIndex,
-  );
-
+class GetPartialWorkContentsUseCase(
+  this._repository,
+  this._id,
+  this._fromIndex,
+  this._toIndex,
+) implements IGetPartialWorkContentsUseCase {
+  //
   final ILibraryRepository _repository;
   final String _id;
   final int _fromIndex;
@@ -68,7 +66,7 @@ class GetPartialWorkContentsUseCase implements IGetPartialWorkContentsUseCase {
 
 //domain
 
-abstract interface class IGetPartialWorkContentsUseCase {
+abstract interface class IGetPartialWorkContentsUseCase() {
   //
   Future<WorkContentsSegments> invoke();
   //
@@ -83,34 +81,33 @@ extension type const WorkContentsSegments._(UnmodifiableListView<WorkContentsSeg
 }
 
 @immutable
-class WorkContentsSegment {
-  const WorkContentsSegment({
-    required this.workId,
-    required this.parent,
-    required this.node,
-    required this.idx,
-    required this.word,
-    required this.macronizedWord,
-    required this.uncertaintyBitMask,
-    required this.ictusBitMask,
-    required this.typ,
-    required this.depth,
-    required this.piece,
-    required this.editionLabel,
-    required this.startsNodeRow,
-    required this.lookupForm,
-    required this.macronLookupForm,
-    required this.baseNormForm,
-    required this.properNounState,
-    required this.language,
-    required this.isNumeral,
-    required this.isAbbreviation,
-    required this.isLatin,
-    required this.isPrintedShort,
-    required this.isUnderBlockquote,
-    required this.sourceReference,
-  });
-
+class const WorkContentsSegment({
+  required this.workId,
+  required this.parent,
+  required this.node,
+  required this.idx,
+  required this.word,
+  required this.macronizedWord,
+  required this.uncertaintyBitMask,
+  required this.ictusBitMask,
+  required this.typ,
+  required this.depth,
+  required this.piece,
+  required this.editionLabel,
+  required this.startsNodeRow,
+  required this.lookupForm,
+  required this.macronLookupForm,
+  required this.baseNormForm,
+  required this.properNounState,
+  required this.language,
+  required this.isNumeral,
+  required this.isAbbreviation,
+  required this.isLatin,
+  required this.isPrintedShort,
+  required this.isUnderBlockquote,
+  required this.sourceReference,
+}) {
+  //
   /// Set bits mark uncertain characters, starting at bit 0.
   /// A value of -1 marks the whole word as uncertain.
   final int uncertaintyBitMask;

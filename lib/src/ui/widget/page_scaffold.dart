@@ -7,13 +7,12 @@ import 'package:material_ui/material_ui.dart';
 /// only needs padding on the remaining exposed edges
 ///
 /// Use this instead of [Scaffold] for app pages
-class SafeBodyScaffold extends StatelessWidget {
-  const SafeBodyScaffold({
-    super.key,
-    required this.body,
-    this.appBar,
-  });
-
+class const SafeBodyScaffold({
+  super.key,
+  required this.body,
+  this.appBar,
+}) extends StatelessWidget {
+  //
   final Widget body;
   final PreferredSizeWidget? appBar;
 

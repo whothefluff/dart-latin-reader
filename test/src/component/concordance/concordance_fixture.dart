@@ -11,8 +11,8 @@ const otherWork = '00000000-0000-0000-0000-000000000002';
 const dictionary = '00000000-0000-0000-0000-000000000003';
 
 /// The app's schema, empty: each test inserts the rows it needs
-class FixtureDb extends AppDb {
-  FixtureDb() : super(executor: NativeDatabase.memory(setup: util.setupRegExp));
+class FixtureDb() extends AppDb {
+  this : super(executor: NativeDatabase.memory(setup: util.setupRegExp));
 
   @override
   MigrationStrategy get migration => MigrationStrategy(onCreate: (m) => m.createAll());

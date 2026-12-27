@@ -25,10 +25,10 @@ Future<Results> morphologicalSearch(Ref ref, String form) async {
   return await SearchMorphologicalDataUseCase(repo, form, settings.semivowelSearchRules).invoke();
 }
 
-class MorphologicalDataRepository implements IMorphologicalDataRepository {
-  MorphologicalDataRepository(
-    this._db,
-  ) {
+class MorphologicalDataRepository(
+  this._db,
+) implements IMorphologicalDataRepository {
+  this {
     _runnableQueries = {
       (hasMacrons: true, useLike: true): (String form) {
         log.fine(() => 'WHERE macronizedForm LIKE "$form"');
@@ -96,7 +96,7 @@ class MorphologicalDataRepository implements IMorphologicalDataRepository {
 
 //interactors
 
-abstract interface class IMorphologicalDataRepository {
+abstract interface class IMorphologicalDataRepository() {
   //
   Future<Results> getSearchResults(SearchTerm term);
 
@@ -104,13 +104,12 @@ abstract interface class IMorphologicalDataRepository {
   //
 }
 
-class SearchMorphologicalDataUseCase implements ISearchMorphologicalDataUseCase {
-  SearchMorphologicalDataUseCase(
-    this._repository,
-    this._form,
-    this._semivowelSearchRules,
-  );
-
+class SearchMorphologicalDataUseCase(
+  this._repository,
+  this._form,
+  this._semivowelSearchRules,
+) implements ISearchMorphologicalDataUseCase {
+  //
   final IMorphologicalDataRepository _repository;
   final String _form;
   final SemivowelSearchRules _semivowelSearchRules;
@@ -143,7 +142,7 @@ class SearchMorphologicalDataUseCase implements ISearchMorphologicalDataUseCase 
 
 //domain
 
-abstract interface class ISearchMorphologicalDataUseCase {
+abstract interface class ISearchMorphologicalDataUseCase() {
   //
   Future<Results> invoke();
   //
@@ -158,18 +157,17 @@ extension type const Results._(UnmodifiableListView<Result> unm)
 }
 
 @immutable
-class Result {
-  const Result({
-    required this.form,
-    this.macronizedForm,
-    this.partOfSpeech,
-    required this.dictionaryRef,
-    required this.sublemma,
-    this.additional,
-    required this.item,
-    required this.cnt,
-  });
-
+class const Result({
+  required this.form,
+  this.macronizedForm,
+  this.partOfSpeech,
+  required this.dictionaryRef,
+  required this.sublemma,
+  this.additional,
+  required this.item,
+  required this.cnt,
+}) {
+  //
   final String form;
   final String? macronizedForm;
   final String? partOfSpeech;

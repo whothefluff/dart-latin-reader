@@ -3,12 +3,11 @@ import 'package:flutter/foundation.dart' show immutable;
 
 //infrastructure
 
-class SemivowelsConverter extends TypeConverter<SemivowelForm, String> {
-  const SemivowelsConverter(
-    this._vocalicGrapheme,
-    this._consonantalGrapheme,
-  );
-
+class const SemivowelsConverter(
+  this._vocalicGrapheme,
+  this._consonantalGrapheme,
+) extends TypeConverter<SemivowelForm, String> {
+  //
   final String _vocalicGrapheme;
   final String _consonantalGrapheme;
 
@@ -41,14 +40,13 @@ enum SemivowelForm {
 }
 
 @immutable
-class SemivowelOrthography {
-  const SemivowelOrthography({
-    required this.uvLowercase,
-    required this.uvCapitals,
-    required this.ijLowercase,
-    required this.ijCapitals,
-  });
-
+class const SemivowelOrthography({
+  required this.uvLowercase,
+  required this.uvCapitals,
+  required this.ijLowercase,
+  required this.ijCapitals,
+}) {
+  //
   static const allVocalicConsonantal = SemivowelOrthography(
     uvLowercase: SemivowelForm.vocalicConsonantal,
     uvCapitals: SemivowelForm.vocalicConsonantal,

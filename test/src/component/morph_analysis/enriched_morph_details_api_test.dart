@@ -7,8 +7,8 @@ import 'package:latin_reader/src/component/morph_analysis/morphological_details_
 import 'package:latin_reader/src/external/database.dart';
 import 'package:latin_reader/src/external/db_util.dart' as util;
 
-class _EmptyDb extends AppDb {
-  _EmptyDb() : super(executor: NativeDatabase.memory(setup: util.setupRegExp));
+class _EmptyDb() extends AppDb {
+  this : super(executor: NativeDatabase.memory(setup: util.setupRegExp));
 
   @override
   MigrationStrategy get migration => MigrationStrategy(onCreate: (m) => m.createAll());

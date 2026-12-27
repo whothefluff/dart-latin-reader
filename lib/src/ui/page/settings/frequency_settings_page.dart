@@ -18,11 +18,10 @@ import 'common.dart';
 ///
 /// When a user changes a setting, the [FrequencyViewSettingsNotifier] is updated and
 /// widgets that listen to [frequencyViewSettingsProvider] are rebuilt.
-class FrequencySettingsPage extends ConsumerWidget {
-  const FrequencySettingsPage({
-    super.key,
-  });
-
+class const FrequencySettingsPage({
+  super.key,
+}) extends ConsumerWidget {
+  //
   @override
   Widget build(context, ref) => SafeBodyScaffold(
     appBar: AppBar(title: const Text('Frequency Settings')),
@@ -53,12 +52,11 @@ class FrequencySettingsPage extends ConsumerWidget {
   //
 }
 
-class _ReportSettingsSection extends StatelessWidget {
-  const _ReportSettingsSection({
-    required this.settings,
-    required this.notifier,
-  });
-
+class const _ReportSettingsSection({
+  required this.settings,
+  required this.notifier,
+}) extends StatelessWidget {
+  //
   final FrequencySettings settings;
   final FrequencyViewSettingsNotifier notifier;
 

@@ -19,11 +19,10 @@ part 'settings.g.dart';
 SettingsRepository settingsRepository(Ref _) => SettingsRepository(SharedPreferencesAsync());
 
 /// A dumb key-value store wrapper. Domain logic belongs in specific AsyncNotifiers.
-class SettingsRepository {
-  SettingsRepository(
-    this._prefs,
-  );
-
+class SettingsRepository(
+  this._prefs,
+) {
+  //
   final SharedPreferencesAsync _prefs;
 
   /// Retrieves the value stored at [key], wrapped in the appropriate [Pref]
@@ -76,43 +75,39 @@ class SettingsRepository {
   //
 }
 
-sealed class Pref;
+sealed class Pref();
 
-class PrefString implements Pref {
-  const PrefString(
-    this.value,
-  );
-
+class const PrefString(
+  this.value,
+) implements Pref {
+  //
   final String value;
   static const hint = PrefString('');
   //
 }
 
-class PrefBool implements Pref {
-  const PrefBool(
-    this.value,
-  );
-
+class const PrefBool(
+  this.value,
+) implements Pref {
+  //
   final bool value;
   static const hint = PrefBool(false);
   //
 }
 
-class PrefInt implements Pref {
-  const PrefInt(
-    this.value,
-  );
-
+class const PrefInt(
+  this.value,
+) implements Pref {
+  //
   final int value;
   static const hint = PrefInt(0);
   //
 }
 
-class PrefDouble implements Pref {
-  const PrefDouble(
-    this.value,
-  );
-
+class const PrefDouble(
+  this.value,
+) implements Pref {
+  //
   final double value;
   static const hint = PrefDouble(0);
   //
