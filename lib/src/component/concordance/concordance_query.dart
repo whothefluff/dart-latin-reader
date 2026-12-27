@@ -28,7 +28,7 @@ class ConcordanceQuery({
   final ConcordanceTitles titles = ConcordanceTitles.included,
   final ConcordanceSort sort = ConcordanceSort.textOrder,
 }) {
-  this : slots = ValueList(slots), distances = ValueList(distances);
+  this;
 
   /// Reads a query written by [toJson]
   factory fromJson(String source) {
@@ -50,12 +50,12 @@ class ConcordanceQuery({
   static const maxSlots = 3;
 
   /// The words of the phrase, in order
-  final ValueList<ConcordanceCriterion> slots;
+  final ValueList<ConcordanceCriterion> slots = ValueList(slots);
 
   /// How far each slot after the first may come after the previous one, in
   /// words: 1 is right after it, and null anywhere later in the same sentence.
   /// See [distanceBefore]
-  final ValueList<int?> distances;
+  final ValueList<int?> distances = ValueList(distances);
 
   /// Whether it can be searched: one to [maxSlots] slots, none of them blank
   bool get isComplete =>
@@ -279,7 +279,7 @@ class LemmaChoice({
   final String? partOfSpeech,
   final String? inflection,
 }) {
-  this : dictionaryRefs = ValueList(dictionaryRefs.toSet().sorted((a, b) => a.compareTo(b)));
+  this;
 
   new fromSql({
     required String entryRef,
@@ -306,7 +306,9 @@ class LemmaChoice({
         inflection: map['inflection'] as String?,
       );
 
-  final ValueList<String> dictionaryRefs;
+  final ValueList<String> dictionaryRefs = ValueList(
+    dictionaryRefs.toSet().sorted((a, b) => a.compareTo(b)),
+  );
 
   Map<String, Object?> toJsonMap() => {
     'entryRef': entryRef,

@@ -218,24 +218,19 @@ class _Stroke(
   PointerEvent start,
   final Offset _origin,
 ) {
-  this
-    : pointer = start.pointer,
-      _isTrackpad = start.kind == PointerDeviceKind.trackpad,
-      _startTime = start.timeStamp,
-      _end = _origin,
-      _velocity = VelocityTracker.withKind(start.kind) {
+  this {
     _velocity.addPosition(start.timeStamp, _origin);
   }
 
   /// Minimum travel that turns the page even when the stroke ends slowly.
   static const _pageTurnTravel = 48.0;
 
-  final int pointer;
-  final bool _isTrackpad;
-  final Duration _startTime;
-  final VelocityTracker _velocity;
+  final int pointer = start.pointer;
+  final _isTrackpad = start.kind == PointerDeviceKind.trackpad;
+  final Duration _startTime = start.timeStamp;
+  final _velocity = VelocityTracker.withKind(start.kind);
 
-  Offset _end;
+  var _end = _origin;
 
   /// When the stroke first moved beyond [kTouchSlop]
   Duration? _leftTapAt;

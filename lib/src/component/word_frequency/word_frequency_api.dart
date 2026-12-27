@@ -268,19 +268,16 @@ final class const LemmaFrequencyRow.fromLemmaSql({
   required int? possibleOccurrences,
   required int? singleCandidateOccurrences,
 }) extends FrequencyRow {
-  this
-    : lemma = (dictionaryRef: dictionaryRef, sublemma: sublemma),
-      possibleOccurrences = possibleOccurrences ?? 0,
-      singleCandidateOccurrences = singleCandidateOccurrences ?? 0;
+  this;
 
-  final Lemma lemma;
+  final Lemma lemma = (dictionaryRef: dictionaryRef, sublemma: sublemma);
 
   /// Occurrences that could belong to this lemma.
   /// The same occurrence can count towards several lemmas.
-  final int possibleOccurrences;
+  final int possibleOccurrences = possibleOccurrences ?? 0;
 
   /// Occurrences for which no other candidate lemma was found.
-  final int singleCandidateOccurrences;
+  final int singleCandidateOccurrences = singleCandidateOccurrences ?? 0;
 
   @override
   int get occurrences => possibleOccurrences;
@@ -321,16 +318,12 @@ class const FrequencyCoverage({
   required int? singleCandidateTokens,
   required int? multipleCandidateTokens,
 }) {
-  this
-    : totalTokens = totalTokens ?? 0,
-      noCandidateTokens = noCandidateTokens ?? 0,
-      singleCandidateTokens = singleCandidateTokens ?? 0,
-      multipleCandidateTokens = multipleCandidateTokens ?? 0;
+  this;
 
-  final int totalTokens;
-  final int noCandidateTokens;
-  final int singleCandidateTokens;
-  final int multipleCandidateTokens;
+  final int totalTokens = totalTokens ?? 0;
+  final int noCandidateTokens = noCandidateTokens ?? 0;
+  final int singleCandidateTokens = singleCandidateTokens ?? 0;
+  final int multipleCandidateTokens = multipleCandidateTokens ?? 0;
 
   @override
   String toString() =>

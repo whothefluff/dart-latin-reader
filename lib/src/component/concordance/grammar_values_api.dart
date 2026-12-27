@@ -81,9 +81,11 @@ class const GrammarValueRow.fromSql({
 class GrammarValues(
   Iterable<GrammarValueRow> rows,
 ) {
-  this : _byPartOfSpeech = UnmodifiableMapView(_index(rows));
+  this;
 
-  final Map<String, Map<GrammarFeature, Set<String>>> _byPartOfSpeech;
+  final Map<String, Map<GrammarFeature, Set<String>>> _byPartOfSpeech = UnmodifiableMapView(
+    _index(rows),
+  );
 
   /// Every part of speech, alphabetically
   List<String> get partsOfSpeech => _byPartOfSpeech.keys.sorted((a, b) => a.compareTo(b));

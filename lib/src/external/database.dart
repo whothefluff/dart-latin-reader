@@ -50,13 +50,10 @@ class AppDb({
   bool? populateFromCsv,
   util.CsvSource? csvSource,
 }) extends $AppDb {
-  this
-    : _populateFromCsv = populateFromCsv ?? !_useBundledDatabase,
-      csvSource = csvSource ?? const util.BundledCsvSource(),
-      super(executor ?? _openConnection());
+  this : super(executor ?? _openConnection());
 
-  final bool _populateFromCsv;
-  final util.CsvSource csvSource;
+  final bool _populateFromCsv = populateFromCsv ?? !_useBundledDatabase;
+  final util.CsvSource csvSource = csvSource ?? const util.BundledCsvSource();
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
