@@ -19,11 +19,9 @@ Future<int> readingStart(Ref ref, String workId, int tokenIndex) async {
 }
 
 class LibraryRepository(
-  this._db,
+  final LibraryDrift _db,
 ) implements ILibraryRepository {
   //
-  final LibraryDrift _db;
-
   @override
   Future<int> getReadingStart(String workId, int tokenIndex) async {
     log.fine('reading where to start reading token $tokenIndex of work "$workId" from db');
@@ -46,15 +44,11 @@ abstract interface class ILibraryRepository() {
 }
 
 class GetReadingStartUseCase(
-  this._repository,
-  this._workId,
-  this._tokenIndex,
+  final ILibraryRepository _repository,
+  final String _workId,
+  final int _tokenIndex,
 ) implements IGetReadingStartUseCase {
   //
-  final ILibraryRepository _repository;
-  final String _workId;
-  final int _tokenIndex;
-
   @override
   Future<int> invoke() async => await _repository.getReadingStart(_workId, _tokenIndex);
   //

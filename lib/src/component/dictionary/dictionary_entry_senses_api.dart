@@ -24,11 +24,9 @@ Future<DictionaryEntrySenses> dictionaryEntrySenses(
 }
 
 class DictionaryRepository(
-  this._db,
+  final AppDb _db,
 ) implements IDictionaryRepository {
   //
-  final AppDb _db;
-
   @override
   Future<DictionaryEntrySenses> getEntrySensesOf(String dictionary, String entryKey) async {
     log.fine('reading entry senses of "$entryKey" in "$dictionary" from db');
@@ -48,15 +46,11 @@ abstract interface class IDictionaryRepository() {
 }
 
 class GetEntrySensesUseCase(
-  this._repository,
-  this._dictionary,
-  this._entryKey,
+  final IDictionaryRepository _repository,
+  final String _dictionary,
+  final String _entryKey,
 ) implements IGetEntrySensesUseCase {
   //
-  final IDictionaryRepository _repository;
-  final String _dictionary;
-  final String _entryKey;
-
   @override
   Future<DictionaryEntrySenses> invoke() async =>
       await _repository.getEntrySensesOf(_dictionary, _entryKey);
@@ -83,14 +77,11 @@ extension type const DictionaryEntrySenses._(UnmodifiableListView<EntrySense> un
 // Wrong report: a class with a late final field has no const constructor
 // ignore: prefer_const_constructors_in_immutables
 class EntrySense({
-  required this.prettyLevel,
-  required this.content,
-  required this._quotes,
+  required final String prettyLevel,
+  required final String content,
+  required final List<EntrySenseQuote> _quotes,
 }) {
   //
-  final String prettyLevel;
-  final String content;
-  final List<EntrySenseQuote> _quotes;
   late final UnmodifiableListView<EntrySenseQuote> quotes = UnmodifiableListView(_quotes);
 
   @override
@@ -107,15 +98,11 @@ class EntrySense({
 
 @immutable
 class const EntrySenseQuote({
-  required this.seq,
-  required this.content,
-  this.translation,
+  required final int seq,
+  required final String content,
+  final String? translation,
 }) {
   //
-  final int seq;
-  final String content;
-  final String? translation;
-
   @override
   String toString() => 'EntrySenseQuote{seq: $seq}';
 

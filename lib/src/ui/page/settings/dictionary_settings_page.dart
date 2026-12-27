@@ -47,13 +47,10 @@ class const DictionarySettingsPage({
 }
 
 class const _EntrySettingsSection({
-  required this.settings,
-  required this.notifier,
+  required final DictionarySettings settings,
+  required final DictionarySettingsNotifier notifier,
 }) extends StatelessWidget {
   //
-  final DictionarySettings settings;
-  final DictionarySettingsNotifier notifier;
-
   @override
   Widget build(context) => SettingsSection(
     //generic title and icon because there are no proper subsections here

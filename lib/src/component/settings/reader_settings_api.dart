@@ -160,23 +160,37 @@ class ReaderSettingsNotifier() extends _$ReaderSettingsNotifier {
 /// Holds the settings for the reader.
 @immutable
 class const ReaderSettings({
-  required this.showMacrons,
-  required this.showIctus,
-  required this.fontFamily,
-  required this.fontSize,
-  required this.lineHeight,
-  required this.letterSpacing,
-  required this.wordSpacing,
-  required this.markCommonWords,
-  required this.commonWordsPercent,
-  required this.markUncommonWords,
-  required this.uncommonWordsPercent,
-  required this.frequencyScope,
-  required this.semivowelOrthographyChoice,
-  required this.uvLowercase,
-  required this.uvCapitals,
-  required this.ijLowercase,
-  required this.ijCapitals,
+  required final bool showMacrons,
+
+  /// Whether the text shows the acutes that some editions print on vowels to mark the ictus.
+  required final bool showIctus,
+
+  /// The font family to use in the reader, or null to use the system default.
+  required final String? fontFamily,
+  required final double fontSize,
+  required final double lineHeight,
+  required final double letterSpacing,
+  required final double wordSpacing,
+  required final bool markCommonWords,
+
+  /// The share of the text the common words make up, from their most frequent lemma down
+  required final int commonWordsPercent,
+  required final bool markUncommonWords,
+
+  /// The share of the text the uncommon words make up, from their rarest lemma up
+  required final int uncommonWordsPercent,
+
+  /// The works a word is common or uncommon in
+  required final FrequencyScope frequencyScope,
+  required final SemivowelOrthographyChoice semivowelOrthographyChoice,
+  required final SemivowelForm uvLowercase,
+
+  /// `null` for the same letters as [uvLowercase].
+  required final SemivowelForm? uvCapitals,
+  required final SemivowelForm ijLowercase,
+
+  /// `null` for the same letters as [ijLowercase].
+  required final SemivowelForm? ijCapitals,
 }) {
   const ReaderSettings.defaults()
     : this(
@@ -199,39 +213,6 @@ class const ReaderSettings({
         ijCapitals: _defaultIjCapitals,
       );
 
-  /// The font family to use in the reader, or null to use the system default.
-  final String? fontFamily;
-
-  final bool markUncommonWords;
-
-  /// The share of the text the uncommon words make up, from their rarest lemma up
-  final int uncommonWordsPercent;
-
-  /// The share of the text the common words make up, from their most frequent lemma down
-  final int commonWordsPercent;
-
-  /// The works a word is common or uncommon in
-  final FrequencyScope frequencyScope;
-
-  final SemivowelOrthographyChoice semivowelOrthographyChoice;
-  final SemivowelForm uvLowercase;
-
-  /// `null` for the same letters as [uvLowercase].
-  final SemivowelForm? uvCapitals;
-  final SemivowelForm ijLowercase;
-
-  /// `null` for the same letters as [ijLowercase].
-  final SemivowelForm? ijCapitals;
-
-  final bool showMacrons;
-
-  /// Whether the text shows the acutes that some editions print on vowels to mark the ictus.
-  final bool showIctus;
-  final double fontSize;
-  final double lineHeight;
-  final double letterSpacing;
-  final double wordSpacing;
-  final bool markCommonWords;
   static const _unset = Object();
   static const _defaultShowMacrons = true;
   static const _defaultShowIctus = true;

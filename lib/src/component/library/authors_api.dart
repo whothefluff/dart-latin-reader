@@ -23,11 +23,9 @@ Future<Authors> authors(Ref ref) async {
 }
 
 class LibraryRepository(
-  this._db,
+  final LibraryDrift _db,
 ) implements ILibraryRepository {
   //
-  final LibraryDrift _db;
-
   @override
   Future<Authors> getAuthors() async {
     log.fine('reading all authors from db');
@@ -47,11 +45,9 @@ abstract interface class ILibraryRepository() {
 }
 
 class GetAuthorsUseCase(
-  this._repository,
+  final ILibraryRepository _repository,
 ) implements IGetAuthorsUseCase {
   //
-  final ILibraryRepository _repository;
-
   @override
   Future<Authors> invoke() async => await _repository.getAuthors();
   //
@@ -75,12 +71,12 @@ extension type const Authors._(UnmodifiableListView<Author> unm)
 
 @immutable
 class const Author({
-  required this.id,
-  required this.name,
-  required this.about,
-  required this.image,
-  required this.numberOfWorks,
-  this.abbreviations = const [],
+  required final String id,
+  required final String name,
+  required final String about,
+  required final Uint8List image,
+  required final int numberOfWorks,
+  final List<String> abbreviations = const [],
 }) {
   Author.fromSql({
     required String id,
@@ -97,13 +93,6 @@ class const Author({
          numberOfWorks: numberOfWorks,
          abbreviations: abbreviationsOf(abbreviations),
        );
-
-  final String id;
-  final String name;
-  final String about;
-  final Uint8List image;
-  final int numberOfWorks;
-  final List<String> abbreviations;
 
   /// Whether [text] is part of the name or of an abbreviation, whatever the case
   bool matches(String text) => containsText([name, ...abbreviations], text);

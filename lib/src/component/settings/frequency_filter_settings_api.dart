@@ -65,10 +65,10 @@ class FrequencyFilterSettingsNotifier() extends _$FrequencyFilterSettingsNotifie
 /// Holds the word frequency report's filters
 @immutable
 class const FrequencyFilterSettings({
-  required this.pageSize,
-  required this.ascending,
-  required this.groupByLemma,
-  required this.showMacrons,
+  required final int pageSize,
+  required final bool ascending,
+  required final bool groupByLemma,
+  required final bool showMacrons,
 }) {
   const FrequencyFilterSettings.defaults()
     : this(
@@ -78,10 +78,6 @@ class const FrequencyFilterSettings({
         showMacrons: _defaultShowMacrons,
       );
 
-  final int pageSize;
-  final bool ascending;
-  final bool groupByLemma;
-  final bool showMacrons;
   static const _defaultPageSize = 50; //first value in the proposed list
   static const _defaultAscending = false;
   static const _defaultGroupByLemma = true;

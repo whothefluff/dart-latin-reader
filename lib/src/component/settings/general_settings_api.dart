@@ -81,9 +81,11 @@ class GeneralSettingsNotifier() extends _$GeneralSettingsNotifier {
 /// Holds the global app settings that dictate the app's overall behavior and appearance.
 @immutable
 class const GeneralSettings({
-  required this.themeMode,
-  required this.accentColor,
-  required this.semivowelSearchRules,
+  required final ThemeMode themeMode,
+
+  /// The color the app's color scheme is generated from, or `null` for Material's baseline scheme
+  required final Color? accentColor,
+  required final SemivowelSearchRules semivowelSearchRules,
 }) {
   const GeneralSettings.defaults()
     : this(
@@ -91,13 +93,6 @@ class const GeneralSettings({
         accentColor: _defaultAccentColor,
         semivowelSearchRules: _defaultSemivowelSearch,
       );
-
-  final ThemeMode themeMode;
-
-  /// The color the app's color scheme is generated from, or `null` for Material's baseline scheme
-  final Color? accentColor;
-
-  final SemivowelSearchRules semivowelSearchRules;
 
   static const _unset = Object();
   static const ThemeMode _defaultThemeMode = ThemeMode.system;

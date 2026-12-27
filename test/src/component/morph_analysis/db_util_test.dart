@@ -6,10 +6,8 @@ import 'package:latin_reader/src/external/database.dart';
 import 'package:latin_reader/src/external/db_util.dart' as util;
 
 /// CSV files written by the test, by name
-class const _CsvFiles(this._files) implements util.CsvSource {
+class const _CsvFiles(final Map<String, String> _files) implements util.CsvSource {
   //
-  final Map<String, String> _files;
-
   @override
   Future<String> loadString(String fileName) async => _files[fileName]!;
   //

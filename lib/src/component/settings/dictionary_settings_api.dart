@@ -53,15 +53,14 @@ class DictionarySettingsNotifier() extends _$DictionarySettingsNotifier {
 /// Holds the settings for the dictionary
 @immutable
 class const DictionarySettings({
-  required this.openFirstSense,
+  /// Whether an entry with several senses starts with the first one open
+  required final bool openFirstSense,
 }) {
   const DictionarySettings.defaults()
     : this(
         openFirstSense: _defaultOpenFirstSense,
       );
 
-  /// Whether an entry with several senses starts with the first one open
-  final bool openFirstSense;
   static const _defaultOpenFirstSense = false;
 
   /// Returns a copy with the given fields replaced.

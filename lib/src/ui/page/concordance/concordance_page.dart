@@ -30,12 +30,11 @@ import 'query_editor.dart';
 /// hits comes here to edit their search
 class const ConcordancePage({
   super.key,
-  required this.query,
+
+  /// What the form starts with. Null for a new search
+  required final ConcordanceQuery? query,
 }) extends StatelessWidget {
   //
-  /// What the form starts with. Null for a new search
-  final ConcordanceQuery? query;
-
   @override
   Widget build(context) => SafeBodyScaffold(
     appBar: AppBar(
@@ -55,15 +54,11 @@ class const ConcordancePage({
 /// something to go to: [ConcordanceHitsRoute]
 class const ConcordanceHitsPage({
   super.key,
-  required this.query,
-  required this.offset,
-  required this.locked,
+  required final ConcordanceQuery query,
+  required final int offset,
+  required final bool locked,
 }) extends StatelessWidget {
   //
-  final ConcordanceQuery query;
-  final int offset;
-  final bool locked;
-
   @override
   Widget build(context) => SafeBodyScaffold(
     appBar: AppBar(
@@ -102,12 +97,10 @@ void _search(BuildContext context, ConcordanceQuery query, {int offset = 0, bool
 
 /// The query editor, introduced when the search is a new one
 class const _Editor({
-  required this.initial,
+  /// Null for a new search
+  required final ConcordanceQuery? initial,
 }) extends StatelessWidget {
   //
-  /// Null for a new search
-  final ConcordanceQuery? initial;
-
   @override
   Widget build(context) {
     final theme = Theme.of(context);
@@ -144,15 +137,11 @@ class const _Editor({
 }
 
 class const _Results({
-  required this.query,
-  required this.offset,
-  required this.locked,
+  required final ConcordanceQuery query,
+  required final int offset,
+  required final bool locked,
 }) extends ConsumerWidget {
   //
-  final ConcordanceQuery query;
-  final int offset;
-  final bool locked;
-
   @override
   Widget build(context, ref) {
     final provider = concordanceSettingsProvider;
@@ -184,17 +173,12 @@ class const _Results({
 
 /// [size] hits from [offset] on
 class const _Page({
-  required this.query,
-  required this.offset,
-  required this.size,
-  required this.locked,
+  required final ConcordanceQuery query,
+  required final int offset,
+  required final int size,
+  required final bool locked,
 }) extends ConsumerWidget {
   //
-  final ConcordanceQuery query;
-  final int offset;
-  final int size;
-  final bool locked;
-
   @override
   Widget build(context, ref) {
     final provider = concordanceHitsProvider(query, offset, size);
@@ -218,13 +202,10 @@ class const _Page({
 /// The searched phrase and scope. Tapping it edits the query (over the hits on
 /// wide windows; back is for editing it alone), or shows it whole when [locked]
 class const _QuerySummary({
-  required this.query,
-  required this.locked,
+  required final ConcordanceQuery query,
+  required final bool locked,
 }) extends StatelessWidget {
   //
-  final ConcordanceQuery query;
-  final bool locked;
-
   @override
   Widget build(context) {
     final theme = Theme.of(context);
@@ -284,17 +265,12 @@ class const _QuerySummary({
 }
 
 class const _HitList({
-  required this.query,
-  required this.hits,
-  required this.pageSize,
-  required this.locked,
+  required final ConcordanceQuery query,
+  required final ConcordanceHits hits,
+  required final int pageSize,
+  required final bool locked,
 }) extends ConsumerWidget {
   //
-  final ConcordanceQuery query;
-  final ConcordanceHits hits;
-  final int pageSize;
-  final bool locked;
-
   @override
   Widget build(context, ref) {
     final catalog = ref.watch(libraryCatalogProvider).value;
@@ -424,13 +400,10 @@ double _margin(BuildContext context) => Breakpoints.mediumAndUp.isActive(context
 /// The text of a hit, split around its words and spaced like the reader, with
 /// a slash where a line (a verse, a title...) ends, as when quoting verse
 class _HitText(
-  this.hit, {
-  required this.showMacrons,
+  final ConcordanceHit hit, {
+  required final bool showMacrons,
 }) {
   //
-  final ConcordanceHit hit;
-  final bool showMacrons;
-
   static const List<String> _openingSigns = ['(', '[', ...openingQuotationMarks];
   static const _lineBreak = ' / ';
 
@@ -516,13 +489,10 @@ class _HitText(
 /// The work (author · title), cut short if needed, then the hit's reference,
 /// always whole
 class const _Source({
-  required this.work,
-  required this.reference,
+  required final String work,
+  required final String reference,
 }) extends StatelessWidget {
   //
-  final String work;
-  final String reference;
-
   @override
   Widget build(context) {
     final theme = Theme.of(context);
@@ -543,17 +513,12 @@ class const _Source({
 /// On wide windows: the source, then the hit's words lined up with every other
 /// hit's, the text before them to the left and after them to the right
 class const _KwicLine({
-  required this.work,
-  required this.hit,
-  required this.text,
-  required this.margin,
+  required final String work,
+  required final ConcordanceHit hit,
+  required final _HitText text,
+  required final double margin,
 }) extends StatelessWidget {
   //
-  final String work;
-  final ConcordanceHit hit;
-  final _HitText text;
-  final double margin;
-
   @override
   Widget build(context) {
     final theme = Theme.of(context);
@@ -616,17 +581,12 @@ class const _KwicLine({
 
 /// On narrow windows: the source above a few lines of text around the hit
 class const _HitCard({
-  required this.work,
-  required this.hit,
-  required this.text,
-  required this.margin,
+  required final String work,
+  required final ConcordanceHit hit,
+  required final _HitText text,
+  required final double margin,
 }) extends StatelessWidget {
   //
-  final String work;
-  final ConcordanceHit hit;
-  final _HitText text;
-  final double margin;
-
   /// Tokens of context on each side
   static const _before = 6;
   static const _after = 10;
@@ -668,13 +628,10 @@ class const _HitCard({
 
 /// Fades [child] out towards its start or end edge, where the text is cut
 class const _FadingEdge({
-  required this.atStart,
-  required this.child,
+  required final bool atStart,
+  required final Widget child,
 }) extends StatelessWidget {
   //
-  final bool atStart;
-  final Widget child;
-
   static const double _fade = 24;
 
   @override

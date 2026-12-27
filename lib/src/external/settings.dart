@@ -20,11 +20,9 @@ SettingsRepository settingsRepository(Ref _) => SettingsRepository(SharedPrefere
 
 /// A dumb key-value store wrapper. Domain logic belongs in specific AsyncNotifiers.
 class SettingsRepository(
-  this._prefs,
+  final SharedPreferencesAsync _prefs,
 ) {
   //
-  final SharedPreferencesAsync _prefs;
-
   /// Retrieves the value stored at [key], wrapped in the appropriate [Pref]
   /// subclass.
   ///
@@ -78,37 +76,33 @@ class SettingsRepository(
 sealed class Pref();
 
 class const PrefString(
-  this.value,
+  final String value,
 ) implements Pref {
   //
-  final String value;
   static const hint = PrefString('');
   //
 }
 
 class const PrefBool(
-  this.value,
+  final bool value,
 ) implements Pref {
   //
-  final bool value;
   static const hint = PrefBool(false);
   //
 }
 
 class const PrefInt(
-  this.value,
+  final int value,
 ) implements Pref {
   //
-  final int value;
   static const hint = PrefInt(0);
   //
 }
 
 class const PrefDouble(
-  this.value,
+  final double value,
 ) implements Pref {
   //
-  final double value;
   static const hint = PrefDouble(0);
   //
 }

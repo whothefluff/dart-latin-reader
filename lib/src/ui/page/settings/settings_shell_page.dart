@@ -10,11 +10,9 @@ import 'library_settings_page.dart';
 
 class const SettingsShellPage({
   super.key,
-  required this.tab,
+  required final String tab,
 }) extends StatefulWidget {
   //
-  final String tab;
-
   @override
   State<SettingsShellPage> createState() => _SettingsShellPageState();
   //

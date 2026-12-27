@@ -65,10 +65,8 @@ Future<void> _pumpPageInATab(
 }
 
 /// Stands in for a page that the frequency page opens, to tell where it went
-class const _Opened(this.state) extends StatelessWidget {
+class const _Opened(final GoRouterState state) extends StatelessWidget {
   //
-  final GoRouterState state;
-
   @override
   Widget build(context) => const Scaffold();
   //

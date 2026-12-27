@@ -26,7 +26,7 @@ Future<Results> morphologicalSearch(Ref ref, String form) async {
 }
 
 class MorphologicalDataRepository(
-  this._db,
+  final MorphAnalysisDrift _db,
 ) implements IMorphologicalDataRepository {
   this {
     _runnableQueries = {
@@ -67,8 +67,6 @@ class MorphologicalDataRepository(
     };
   }
 
-  final MorphAnalysisDrift _db;
-
   // dart format off
   late final Map<({bool hasMacrons, bool useLike}),
                  MultiSelectable<Result> Function(String form)>
@@ -105,15 +103,11 @@ abstract interface class IMorphologicalDataRepository() {
 }
 
 class SearchMorphologicalDataUseCase(
-  this._repository,
-  this._form,
-  this._semivowelSearchRules,
+  final IMorphologicalDataRepository _repository,
+  final String _form,
+  final SemivowelSearchRules _semivowelSearchRules,
 ) implements ISearchMorphologicalDataUseCase {
   //
-  final IMorphologicalDataRepository _repository;
-  final String _form;
-  final SemivowelSearchRules _semivowelSearchRules;
-
   @override
   Future<Results> invoke() async {
     final term = SearchTerm(_form);
@@ -158,27 +152,18 @@ extension type const Results._(UnmodifiableListView<Result> unm)
 
 @immutable
 class const Result({
-  required this.form,
-  this.macronizedForm,
-  this.partOfSpeech,
-  required this.dictionaryRef,
-  required this.sublemma,
-  this.additional,
-  required this.item,
-  required this.cnt,
-}) {
-  //
-  final String form;
-  final String? macronizedForm;
-  final String? partOfSpeech;
-  final String dictionaryRef;
+  required final String form,
+  final String? macronizedForm,
+  final String? partOfSpeech,
+  required final String dictionaryRef,
 
   /// The sublemma, or '' for the entry's own lemma.
-  final String sublemma;
-  final String? additional;
-  final int item;
-  final int cnt;
-
+  required final String sublemma,
+  final String? additional,
+  required final int item,
+  required final int cnt,
+}) {
+  //
   @override
   String toString() => 'Result{form: $form, item: $item, cnt: $cnt}';
 

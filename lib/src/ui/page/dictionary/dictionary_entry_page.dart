@@ -16,14 +16,11 @@ import '../../widget/show_loading.dart';
 import '../settings/settings_shell_page.dart' show SettingsTab;
 
 class const DictionaryEntryPage(
-  this.dictionary,
-  this.entryKey, {
+  final String dictionary,
+  final String entryKey, {
   super.key,
 }) extends ConsumerWidget {
   //
-  final String dictionary;
-  final String entryKey;
-
   @override
   Widget build(context, ref) => SafeBodyScaffold(
     appBar: AppBar(
@@ -76,16 +73,13 @@ LinkedHashMap<String, List<EntrySense>> _groupSenses(List<EntrySense> senses) =>
 
 /// The top-level senses of an entry, with at most one of them open
 class const _Senses(
-  this.groupedSenses, {
+  final LinkedHashMap<String, List<EntrySense>> groupedSenses, {
   super.key,
-  required this.openFirstSense,
-}) extends StatefulWidget {
-  //
-  final LinkedHashMap<String, List<EntrySense>> groupedSenses;
 
   /// Whether the first sense starts open, when it has anything to open
-  final bool openFirstSense;
-
+  required final bool openFirstSense,
+}) extends StatefulWidget {
+  //
   @override
   State<_Senses> createState() => _SensesState();
   //
@@ -148,10 +142,10 @@ class _SensesState() extends State<_Senses> {
 /// sense on long-press or right-click.
 /// Otherwise all of it is selectable
 class const _SenseTile(
-  this.hierarchy, {
-  required this.collapsible,
-  required this.open,
-  required this.onToggle,
+  final List<EntrySense> hierarchy, {
+  required final bool collapsible,
+  required final bool open,
+  required final VoidCallback onToggle,
 }) extends StatelessWidget {
   //
   static const _arrowEndPadding = 8.0;
@@ -166,11 +160,6 @@ class const _SenseTile(
 
   /// What the expand icon takes at the end of a header
   static const double arrowWidth = kMinInteractiveDimension + _arrowEndPadding;
-
-  final List<EntrySense> hierarchy;
-  final bool collapsible;
-  final bool open;
-  final VoidCallback onToggle;
 
   @override
   Widget build(context) => collapsible
@@ -282,17 +271,12 @@ class const _SenseTile(
 
 class const TabulatedText({
   super.key,
-  required this.prettyLevel,
-  required this.content,
-  this.textOverflow = TextOverflow.visible,
-  this.maxLines,
+  required final String prettyLevel,
+  required final String content,
+  final TextOverflow textOverflow = TextOverflow.visible,
+  final int? maxLines,
 }) extends StatelessWidget {
   //
-  final String prettyLevel;
-  final String content;
-  final TextOverflow textOverflow;
-  final int? maxLines;
-
   double _indentation() => prettyLevel.split('.').length * 20;
 
   @override

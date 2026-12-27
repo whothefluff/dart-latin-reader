@@ -16,12 +16,11 @@ import 'common.dart';
 /// Searches forms and shows the analyses of the one picked
 class const MorphologicalSearchPage({
   super.key,
-  required this.keys,
+
+  /// The analyses under the search bar. Null for a clean search
+  required final AnalysisKeys? keys,
 }) extends ConsumerStatefulWidget {
   //
-  /// The analyses under the search bar. Null for a clean search
-  final AnalysisKeys? keys;
-
   @override
   ConsumerState<MorphologicalSearchPage> createState() => _MorphologyPageState();
   //

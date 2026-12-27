@@ -13,8 +13,10 @@ import '../../widget/custom_adaptive_scaffold/breakpoints.dart';
 /// the minimum interactive width. Without margins, the text uses the full page.
 @immutable
 class const ReaderGeometry._({
-  required this.textWidth,
-  required this.marginWidth,
+  required final double textWidth,
+
+  /// Zero when the text takes the whole page
+  required final double marginWidth,
 }) {
   factory ReaderGeometry(
     double pageWidth, {
@@ -34,11 +36,6 @@ class const ReaderGeometry._({
 
   static const double _minMarginWidth = kMinInteractiveDimension;
 
-  final double textWidth;
-
-  /// Zero when the text takes the whole page
-  final double marginWidth;
-
   bool get hasMargins => marginWidth > 0;
 
   //
@@ -53,11 +50,11 @@ class const ReaderGeometry._({
 /// double-clicks remain available for text selection.
 class const ReaderGestures({
   super.key,
-  required this.geometry,
-  required this.onNext,
-  required this.onPrevious,
-  required this.onOpenMenu,
-  required this.textArea,
+  required final ReaderGeometry geometry,
+  required final VoidCallback onNext,
+  required final VoidCallback onPrevious,
+  required final VoidCallback onOpenMenu,
+  required final Widget textArea,
 }) extends StatelessWidget {
   //
   /// Pointers whose drags and double-taps are gestures. A mouse drags and
@@ -67,12 +64,6 @@ class const ReaderGestures({
     PointerDeviceKind.stylus,
     PointerDeviceKind.invertedStylus,
   };
-  final ReaderGeometry geometry;
-  final VoidCallback onNext;
-  final VoidCallback onPrevious;
-  final VoidCallback onOpenMenu;
-  final Widget textArea;
-
   @override
   Widget build(context) {
     final claimSettings = _claimSettings(context);
@@ -147,15 +138,11 @@ class const ReaderGestures({
 /// when the first move is large. A stroke that is cancelled, or that began as a
 /// long press, never turns a page
 class const _Swipes({
-  required this.onNext,
-  required this.onPrevious,
-  required this.child,
+  required final VoidCallback onNext,
+  required final VoidCallback onPrevious,
+  required final Widget child,
 }) extends StatefulWidget {
   //
-  final VoidCallback onNext;
-  final VoidCallback onPrevious;
-  final Widget child;
-
   @override
   State<_Swipes> createState() => _SwipesState();
 
@@ -229,7 +216,7 @@ class _SwipesState() extends State<_Swipes> {
 /// Tracks displacement, timing and velocity for one candidate page-turn stroke.
 class _Stroke(
   PointerEvent start,
-  this._origin,
+  final Offset _origin,
 ) {
   this
     : pointer = start.pointer,
@@ -244,7 +231,6 @@ class _Stroke(
   static const _pageTurnTravel = 48.0;
 
   final int pointer;
-  final Offset _origin;
   final bool _isTrackpad;
   final Duration _startTime;
   final VelocityTracker _velocity;
@@ -302,17 +288,12 @@ class _Stroke(
 /// events are grouped into flicks so one flick turns at most one page.
 class const ReaderKeysAndWheel({
   super.key,
-  required this.onNext,
-  required this.onPrevious,
-  required this.onOpenMenu,
-  required this.child,
+  required final VoidCallback onNext,
+  required final VoidCallback onPrevious,
+  required final Future<void> Function() onOpenMenu,
+  required final Widget child,
 }) extends StatefulWidget {
   //
-  final VoidCallback onNext;
-  final VoidCallback onPrevious;
-  final Future<void> Function() onOpenMenu;
-  final Widget child;
-
   @override
   State<ReaderKeysAndWheel> createState() => _ReaderKeysAndWheelState();
 

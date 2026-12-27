@@ -23,11 +23,9 @@ Future<WorkContentsSegments> workContents(Ref ref, String id, int fromIndex, int
 }
 
 class LibraryRepository(
-  this._db,
+  final LibraryDrift _db,
 ) implements ILibraryRepository {
   //
-  final LibraryDrift _db;
-
   @override
   Future<WorkContentsSegments> getWorkContents(String id, int fromIndex, int toIndex) async {
     log.fine('reading contents ($fromIndex - $toIndex) of work "$id" from db');
@@ -47,17 +45,12 @@ abstract interface class ILibraryRepository() {
 }
 
 class GetPartialWorkContentsUseCase(
-  this._repository,
-  this._id,
-  this._fromIndex,
-  this._toIndex,
+  final ILibraryRepository _repository,
+  final String _id,
+  final int _fromIndex,
+  final int _toIndex,
 ) implements IGetPartialWorkContentsUseCase {
   //
-  final ILibraryRepository _repository;
-  final String _id;
-  final int _fromIndex;
-  final int _toIndex;
-
   @override
   Future<WorkContentsSegments> invoke() async =>
       await _repository.getWorkContents(_id, _fromIndex, _toIndex);
@@ -82,76 +75,51 @@ extension type const WorkContentsSegments._(UnmodifiableListView<WorkContentsSeg
 
 @immutable
 class const WorkContentsSegment({
-  required this.workId,
-  required this.parent,
-  required this.node,
-  required this.idx,
-  required this.word,
-  required this.macronizedWord,
-  required this.uncertaintyBitMask,
-  required this.ictusBitMask,
-  required this.typ,
-  required this.depth,
-  required this.piece,
-  required this.editionLabel,
-  required this.startsNodeRow,
-  required this.lookupForm,
-  required this.macronLookupForm,
-  required this.baseNormForm,
-  required this.properNounState,
-  required this.language,
-  required this.isNumeral,
-  required this.isAbbreviation,
-  required this.isLatin,
-  required this.isPrintedShort,
-  required this.isUnderBlockquote,
-  required this.sourceReference,
-}) {
-  //
+  required final String workId,
+  required final String? parent,
+  required final String node,
+  required final int idx,
+  required final String word,
+  required final String macronizedWord,
+
   /// Set bits mark uncertain characters, starting at bit 0.
   /// A value of -1 marks the whole word as uncertain.
-  final int uncertaintyBitMask;
+  required final int uncertaintyBitMask,
 
   /// Set bits mark the characters that the edition prints with the acute of the ictus, starting at
   /// bit 0.
-  final int ictusBitMask;
-
-  /// How the word is looked up in the analyses.
-  /// `null` for tokens that aren't counted words.
-  final String? lookupForm;
-
-  /// [lookupForm] but macronized
-  final String? macronLookupForm;
-
-  /// The word without its enclitic, or its expansion, cased like [lookupForm]
-  final String? baseNormForm;
-
-  /// `null` when unknown
-  final ProperNounState? properNounState;
+  required final int ictusBitMask,
+  required final SubdivisionType typ,
+  required final int depth,
 
   /// The node of the poem, prologue, epilogue, chapter, scene or letter that it belongs to, or else
   /// of its book or oration. `null` for the title of a book, an act or an oration, and outside all
   /// of those.
-  final String? piece;
+  required final String? piece,
+  required final String? editionLabel,
+  required final bool startsNodeRow,
 
-  final bool startsNodeRow;
-  final bool isNumeral;
-  final bool isAbbreviation;
-  final String language;
-  final bool isLatin;
-  final bool isPrintedShort;
-  final bool isUnderBlockquote;
-  final String macronizedWord;
-  final String workId;
-  final String? parent;
-  final String node;
-  final int idx;
-  final String word;
-  final SubdivisionType typ;
-  final int depth;
-  final String? editionLabel;
-  final String sourceReference;
+  /// How the word is looked up in the analyses.
+  /// `null` for tokens that aren't counted words.
+  required final String? lookupForm,
 
+  /// [lookupForm] but macronized
+  required final String? macronLookupForm,
+
+  /// The word without its enclitic, or its expansion, cased like [lookupForm]
+  required final String? baseNormForm,
+
+  /// `null` when unknown
+  required final ProperNounState? properNounState,
+  required final String language,
+  required final bool isNumeral,
+  required final bool isAbbreviation,
+  required final bool isLatin,
+  required final bool isPrintedShort,
+  required final bool isUnderBlockquote,
+  required final String sourceReference,
+}) {
+  //
   @override
   String toString() => 'WorkContentsSegment{index: $idx, word: $word}';
 

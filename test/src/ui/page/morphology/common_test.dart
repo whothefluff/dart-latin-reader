@@ -47,11 +47,9 @@ Finder get _dictionaryButton => find.byType(ActionChip);
 
 /// Stands in for the dictionary entry that the card opens
 class const _OpenedEntry(
-  this.entryKey,
+  final String entryKey,
 ) extends StatelessWidget {
   //
-  final String entryKey;
-
   @override
   Widget build(context) => const Scaffold();
   //

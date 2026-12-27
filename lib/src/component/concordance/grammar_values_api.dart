@@ -22,11 +22,9 @@ Future<GrammarValues> grammarValues(Ref ref) async {
 }
 
 class ConcordanceRepository(
-  this._db,
+  final ConcordanceDrift _db,
 ) implements IConcordanceRepository {
   //
-  final ConcordanceDrift _db;
-
   @override
   Future<GrammarValues> getGrammarValues() async {
     log.fine('reading grammatical values from db');
@@ -45,11 +43,9 @@ abstract interface class IConcordanceRepository() {
 }
 
 class GetGrammarValuesUseCase(
-  this._repository,
+  final IConcordanceRepository _repository,
 ) implements IGetGrammarValuesUseCase {
   //
-  final IConcordanceRepository _repository;
-
   @override
   Future<GrammarValues> invoke() => _repository.getGrammarValues();
   //
@@ -66,17 +62,13 @@ abstract interface class IGetGrammarValuesUseCase() {
 /// A row of "concordance.GrammarValues"
 @immutable
 class const GrammarValueRow.fromSql({
-  required this.partOfSpeech,
-  required this.feature,
-  required this.value,
-}) {
-  //
-  final String partOfSpeech;
+  required final String partOfSpeech,
 
   /// A [GrammarFeature] name
-  final String feature;
-  final String value;
-
+  required final String feature,
+  required final String value,
+}) {
+  //
   @override
   String toString() => 'GrammarValueRow{$partOfSpeech, $feature: $value}';
   //

@@ -26,11 +26,9 @@ Future<LemmaChoices> lemmaChoices(Ref ref, String prefix) async {
 }
 
 class ConcordanceRepository(
-  this._db,
+  final ConcordanceDrift _db,
 ) implements IConcordanceRepository {
   //
-  final ConcordanceDrift _db;
-
   @override
   Future<LemmaChoices> searchLemmas(prefix, limit) async {
     // dart format off
@@ -54,14 +52,11 @@ abstract interface class IConcordanceRepository() {
 }
 
 class SearchLemmaChoicesUseCase(
-  this._repository,
-  this._prefix,
+  final IConcordanceRepository _repository,
+  final String _prefix,
 ) implements ISearchLemmaChoicesUseCase {
   //
   static const _limit = 30;
-
-  final IConcordanceRepository _repository;
-  final String _prefix;
 
   @override
   Future<LemmaChoices> invoke() async {

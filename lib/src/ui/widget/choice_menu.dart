@@ -3,27 +3,19 @@ import 'package:material_ui/material_ui.dart';
 /// An animated menu of choices at its button, with the current choice marked.
 class const ChoiceMenu<T>({
   super.key,
-  required this.labelsByChoice,
-  this.current,
-  this.menuStyle,
-  required this._onPicked,
-  required this.buttonBuilder,
-}) extends StatelessWidget {
-  //
-  final Map<T, String> labelsByChoice;
+  required final Map<T, String> labelsByChoice,
 
   /// Null for a menu without a current choice, unless null is a choice itself
-  final T? current;
-
-  final MenuStyle? menuStyle;
+  final T? current,
+  final MenuStyle? menuStyle,
 
   /// Null disables the button
+  // Contravariant in T.
   // Safe because this field is only read through this instance, with its original T
-  // ignore: unsafe_variance
-  final ValueChanged<T>? _onPicked;
-
-  final Widget Function(VoidCallback? openOrClose) buttonBuilder;
-
+  required final ValueChanged<T>? _onPicked,
+  required final Widget Function(VoidCallback? openOrClose) buttonBuilder,
+}) extends StatelessWidget {
+  //
   static final _unfocusableNode = FocusNode(canRequestFocus: false);
 
   @override
@@ -66,17 +58,12 @@ class const ChoiceMenu<T>({
 
 class const _Choice({
   super.key,
-  required this.label,
-  required this.isCurrent,
-  required this.isFirstFocused,
-  required this.onPicked,
+  required final String label,
+  required final bool isCurrent,
+  required final bool isFirstFocused,
+  required final VoidCallback onPicked,
 }) extends StatelessWidget {
   //
-  final String label;
-  final bool isCurrent;
-  final bool isFirstFocused;
-  final VoidCallback onPicked;
-
   @override
   Widget build(context) {
     final colors = ColorScheme.of(context);

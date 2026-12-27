@@ -46,11 +46,9 @@ final Matcher _highlighted = isNot(Colors.transparent);
 
 /// A minimal definition page that records the route's entry key.
 class const _Definition(
-  this.entryKey,
+  final String entryKey,
 ) extends StatelessWidget {
   //
-  final String entryKey;
-
   @override
   Widget build(context) => Scaffold(appBar: AppBar());
   //

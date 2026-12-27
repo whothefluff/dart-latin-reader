@@ -16,11 +16,17 @@ import '../word_frequency/library_selection_api.dart' show LibrarySelection;
 class ConcordanceQuery({
   required Iterable<ConcordanceCriterion> slots,
   Iterable<int?> distances = const [],
-  this.matchMacrons = false,
-  this.selection = const LibrarySelection.empty(),
-  this.part,
-  this.titles = ConcordanceTitles.included,
-  this.sort = ConcordanceSort.textOrder,
+
+  /// Whether form criteria must also match the macrons they were typed with
+  final bool matchMacrons = false,
+
+  /// Works to search. Empty for the whole library
+  final LibrarySelection selection = const LibrarySelection.empty(),
+
+  /// When set, only this part of one of the [selection]'s works is searched
+  final WorkPart? part,
+  final ConcordanceTitles titles = ConcordanceTitles.included,
+  final ConcordanceSort sort = ConcordanceSort.textOrder,
 }) {
   this : slots = ValueList(slots), distances = ValueList(distances);
 
@@ -50,19 +56,6 @@ class ConcordanceQuery({
   /// words: 1 is right after it, and null anywhere later in the same sentence.
   /// See [distanceBefore]
   final ValueList<int?> distances;
-
-  /// Whether form criteria must also match the macrons they were typed with
-  final bool matchMacrons;
-
-  /// Works to search. Empty for the whole library
-  final LibrarySelection selection;
-
-  /// When set, only this part of one of the [selection]'s works is searched
-  final WorkPart? part;
-
-  final ConcordanceTitles titles;
-
-  final ConcordanceSort sort;
 
   /// Whether it can be searched: one to [maxSlots] slots, none of them blank
   bool get isComplete =>
@@ -174,21 +167,17 @@ sealed class const ConcordanceCriterion() {
 /// (`populus` in populusque, `Marcus` for M.), as an enclitic (`que`), or as
 /// written (`populusque`)
 final class const FormCriterion(
-  this.text, {
-  this.exactCase = false,
-  this.exactLetters = false,
-}) extends ConcordanceCriterion {
-  //
-  final String text;
+  final String text, {
 
   /// When false, a word matches whether it's capitalized (a proper noun) or
   /// not. When true, only the capitalization of [text] does
-  final bool exactCase;
+  final bool exactCase = false,
 
   /// Whether [text] is a stored spelling, such as a frequency row's, so that
   /// its i and u never find a j or a v, whatever the search settings
-  final bool exactLetters;
-
+  final bool exactLetters = false,
+}) extends ConcordanceCriterion {
+  //
   static final _space = RegExp(r'\s');
 
   bool get hasSeveralWords => _space.hasMatch(text.trim());
@@ -222,11 +211,9 @@ final class const FormCriterion(
 
 /// Any form one of whose analyses belongs to [lemma]
 final class const LemmaCriterion(
-  this.lemma,
+  final LemmaChoice lemma,
 ) extends ConcordanceCriterion {
   //
-  final LemmaChoice lemma;
-
   @override
   bool get isComplete => true;
 
@@ -248,13 +235,10 @@ final class const LemmaCriterion(
 /// Any form with an analysis that has every value in [grammar] (and belongs
 /// to [lemma], when given)
 final class const GrammarCriterion(
-  this.grammar, {
-  this.lemma,
+  final GrammarFilter grammar, {
+  final LemmaChoice? lemma,
 }) extends ConcordanceCriterion {
   //
-  final GrammarFilter grammar;
-  final LemmaChoice? lemma;
-
   @override
   bool get isComplete => !grammar.isEmpty || lemma != null;
 
@@ -283,11 +267,17 @@ final class const GrammarCriterion(
 // Wrong report: the initializer of dictionaryRefs is no constant
 // ignore: prefer_const_constructors_in_immutables
 class LemmaChoice({
-  required this.entryRef,
+  /// The Lewis & Short entry key of the choice's dictionaryRefs, such as sum1, or the
+  /// dictionaryRef itself when it has no entry.
+  required final String entryRef,
   required Iterable<String> dictionaryRefs,
-  required this.sublemma,
-  this.partOfSpeech,
-  this.inflection,
+
+  /// The sublemma, or '' for the entry's own lemma.
+  required final String sublemma,
+
+  /// From the dictionary entry, to tell homographs apart
+  final String? partOfSpeech,
+  final String? inflection,
 }) {
   this : dictionaryRefs = ValueList(dictionaryRefs.toSet().sorted((a, b) => a.compareTo(b)));
 
@@ -316,18 +306,7 @@ class LemmaChoice({
         inflection: map['inflection'] as String?,
       );
 
-  /// The Lewis & Short entry key of the choice's dictionaryRefs, such as sum1, or the
-  /// dictionaryRef itself when it has no entry.
-  final String entryRef;
-
   final ValueList<String> dictionaryRefs;
-
-  /// The sublemma, or '' for the entry's own lemma.
-  final String sublemma;
-
-  /// From the dictionary entry, to tell homographs apart
-  final String? partOfSpeech;
-  final String? inflection;
 
   Map<String, Object?> toJsonMap() => {
     'entryRef': entryRef,
@@ -412,10 +391,14 @@ class GrammarFilter {
 /// A titled subdivision of a work (a book, a poem...)
 @immutable
 class const WorkPart({
-  required this.workId,
-  required this.fromIndex,
-  required this.toIndex,
-  required this.label,
+  required final String workId,
+
+  /// First token. Inclusive
+  required final int fromIndex,
+
+  /// Last token. Inclusive
+  required final int toIndex,
+  required final String label,
 }) {
   WorkPart.fromJsonMap(
     Map<String, Object?> map,
@@ -425,16 +408,6 @@ class const WorkPart({
         toIndex: map['to']! as int,
         label: map['label']! as String,
       );
-
-  final String workId;
-
-  /// First token. Inclusive
-  final int fromIndex;
-
-  /// Last token. Inclusive
-  final int toIndex;
-
-  final String label;
 
   Map<String, Object?> toJsonMap() => {
     'work': workId,

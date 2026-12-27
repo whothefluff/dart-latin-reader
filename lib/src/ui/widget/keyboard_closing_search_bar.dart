@@ -7,21 +7,14 @@ import 'package:material_ui/material_ui.dart';
 /// on desktop.
 class const KeyboardClosingSearchBar({
   super.key,
-  this.searchController,
-  this.barHintText,
-  this.isFullScreen,
-  this.barTrailing,
-  this.viewBuilder,
-  required this.suggestionsBuilder,
+  final SearchController? searchController,
+  final String? barHintText,
+  final bool? isFullScreen,
+  final Iterable<Widget>? barTrailing,
+  final ViewBuilder? viewBuilder,
+  required final SuggestionsBuilder suggestionsBuilder,
 }) extends StatefulWidget {
   //
-  final SearchController? searchController;
-  final String? barHintText;
-  final bool? isFullScreen;
-  final Iterable<Widget>? barTrailing;
-  final ViewBuilder? viewBuilder;
-  final SuggestionsBuilder suggestionsBuilder;
-
   @override
   State<KeyboardClosingSearchBar> createState() => _KeyboardClosingSearchBarState();
   //

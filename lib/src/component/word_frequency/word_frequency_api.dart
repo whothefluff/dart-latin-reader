@@ -22,11 +22,9 @@ Future<FrequencyReport> frequencyReport(Ref ref, FrequencyFilter filter) async {
 }
 
 class WordFrequencyRepository(
-  this._db,
+  final WordFrequencyDrift _db,
 ) implements IWordFrequencyRepository {
   //
-  final WordFrequencyDrift _db;
-
   @override
   Future<FrequencyReport> getReport(filter) async {
     final totals = await _getTotals(filter);
@@ -110,16 +108,10 @@ class WordFrequencyRepository(
 }
 
 class const _Totals({
-  required this.totalForms,
-  required this.coverage,
-  required this.totalLemmas,
-}) {
-  //
-  final int totalForms;
-  final FrequencyCoverage coverage;
-  final int totalLemmas;
-  //
-}
+  required final int totalForms,
+  required final FrequencyCoverage coverage,
+  required final int totalLemmas,
+});
 
 // interactors
 
@@ -130,13 +122,10 @@ abstract interface class IWordFrequencyRepository() {
 }
 
 class GetFrequencyReportUseCase(
-  this._repo,
-  this._filter,
+  final IWordFrequencyRepository _repo,
+  final FrequencyFilter _filter,
 ) {
   //
-  final IWordFrequencyRepository _repo;
-  final FrequencyFilter _filter;
-
   Future<FrequencyReport> invoke() => _repo.getReport(_filter);
   //
 }
@@ -145,21 +134,14 @@ class GetFrequencyReportUseCase(
 
 @immutable
 class const FrequencyFilter({
-  required this.workIds,
-  required this.pageSize,
-  required this.offset,
-  required this.ascending,
-  required this.groupByLemma,
-  required this.showMacrons,
+  required final WorkIds workIds,
+  required final int pageSize,
+  required final int offset,
+  required final bool ascending,
+  required final bool groupByLemma,
+  required final bool showMacrons,
 }) {
   //
-  final WorkIds workIds;
-  final int pageSize;
-  final int offset;
-  final bool ascending;
-  final bool groupByLemma;
-  final bool showMacrons;
-
   CoverageBasis get coverageBasis => switch (this) {
     FrequencyFilter(groupByLemma: true) => CoverageBasis.anyCandidateLemma,
     FrequencyFilter(showMacrons: true) => CoverageBasis.macronForm,
@@ -236,10 +218,10 @@ sealed class const FrequencyRow() {
 
 /// A word form and its occurrence count in the selected works
 final class const FormFrequencyRow({
-  required this.displayForm,
-  required this.lookupForm,
-  required this.occurrences,
-  required this.possibleLemmas,
+  required final String displayForm,
+  required final String lookupForm,
+  @override required final int occurrences,
+  required final Lemmas possibleLemmas,
 }) extends FrequencyRow {
   FormFrequencyRow.fromFormSql({
     required String form,
@@ -263,12 +245,6 @@ final class const FormFrequencyRow({
          occurrences: occurrences ?? 0,
          possibleLemmas: Lemmas.fromSql(possibleLemmas),
        );
-
-  final String displayForm;
-  final String lookupForm;
-  @override
-  final int occurrences;
-  final Lemmas possibleLemmas;
 
   @override
   String toString() => 'FormFrequencyRow{form: $displayForm, occurrences: $occurrences}';
@@ -323,19 +299,13 @@ final class const LemmaFrequencyRow.fromLemmaSql({
 
 @immutable
 class const FrequencyReport({
-  required this.rows,
-  required this.totalForms,
-  required this.coverage,
-  required this.totalLemmas,
-  required this.offset,
+  required final FrequencyRows rows,
+  required final int totalForms,
+  required final FrequencyCoverage coverage,
+  required final int totalLemmas,
+  required final int offset,
 }) {
   //
-  final FrequencyRows rows;
-  final int totalForms;
-  final FrequencyCoverage coverage;
-  final int totalLemmas;
-  final int offset;
-
   int get totalTokens => coverage.totalTokens;
 
   @override

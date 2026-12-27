@@ -16,7 +16,10 @@ class const SubdivisionTypeConverter() extends TypeConverter<SubdivisionType, St
 //domain
 
 /// What a row of `WorkContentSubdivisions` represents
-enum SubdivisionType(this.code) {
+enum SubdivisionType(
+  /// The value stored in WorkContentSubdivisions.typ
+  final String code,
+) {
   book('BOOK'),
   prologue('PROL'),
   poem('POEM'),
@@ -36,7 +39,4 @@ enum SubdivisionType(this.code) {
 
   /// Throws a [StateError] for a code the table's CHECK would reject
   factory SubdivisionType.fromCode(String code) => values.firstWhere((type) => type.code == code);
-
-  /// The value stored in WorkContentSubdivisions.typ
-  final String code;
 }

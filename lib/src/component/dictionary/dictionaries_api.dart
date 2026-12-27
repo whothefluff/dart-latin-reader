@@ -20,11 +20,9 @@ Future<Dictionaries> dictionaries(Ref ref) async {
 }
 
 class DictionaryRepository(
-  this._db,
+  final AppDb _db,
 ) implements IDictionaryRepository {
   //
-  final AppDb _db;
-
   @override
   Future<Dictionaries> getDictionaries() async {
     log.fine('reading all dictionaries from db');
@@ -44,11 +42,9 @@ abstract interface class IDictionaryRepository() {
 }
 
 class GetDictionariesUseCase(
-  this._repository,
+  final IDictionaryRepository _repository,
 ) implements IGetDictionariesUseCase {
   //
-  final IDictionaryRepository _repository;
-
   @override
   Future<Dictionaries> invoke() async => await _repository.getDictionaries();
   //
@@ -72,21 +68,14 @@ extension type const Dictionaries._(UnmodifiableListView<Dictionary> unm)
 
 @immutable
 class const Dictionary({
-  required this.id,
-  required this.name,
-  required this.language,
-  required this.publisher,
-  required this.publicationDate,
-  required this.numberOfEntries,
+  required final String id,
+  required final String name,
+  required final String language,
+  required final String publisher,
+  required final DateTime publicationDate,
+  required final int numberOfEntries,
 }) {
   //
-  final String id;
-  final String name;
-  final String language;
-  final String publisher;
-  final DateTime publicationDate;
-  final int numberOfEntries;
-
   @override
   String toString() => 'Dictionary{name: $name}';
 

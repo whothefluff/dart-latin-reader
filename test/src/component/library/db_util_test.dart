@@ -6,11 +6,9 @@ import 'library_fixture.dart';
 
 /// CSV files written by the test, by name
 class const _CsvFiles(
-  this._files,
+  final Map<String, String> _files,
 ) implements util.CsvSource {
   //
-  final Map<String, String> _files;
-
   @override
   Future<String> loadString(String fileName) async => _files[fileName]!;
   //

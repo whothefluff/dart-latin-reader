@@ -53,15 +53,13 @@ class ConcordanceSettingsNotifier() extends _$ConcordanceSettingsNotifier {
 /// How the concordance's hits are read. What is searched is the query's
 @immutable
 class const ConcordanceSettings({
-  required this.pageSize,
+  /// Hits per page
+  required final int pageSize,
 }) {
   const ConcordanceSettings.defaults()
     : this(
         pageSize: _defaultPageSize,
       );
-
-  /// Hits per page
-  final int pageSize;
 
   static const _defaultPageSize = 25; //first value in the proposed list
 

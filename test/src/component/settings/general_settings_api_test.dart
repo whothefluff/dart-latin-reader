@@ -6,11 +6,9 @@ import 'package:latin_reader/src/external/settings.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _InMemorySettings(
-  this._values,
+  final Map<String, Pref> _values,
 ) implements SettingsRepository {
   //
-  final Map<String, Pref> _values;
-
   @override
   Future<T?> get<T extends Pref>(String key, T typeHint) async => _values[key] as T?;
 

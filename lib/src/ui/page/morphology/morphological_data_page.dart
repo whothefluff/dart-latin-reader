@@ -7,12 +7,10 @@ import '../../widget/page_scaffold.dart';
 import 'common.dart';
 
 class const MorphologicalDataPage(
-  this.keys, {
+  final AnalysisKeys keys, {
   super.key,
 }) extends ConsumerWidget {
   //
-  final AnalysisKeys keys;
-
   @override
   Widget build(context, ref) => SafeBodyScaffold(
     appBar: AppBar(title: _title(ref)),

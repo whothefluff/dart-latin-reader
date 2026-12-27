@@ -17,9 +17,17 @@ import 'semivowel_search.dart';
 /// typed, anywhere, and don't use this
 @immutable
 class const SearchTerm._({
-  required this._text,
-  required this.useLike,
-  required this.hasMacrons,
+  /// The `LIKE` pattern if [useLike], otherwise the text to find anywhere
+  required final String _text,
+
+  /// Whether an FTS5 search must use `LIKE` instead of `MATCH`: wildcards, quotes, or fewer
+  /// than three characters
+  required final bool useLike,
+
+  /// Whether the text has macrons. If so, it's compared with the macronized values, macrons as
+  /// typed; if not, with the values without their macrons. Where the values never have macrons,
+  /// the typed ones are dropped ([withoutMacrons])
+  required final bool hasMacrons,
 }) {
   factory SearchTerm(String text) {
     final trimmed = text.trim();
@@ -31,18 +39,6 @@ class const SearchTerm._({
       hasMacrons: trimmed.contains(_macrons),
     );
   }
-
-  /// The `LIKE` pattern if [useLike], otherwise the text to find anywhere
-  final String _text;
-
-  /// Whether an FTS5 search must use `LIKE` instead of `MATCH`: wildcards, quotes, or fewer
-  /// than three characters
-  final bool useLike;
-
-  /// Whether the text has macrons. If so, it's compared with the macronized values, macrons as
-  /// typed; if not, with the values without their macrons. Where the values never have macrons,
-  /// the typed ones are dropped ([withoutMacrons])
-  final bool hasMacrons;
 
   /// The `LIKE` pattern if [useLike], otherwise the text in quotes for `MATCH`, so that FTS5
   /// doesn't read words like NOT as operators

@@ -11,16 +11,13 @@ import 'show_loading.dart';
 /// A search view can show several, and each one loads and fails on its own
 class const SearchResults<T>({
   super.key,
-  required this.provider,
-  required this._tiles,
+  required final ProviderBase<AsyncValue<T>> provider,
+
+  // Contravariant in T.
+  // Safe because this field is only read through this instance, with its original T
+  required final Iterable<Widget> Function(T found) _tiles,
 }) extends ConsumerWidget {
   //
-  final ProviderBase<AsyncValue<T>> provider;
-
-  // Safe because this field is only read through this instance, with its original T
-  // ignore: unsafe_variance
-  final Iterable<Widget> Function(T found) _tiles;
-
   @override
   Widget build(context, ref) => ref
       .watch(provider)

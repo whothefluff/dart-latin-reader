@@ -9,13 +9,10 @@ import 'package:material_ui/material_ui.dart';
 /// Use this instead of [Scaffold] for app pages
 class const SafeBodyScaffold({
   super.key,
-  required this.body,
-  this.appBar,
+  required final Widget body,
+  final PreferredSizeWidget? appBar,
 }) extends StatelessWidget {
   //
-  final Widget body;
-  final PreferredSizeWidget? appBar;
-
   @override
   Widget build(context) => Scaffold(
     appBar: appBar,

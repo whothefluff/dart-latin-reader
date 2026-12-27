@@ -67,17 +67,12 @@ class const GeneralSettingsPage({
 }
 
 class const _AppearanceSection({
-  required this.themeMode,
-  required this.onThemeModeChanged,
-  required this.accentColor,
-  required this.onAccentColorChanged,
+  required final ThemeMode themeMode,
+  required final ValueChanged<ThemeMode> onThemeModeChanged,
+  required final Color? accentColor,
+  required final ValueChanged<Color?> onAccentColorChanged,
 }) extends StatelessWidget {
   //
-  final ThemeMode themeMode;
-  final ValueChanged<ThemeMode> onThemeModeChanged;
-  final Color? accentColor;
-  final ValueChanged<Color?> onAccentColorChanged;
-
   @override
   Widget build(context) => SettingsSection(
     title: 'Appearance',
@@ -105,12 +100,10 @@ class const _AppearanceSection({
 }
 
 class const _ThemeModeSelector({
-  required this.current,
-  required this.onChanged,
+  required final ThemeMode current,
+  required final ValueChanged<ThemeMode> onChanged,
 }) extends StatelessWidget {
   //
-  final ThemeMode current;
-  final ValueChanged<ThemeMode> onChanged;
   static const List<({IconData icon, String label, ThemeMode mode})> _options = [
     (mode: ThemeMode.system, icon: Icons.phone_android, label: 'System'),
     (mode: ThemeMode.light, icon: Icons.light_mode, label: 'Light'),
@@ -144,17 +137,12 @@ class const _ThemeModeSelector({
 }
 
 class const _ThemeTile({
-  required this.icon,
-  required this.label,
-  required this.selected,
-  required this.onTap,
+  required final IconData icon,
+  required final String label,
+  required final bool selected,
+  required final VoidCallback onTap,
 }) extends StatelessWidget {
   //
-  final IconData icon;
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
   @override
   Widget build(context) {
     final cs = Theme.of(context).colorScheme;
@@ -206,13 +194,10 @@ ThemeData _themeWithAccent(BuildContext context, Color? accentColor) => appTheme
 );
 
 class const _AccentColorSelector({
-  required this.current,
-  required this.onChanged,
+  required final Color? current,
+  required final ValueChanged<Color?> onChanged,
 }) extends StatelessWidget {
   //
-  final Color? current;
-  final ValueChanged<Color?> onChanged;
-
   /// The seed colors from Flutter's Material 3 demo.
   /// `null` is the baseline scheme.
   ///
@@ -309,21 +294,14 @@ class const _AccentColorSelector({
 
 class const _ColorSwatch({
   super.key,
-  required this.color,
-  required this.iconColor,
-  required this.label,
-  required this.selected,
-  required this.onTap,
-  this.icon,
+  required final Color color,
+  required final Color iconColor,
+  required final String label,
+  required final bool selected,
+  required final VoidCallback onTap,
+  final IconData? icon,
 }) extends StatelessWidget {
   //
-  final Color color;
-  final Color iconColor;
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-  final IconData? icon;
-
   @override
   Widget build(context) {
     final shownIcon = icon ?? (selected ? Icons.check : null);
@@ -366,13 +344,10 @@ class const _ColorSwatch({
 /// The dialog takes on the chosen color, as a preview. Pressing Apply returns the color to the
 /// caller; closing the dialog any other way returns nothing.
 class const _ImageColorsDialog({
-  required this.image,
-  required this.colors,
+  required final Uint8List image,
+  required final RankedColors colors,
 }) extends StatefulWidget {
   //
-  final Uint8List image;
-  final RankedColors colors;
-
   @override
   State<_ImageColorsDialog> createState() => _ImageColorsDialogState();
   //
@@ -442,13 +417,10 @@ class _ImageColorsDialogState() extends State<_ImageColorsDialog> {
 }
 
 class const _SearchSection({
-  required this.semivowelSearchRules,
-  required this.onSemivowelSearchChanged,
+  required final SemivowelSearchRules semivowelSearchRules,
+  required final ValueChanged<SemivowelSearchRules> onSemivowelSearchChanged,
 }) extends StatelessWidget {
   //
-  final SemivowelSearchRules semivowelSearchRules;
-  final ValueChanged<SemivowelSearchRules> onSemivowelSearchChanged;
-
   @override
   Widget build(context) => SettingsSection(
     title: 'Search',

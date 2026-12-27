@@ -139,6 +139,7 @@ linter:
     - future_sync_value
     - unnecessary_const_in_enum_constructor
     - empty_container_bodies
+    - use_declaring_parameters
 #experimental
     - annotate_redeclares
     - avoid_futureor_void

@@ -2,13 +2,10 @@ import 'package:flutter/foundation.dart';
 
 @immutable
 class const SemivowelSearchRules({
-  required this.iFindsJ,
-  required this.uFindsV,
+  required final bool iFindsJ,
+  required final bool uFindsV,
 }) {
   //
-  final bool iFindsJ;
-  final bool uFindsV;
-
   /// Whether [stored] matches [typed] under these semivowel search rules.
   bool allows(String typed, String stored) =>
       typed.length == stored.length &&

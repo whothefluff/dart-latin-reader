@@ -4,13 +4,10 @@ import 'package:flutter/foundation.dart' show immutable;
 //infrastructure
 
 class const SemivowelsConverter(
-  this._vocalicGrapheme,
-  this._consonantalGrapheme,
+  final String _vocalicGrapheme,
+  final String _consonantalGrapheme,
 ) extends TypeConverter<SemivowelForm, String> {
   //
-  final String _vocalicGrapheme;
-  final String _consonantalGrapheme;
-
   @override
   SemivowelForm fromSql(String fromDb) => SemivowelForm.fromIndicator(fromDb);
 
@@ -41,10 +38,10 @@ enum SemivowelForm {
 
 @immutable
 class const SemivowelOrthography({
-  required this.uvLowercase,
-  required this.uvCapitals,
-  required this.ijLowercase,
-  required this.ijCapitals,
+  required final SemivowelForm uvLowercase,
+  required final SemivowelForm uvCapitals,
+  required final SemivowelForm ijLowercase,
+  required final SemivowelForm ijCapitals,
 }) {
   //
   static const allVocalicConsonantal = SemivowelOrthography(
@@ -53,11 +50,6 @@ class const SemivowelOrthography({
     ijLowercase: SemivowelForm.vocalicConsonantal,
     ijCapitals: SemivowelForm.vocalicConsonantal,
   );
-
-  final SemivowelForm uvLowercase;
-  final SemivowelForm uvCapitals;
-  final SemivowelForm ijLowercase;
-  final SemivowelForm ijCapitals;
 
   /// Respells [text] from the [allVocalicConsonantal] spelling into this one.
   String respell(String text) => respellEach(text).join();

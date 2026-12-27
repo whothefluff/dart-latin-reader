@@ -7,18 +7,14 @@ import 'package:material_ui/material_ui.dart';
 import 'adaptive_navigation_fixture.dart';
 
 enum _Layout(
-  this.width, {
-  required this.left,
-  required this.bottomInset,
+  final double width, {
+  required final double left,
+  required final double bottomInset,
 }) {
   bottom(500, left: 0, bottomInset: 80),
   compact(720, left: 88, bottomInset: 0),
   extended(960, left: 208, bottomInset: 0),
   ;
-
-  final double width;
-  final double left;
-  final double bottomInset;
 
   Size get window => Size(width, 500);
 

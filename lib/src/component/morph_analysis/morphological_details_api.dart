@@ -40,11 +40,9 @@ Future<AnalysisKeys> lookupFormCandidateAnalysisKeys(Ref ref, String workId, int
 }
 
 class MorphologicalDataRepository(
-  this._db,
+  final MorphAnalysisDrift _db,
 ) implements IMorphologicalDataRepository {
   //
-  final MorphAnalysisDrift _db;
-
   @override
   Future<Analyses> getMorphAnalyses(AnalysisKeys keys) async {
     log.fine('retrieving analyses of $keys from db');
@@ -96,41 +94,31 @@ abstract interface class IMorphologicalDataRepository() {
 }
 
 class GetMorphologicalAnalysesUseCase(
-  this._repository,
-  this._keys,
+  final IMorphologicalDataRepository _repository,
+  final AnalysisKeys _keys,
 ) implements IGetMorphologicalAnalysesUseCase {
   //
-  final IMorphologicalDataRepository _repository;
-  final AnalysisKeys _keys;
-
   @override
   Future<Analyses> invoke() async => await _repository.getMorphAnalyses(_keys);
   //
 }
 
 class GetMorphologicalAnalysisKeysUseCase(
-  this._repository,
-  this._form,
+  final IMorphologicalDataRepository _repository,
+  final String _form,
 ) implements IGetMorphologicalAnalysisKeysUseCase {
   //
-  final IMorphologicalDataRepository _repository;
-  final String _form;
-
   @override
   Future<AnalysisKeys> invoke() async => await _repository.getMorphAnalysisKeys(_form);
   //
 }
 
 class GetLookupFormCandidateAnalysisKeysUseCase(
-  this._repository,
-  this._workId,
-  this._idx,
+  final IMorphologicalDataRepository _repository,
+  final String _workId,
+  final int _idx,
 ) implements IGetLookupFormCandidateAnalysisKeysUseCase {
   //
-  final IMorphologicalDataRepository _repository;
-  final String _workId;
-  final int _idx;
-
   @override
   Future<AnalysisKeys> invoke() async =>
       await _repository.getLookupFormCandidateAnalysisKeys(_workId, _idx);
@@ -167,49 +155,29 @@ extension type const Analyses._(UnmodifiableListView<Analysis> unm)
 
 @immutable
 class const Analysis({
-  required this.form,
-  required this.item,
-  required this.cnt,
-  required this.macronizedForm,
-  required this.dictionaryRef,
-  required this.sublemma,
-  required this.partOfSpeech,
-  required this.stem,
-  this.suffix,
-  this.segmentsInfo,
-  this.gender,
-  this.number,
-  this.declension,
-  this.gramCase,
-  this.verbForm,
-  this.tense,
-  this.voice,
-  this.person,
-  this.additional,
-}) {
-  //
-  final String form;
-  final int item;
-  final int cnt;
-  final String macronizedForm;
-  final String dictionaryRef;
+  required final String form,
+  required final int item,
+  required final int cnt,
+  required final String macronizedForm,
+  required final String dictionaryRef,
 
   /// The sublemma, or '' for the entry's own lemma.
-  final String sublemma;
-  final String partOfSpeech;
-  final String stem;
-  final String? suffix;
-  final String? segmentsInfo;
-  final String? gender;
-  final String? number;
-  final String? declension;
-  final String? gramCase;
-  final String? verbForm;
-  final String? tense;
-  final String? voice;
-  final String? person;
-  final String? additional;
-
+  required final String sublemma,
+  required final String partOfSpeech,
+  required final String stem,
+  final String? suffix,
+  final String? segmentsInfo,
+  final String? gender,
+  final String? number,
+  final String? declension,
+  final String? gramCase,
+  final String? verbForm,
+  final String? tense,
+  final String? voice,
+  final String? person,
+  final String? additional,
+}) {
+  //
   @override
   String toString() => 'Analysis{form: $form, item: $item, cnt: $cnt}';
 
