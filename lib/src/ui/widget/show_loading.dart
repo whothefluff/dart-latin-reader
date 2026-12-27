@@ -12,15 +12,14 @@ const ({Duration delay, Duration fade}) loadingIndicatorEntrance = (
 
 Widget showLoading() => const Center(child: _DelayedLoadingIndicator());
 
-class _DelayedLoadingIndicator extends StatefulWidget {
-  const _DelayedLoadingIndicator();
-
+class const _DelayedLoadingIndicator() extends StatefulWidget {
+  //
   @override
   State<_DelayedLoadingIndicator> createState() => _DelayedLoadingIndicatorState();
   //
 }
 
-class _DelayedLoadingIndicatorState extends State<_DelayedLoadingIndicator> {
+class _DelayedLoadingIndicatorState() extends State<_DelayedLoadingIndicator> {
   late final Timer _delayTimer;
   var _isDelayOver = false;
 

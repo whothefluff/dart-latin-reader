@@ -1,12 +1,11 @@
 import 'package:flutter/foundation.dart';
 
 @immutable
-class SemivowelSearchRules {
-  const SemivowelSearchRules({
-    required this.iFindsJ,
-    required this.uFindsV,
-  });
-
+class const SemivowelSearchRules({
+  required this.iFindsJ,
+  required this.uFindsV,
+}) {
+  //
   final bool iFindsJ;
   final bool uFindsV;
 

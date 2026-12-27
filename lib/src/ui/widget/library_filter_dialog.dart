@@ -7,13 +7,12 @@ import '../../component/word_frequency/library_selection_api.dart';
 ///
 /// Pressing Done returns the edited [LibrarySelection] to the caller.
 /// Closing the dialog without pressing Done discards the edits.
-class LibraryFilterDialog extends StatefulWidget {
-  const LibraryFilterDialog({
-    super.key,
-    required this.catalog,
-    required this.selection,
-  });
-
+class const LibraryFilterDialog({
+  super.key,
+  required this.catalog,
+  required this.selection,
+}) extends StatefulWidget {
+  //
   final LibraryCatalog catalog;
   final LibrarySelection selection;
 
@@ -22,7 +21,7 @@ class LibraryFilterDialog extends StatefulWidget {
   //
 }
 
-class _LibraryFilterDialogState extends State<LibraryFilterDialog> {
+class _LibraryFilterDialogState() extends State<LibraryFilterDialog> {
   //
   final _searchController = TextEditingController();
   var _query = '';
@@ -110,14 +109,13 @@ class _LibraryFilterDialogState extends State<LibraryFilterDialog> {
   //
 }
 
-class _AuthorNode extends StatelessWidget {
-  const _AuthorNode({
-    required this.author,
-    required this.works,
-    required this.selection,
-    required this.onToggle,
-  });
-
+class const _AuthorNode({
+  required this.author,
+  required this.works,
+  required this.selection,
+  required this.onToggle,
+}) extends StatelessWidget {
+  //
   final CatalogAuthor author;
 
   final List<CatalogWork> works;
@@ -155,13 +153,12 @@ class _AuthorNode extends StatelessWidget {
   //
 }
 
-class _AnonymousNode extends StatelessWidget {
-  const _AnonymousNode({
-    required this.works,
-    required this.selection,
-    required this.onToggle,
-  });
-
+class const _AnonymousNode({
+  required this.works,
+  required this.selection,
+  required this.onToggle,
+}) extends StatelessWidget {
+  //
   final List<CatalogWork> works;
   final LibrarySelection selection;
   final void Function(String? authorId, Set<String> workIds, {required bool selected}) onToggle;

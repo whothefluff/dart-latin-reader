@@ -5,11 +5,10 @@ import 'package:latin_reader/src/core/semivowel_search.dart';
 import 'package:latin_reader/src/external/settings.dart';
 import 'package:material_ui/material_ui.dart';
 
-class _InMemorySettings implements SettingsRepository {
-  _InMemorySettings(
-    this._values,
-  );
-
+class _InMemorySettings(
+  this._values,
+) implements SettingsRepository {
+  //
   final Map<String, Pref> _values;
 
   @override

@@ -46,9 +46,8 @@ import 'package:path/path.dart' as p;
 import 'widget/adaptive_navigation_fixture.dart' show destinationFor;
 
 /// The CSV files of the two-work fixture.
-class _TwoWorksCsvFiles implements util.CsvSource {
-  const _TwoWorksCsvFiles();
-
+class const _TwoWorksCsvFiles() implements util.CsvSource {
+  //
   @override
   Future<String> loadString(String fileName) =>
       File(p.join('test', 'fixtures', 'two_works_by_one_author', fileName)).readAsString();
@@ -56,7 +55,7 @@ class _TwoWorksCsvFiles implements util.CsvSource {
 }
 
 /// Storage kept in memory, so the tests never change the device's settings.
-class _InMemorySettings implements SettingsRepository {
+class _InMemorySettings() implements SettingsRepository {
   //
   final Map<String, Pref> _values = {};
 

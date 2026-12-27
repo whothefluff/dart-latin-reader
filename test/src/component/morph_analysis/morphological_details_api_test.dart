@@ -9,8 +9,8 @@ import 'package:latin_reader/src/external/db_util.dart' as util;
 const _fables = '00000000-0000-0000-0000-000000000001';
 const _letters = '00000000-0000-0000-0000-000000000002';
 
-class _EmptyDb extends AppDb {
-  _EmptyDb() : super(executor: NativeDatabase.memory(setup: util.setupRegExp));
+class _EmptyDb() extends AppDb {
+  this : super(executor: NativeDatabase.memory(setup: util.setupRegExp));
 
   @override
   MigrationStrategy get migration => MigrationStrategy(onCreate: (m) => m.createAll());

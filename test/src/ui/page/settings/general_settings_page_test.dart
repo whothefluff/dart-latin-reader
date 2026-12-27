@@ -5,11 +5,10 @@ import 'package:latin_reader/src/core/semivowel_search.dart';
 import 'package:latin_reader/src/ui/page/settings/general_settings_page.dart';
 import 'package:material_ui/material_ui.dart';
 
-class _InMemoryGeneral extends GeneralSettingsNotifier {
-  _InMemoryGeneral(
-    this._initial,
-  );
-
+class _InMemoryGeneral(
+  this._initial,
+) extends GeneralSettingsNotifier {
+  //
   final GeneralSettings _initial;
 
   @override

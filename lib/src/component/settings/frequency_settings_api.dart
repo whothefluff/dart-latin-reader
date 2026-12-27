@@ -11,7 +11,7 @@ part 'frequency_settings_api.g.dart';
 
 /// Deliberately separate from [FrequencyFilterSettingsNotifier]
 @Riverpod(keepAlive: true)
-class FrequencyViewSettingsNotifier extends _$FrequencyViewSettingsNotifier {
+class FrequencyViewSettingsNotifier() extends _$FrequencyViewSettingsNotifier {
   //
   static const _prefix = 'frequency.';
   static const _showSummary = '${_prefix}showSummary';
@@ -77,20 +77,26 @@ class FrequencyViewSettingsNotifier extends _$FrequencyViewSettingsNotifier {
 /// What tapping a row opens while the report lists forms.
 ///
 /// Lemma rows have no morphology to open
-enum FormTapAction { ask, openMorphology, openDictionary, openConcordance }
+enum FormTapAction() {
+  ask,
+  openMorphology,
+  openDictionary,
+  openConcordance,
+}
 
 /// Which lemma coverage the report shows when only one column fits
-enum NarrowLemmaCoverage { anyCandidate, certain }
+enum NarrowLemmaCoverage() {
+  anyCandidate,
+  certain,
+}
 
 /// Holds the settings for the word frequency
 @immutable
-class FrequencySettings {
-  const FrequencySettings({
-    required this.showSummary,
-    required this.formTapAction,
-    required this.narrowLemmaCoverage,
-  });
-
+class const FrequencySettings({
+  required this.showSummary,
+  required this.formTapAction,
+  required this.narrowLemmaCoverage,
+}) {
   const FrequencySettings.defaults()
     : this(
         showSummary: _defaultShowSummary,

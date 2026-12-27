@@ -3,10 +3,10 @@ import 'package:flutter/foundation.dart';
 
 /// A **read-only** list view that compares its contents by value
 @immutable
-class ValueList<T> extends UnmodifiableListView<T> {
-  ValueList(
-    Iterable<T> source,
-  ) : super(source.toList(growable: false));
+class ValueList<T>(
+  Iterable<T> source,
+) extends UnmodifiableListView<T> {
+  this : super(source.toList(growable: false));
 
   @override
   bool operator ==(Object other) =>

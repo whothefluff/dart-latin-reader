@@ -9,7 +9,7 @@ part 'frequency_filter_settings_api.g.dart';
 //infrastructure
 
 @Riverpod(keepAlive: true)
-class FrequencyFilterSettingsNotifier extends _$FrequencyFilterSettingsNotifier {
+class FrequencyFilterSettingsNotifier() extends _$FrequencyFilterSettingsNotifier {
   //
   static const _prefix = 'frequency.filter.';
   static const _pageSize = '${_prefix}pageSize';
@@ -64,14 +64,12 @@ class FrequencyFilterSettingsNotifier extends _$FrequencyFilterSettingsNotifier 
 
 /// Holds the word frequency report's filters
 @immutable
-class FrequencyFilterSettings {
-  const FrequencyFilterSettings({
-    required this.pageSize,
-    required this.ascending,
-    required this.groupByLemma,
-    required this.showMacrons,
-  });
-
+class const FrequencyFilterSettings({
+  required this.pageSize,
+  required this.ascending,
+  required this.groupByLemma,
+  required this.showMacrons,
+}) {
   const FrequencyFilterSettings.defaults()
     : this(
         pageSize: _defaultPageSize,

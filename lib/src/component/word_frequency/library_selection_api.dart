@@ -12,7 +12,7 @@ part 'library_selection_api.g.dart';
 ///
 /// The selection is not saved between app sessions.
 @riverpod
-class LibrarySelectionNotifier extends _$LibrarySelectionNotifier {
+class LibrarySelectionNotifier() extends _$LibrarySelectionNotifier {
   //
   @override
   LibrarySelection build() => const LibrarySelection.empty();

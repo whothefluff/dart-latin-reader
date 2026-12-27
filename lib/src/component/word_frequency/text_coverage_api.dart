@@ -24,11 +24,10 @@ Future<TextCoverage> textCoverage(
   return await GetTextCoverageUseCase(repo, workIds, basis).invoke();
 }
 
-class WordFrequencyRepository implements IWordFrequencyRepository {
-  WordFrequencyRepository(
-    this._db,
-  );
-
+class WordFrequencyRepository(
+  this._db,
+) implements IWordFrequencyRepository {
+  //
   final WordFrequencyDrift _db;
 
   @override
@@ -49,19 +48,18 @@ class WordFrequencyRepository implements IWordFrequencyRepository {
 
 //interactors
 
-abstract interface class IWordFrequencyRepository {
+abstract interface class IWordFrequencyRepository() {
   //
   Future<TextCoverage> getTextCoverage(WorkIds workIds, CoverageBasis basis);
   //
 }
 
-class GetTextCoverageUseCase implements IGetTextCoverageUseCase {
-  GetTextCoverageUseCase(
-    this._repository,
-    this._workIds,
-    this._basis,
-  );
-
+class GetTextCoverageUseCase(
+  this._repository,
+  this._workIds,
+  this._basis,
+) implements IGetTextCoverageUseCase {
+  //
   final IWordFrequencyRepository _repository;
   final WorkIds _workIds;
   final CoverageBasis _basis;
@@ -73,14 +71,14 @@ class GetTextCoverageUseCase implements IGetTextCoverageUseCase {
 
 //domain
 
-abstract interface class IGetTextCoverageUseCase {
+abstract interface class IGetTextCoverageUseCase() {
   //
   Future<TextCoverage> invoke();
   //
 }
 
 /// Lemma bounds use the available analyses; units without candidates stay uncovered.
-enum CoverageBasis {
+enum CoverageBasis() {
   form,
   macronForm,
 
@@ -93,13 +91,12 @@ enum CoverageBasis {
 
 /// Units covered by all items occurring at least [minOccurrences] times.
 @immutable
-class TextCoverageStep {
+class const TextCoverageStep({
   // nullable: drift types the SUM/MAX/MIN behind both columns as nullable
-  const TextCoverageStep({
-    required int? minOccurrences,
-    required int? coveredUnits,
-  }) : minOccurrences = minOccurrences ?? 0,
-       coveredUnits = coveredUnits ?? 0;
+  required int? minOccurrences,
+  required int? coveredUnits,
+}) {
+  this : minOccurrences = minOccurrences ?? 0, coveredUnits = coveredUnits ?? 0;
 
   final int minOccurrences;
   final int coveredUnits;
@@ -122,11 +119,13 @@ class TextCoverageStep {
 
 /// Cumulative text coverage, with equally frequent items included together.
 @immutable
-class TextCoverage {
-  TextCoverage({
-    required Iterable<TextCoverageStep> steps,
-    required this.totalUnits,
-  }) : _steps = List.unmodifiable(steps.sortedBy<num>((s) => s.minOccurrences));
+// Wrong report: the initializer of _steps is no constant
+// ignore: prefer_const_constructors_in_immutables
+class TextCoverage({
+  required Iterable<TextCoverageStep> steps,
+  required this.totalUnits,
+}) {
+  this : _steps = List.unmodifiable(steps.sortedBy<num>((s) => s.minOccurrences));
 
   final List<TextCoverageStep> _steps;
 

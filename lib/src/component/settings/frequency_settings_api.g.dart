@@ -41,7 +41,7 @@ final class FrequencyViewSettingsNotifierProvider
 }
 
 String _$frequencyViewSettingsNotifierHash() =>
-    r'cf15802dff82e799d2d3c92b1bf595449b8e8ad1';
+    r'036fb660ebb057ecc2d6b2d014b788a49ef701c7';
 
 /// Deliberately separate from [FrequencyFilterSettingsNotifier]
 

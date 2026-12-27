@@ -3,9 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../logger.dart';
 
 /// Logs each provider's creation, changes of state and disposal at fine level, without values.
-final class ProviderLifecycleLogger extends ProviderObserver {
-  const ProviderLifecycleLogger();
-
+final class const ProviderLifecycleLogger() extends ProviderObserver {
+  //
   @override
   void didAddProvider(
     ProviderObserverContext context,

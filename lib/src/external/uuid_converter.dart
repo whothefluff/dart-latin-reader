@@ -5,9 +5,8 @@ import 'package:drift/drift.dart' show TypeConverter;
 //infrastructure
 
 /// Stores a UUID's text as its 16 bytes
-class UuidConverter extends TypeConverter<String, Uint8List> {
-  const UuidConverter();
-
+class const UuidConverter() extends TypeConverter<String, Uint8List> {
+  //
   @override
   String fromSql(Uint8List fromDb) => _inUuidGroups(
     fromDb.map((byte) => byte.toRadixString(16).padLeft(2, '0')).join(),

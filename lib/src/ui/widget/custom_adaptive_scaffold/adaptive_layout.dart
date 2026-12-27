@@ -10,7 +10,7 @@ import 'adaptive_scaffold.dart';
 import 'breakpoints.dart';
 import 'slot_layout.dart';
 
-enum _SlotIds {
+enum _SlotIds() {
   primaryNavigation,
   secondaryNavigation,
   topNavigation,
@@ -109,22 +109,22 @@ enum _SlotIds {
 ///    customizability. and holds a preset of animations and helper builders.
 ///  * [Design Doc](https://flutter.dev/go/adaptive-layout-foldables).
 ///  * [Material Design 3 Specifications](https://m3.material.io/foundations/adaptive-design/overview).
-class AdaptiveLayout extends StatefulWidget {
+class const AdaptiveLayout({
+  super.key,
+  this.topNavigation,
+  this.primaryNavigation,
+  this.secondaryNavigation,
+  this.bottomNavigation,
+  this.body,
+  this.secondaryBody,
+  this.bodyRatio,
+  this.transitionDuration = const Duration(seconds: 1),
+  this.internalAnimations = true,
+  this.animateInitialLayout = true,
+  this.bodyOrientation = Axis.horizontal,
+}) extends StatefulWidget {
   /// Creates a const [AdaptiveLayout] widget.
-  const AdaptiveLayout({
-    super.key,
-    this.topNavigation,
-    this.primaryNavigation,
-    this.secondaryNavigation,
-    this.bottomNavigation,
-    this.body,
-    this.secondaryBody,
-    this.bodyRatio,
-    this.transitionDuration = const Duration(seconds: 1),
-    this.internalAnimations = true,
-    this.animateInitialLayout = true,
-    this.bodyOrientation = Axis.horizontal,
-  });
+  this;
 
   /// The slot placed on the beginning side of the app window.
   ///
@@ -212,7 +212,7 @@ class AdaptiveLayout extends StatefulWidget {
   //
 }
 
-class _AdaptiveLayoutState extends State<AdaptiveLayout> with TickerProviderStateMixin {
+class _AdaptiveLayoutState() extends State<AdaptiveLayout> with TickerProviderStateMixin {
   //
   late AnimationController _controller;
   late final _sizeAnimation = CurvedAnimation(
@@ -363,20 +363,20 @@ class _AdaptiveLayoutState extends State<AdaptiveLayout> with TickerProviderStat
 
 /// The delegate responsible for laying out the slots in their correct
 /// positions.
-class _AdaptiveLayoutDelegate extends MultiChildLayoutDelegate {
-  _AdaptiveLayoutDelegate({
-    required this.slots,
-    required this.chosenWidgets,
-    required this.slotSizes,
-    required this.controller,
-    required this.bodyRatio,
-    required this.isAnimating,
-    required this.internalAnimations,
-    required this.bodyOrientation,
-    required this.textDirection,
-    required this.sizeAnimation,
-    this.hinge,
-  }) : super(relayout: controller);
+class _AdaptiveLayoutDelegate({
+  required this.slots,
+  required this.chosenWidgets,
+  required this.slotSizes,
+  required this.controller,
+  required this.bodyRatio,
+  required this.isAnimating,
+  required this.internalAnimations,
+  required this.bodyOrientation,
+  required this.textDirection,
+  required this.sizeAnimation,
+  this.hinge,
+}) extends MultiChildLayoutDelegate {
+  this : super(relayout: controller);
 
   final Map<String, SlotLayout?> slots;
   final Map<String, SlotLayoutConfig?> chosenWidgets;

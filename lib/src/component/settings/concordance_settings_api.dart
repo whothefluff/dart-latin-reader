@@ -9,7 +9,7 @@ part 'concordance_settings_api.g.dart';
 //infrastructure
 
 @Riverpod(keepAlive: true)
-class ConcordanceSettingsNotifier extends _$ConcordanceSettingsNotifier {
+class ConcordanceSettingsNotifier() extends _$ConcordanceSettingsNotifier {
   //
   static const _prefix = 'concordance.';
   static const _pageSize = '${_prefix}pageSize';
@@ -52,11 +52,9 @@ class ConcordanceSettingsNotifier extends _$ConcordanceSettingsNotifier {
 
 /// How the concordance's hits are read. What is searched is the query's
 @immutable
-class ConcordanceSettings {
-  const ConcordanceSettings({
-    required this.pageSize,
-  });
-
+class const ConcordanceSettings({
+  required this.pageSize,
+}) {
   const ConcordanceSettings.defaults()
     : this(
         pageSize: _defaultPageSize,

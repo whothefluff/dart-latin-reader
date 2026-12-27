@@ -77,11 +77,10 @@ const pagesWithoutNavBar = ['/library/reader/:workId'];
 const List<String> pagesWithoutNavRail = [...pagesWithoutNavBar];
 
 @TypedGoRoute<SettingsRoute>(path: '/settings/:tab')
-class SettingsRoute extends GoRouteData with $SettingsRoute {
-  const SettingsRoute({
-    this.tab = 'general',
-  });
-
+class const SettingsRoute({
+  this.tab = 'general',
+}) extends GoRouteData with $SettingsRoute {
+  //
   final String tab;
 
   @override
@@ -149,36 +148,23 @@ class SettingsRoute extends GoRouteData with $SettingsRoute {
 /// primarily as a type definition which is why the [builder] method is not
 /// redefined. The actual shell route behavior is handled explicitly in the
 /// router configuration using [StatefulShellRoute.indexedStack]
-class MainRoute extends StatefulShellRouteData {
-  const MainRoute();
-}
+class const MainRoute() extends StatefulShellRouteData;
 
-class LibraryBranch extends StatefulShellBranchData {
-  const LibraryBranch();
-}
+class const LibraryBranch() extends StatefulShellBranchData;
 
-class DictionariesBranch extends StatefulShellBranchData {
-  const DictionariesBranch();
-}
+class const DictionariesBranch() extends StatefulShellBranchData;
 
-class WordFrequencyBranch extends StatefulShellBranchData {
-  const WordFrequencyBranch();
-}
+class const WordFrequencyBranch() extends StatefulShellBranchData;
 
-class MorphologyBranch extends StatefulShellBranchData {
-  const MorphologyBranch();
-}
+class const MorphologyBranch() extends StatefulShellBranchData;
 
-class ConcordanceBranch extends StatefulShellBranchData {
-  const ConcordanceBranch();
-}
+class const ConcordanceBranch() extends StatefulShellBranchData;
 
 /// Redirects to the authors or works list, whichever the user chose last.
 ///
 /// It has no page
-class LibraryRoute extends GoRouteData with $LibraryRoute {
-  const LibraryRoute();
-
+class const LibraryRoute() extends GoRouteData with $LibraryRoute {
+  //
   @override
   Future<String?> redirect(context, state) async {
     final settings = await ProviderScope.containerOf(
@@ -197,19 +183,17 @@ GoRouteData libraryListRoute(LibraryView view) => switch (view) {
   LibraryView.works => const WorksRoute(),
 };
 
-class AuthorsRoute extends GoRouteData with $AuthorsRoute {
-  const AuthorsRoute();
-
+class const AuthorsRoute() extends GoRouteData with $AuthorsRoute {
+  //
   @override
   Widget build(context, state) => const AuthorsPage();
   //
 }
 
-class AuthorDetailsRoute extends GoRouteData with $AuthorDetailsRoute {
-  const AuthorDetailsRoute(
-    this.authorId,
-  );
-
+class const AuthorDetailsRoute(
+  this.authorId,
+) extends GoRouteData with $AuthorDetailsRoute {
+  //
   final String authorId;
 
   @override
@@ -218,12 +202,11 @@ class AuthorDetailsRoute extends GoRouteData with $AuthorDetailsRoute {
 }
 
 /// Work details opened from the author details page
-class AuthorWorkDetailsRoute extends GoRouteData with $AuthorWorkDetailsRoute {
-  const AuthorWorkDetailsRoute(
-    this.authorId,
-    this.workId,
-  );
-
+class const AuthorWorkDetailsRoute(
+  this.authorId,
+  this.workId,
+) extends GoRouteData with $AuthorWorkDetailsRoute {
+  //
   final String authorId;
   final String workId;
 
@@ -232,20 +215,18 @@ class AuthorWorkDetailsRoute extends GoRouteData with $AuthorWorkDetailsRoute {
   //
 }
 
-class WorksRoute extends GoRouteData with $WorksRoute {
-  const WorksRoute();
-
+class const WorksRoute() extends GoRouteData with $WorksRoute {
+  //
   @override
   Widget build(context, state) => const WorksPage();
   //
 }
 
 /// Work details opened from anywhere except the author details page.
-class WorkDetailsRoute extends GoRouteData with $WorkDetailsRoute {
-  const WorkDetailsRoute(
-    this.workId,
-  );
-
+class const WorkDetailsRoute(
+  this.workId,
+) extends GoRouteData with $WorkDetailsRoute {
+  //
   final String workId;
 
   @override
@@ -253,13 +234,12 @@ class WorkDetailsRoute extends GoRouteData with $WorkDetailsRoute {
   //
 }
 
-class ReaderRoute extends GoRouteData with $ReaderRoute {
-  const ReaderRoute(
-    this.workId, {
-    this.startingPoint,
-    this.highlights = const [],
-  });
-
+class const ReaderRoute(
+  this.workId, {
+  this.startingPoint,
+  this.highlights = const [],
+}) extends GoRouteData with $ReaderRoute {
+  //
   final String workId;
 
   /// Where the first page starts at.
@@ -281,19 +261,17 @@ class ReaderRoute extends GoRouteData with $ReaderRoute {
   //
 }
 
-class DictionariesRoute extends GoRouteData with $DictionariesRoute {
-  const DictionariesRoute();
-
+class const DictionariesRoute() extends GoRouteData with $DictionariesRoute {
+  //
   @override
   Page<void> buildPage(context, state) => const MaterialPage(child: DictionariesPage());
   //
 }
 
-class DictionaryEntriesRoute extends GoRouteData with $DictionaryEntriesRoute {
-  const DictionaryEntriesRoute(
-    this.dictionaryId,
-  );
-
+class const DictionaryEntriesRoute(
+  this.dictionaryId,
+) extends GoRouteData with $DictionaryEntriesRoute {
+  //
   final String dictionaryId;
 
   @override
@@ -301,12 +279,11 @@ class DictionaryEntriesRoute extends GoRouteData with $DictionaryEntriesRoute {
   //
 }
 
-class DictionaryEntryRoute extends GoRouteData with $DictionaryEntryRoute {
-  const DictionaryEntryRoute(
-    this.dictionaryId,
-    this.entryKey,
-  );
-
+class const DictionaryEntryRoute(
+  this.dictionaryId,
+  this.entryKey,
+) extends GoRouteData with $DictionaryEntryRoute {
+  //
   final String dictionaryId;
   final String entryKey;
 
@@ -316,20 +293,18 @@ class DictionaryEntryRoute extends GoRouteData with $DictionaryEntryRoute {
   //
 }
 
-class WordFrequencyRoute extends GoRouteData with $WordFrequencyRoute {
-  const WordFrequencyRoute();
-
+class const WordFrequencyRoute() extends GoRouteData with $WordFrequencyRoute {
+  //
   @override
   Widget build(context, state) => const WordFrequencyPage();
   //
 }
 
 /// The picked analyses are part of the location, so leaving them is going to the clean search
-class MorphologicalSearchRoute extends GoRouteData with $MorphologicalSearchRoute {
-  const MorphologicalSearchRoute({
-    @TypedQueryParameter(encoder: _keysToJson, decoder: AnalysisKeys.fromJson) this.keys,
-  });
-
+class const MorphologicalSearchRoute({
+  @TypedQueryParameter(encoder: _keysToJson, decoder: AnalysisKeys.fromJson) this.keys,
+}) extends GoRouteData with $MorphologicalSearchRoute {
+  //
   /// The analyses shown. Null before a form is picked
   final AnalysisKeys? keys;
 
@@ -338,12 +313,11 @@ class MorphologicalSearchRoute extends GoRouteData with $MorphologicalSearchRout
   //
 }
 
-class MorphologicalDataRoute extends GoRouteData with $MorphologicalDataRoute {
-  const MorphologicalDataRoute(
-    // It converts a part of the path too, despite its name
-    @TypedQueryParameter(encoder: _keysToJson, decoder: AnalysisKeys.fromJson) this.keys,
-  );
-
+class const MorphologicalDataRoute(
+  // It converts a part of the path too, despite its name
+  @TypedQueryParameter(encoder: _keysToJson, decoder: AnalysisKeys.fromJson) this.keys,
+) extends GoRouteData with $MorphologicalDataRoute {
+  //
   final AnalysisKeys keys;
 
   @override
@@ -353,11 +327,10 @@ class MorphologicalDataRoute extends GoRouteData with $MorphologicalDataRoute {
 
 /// The Concordance tab's first page (the search).
 /// The searches themselves are part of [ConcordanceHitsRoute].
-class ConcordanceRoute extends GoRouteData with $ConcordanceRoute {
-  const ConcordanceRoute({
-    @TypedQueryParameter(encoder: _queryToJson, decoder: ConcordanceQuery.fromJson) this.search,
-  });
-
+class const ConcordanceRoute({
+  @TypedQueryParameter(encoder: _queryToJson, decoder: ConcordanceQuery.fromJson) this.search,
+}) extends GoRouteData with $ConcordanceRoute {
+  //
   /// The query to fill the form with.
   /// Null for a blank one
   final ConcordanceQuery? search;
@@ -367,14 +340,13 @@ class ConcordanceRoute extends GoRouteData with $ConcordanceRoute {
   //
 }
 
-class ConcordanceHitsRoute extends GoRouteData with $ConcordanceHitsRoute {
-  const ConcordanceHitsRoute({
-    @TypedQueryParameter(encoder: _queryToJson, decoder: ConcordanceQuery.fromJson)
-    required this.search,
-    this.offset = 0,
-    this.locked = true,
-  });
-
+class const ConcordanceHitsRoute({
+  @TypedQueryParameter(encoder: _queryToJson, decoder: ConcordanceQuery.fromJson)
+  required this.search,
+  this.offset = 0,
+  this.locked = true,
+}) extends GoRouteData with $ConcordanceHitsRoute {
+  //
   final ConcordanceQuery search;
 
   final int offset;

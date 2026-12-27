@@ -18,11 +18,10 @@ Future<int> readingStart(Ref ref, String workId, int tokenIndex) async {
   return await GetReadingStartUseCase(repo, workId, tokenIndex).invoke();
 }
 
-class LibraryRepository implements ILibraryRepository {
-  LibraryRepository(
-    this._db,
-  );
-
+class LibraryRepository(
+  this._db,
+) implements ILibraryRepository {
+  //
   final LibraryDrift _db;
 
   @override
@@ -40,19 +39,18 @@ class LibraryRepository implements ILibraryRepository {
 
 //interactors
 
-abstract interface class ILibraryRepository {
+abstract interface class ILibraryRepository() {
   //
   Future<int> getReadingStart(String workId, int tokenIndex);
   //
 }
 
-class GetReadingStartUseCase implements IGetReadingStartUseCase {
-  GetReadingStartUseCase(
-    this._repository,
-    this._workId,
-    this._tokenIndex,
-  );
-
+class GetReadingStartUseCase(
+  this._repository,
+  this._workId,
+  this._tokenIndex,
+) implements IGetReadingStartUseCase {
+  //
   final ILibraryRepository _repository;
   final String _workId;
   final int _tokenIndex;
@@ -64,7 +62,7 @@ class GetReadingStartUseCase implements IGetReadingStartUseCase {
 
 //domain
 
-abstract interface class IGetReadingStartUseCase {
+abstract interface class IGetReadingStartUseCase() {
   //
   Future<int> invoke();
   //

@@ -33,11 +33,10 @@ import '../settings/settings_shell_page.dart' show SettingsTab;
 
 const _controlBorderRadius = BorderRadius.all(Radius.circular(8));
 
-class WordFrequencyPage extends ConsumerWidget {
-  const WordFrequencyPage({
-    super.key,
-  });
-
+class const WordFrequencyPage({
+  super.key,
+}) extends ConsumerWidget {
+  //
   static const filterKey = Key('wordFrequency.filter');
 
   @override
@@ -68,11 +67,10 @@ class WordFrequencyPage extends ConsumerWidget {
   //
 }
 
-class _WordFrequencyBody extends ConsumerWidget {
-  const _WordFrequencyBody({
-    required this.filter,
-  });
-
+class const _WordFrequencyBody({
+  required this.filter,
+}) extends ConsumerWidget {
+  //
   final FrequencyFilter filter;
 
   @override
@@ -104,12 +102,11 @@ class _WordFrequencyBody extends ConsumerWidget {
   //
 }
 
-class _FilterSummaryBar extends ConsumerWidget {
-  const _FilterSummaryBar({
-    super.key,
-    required this.layout,
-  });
-
+class const _FilterSummaryBar({
+  super.key,
+  required this.layout,
+}) extends ConsumerWidget {
+  //
   final _Layout layout;
 
   @override
@@ -210,13 +207,12 @@ String _selectionSummary(LibrarySelection selection, NumberFormat count) {
 /// What [_FilterSheet] hands back when the user is done with it
 typedef _FilterEdit = ({LibrarySelection selection, FrequencyFilterSettings settings});
 
-class _FilterSheet extends StatefulWidget {
-  const _FilterSheet({
-    required this.catalog,
-    required this.selection,
-    required this.settings,
-  });
-
+class const _FilterSheet({
+  required this.catalog,
+  required this.selection,
+  required this.settings,
+}) extends StatefulWidget {
+  //
   final LibraryCatalog catalog;
   final LibrarySelection selection;
   final FrequencyFilterSettings settings;
@@ -226,7 +222,7 @@ class _FilterSheet extends StatefulWidget {
   //
 }
 
-class _FilterSheetState extends State<_FilterSheet> {
+class _FilterSheetState() extends State<_FilterSheet> {
   //
 
   /// The first is the default (see [FrequencyFilterSettings])
@@ -329,12 +325,11 @@ class _FilterSheetState extends State<_FilterSheet> {
 }
 
 /// Opens the [LibraryFilterDialog] from a dropdown-style field
-class _LibraryFilterField extends StatelessWidget {
-  const _LibraryFilterField({
-    required this.summary,
-    required this.onTap,
-  });
-
+class const _LibraryFilterField({
+  required this.summary,
+  required this.onTap,
+}) extends StatelessWidget {
+  //
   final String summary;
 
   /// Null while the catalog is loading
@@ -363,12 +358,11 @@ class _LibraryFilterField extends StatelessWidget {
 /// One row of options: [start] stays left and [end] stays right.
 ///
 /// If they no longer fit side by side, [end] wraps below [start].
-class _OptionRow extends StatelessWidget {
-  const _OptionRow({
-    required this.start,
-    required this.end,
-  });
-
+class const _OptionRow({
+  required this.start,
+  required this.end,
+}) extends StatelessWidget {
+  //
   final Widget start;
   final Widget end;
 
@@ -384,14 +378,13 @@ class _OptionRow extends StatelessWidget {
 }
 
 /// Checkbox with a tappable label
-class _LabeledCheckbox extends StatelessWidget {
-  const _LabeledCheckbox({
-    required this.label,
-    required this.value,
-    required this.onChanged,
-    this.disabledReason,
-  });
-
+class const _LabeledCheckbox({
+  required this.label,
+  required this.value,
+  required this.onChanged,
+  this.disabledReason,
+}) extends StatelessWidget {
+  //
   final String label;
   final bool value;
 
@@ -433,10 +426,11 @@ class _LabeledCheckbox extends StatelessWidget {
   //
 }
 
-class _Formats {
-  _Formats(
-    Locale locale,
-  ) : count = NumberFormat.decimalPattern(locale.toString()),
+class _Formats(
+  Locale locale,
+) {
+  this
+    : count = NumberFormat.decimalPattern(locale.toString()),
       _percentage = NumberFormat.decimalPercentPattern(locale: locale.toString(), decimalDigits: 1);
 
   final NumberFormat count;
@@ -452,13 +446,12 @@ class _Formats {
   //
 }
 
-class _ReportView extends ConsumerWidget {
-  const _ReportView({
-    required this.filter,
-    required this.report,
-    required this.layout,
-  });
-
+class const _ReportView({
+  required this.filter,
+  required this.report,
+  required this.layout,
+}) extends ConsumerWidget {
+  //
   final FrequencyFilter filter;
   final EnrichedFrequencyReport report;
   final _Layout layout;
@@ -572,14 +565,13 @@ class _ReportView extends ConsumerWidget {
 /// The centered notes between the filters and the table.
 ///
 /// Hidden when [FrequencySettings.showSummary] is off
-class _ReportSummary extends StatelessWidget {
-  const _ReportSummary({
-    required this.filter,
-    required this.report,
-    required this.formats,
-    required this.layout,
-  });
-
+class const _ReportSummary({
+  required this.filter,
+  required this.report,
+  required this.formats,
+  required this.layout,
+}) extends StatelessWidget {
+  //
   final FrequencyFilter filter;
   final EnrichedFrequencyReport report;
   final _Formats formats;
@@ -680,12 +672,12 @@ class _ReportSummary extends StatelessWidget {
 }
 
 /// Responsive report geometry based on the scaffold's [Breakpoints]
-class _Layout {
-  _Layout.of(
-    BuildContext context, {
-    required this.groupByLemma,
-    required this.narrowLemmaCoverage,
-  }) : _withRail = Breakpoints.mediumAndUp.isActive(context);
+class _Layout.of(
+  BuildContext context, {
+  required this.groupByLemma,
+  required this.narrowLemmaCoverage,
+}) {
+  this : _withRail = Breakpoints.mediumAndUp.isActive(context);
 
   final bool groupByLemma;
 
@@ -729,13 +721,12 @@ class _Layout {
   //
 }
 
-class _TableHeader extends StatelessWidget {
-  const _TableHeader({
-    required this.layout,
-    required this.ascending,
-    required this.onToggleOrder,
-  });
-
+class const _TableHeader({
+  required this.layout,
+  required this.ascending,
+  required this.onToggleOrder,
+}) extends StatelessWidget {
+  //
   final _Layout layout;
 
   /// Rows are always sorted by COUNT
@@ -830,17 +821,16 @@ class _TableHeader extends StatelessWidget {
   //
 }
 
-class _TableRow extends StatelessWidget {
-  const _TableRow({
-    required this.layout,
-    required this.formats,
-    required this.rank,
-    required this.row,
-    required this.coverage,
-    required this.certainCoverage,
-    required this.onTap,
-  });
-
+class const _TableRow({
+  required this.layout,
+  required this.formats,
+  required this.rank,
+  required this.row,
+  required this.coverage,
+  required this.certainCoverage,
+  required this.onTap,
+}) extends StatelessWidget {
+  //
   final _Layout layout;
   final _Formats formats;
   final int rank;
@@ -915,11 +905,10 @@ class _TableRow extends StatelessWidget {
 /// Blocks pointer events while [child] is only partly visible in the viewport
 ///
 /// This prevents clipped table rows from reacting to hover or taps
-class _PointerWhenFullyVisible extends StatefulWidget {
-  const _PointerWhenFullyVisible({
-    required this.child,
-  });
-
+class const _PointerWhenFullyVisible({
+  required this.child,
+}) extends StatefulWidget {
+  //
   final Widget child;
 
   @override
@@ -927,7 +916,7 @@ class _PointerWhenFullyVisible extends StatefulWidget {
   //
 }
 
-class _PointerWhenFullyVisibleState extends State<_PointerWhenFullyVisible> {
+class _PointerWhenFullyVisibleState() extends State<_PointerWhenFullyVisible> {
   //
   ScrollableState? _scrollable;
   ScrollPosition? _position;
@@ -1002,20 +991,19 @@ class _PointerWhenFullyVisibleState extends State<_PointerWhenFullyVisible> {
 /// One line for the header and every row, so the columns line up.
 ///
 /// Cells share the first baseline; a null [lemma], [certain] or [single] hides that column
-class _TableLine extends StatelessWidget {
-  const _TableLine({
-    required this.layout,
-    required this.rank,
-    required this.main,
-    required this.lemma,
-    required this.coverage,
-    required this.certain,
-    required this.single,
-    required this.count,
-    this.verticalPadding = rowPadding,
-    this.countOverhang = 0,
-  });
-
+class const _TableLine({
+  required this.layout,
+  required this.rank,
+  required this.main,
+  required this.lemma,
+  required this.coverage,
+  required this.certain,
+  required this.single,
+  required this.count,
+  this.verticalPadding = rowPadding,
+  this.countOverhang = 0,
+}) extends StatelessWidget {
+  //
   final _Layout layout;
   final Widget rank;
 
@@ -1074,7 +1062,11 @@ class _TableLine extends StatelessWidget {
   //
 }
 
-enum _RowDestination { morphology, dictionary, concordance }
+enum _RowDestination() {
+  morphology,
+  dictionary,
+  concordance,
+}
 
 /// Returns the row's form, or its lemma's label when grouping by lemma.
 String _rowLabel(EnrichedFrequencyRow row) => switch (row.base) {

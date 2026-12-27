@@ -16,7 +16,11 @@ import 'semivowel_search.dart';
 /// The searches bind [query]. Searches without an index (library, dictionaries) find the text as
 /// typed, anywhere, and don't use this
 @immutable
-class SearchTerm {
+class const SearchTerm._({
+  required this._text,
+  required this.useLike,
+  required this.hasMacrons,
+}) {
   factory SearchTerm(String text) {
     final trimmed = text.trim();
     final unquoted = _quoted.firstMatch(trimmed)?[2] ?? trimmed;
@@ -27,12 +31,6 @@ class SearchTerm {
       hasMacrons: trimmed.contains(_macrons),
     );
   }
-
-  const SearchTerm._({
-    required this._text,
-    required this.useLike,
-    required this.hasMacrons,
-  });
 
   /// The `LIKE` pattern if [useLike], otherwise the text to find anywhere
   final String _text;

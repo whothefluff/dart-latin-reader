@@ -13,7 +13,15 @@ import 'concordance_query.dart';
 /// The query only compares: typed text is normalized here, into every
 /// spelling the match columns can have for it
 @immutable
-class ConcordanceParameters {
+class const ConcordanceParameters._({
+  required this.works,
+  required this.phrase,
+  required this.fromIdx,
+  required this.toIdx,
+  required this.isTitleValues,
+  required this.sortNeighbour,
+  required this._workCount,
+}) {
   /// [workIds] in the order of the hits, never empty
   factory ConcordanceParameters.of(
     ConcordanceQuery query,
@@ -50,16 +58,6 @@ class ConcordanceParameters {
     );
   }
 
-  const ConcordanceParameters._({
-    required this.works,
-    required this.phrase,
-    required this.fromIdx,
-    required this.toIdx,
-    required this.isTitleValues,
-    required this.sortNeighbour,
-    required this._workCount,
-  });
-
   /// JSON array of work IDs
   final String works;
 
@@ -89,12 +87,11 @@ class ConcordanceParameters {
 }
 
 @immutable
-class SpellingsWithSemivowels {
-  const SpellingsWithSemivowels(
-    this._spellings,
-    this._semivowelSearchRules,
-  );
-
+class const SpellingsWithSemivowels(
+  this._spellings,
+  this._semivowelSearchRules,
+) {
+  //
   static const none = SpellingsWithSemivowels(
     {},
     SemivowelSearchRules(iFindsJ: false, uFindsV: false),

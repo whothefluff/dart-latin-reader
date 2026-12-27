@@ -15,7 +15,7 @@ part 'general_settings_api.g.dart';
 ///
 /// It uses the [SettingsRepository] to persist these settings
 @Riverpod(keepAlive: true)
-class GeneralSettingsNotifier extends _$GeneralSettingsNotifier {
+class GeneralSettingsNotifier() extends _$GeneralSettingsNotifier {
   //
   static const _theme = 'app.themeMode';
   static const _accentColor = 'app.accentColor';
@@ -80,13 +80,11 @@ class GeneralSettingsNotifier extends _$GeneralSettingsNotifier {
 
 /// Holds the global app settings that dictate the app's overall behavior and appearance.
 @immutable
-class GeneralSettings {
-  const GeneralSettings({
-    required this.themeMode,
-    required this.accentColor,
-    required this.semivowelSearchRules,
-  });
-
+class const GeneralSettings({
+  required this.themeMode,
+  required this.accentColor,
+  required this.semivowelSearchRules,
+}) {
   const GeneralSettings.defaults()
     : this(
         themeMode: _defaultThemeMode,

@@ -21,11 +21,10 @@ Future<WorkIndex> workIndex(Ref ref, String work) async {
   return await GetWorkIndexUseCase(repo, work).invoke();
 }
 
-class LibraryRepository implements ILibraryRepository {
-  LibraryRepository(
-    this._db,
-  );
-
+class LibraryRepository(
+  this._db,
+) implements ILibraryRepository {
+  //
   final LibraryDrift _db;
 
   @override
@@ -40,18 +39,17 @@ class LibraryRepository implements ILibraryRepository {
 
 //interactors
 
-abstract interface class ILibraryRepository {
+abstract interface class ILibraryRepository() {
   //
   Future<WorkIndex> getWorkIndexOf(String work);
   //
 }
 
-class GetWorkIndexUseCase implements IGetWorkIndexUseCase {
-  GetWorkIndexUseCase(
-    this._repository,
-    this._work,
-  );
-
+class GetWorkIndexUseCase(
+  this._repository,
+  this._work,
+) implements IGetWorkIndexUseCase {
+  //
   final ILibraryRepository _repository;
   final String _work;
 
@@ -62,7 +60,7 @@ class GetWorkIndexUseCase implements IGetWorkIndexUseCase {
 
 //domain
 
-abstract interface class IGetWorkIndexUseCase {
+abstract interface class IGetWorkIndexUseCase() {
   //
   Future<WorkIndex> invoke();
   //
@@ -71,23 +69,21 @@ abstract interface class IGetWorkIndexUseCase {
 /// A book, poem, prologue, epilogue, chapter, act, scene, letter or oration of a work, or a section
 /// outside a chapter or a letter
 @immutable
-class WorkIndexEntry {
-  const WorkIndexEntry({
-    required this.workId,
-    required this.node,
-    required this.parent,
-    required this.depth,
-    required this.typ,
-    required this.cnt,
-    required this.fromIndex,
-    required this.toIndex,
-    required this.editionLabel,
-    required this.title,
-    required this.numeralWordIndexes,
-    required this.startReference,
-    required this.endReference,
-  });
-
+class const WorkIndexEntry({
+  required this.workId,
+  required this.node,
+  required this.parent,
+  required this.depth,
+  required this.typ,
+  required this.cnt,
+  required this.fromIndex,
+  required this.toIndex,
+  required this.editionLabel,
+  required this.title,
+  required this.numeralWordIndexes,
+  required this.startReference,
+  required this.endReference,
+}) {
   WorkIndexEntry.fromSql({
     required String workId,
     required String node,
@@ -224,14 +220,17 @@ extension type const LabelWordIndexes._(UnmodifiableSetView<int> unm)
 /// The tree of a work's books, poems, prologues, epilogues, chapters, acts, scenes, letters and
 /// orations, and of its sections outside a chapter or a letter
 @immutable
-class WorkIndex {
+// Wrong report: the initializers of _byNode and _children are no constants
+// ignore: prefer_const_constructors_in_immutables
+class WorkIndex._(
+  this.entries,
+) {
   WorkIndex(
     Iterable<WorkIndexEntry> source,
   ) : this._(UnmodifiableListView(source.toList(growable: false)));
 
-  WorkIndex._(
-    this.entries,
-  ) : _byNode = Map.fromEntries(entries.map((entry) => MapEntry(entry.node, entry))),
+  this
+    : _byNode = Map.fromEntries(entries.map((entry) => MapEntry(entry.node, entry))),
       _children = groupBy(entries, (entry) => entry.parent);
 
   /// Every entry in reading order

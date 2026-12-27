@@ -5,17 +5,16 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// The bar remains focusable normally, including through keyboard navigation
 /// on desktop.
-class KeyboardClosingSearchBar extends StatefulWidget {
-  const KeyboardClosingSearchBar({
-    super.key,
-    this.searchController,
-    this.barHintText,
-    this.isFullScreen,
-    this.barTrailing,
-    this.viewBuilder,
-    required this.suggestionsBuilder,
-  });
-
+class const KeyboardClosingSearchBar({
+  super.key,
+  this.searchController,
+  this.barHintText,
+  this.isFullScreen,
+  this.barTrailing,
+  this.viewBuilder,
+  required this.suggestionsBuilder,
+}) extends StatefulWidget {
+  //
   final SearchController? searchController;
   final String? barHintText;
   final bool? isFullScreen;
@@ -28,7 +27,7 @@ class KeyboardClosingSearchBar extends StatefulWidget {
   //
 }
 
-class _KeyboardClosingSearchBarState extends State<KeyboardClosingSearchBar> {
+class _KeyboardClosingSearchBarState() extends State<KeyboardClosingSearchBar> {
   //
   final _barFocusNode = FocusNode();
 

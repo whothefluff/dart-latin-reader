@@ -12,11 +12,10 @@ import '../../widget/show_error.dart';
 import '../../widget/show_loading.dart';
 import '../settings/settings_shell_page.dart' show SettingsTab;
 
-class DictionariesPage extends ConsumerWidget {
-  const DictionariesPage({
-    super.key,
-  });
-
+class const DictionariesPage({
+  super.key,
+}) extends ConsumerWidget {
+  //
   @override
   Widget build(context, ref) => SafeBodyScaffold(
     appBar: SearchableAppBar(

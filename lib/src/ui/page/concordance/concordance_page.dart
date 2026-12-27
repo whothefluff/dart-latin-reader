@@ -28,12 +28,11 @@ import 'query_editor.dart';
 ///
 /// Searching goes to [ConcordanceHitsPage], over this page, so back from the
 /// hits comes here to edit their search
-class ConcordancePage extends StatelessWidget {
-  const ConcordancePage({
-    super.key,
-    required this.query,
-  });
-
+class const ConcordancePage({
+  super.key,
+  required this.query,
+}) extends StatelessWidget {
+  //
   /// What the form starts with. Null for a new search
   final ConcordanceQuery? query;
 
@@ -54,14 +53,13 @@ class ConcordancePage extends StatelessWidget {
 ///
 /// The query and the page are part of the route, so a search is always
 /// something to go to: [ConcordanceHitsRoute]
-class ConcordanceHitsPage extends StatelessWidget {
-  const ConcordanceHitsPage({
-    super.key,
-    required this.query,
-    required this.offset,
-    required this.locked,
-  });
-
+class const ConcordanceHitsPage({
+  super.key,
+  required this.query,
+  required this.offset,
+  required this.locked,
+}) extends StatelessWidget {
+  //
   final ConcordanceQuery query;
   final int offset;
   final bool locked;
@@ -79,9 +77,8 @@ class ConcordanceHitsPage extends StatelessWidget {
   //
 }
 
-class _SettingsButton extends StatelessWidget {
-  const _SettingsButton();
-
+class const _SettingsButton() extends StatelessWidget {
+  //
   @override
   Widget build(context) => IconButton(
     tooltip: 'Concordance settings',
@@ -104,11 +101,10 @@ void _search(BuildContext context, ConcordanceQuery query, {int offset = 0, bool
 }
 
 /// The query editor, introduced when the search is a new one
-class _Editor extends StatelessWidget {
-  const _Editor({
-    required this.initial,
-  });
-
+class const _Editor({
+  required this.initial,
+}) extends StatelessWidget {
+  //
   /// Null for a new search
   final ConcordanceQuery? initial;
 
@@ -147,13 +143,12 @@ class _Editor extends StatelessWidget {
   //
 }
 
-class _Results extends ConsumerWidget {
-  const _Results({
-    required this.query,
-    required this.offset,
-    required this.locked,
-  });
-
+class const _Results({
+  required this.query,
+  required this.offset,
+  required this.locked,
+}) extends ConsumerWidget {
+  //
   final ConcordanceQuery query;
   final int offset;
   final bool locked;
@@ -188,14 +183,13 @@ class _Results extends ConsumerWidget {
 }
 
 /// [size] hits from [offset] on
-class _Page extends ConsumerWidget {
-  const _Page({
-    required this.query,
-    required this.offset,
-    required this.size,
-    required this.locked,
-  });
-
+class const _Page({
+  required this.query,
+  required this.offset,
+  required this.size,
+  required this.locked,
+}) extends ConsumerWidget {
+  //
   final ConcordanceQuery query;
   final int offset;
   final int size;
@@ -223,12 +217,11 @@ class _Page extends ConsumerWidget {
 
 /// The searched phrase and scope. Tapping it edits the query (over the hits on
 /// wide windows; back is for editing it alone), or shows it whole when [locked]
-class _QuerySummary extends StatelessWidget {
-  const _QuerySummary({
-    required this.query,
-    required this.locked,
-  });
-
+class const _QuerySummary({
+  required this.query,
+  required this.locked,
+}) extends StatelessWidget {
+  //
   final ConcordanceQuery query;
   final bool locked;
 
@@ -290,14 +283,13 @@ class _QuerySummary extends StatelessWidget {
   //
 }
 
-class _HitList extends ConsumerWidget {
-  const _HitList({
-    required this.query,
-    required this.hits,
-    required this.pageSize,
-    required this.locked,
-  });
-
+class const _HitList({
+  required this.query,
+  required this.hits,
+  required this.pageSize,
+  required this.locked,
+}) extends ConsumerWidget {
+  //
   final ConcordanceQuery query;
   final ConcordanceHits hits;
   final int pageSize;
@@ -431,12 +423,11 @@ double _margin(BuildContext context) => Breakpoints.mediumAndUp.isActive(context
 
 /// The text of a hit, split around its words and spaced like the reader, with
 /// a slash where a line (a verse, a title...) ends, as when quoting verse
-class _HitText {
-  _HitText(
-    this.hit, {
-    required this.showMacrons,
-  });
-
+class _HitText(
+  this.hit, {
+  required this.showMacrons,
+}) {
+  //
   final ConcordanceHit hit;
   final bool showMacrons;
 
@@ -524,12 +515,11 @@ class _HitText {
 
 /// The work (author · title), cut short if needed, then the hit's reference,
 /// always whole
-class _Source extends StatelessWidget {
-  const _Source({
-    required this.work,
-    required this.reference,
-  });
-
+class const _Source({
+  required this.work,
+  required this.reference,
+}) extends StatelessWidget {
+  //
   final String work;
   final String reference;
 
@@ -552,14 +542,13 @@ class _Source extends StatelessWidget {
 
 /// On wide windows: the source, then the hit's words lined up with every other
 /// hit's, the text before them to the left and after them to the right
-class _KwicLine extends StatelessWidget {
-  const _KwicLine({
-    required this.work,
-    required this.hit,
-    required this.text,
-    required this.margin,
-  });
-
+class const _KwicLine({
+  required this.work,
+  required this.hit,
+  required this.text,
+  required this.margin,
+}) extends StatelessWidget {
+  //
   final String work;
   final ConcordanceHit hit;
   final _HitText text;
@@ -626,14 +615,13 @@ class _KwicLine extends StatelessWidget {
 }
 
 /// On narrow windows: the source above a few lines of text around the hit
-class _HitCard extends StatelessWidget {
-  const _HitCard({
-    required this.work,
-    required this.hit,
-    required this.text,
-    required this.margin,
-  });
-
+class const _HitCard({
+  required this.work,
+  required this.hit,
+  required this.text,
+  required this.margin,
+}) extends StatelessWidget {
+  //
   final String work;
   final ConcordanceHit hit;
   final _HitText text;
@@ -679,12 +667,11 @@ class _HitCard extends StatelessWidget {
 }
 
 /// Fades [child] out towards its start or end edge, where the text is cut
-class _FadingEdge extends StatelessWidget {
-  const _FadingEdge({
-    required this.atStart,
-    required this.child,
-  });
-
+class const _FadingEdge({
+  required this.atStart,
+  required this.child,
+}) extends StatelessWidget {
+  //
   final bool atStart;
   final Widget child;
 

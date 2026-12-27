@@ -25,11 +25,10 @@ Future<LemmaChoices> lemmaChoices(Ref ref, String prefix) async {
   return await SearchLemmaChoicesUseCase(repo, prefix).invoke();
 }
 
-class ConcordanceRepository implements IConcordanceRepository {
-  ConcordanceRepository(
-    this._db,
-  );
-
+class ConcordanceRepository(
+  this._db,
+) implements IConcordanceRepository {
+  //
   final ConcordanceDrift _db;
 
   @override
@@ -48,18 +47,17 @@ class ConcordanceRepository implements IConcordanceRepository {
 
 //interactors
 
-abstract interface class IConcordanceRepository {
+abstract interface class IConcordanceRepository() {
   //
   Future<LemmaChoices> searchLemmas(String prefix, int limit);
   //
 }
 
-class SearchLemmaChoicesUseCase implements ISearchLemmaChoicesUseCase {
-  SearchLemmaChoicesUseCase(
-    this._repository,
-    this._prefix,
-  );
-
+class SearchLemmaChoicesUseCase(
+  this._repository,
+  this._prefix,
+) implements ISearchLemmaChoicesUseCase {
+  //
   static const _limit = 30;
 
   final IConcordanceRepository _repository;
@@ -87,7 +85,7 @@ class SearchLemmaChoicesUseCase implements ISearchLemmaChoicesUseCase {
 
 //domain
 
-abstract interface class ISearchLemmaChoicesUseCase {
+abstract interface class ISearchLemmaChoicesUseCase() {
   //
   Future<LemmaChoices> invoke();
   //

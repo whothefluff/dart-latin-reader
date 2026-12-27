@@ -51,7 +51,7 @@ final class FrequencyOffsetNotifierProvider
 }
 
 String _$frequencyOffsetNotifierHash() =>
-    r'7068318e9185e27279a10487c2df68750f3d0990';
+    r'3f4724b83460595122305973c588930196172efc';
 
 /// Tracks the pagination cursor for the word frequency report. Session state only.
 ///

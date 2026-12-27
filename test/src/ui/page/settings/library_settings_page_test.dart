@@ -6,11 +6,10 @@ import 'package:latin_reader/src/component/word_frequency/lookup_frequency_api.d
 import 'package:latin_reader/src/ui/page/settings/library_settings_page.dart';
 import 'package:material_ui/material_ui.dart';
 
-class _InMemoryReader extends ReaderSettingsNotifier {
-  _InMemoryReader(
-    this._initial,
-  );
-
+class _InMemoryReader(
+  this._initial,
+) extends ReaderSettingsNotifier {
+  //
   final ReaderSettings _initial;
 
   @override

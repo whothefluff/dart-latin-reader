@@ -29,12 +29,11 @@ const ({Duration hold, Duration fade}) searchResultHighlight = (
   fade: Duration(milliseconds: 500),
 );
 
-class DictionaryEntriesPage extends ConsumerStatefulWidget {
-  const DictionaryEntriesPage(
-    this.dictionary, {
-    super.key,
-  });
-
+class const DictionaryEntriesPage(
+  this.dictionary, {
+  super.key,
+}) extends ConsumerStatefulWidget {
+  //
   final String dictionary;
 
   @override
@@ -42,7 +41,7 @@ class DictionaryEntriesPage extends ConsumerStatefulWidget {
   //
 }
 
-class _DictionaryEntriesPageState extends ConsumerState<DictionaryEntriesPage> {
+class _DictionaryEntriesPageState() extends ConsumerState<DictionaryEntriesPage> {
   //
 
   /// The entry waiting to be scrolled into view.
@@ -165,17 +164,16 @@ class _DictionaryEntriesPageState extends ConsumerState<DictionaryEntriesPage> {
   //
 }
 
-class ScrollableEntries extends ConsumerStatefulWidget {
-  const ScrollableEntries({
-    super.key,
-    required this.dictId,
-    required this.data,
-    required this.highlighted,
-    required this.scrollController,
-    required this.prototypeKey,
-    required this.onHeightCalculated,
-  });
-
+class const ScrollableEntries({
+  super.key,
+  required this.dictId,
+  required this.data,
+  required this.highlighted,
+  required this.scrollController,
+  required this.prototypeKey,
+  required this.onHeightCalculated,
+}) extends ConsumerStatefulWidget {
+  //
   final String dictId;
   final DictionaryEntries data;
   final Entry? highlighted;
@@ -188,7 +186,7 @@ class ScrollableEntries extends ConsumerStatefulWidget {
   //
 }
 
-class _ScrollableEntriesState extends ConsumerState<ScrollableEntries> {
+class _ScrollableEntriesState() extends ConsumerState<ScrollableEntries> {
   //
   static const _prototypeEntry = Entry(
     dictionary: '',
@@ -279,14 +277,13 @@ Text _entryTitle(Entry entry, TextStyle? titleStyle, TextStyle subtitleStyle) =>
   ),
 );
 
-class AlphabetNavigation extends ConsumerStatefulWidget {
-  const AlphabetNavigation({
-    super.key,
-    required this.dictId,
-    required this.scrollController,
-    required this.getListTileHeight,
-  });
-
+class const AlphabetNavigation({
+  super.key,
+  required this.dictId,
+  required this.scrollController,
+  required this.getListTileHeight,
+}) extends ConsumerStatefulWidget {
+  //
   final String dictId;
   final ScrollController scrollController;
   final double Function() getListTileHeight;
@@ -296,7 +293,7 @@ class AlphabetNavigation extends ConsumerStatefulWidget {
   //
 }
 
-class _AlphabetNavigationState extends ConsumerState<AlphabetNavigation> {
+class _AlphabetNavigationState() extends ConsumerState<AlphabetNavigation> {
   //
   @override
   Widget build(context) => LayoutBuilder(
@@ -337,13 +334,12 @@ class _AlphabetNavigationState extends ConsumerState<AlphabetNavigation> {
   //
 }
 
-class TappableAlphabetSidebar extends StatelessWidget {
-  const TappableAlphabetSidebar(
-    this.alphabet, {
-    super.key,
-    required this.onLetterSelected,
-  });
-
+class const TappableAlphabetSidebar(
+  this.alphabet, {
+  super.key,
+  required this.onLetterSelected,
+}) extends StatelessWidget {
+  //
   final Alphabet alphabet;
   final void Function(String letter) onLetterSelected;
 
@@ -371,14 +367,13 @@ class TappableAlphabetSidebar extends StatelessWidget {
   //
 }
 
-class ScrubbableAlphabetSidebar extends StatefulWidget {
-  const ScrubbableAlphabetSidebar(
-    this.alphabet,
-    this.constraints, {
-    super.key,
-    required this.onLetterSelected,
-  });
-
+class const ScrubbableAlphabetSidebar(
+  this.alphabet,
+  this.constraints, {
+  super.key,
+  required this.onLetterSelected,
+}) extends StatefulWidget {
+  //
   final BoxConstraints constraints;
   final Alphabet alphabet;
   final void Function(String letter) onLetterSelected;
@@ -388,7 +383,7 @@ class ScrubbableAlphabetSidebar extends StatefulWidget {
   //
 }
 
-class _ScrubbableAlphabetSidebarState extends State<ScrubbableAlphabetSidebar> {
+class _ScrubbableAlphabetSidebarState() extends State<ScrubbableAlphabetSidebar> {
   //
   static const double _bubbleSize = 56;
 
@@ -488,13 +483,12 @@ class _ScrubbableAlphabetSidebarState extends State<ScrubbableAlphabetSidebar> {
   //
 }
 
-class AlphabetDropdown extends StatelessWidget {
-  const AlphabetDropdown(
-    this.alphabet, {
-    super.key,
-    required this.onLetterSelected,
-  });
-
+class const AlphabetDropdown(
+  this.alphabet, {
+  super.key,
+  required this.onLetterSelected,
+}) extends StatelessWidget {
+  //
   final Alphabet alphabet;
   final void Function(String letter) onLetterSelected;
 
@@ -551,10 +545,13 @@ const alphabet = Alphabet([
 ]);
 
 /// stupid ass class copied from list_tile.dart because hiding implementation details is so dope
-class _LisTileDefaultsM3 extends ListTileThemeData {
-  _LisTileDefaultsM3(
-    this.context,
-  ) : super(
+// Wrong report: a class with a late final field has no const constructor
+// ignore: prefer_const_constructors_in_immutables
+class _LisTileDefaultsM3(
+  this.context,
+) extends ListTileThemeData {
+  this
+    : super(
         contentPadding: const EdgeInsetsDirectional.only(start: 16.0, end: 24.0),
         minLeadingWidth: 24,
         minVerticalPadding: 8,

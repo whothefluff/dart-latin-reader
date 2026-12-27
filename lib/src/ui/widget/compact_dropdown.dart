@@ -3,14 +3,13 @@ import 'package:material_ui/material_ui.dart';
 import 'choice_menu.dart';
 
 /// Dropdown with the width of its widest label
-class CompactDropdown<T> extends StatelessWidget {
-  const CompactDropdown({
-    super.key,
-    required this.value,
-    required this.labelsByValue,
-    required this._onChanged,
-  });
-
+class const CompactDropdown<T>({
+  super.key,
+  required this.value,
+  required this.labelsByValue,
+  required this._onChanged,
+}) extends StatelessWidget {
+  //
   final T value;
   final Map<T, String> labelsByValue;
 

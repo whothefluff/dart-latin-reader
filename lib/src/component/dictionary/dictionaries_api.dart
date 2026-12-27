@@ -19,11 +19,10 @@ Future<Dictionaries> dictionaries(Ref ref) async {
   return await GetDictionariesUseCase(repo).invoke();
 }
 
-class DictionaryRepository implements IDictionaryRepository {
-  DictionaryRepository(
-    this._db,
-  );
-
+class DictionaryRepository(
+  this._db,
+) implements IDictionaryRepository {
+  //
   final AppDb _db;
 
   @override
@@ -38,17 +37,16 @@ class DictionaryRepository implements IDictionaryRepository {
 
 //interactors
 
-abstract interface class IDictionaryRepository {
+abstract interface class IDictionaryRepository() {
   //
   Future<Dictionaries> getDictionaries();
   //
 }
 
-class GetDictionariesUseCase implements IGetDictionariesUseCase {
-  GetDictionariesUseCase(
-    this._repository,
-  );
-
+class GetDictionariesUseCase(
+  this._repository,
+) implements IGetDictionariesUseCase {
+  //
   final IDictionaryRepository _repository;
 
   @override
@@ -58,7 +56,7 @@ class GetDictionariesUseCase implements IGetDictionariesUseCase {
 
 //domain
 
-abstract interface class IGetDictionariesUseCase {
+abstract interface class IGetDictionariesUseCase() {
   //
   Future<Dictionaries> invoke();
   //
@@ -73,16 +71,15 @@ extension type const Dictionaries._(UnmodifiableListView<Dictionary> unm)
 }
 
 @immutable
-class Dictionary {
-  const Dictionary({
-    required this.id,
-    required this.name,
-    required this.language,
-    required this.publisher,
-    required this.publicationDate,
-    required this.numberOfEntries,
-  });
-
+class const Dictionary({
+  required this.id,
+  required this.name,
+  required this.language,
+  required this.publisher,
+  required this.publicationDate,
+  required this.numberOfEntries,
+}) {
+  //
   final String id;
   final String name;
   final String language;

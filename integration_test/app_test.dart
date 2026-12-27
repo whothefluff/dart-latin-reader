@@ -30,7 +30,7 @@ import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Storage kept in memory, so the tests never change the device's settings.
-class _InMemorySettings implements SettingsRepository {
+class _InMemorySettings() implements SettingsRepository {
   //
   final Map<String, Pref> _values = {};
 

@@ -8,12 +8,11 @@ import 'frequency_settings_page.dart';
 import 'general_settings_page.dart';
 import 'library_settings_page.dart';
 
-class SettingsShellPage extends StatefulWidget {
-  const SettingsShellPage({
-    super.key,
-    required this.tab,
-  });
-
+class const SettingsShellPage({
+  super.key,
+  required this.tab,
+}) extends StatefulWidget {
+  //
   final String tab;
 
   @override
@@ -21,7 +20,7 @@ class SettingsShellPage extends StatefulWidget {
   //
 }
 
-class _SettingsShellPageState extends State<SettingsShellPage> {
+class _SettingsShellPageState() extends State<SettingsShellPage> {
   //
   late int _currentIndex;
   late final List<String> _tabIds;
@@ -200,7 +199,7 @@ class _SettingsShellPageState extends State<SettingsShellPage> {
   //
 }
 
-abstract final class SettingsTab {
+abstract final class SettingsTab() {
   //
   static const general = 'general';
 

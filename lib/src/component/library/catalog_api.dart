@@ -21,11 +21,10 @@ Future<LibraryCatalog> libraryCatalog(Ref ref) async {
   return await GetLibraryCatalogUseCase(repo).invoke();
 }
 
-class LibraryRepository implements ILibraryRepository {
-  LibraryRepository(
-    this._db,
-  );
-
+class LibraryRepository(
+  this._db,
+) implements ILibraryRepository {
+  //
   final LibraryDrift _db;
 
   @override
@@ -61,17 +60,16 @@ class LibraryRepository implements ILibraryRepository {
 
 // interactors
 
-abstract interface class ILibraryRepository {
+abstract interface class ILibraryRepository() {
   //
   Future<LibraryCatalog> getCatalog();
   //
 }
 
-class GetLibraryCatalogUseCase implements IGetLibraryCatalogUseCase {
-  GetLibraryCatalogUseCase(
-    this._repo,
-  );
-
+class GetLibraryCatalogUseCase(
+  this._repo,
+) implements IGetLibraryCatalogUseCase {
+  //
   final ILibraryRepository _repo;
 
   @override
@@ -81,20 +79,19 @@ class GetLibraryCatalogUseCase implements IGetLibraryCatalogUseCase {
 
 // domain
 
-abstract interface class IGetLibraryCatalogUseCase {
+abstract interface class IGetLibraryCatalogUseCase() {
   //
   Future<LibraryCatalog> invoke();
   //
 }
 
 @immutable
-class CatalogWork {
-  const CatalogWork({
-    required this.id,
-    required this.name,
-    this.abbreviations = const [],
-  });
-
+class const CatalogWork({
+  required this.id,
+  required this.name,
+  this.abbreviations = const [],
+}) {
+  //
   final String id;
   final String name;
   final List<String> abbreviations;
@@ -115,14 +112,13 @@ class CatalogWork {
 }
 
 @immutable
-class CatalogAuthor {
-  const CatalogAuthor({
-    required this.id,
-    required this.name,
-    required this.works,
-    this.abbreviations = const [],
-  });
-
+class const CatalogAuthor({
+  required this.id,
+  required this.name,
+  required this.works,
+  this.abbreviations = const [],
+}) {
+  //
   final String id;
   final String name;
   final UnmodifiableListView<CatalogWork> works;
@@ -144,12 +140,11 @@ class CatalogAuthor {
 }
 
 @immutable
-class LibraryCatalog {
-  const LibraryCatalog({
-    required this.authors,
-    required this.anonymousWorks,
-  });
-
+class const LibraryCatalog({
+  required this.authors,
+  required this.anonymousWorks,
+}) {
+  //
   final UnmodifiableListView<CatalogAuthor> authors;
   final UnmodifiableListView<CatalogWork> anonymousWorks;
 

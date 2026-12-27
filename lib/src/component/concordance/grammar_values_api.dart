@@ -21,11 +21,10 @@ Future<GrammarValues> grammarValues(Ref ref) async {
   return await GetGrammarValuesUseCase(repo).invoke();
 }
 
-class ConcordanceRepository implements IConcordanceRepository {
-  ConcordanceRepository(
-    this._db,
-  );
-
+class ConcordanceRepository(
+  this._db,
+) implements IConcordanceRepository {
+  //
   final ConcordanceDrift _db;
 
   @override
@@ -39,17 +38,16 @@ class ConcordanceRepository implements IConcordanceRepository {
 
 //interactors
 
-abstract interface class IConcordanceRepository {
+abstract interface class IConcordanceRepository() {
   //
   Future<GrammarValues> getGrammarValues();
   //
 }
 
-class GetGrammarValuesUseCase implements IGetGrammarValuesUseCase {
-  GetGrammarValuesUseCase(
-    this._repository,
-  );
-
+class GetGrammarValuesUseCase(
+  this._repository,
+) implements IGetGrammarValuesUseCase {
+  //
   final IConcordanceRepository _repository;
 
   @override
@@ -59,7 +57,7 @@ class GetGrammarValuesUseCase implements IGetGrammarValuesUseCase {
 
 //domain
 
-abstract interface class IGetGrammarValuesUseCase {
+abstract interface class IGetGrammarValuesUseCase() {
   //
   Future<GrammarValues> invoke();
   //
@@ -67,13 +65,12 @@ abstract interface class IGetGrammarValuesUseCase {
 
 /// A row of "concordance.GrammarValues"
 @immutable
-class GrammarValueRow {
-  const GrammarValueRow.fromSql({
-    required this.partOfSpeech,
-    required this.feature,
-    required this.value,
-  });
-
+class const GrammarValueRow.fromSql({
+  required this.partOfSpeech,
+  required this.feature,
+  required this.value,
+}) {
+  //
   final String partOfSpeech;
 
   /// A [GrammarFeature] name
@@ -87,10 +84,12 @@ class GrammarValueRow {
 
 /// The values each [GrammarFeature] takes in the analyses, by part of speech
 @immutable
-class GrammarValues {
-  GrammarValues(
-    Iterable<GrammarValueRow> rows,
-  ) : _byPartOfSpeech = UnmodifiableMapView(_index(rows));
+// Wrong report: the initializer of _byPartOfSpeech is no constant
+// ignore: prefer_const_constructors_in_immutables
+class GrammarValues(
+  Iterable<GrammarValueRow> rows,
+) {
+  this : _byPartOfSpeech = UnmodifiableMapView(_index(rows));
 
   final Map<String, Map<GrammarFeature, Set<String>>> _byPartOfSpeech;
 

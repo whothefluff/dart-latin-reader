@@ -9,12 +9,11 @@ import '../../widget/page_scaffold.dart';
 import '../../widget/show_error.dart';
 import '../../widget/show_loading.dart';
 
-class AuthorDetailsPage extends ConsumerWidget {
-  const AuthorDetailsPage(
-    this.authorId, {
-    super.key,
-  });
-
+class const AuthorDetailsPage(
+  this.authorId, {
+  super.key,
+}) extends ConsumerWidget {
+  //
   final String authorId;
 
   @override

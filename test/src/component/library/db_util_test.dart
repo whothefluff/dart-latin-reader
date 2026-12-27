@@ -5,11 +5,10 @@ import 'package:latin_reader/src/external/db_util.dart' as util;
 import 'library_fixture.dart';
 
 /// CSV files written by the test, by name
-class _CsvFiles implements util.CsvSource {
-  const _CsvFiles(
-    this._files,
-  );
-
+class const _CsvFiles(
+  this._files,
+) implements util.CsvSource {
+  //
   final Map<String, String> _files;
 
   @override

@@ -6,17 +6,15 @@ import 'package:material_ui/material_ui.dart';
 
 import 'adaptive_navigation_fixture.dart';
 
-enum _Layout {
+enum _Layout(
+  this.width, {
+  required this.left,
+  required this.bottomInset,
+}) {
   bottom(500, left: 0, bottomInset: 80),
   compact(720, left: 88, bottomInset: 0),
   extended(960, left: 208, bottomInset: 0),
   ;
-
-  _Layout(
-    this.width, {
-    required this.left,
-    required this.bottomInset,
-  });
 
   final double width;
   final double left;
@@ -28,7 +26,7 @@ enum _Layout {
 }
 
 /// Records the area of each clipped ink effect, such as a hover highlight.
-class _InkAreaRecorder extends TestRecordingCanvas {
+class _InkAreaRecorder() extends TestRecordingCanvas {
   //
   final List<Rect> areas = [];
   Offset _inkOrigin = Offset.zero;

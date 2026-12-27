@@ -12,7 +12,7 @@ part 'reader_settings_api.g.dart';
 //infrastructure
 
 @Riverpod(keepAlive: true)
-class ReaderSettingsNotifier extends _$ReaderSettingsNotifier {
+class ReaderSettingsNotifier() extends _$ReaderSettingsNotifier {
   //
   static const _prefix = 'reader.';
   static const _macronsOn = '${_prefix}showMacrons';
@@ -159,27 +159,25 @@ class ReaderSettingsNotifier extends _$ReaderSettingsNotifier {
 
 /// Holds the settings for the reader.
 @immutable
-class ReaderSettings {
-  const ReaderSettings({
-    required this.showMacrons,
-    required this.showIctus,
-    required this.fontFamily,
-    required this.fontSize,
-    required this.lineHeight,
-    required this.letterSpacing,
-    required this.wordSpacing,
-    required this.markCommonWords,
-    required this.commonWordsPercent,
-    required this.markUncommonWords,
-    required this.uncommonWordsPercent,
-    required this.frequencyScope,
-    required this.semivowelOrthographyChoice,
-    required this.uvLowercase,
-    required this.uvCapitals,
-    required this.ijLowercase,
-    required this.ijCapitals,
-  });
-
+class const ReaderSettings({
+  required this.showMacrons,
+  required this.showIctus,
+  required this.fontFamily,
+  required this.fontSize,
+  required this.lineHeight,
+  required this.letterSpacing,
+  required this.wordSpacing,
+  required this.markCommonWords,
+  required this.commonWordsPercent,
+  required this.markUncommonWords,
+  required this.uncommonWordsPercent,
+  required this.frequencyScope,
+  required this.semivowelOrthographyChoice,
+  required this.uvLowercase,
+  required this.uvCapitals,
+  required this.ijLowercase,
+  required this.ijCapitals,
+}) {
   const ReaderSettings.defaults()
     : this(
         showMacrons: _defaultShowMacrons,
@@ -379,4 +377,8 @@ class ReaderSettings {
   //
 }
 
-enum SemivowelOrthographyChoice { edition, allVocalicConsonantal, manual }
+enum SemivowelOrthographyChoice() {
+  edition,
+  allVocalicConsonantal,
+  manual,
+}

@@ -133,11 +133,10 @@ bool _isUnbreakableType(SubdivisionType type) =>
     type == SubdivisionType.verse || _isHeadingType(type);
 
 /// Where a page of segments may start or end without splitting a unit or stranding a heading.
-class PageUnits {
-  const PageUnits(
-    this._segments,
-  );
-
+class const PageUnits(
+  this._segments,
+) {
+  //
   final WorkContentsSegments _segments;
   int get _length => _segments.length;
 

@@ -11,17 +11,18 @@ import '../word_frequency/library_selection_api.dart' show LibrarySelection;
 /// What the concordance looks for: up to [maxSlots] words, each one after the
 /// previous in the same sentence, within the selected works
 @immutable
-class ConcordanceQuery {
-  ConcordanceQuery({
-    required Iterable<ConcordanceCriterion> slots,
-    Iterable<int?> distances = const [],
-    this.matchMacrons = false,
-    this.selection = const LibrarySelection.empty(),
-    this.part,
-    this.titles = ConcordanceTitles.included,
-    this.sort = ConcordanceSort.textOrder,
-  }) : slots = ValueList(slots),
-       distances = ValueList(distances);
+// Wrong report: the initializers of slots and distances are no constants
+// ignore: prefer_const_constructors_in_immutables
+class ConcordanceQuery({
+  required Iterable<ConcordanceCriterion> slots,
+  Iterable<int?> distances = const [],
+  this.matchMacrons = false,
+  this.selection = const LibrarySelection.empty(),
+  this.part,
+  this.titles = ConcordanceTitles.included,
+  this.sort = ConcordanceSort.textOrder,
+}) {
+  this : slots = ValueList(slots), distances = ValueList(distances);
 
   /// Reads a query written by [toJson]
   factory ConcordanceQuery.fromJson(String source) {
@@ -120,7 +121,7 @@ class ConcordanceQuery {
 }
 
 /// Whether titles (TITL subdivisions) are searched
-enum ConcordanceTitles {
+enum ConcordanceTitles() {
   /// Like the rest of the text, which is also how frequency counts them
   included,
 
@@ -131,7 +132,7 @@ enum ConcordanceTitles {
   only,
 }
 
-enum ConcordanceSort {
+enum ConcordanceSort() {
   /// By work, then position in the work
   textOrder,
 
@@ -144,9 +145,7 @@ enum ConcordanceSort {
 
 /// What a single word of the phrase has to be
 @immutable
-sealed class ConcordanceCriterion {
-  const ConcordanceCriterion();
-
+sealed class const ConcordanceCriterion() {
   factory ConcordanceCriterion.fromJsonMap(Map<String, Object?> map) => switch (map) {
     {'form': final String text} => FormCriterion(
       text,
@@ -174,13 +173,12 @@ sealed class ConcordanceCriterion {
 /// A spelling, matched the way frequency counts words: as the word itself
 /// (`populus` in populusque, `Marcus` for M.), as an enclitic (`que`), or as
 /// written (`populusque`)
-final class FormCriterion extends ConcordanceCriterion {
-  const FormCriterion(
-    this.text, {
-    this.exactCase = false,
-    this.exactLetters = false,
-  });
-
+final class const FormCriterion(
+  this.text, {
+  this.exactCase = false,
+  this.exactLetters = false,
+}) extends ConcordanceCriterion {
+  //
   final String text;
 
   /// When false, a word matches whether it's capitalized (a proper noun) or
@@ -223,11 +221,10 @@ final class FormCriterion extends ConcordanceCriterion {
 }
 
 /// Any form one of whose analyses belongs to [lemma]
-final class LemmaCriterion extends ConcordanceCriterion {
-  const LemmaCriterion(
-    this.lemma,
-  );
-
+final class const LemmaCriterion(
+  this.lemma,
+) extends ConcordanceCriterion {
+  //
   final LemmaChoice lemma;
 
   @override
@@ -250,12 +247,11 @@ final class LemmaCriterion extends ConcordanceCriterion {
 
 /// Any form with an analysis that has every value in [grammar] (and belongs
 /// to [lemma], when given)
-final class GrammarCriterion extends ConcordanceCriterion {
-  const GrammarCriterion(
-    this.grammar, {
-    this.lemma,
-  });
-
+final class const GrammarCriterion(
+  this.grammar, {
+  this.lemma,
+}) extends ConcordanceCriterion {
+  //
   final GrammarFilter grammar;
   final LemmaChoice? lemma;
 
@@ -284,14 +280,16 @@ final class GrammarCriterion extends ConcordanceCriterion {
 /// A lemma as the user picks it: its dictionaryRefs, which can be several that resolve to one
 /// entry (ad-tingo and attingo to attingo), and its sublemma.
 @immutable
-class LemmaChoice {
-  LemmaChoice({
-    required this.entryRef,
-    required Iterable<String> dictionaryRefs,
-    required this.sublemma,
-    this.partOfSpeech,
-    this.inflection,
-  }) : dictionaryRefs = ValueList(dictionaryRefs.toSet().sorted((a, b) => a.compareTo(b)));
+// Wrong report: the initializer of dictionaryRefs is no constant
+// ignore: prefer_const_constructors_in_immutables
+class LemmaChoice({
+  required this.entryRef,
+  required Iterable<String> dictionaryRefs,
+  required this.sublemma,
+  this.partOfSpeech,
+  this.inflection,
+}) {
+  this : dictionaryRefs = ValueList(dictionaryRefs.toSet().sorted((a, b) => a.compareTo(b)));
 
   LemmaChoice.fromSql({
     required String entryRef,
@@ -357,7 +355,7 @@ class LemmaChoice {
 
 /// A grammatical feature of an analysis. The name is its column in
 /// "concordance.AnalysesWithOptionalInflections"
-enum GrammarFeature {
+enum GrammarFeature() {
   partOfSpeech,
   gramCase,
   number,
@@ -413,14 +411,12 @@ class GrammarFilter {
 
 /// A titled subdivision of a work (a book, a poem...)
 @immutable
-class WorkPart {
-  const WorkPart({
-    required this.workId,
-    required this.fromIndex,
-    required this.toIndex,
-    required this.label,
-  });
-
+class const WorkPart({
+  required this.workId,
+  required this.fromIndex,
+  required this.toIndex,
+  required this.label,
+}) {
   WorkPart.fromJsonMap(
     Map<String, Object?> map,
   ) : this(

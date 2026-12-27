@@ -14,12 +14,11 @@ import '../settings/settings_shell_page.dart' show SettingsTab;
 import 'common.dart';
 
 /// Searches forms and shows the analyses of the one picked
-class MorphologicalSearchPage extends ConsumerStatefulWidget {
-  const MorphologicalSearchPage({
-    super.key,
-    required this.keys,
-  });
-
+class const MorphologicalSearchPage({
+  super.key,
+  required this.keys,
+}) extends ConsumerStatefulWidget {
+  //
   /// The analyses under the search bar. Null for a clean search
   final AnalysisKeys? keys;
 
@@ -28,7 +27,7 @@ class MorphologicalSearchPage extends ConsumerStatefulWidget {
   //
 }
 
-class _MorphologyPageState extends ConsumerState<MorphologicalSearchPage> {
+class _MorphologyPageState() extends ConsumerState<MorphologicalSearchPage> {
   //
   final _searchController = SearchController();
 
@@ -132,9 +131,8 @@ class _MorphologyPageState extends ConsumerState<MorphologicalSearchPage> {
   //
 }
 
-class _SearchHelp extends StatelessWidget {
-  const _SearchHelp();
-
+class const _SearchHelp() extends StatelessWidget {
+  //
   static const _examples = [
     ('adv*', 'forms starting with adv: * (or %) stands for any letters'),
     ('vid?s', 'vides: ? (or _) stands for one letter'),

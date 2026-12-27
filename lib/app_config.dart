@@ -5,9 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:logging/logging.dart';
 import 'package:yaml/yaml.dart';
 
-class AppConfig {
-  AppConfig._();
-
+class AppConfig._() {
+  //
   static final _instance = AppConfig._();
   static YamlMap? _config;
   static final Map<String, Level> _logLevels = {

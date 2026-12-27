@@ -9,13 +9,12 @@ import 'show_loading.dart';
 ///
 /// It's a sliver, laid out by [searchResultsView].
 /// A search view can show several, and each one loads and fails on its own
-class SearchResults<T> extends ConsumerWidget {
-  const SearchResults({
-    super.key,
-    required this.provider,
-    required this._tiles,
-  });
-
+class const SearchResults<T>({
+  super.key,
+  required this.provider,
+  required this._tiles,
+}) extends ConsumerWidget {
+  //
   final ProviderBase<AsyncValue<T>> provider;
 
   // Safe because this field is only read through this instance, with its original T

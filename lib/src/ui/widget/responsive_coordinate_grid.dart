@@ -4,27 +4,25 @@ import 'package:flutter/widgets.dart';
 import 'custom_adaptive_scaffold/breakpoints.dart';
 
 @immutable
-class GridSlot {
-  const GridSlot({
-    required this.row,
-    required this.col,
-    required this.child,
-  });
-
+class const GridSlot({
+  required this.row,
+  required this.col,
+  required this.child,
+}) {
+  //
   final int row;
   final int col;
   final Widget child;
   //
 }
 
-class ResponsiveCoordinateGrid extends StatelessWidget {
-  const ResponsiveCoordinateGrid({
-    super.key,
-    required this.slots,
-    // Breakpoint scaffold uses to extend the rail (labels next to icons)
-    this.twoColumnBreakpoint = Breakpoints.mediumLargeAndUp,
-  });
-
+class const ResponsiveCoordinateGrid({
+  super.key,
+  required this.slots,
+  // Breakpoint scaffold uses to extend the rail (labels next to icons)
+  this.twoColumnBreakpoint = Breakpoints.mediumLargeAndUp,
+}) extends StatelessWidget {
+  //
   final List<GridSlot> slots;
   final Breakpoint twoColumnBreakpoint;
 

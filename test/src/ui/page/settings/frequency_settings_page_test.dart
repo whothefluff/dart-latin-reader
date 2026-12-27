@@ -4,7 +4,7 @@ import 'package:latin_reader/src/component/settings/frequency_settings_api.dart'
 import 'package:latin_reader/src/ui/page/settings/frequency_settings_page.dart';
 import 'package:material_ui/material_ui.dart';
 
-class _InMemoryView extends FrequencyViewSettingsNotifier {
+class _InMemoryView() extends FrequencyViewSettingsNotifier {
   //
   @override
   Future<FrequencySettings> build() async => _anyCandidate;

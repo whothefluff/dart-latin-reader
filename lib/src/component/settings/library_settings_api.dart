@@ -9,7 +9,7 @@ part 'library_settings_api.g.dart';
 //infrastructure
 
 @Riverpod(keepAlive: true)
-class LibrarySettingsNotifier extends _$LibrarySettingsNotifier {
+class LibrarySettingsNotifier() extends _$LibrarySettingsNotifier {
   //
   static const _prefix = 'library.';
   static const _view = '${_prefix}view';
@@ -54,18 +54,16 @@ class LibrarySettingsNotifier extends _$LibrarySettingsNotifier {
 //domain
 
 /// Whether the library shows a list of authors or a list of works
-enum LibraryView {
+enum LibraryView() {
   authors,
   works,
 }
 
 /// Holds the settings for the library's lists
 @immutable
-class LibrarySettings {
-  const LibrarySettings({
-    required this.view,
-  });
-
+class const LibrarySettings({
+  required this.view,
+}) {
   const LibrarySettings.defaults()
     : this(
         view: _defaultView,

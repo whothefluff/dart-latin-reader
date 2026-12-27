@@ -9,11 +9,10 @@ import '../../widget/show_error.dart';
 import '../../widget/show_loading.dart';
 import 'common.dart';
 
-class AuthorsPage extends ConsumerWidget {
-  const AuthorsPage({
-    super.key,
-  });
-
+class const AuthorsPage({
+  super.key,
+}) extends ConsumerWidget {
+  //
   @override
   Widget build(context, ref) => SafeBodyScaffold(
     appBar: libraryListAppBar(context, ref, shown: LibraryView.authors),

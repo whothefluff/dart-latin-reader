@@ -15,13 +15,12 @@ import '../../widget/show_error.dart';
 import '../../widget/show_loading.dart';
 import '../settings/settings_shell_page.dart' show SettingsTab;
 
-class DictionaryEntryPage extends ConsumerWidget {
-  const DictionaryEntryPage(
-    this.dictionary,
-    this.entryKey, {
-    super.key,
-  });
-
+class const DictionaryEntryPage(
+  this.dictionary,
+  this.entryKey, {
+  super.key,
+}) extends ConsumerWidget {
+  //
   final String dictionary;
   final String entryKey;
 
@@ -76,13 +75,12 @@ LinkedHashMap<String, List<EntrySense>> _groupSenses(List<EntrySense> senses) =>
     );
 
 /// The top-level senses of an entry, with at most one of them open
-class _Senses extends StatefulWidget {
-  const _Senses(
-    this.groupedSenses, {
-    super.key,
-    required this.openFirstSense,
-  });
-
+class const _Senses(
+  this.groupedSenses, {
+  super.key,
+  required this.openFirstSense,
+}) extends StatefulWidget {
+  //
   final LinkedHashMap<String, List<EntrySense>> groupedSenses;
 
   /// Whether the first sense starts open, when it has anything to open
@@ -93,7 +91,7 @@ class _Senses extends StatefulWidget {
   //
 }
 
-class _SensesState extends State<_Senses> {
+class _SensesState() extends State<_Senses> {
   //
   String? _openLevel;
 
@@ -149,14 +147,13 @@ class _SensesState extends State<_Senses> {
 /// When [collapsible], its header opens and closes it on tap, and copies the
 /// sense on long-press or right-click.
 /// Otherwise all of it is selectable
-class _SenseTile extends StatelessWidget {
-  const _SenseTile(
-    this.hierarchy, {
-    required this.collapsible,
-    required this.open,
-    required this.onToggle,
-  });
-
+class const _SenseTile(
+  this.hierarchy, {
+  required this.collapsible,
+  required this.open,
+  required this.onToggle,
+}) extends StatelessWidget {
+  //
   static const _arrowEndPadding = 8.0;
   // dart format off
   static final Map<bool,
@@ -283,15 +280,14 @@ class _SenseTile extends StatelessWidget {
   //
 }
 
-class TabulatedText extends StatelessWidget {
-  const TabulatedText({
-    super.key,
-    required this.prettyLevel,
-    required this.content,
-    this.textOverflow = TextOverflow.visible,
-    this.maxLines,
-  });
-
+class const TabulatedText({
+  super.key,
+  required this.prettyLevel,
+  required this.content,
+  this.textOverflow = TextOverflow.visible,
+  this.maxLines,
+}) extends StatelessWidget {
+  //
   final String prettyLevel;
   final String content;
   final TextOverflow textOverflow;

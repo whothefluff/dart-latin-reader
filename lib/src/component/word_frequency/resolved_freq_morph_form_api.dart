@@ -46,11 +46,10 @@ Future<FrequencyMorphCandidates> resolvedFreqMorphFormsOfLemma(
   return await GetLemmaMorphCandidatesUseCase(repo, workIds, lemma).invoke();
 }
 
-class WordFrequencyRepository implements IWordFrequencyRepository {
-  WordFrequencyRepository(
-    this._db,
-  );
-
+class WordFrequencyRepository(
+  this._db,
+) implements IWordFrequencyRepository {
+  //
   final WordFrequencyDrift _db;
 
   /// A null [macronForm] allows all macronized spellings of [form].
@@ -83,7 +82,7 @@ class WordFrequencyRepository implements IWordFrequencyRepository {
 
 //interactors
 
-abstract interface class IWordFrequencyRepository {
+abstract interface class IWordFrequencyRepository() {
   //
   Future<FrequencyMorphCandidates> getCandidatesOfForm(
     WorkIds workIds,
@@ -98,14 +97,13 @@ abstract interface class IWordFrequencyRepository {
   //
 }
 
-class GetFormMorphCandidatesUseCase implements IGetFormMorphCandidatesUseCase {
-  GetFormMorphCandidatesUseCase(
-    this._repository,
-    this._workIds,
-    this._form,
-    this._macronForm,
-  );
-
+class GetFormMorphCandidatesUseCase(
+  this._repository,
+  this._workIds,
+  this._form,
+  this._macronForm,
+) implements IGetFormMorphCandidatesUseCase {
+  //
   final IWordFrequencyRepository _repository;
   final WorkIds _workIds;
   final String _form;
@@ -117,13 +115,12 @@ class GetFormMorphCandidatesUseCase implements IGetFormMorphCandidatesUseCase {
   //
 }
 
-class GetLemmaMorphCandidatesUseCase implements IGetLemmaMorphCandidatesUseCase {
-  GetLemmaMorphCandidatesUseCase(
-    this._repository,
-    this._workIds,
-    this._lemma,
-  );
-
+class GetLemmaMorphCandidatesUseCase(
+  this._repository,
+  this._workIds,
+  this._lemma,
+) implements IGetLemmaMorphCandidatesUseCase {
+  //
   final IWordFrequencyRepository _repository;
   final WorkIds _workIds;
   final Lemma _lemma;
@@ -136,13 +133,13 @@ class GetLemmaMorphCandidatesUseCase implements IGetLemmaMorphCandidatesUseCase 
 
 //domain
 
-abstract interface class IGetFormMorphCandidatesUseCase {
+abstract interface class IGetFormMorphCandidatesUseCase() {
   //
   Future<FrequencyMorphCandidates> invoke();
   //
 }
 
-abstract interface class IGetLemmaMorphCandidatesUseCase {
+abstract interface class IGetLemmaMorphCandidatesUseCase() {
   //
   Future<FrequencyMorphCandidates> invoke();
   //
@@ -166,14 +163,14 @@ extension type const FrequencyMorphCandidates._(UnmodifiableListView<FrequencyMo
 
 /// A stored morphological match for a form counted in the frequency report.
 @immutable
-class FrequencyMorphCandidate {
-  const FrequencyMorphCandidate({
-    required this.form,
-    required this.morphForm,
-    required this.morphItem,
-    required String dictionaryRef,
-    required String sublemma,
-  }) : lemma = (dictionaryRef: dictionaryRef, sublemma: sublemma);
+class const FrequencyMorphCandidate({
+  required this.form,
+  required this.morphForm,
+  required this.morphItem,
+  required String dictionaryRef,
+  required String sublemma,
+}) {
+  this : lemma = (dictionaryRef: dictionaryRef, sublemma: sublemma);
 
   final int morphItem;
   final Lemma lemma;

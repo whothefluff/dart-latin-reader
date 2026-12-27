@@ -10,8 +10,8 @@ const fables = '00000000-0000-0000-0000-00000000000f';
 const letters = '00000000-0000-0000-0000-00000000000e';
 const lewisAndShort = '00000000-0000-0000-0000-00000000000d';
 
-class _EmptyDb extends AppDb {
-  _EmptyDb() : super(executor: NativeDatabase.memory(setup: util.setupRegExp));
+class _EmptyDb() extends AppDb {
+  this : super(executor: NativeDatabase.memory(setup: util.setupRegExp));
 
   @override
   MigrationStrategy get migration => MigrationStrategy(onCreate: (m) => m.createAll());
@@ -19,8 +19,8 @@ class _EmptyDb extends AppDb {
 }
 
 /// An in-memory corpus populated by the production statements.
-class FrequencyCorpus {
-  FrequencyCorpus() : db = _EmptyDb();
+class FrequencyCorpus() {
+  this : db = _EmptyDb();
 
   final AppDb db;
   final Map<String, int> _nextIdx = {};

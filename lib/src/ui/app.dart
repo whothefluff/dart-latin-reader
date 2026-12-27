@@ -36,17 +36,16 @@ final _pageTransitions = PageTransitionsTheme(
   },
 );
 
-class App extends ConsumerStatefulWidget {
-  const App({
-    super.key,
-  });
-
+class const App({
+  super.key,
+}) extends ConsumerStatefulWidget {
+  //
   @override
   AppState createState() => AppState();
   //
 }
 
-class AppState extends ConsumerState<App> {
+class AppState() extends ConsumerState<App> {
   //
   late final GoRouter _router;
   final StatefulShellRoute _generatedRoute = $mainRoute is StatefulShellRoute
@@ -128,14 +127,13 @@ class AppState extends ConsumerState<App> {
   //
 }
 
-class ScaffoldWithNavBar extends StatelessWidget {
-  const ScaffoldWithNavBar({
-    super.key,
-    required this.navigationShell,
-    this.createBottomNavBar = true,
-    this.createNavRail = true,
-  });
-
+class const ScaffoldWithNavBar({
+  super.key,
+  required this.navigationShell,
+  this.createBottomNavBar = true,
+  this.createNavRail = true,
+}) extends StatelessWidget {
+  //
   final StatefulNavigationShell navigationShell;
   final bool createBottomNavBar;
   final bool createNavRail;

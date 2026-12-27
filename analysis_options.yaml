@@ -147,6 +147,7 @@ linter:
     - implicit_reopen
     - no_default_cases
     - unsafe_variance
+    - use_primary_constructors
 
 analyzer:
   # Additional information about this file can be found at

@@ -18,8 +18,8 @@ const _neither = SemivowelSearchRules(iFindsJ: false, uFindsV: false);
 const _uOnly = SemivowelSearchRules(iFindsJ: false, uFindsV: true);
 const _both = SemivowelSearchRules(iFindsJ: true, uFindsV: true);
 
-class _EmptyDb extends AppDb {
-  _EmptyDb() : super(executor: NativeDatabase.memory(setup: util.setupRegExp));
+class _EmptyDb() extends AppDb {
+  this : super(executor: NativeDatabase.memory(setup: util.setupRegExp));
 
   @override
   MigrationStrategy get migration => MigrationStrategy(onCreate: (m) => m.createAll());

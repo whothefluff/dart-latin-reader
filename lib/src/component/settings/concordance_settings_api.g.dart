@@ -38,7 +38,7 @@ final class ConcordanceSettingsNotifierProvider
 }
 
 String _$concordanceSettingsNotifierHash() =>
-    r'7a17b73e818c3ad4e643cd441c7c642b2b338869';
+    r'a4951e1354e26f120710d34b9a83f7b9e6f818bf';
 
 abstract class _$ConcordanceSettingsNotifier
     extends $AsyncNotifier<ConcordanceSettings> {

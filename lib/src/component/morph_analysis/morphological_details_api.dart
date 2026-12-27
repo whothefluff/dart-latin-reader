@@ -39,11 +39,10 @@ Future<AnalysisKeys> lookupFormCandidateAnalysisKeys(Ref ref, String workId, int
   return await GetLookupFormCandidateAnalysisKeysUseCase(repo, workId, idx).invoke();
 }
 
-class MorphologicalDataRepository implements IMorphologicalDataRepository {
-  MorphologicalDataRepository(
-    this._db,
-  );
-
+class MorphologicalDataRepository(
+  this._db,
+) implements IMorphologicalDataRepository {
+  //
   final MorphAnalysisDrift _db;
 
   @override
@@ -86,7 +85,7 @@ class MorphologicalDataRepository implements IMorphologicalDataRepository {
 
 //interactors
 
-abstract interface class IMorphologicalDataRepository {
+abstract interface class IMorphologicalDataRepository() {
   //
   Future<Analyses> getMorphAnalyses(AnalysisKeys keys);
 
@@ -96,12 +95,11 @@ abstract interface class IMorphologicalDataRepository {
   //
 }
 
-class GetMorphologicalAnalysesUseCase implements IGetMorphologicalAnalysesUseCase {
-  GetMorphologicalAnalysesUseCase(
-    this._repository,
-    this._keys,
-  );
-
+class GetMorphologicalAnalysesUseCase(
+  this._repository,
+  this._keys,
+) implements IGetMorphologicalAnalysesUseCase {
+  //
   final IMorphologicalDataRepository _repository;
   final AnalysisKeys _keys;
 
@@ -110,12 +108,11 @@ class GetMorphologicalAnalysesUseCase implements IGetMorphologicalAnalysesUseCas
   //
 }
 
-class GetMorphologicalAnalysisKeysUseCase implements IGetMorphologicalAnalysisKeysUseCase {
-  GetMorphologicalAnalysisKeysUseCase(
-    this._repository,
-    this._form,
-  );
-
+class GetMorphologicalAnalysisKeysUseCase(
+  this._repository,
+  this._form,
+) implements IGetMorphologicalAnalysisKeysUseCase {
+  //
   final IMorphologicalDataRepository _repository;
   final String _form;
 
@@ -124,14 +121,12 @@ class GetMorphologicalAnalysisKeysUseCase implements IGetMorphologicalAnalysisKe
   //
 }
 
-class GetLookupFormCandidateAnalysisKeysUseCase
-    implements IGetLookupFormCandidateAnalysisKeysUseCase {
-  GetLookupFormCandidateAnalysisKeysUseCase(
-    this._repository,
-    this._workId,
-    this._idx,
-  );
-
+class GetLookupFormCandidateAnalysisKeysUseCase(
+  this._repository,
+  this._workId,
+  this._idx,
+) implements IGetLookupFormCandidateAnalysisKeysUseCase {
+  //
   final IMorphologicalDataRepository _repository;
   final String _workId;
   final int _idx;
@@ -144,19 +139,19 @@ class GetLookupFormCandidateAnalysisKeysUseCase
 
 //domain
 
-abstract interface class IGetMorphologicalAnalysesUseCase {
+abstract interface class IGetMorphologicalAnalysesUseCase() {
   //
   Future<Analyses> invoke();
   //
 }
 
-abstract interface class IGetMorphologicalAnalysisKeysUseCase {
+abstract interface class IGetMorphologicalAnalysisKeysUseCase() {
   //
   Future<AnalysisKeys> invoke();
   //
 }
 
-abstract interface class IGetLookupFormCandidateAnalysisKeysUseCase {
+abstract interface class IGetLookupFormCandidateAnalysisKeysUseCase() {
   //
   Future<AnalysisKeys> invoke();
   //
@@ -171,29 +166,28 @@ extension type const Analyses._(UnmodifiableListView<Analysis> unm)
 }
 
 @immutable
-class Analysis {
-  const Analysis({
-    required this.form,
-    required this.item,
-    required this.cnt,
-    required this.macronizedForm,
-    required this.dictionaryRef,
-    required this.sublemma,
-    required this.partOfSpeech,
-    required this.stem,
-    this.suffix,
-    this.segmentsInfo,
-    this.gender,
-    this.number,
-    this.declension,
-    this.gramCase,
-    this.verbForm,
-    this.tense,
-    this.voice,
-    this.person,
-    this.additional,
-  });
-
+class const Analysis({
+  required this.form,
+  required this.item,
+  required this.cnt,
+  required this.macronizedForm,
+  required this.dictionaryRef,
+  required this.sublemma,
+  required this.partOfSpeech,
+  required this.stem,
+  this.suffix,
+  this.segmentsInfo,
+  this.gender,
+  this.number,
+  this.declension,
+  this.gramCase,
+  this.verbForm,
+  this.tense,
+  this.voice,
+  this.person,
+  this.additional,
+}) {
+  //
   final String form;
   final int item;
   final int cnt;

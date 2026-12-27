@@ -3,15 +3,14 @@ import 'package:material_ui/material_ui.dart';
 import 'compact_dropdown.dart';
 
 /// Dropdown with a label beside the selected value
-class LabeledDropdown<T> extends StatelessWidget {
-  const LabeledDropdown({
-    super.key,
-    required this.label,
-    required this.value,
-    required this.labelsByValue,
-    required this._onChanged,
-  });
-
+class const LabeledDropdown<T>({
+  super.key,
+  required this.label,
+  required this.value,
+  required this.labelsByValue,
+  required this._onChanged,
+}) extends StatelessWidget {
+  //
   final String label;
   final T value;
   final Map<T, String> labelsByValue;
