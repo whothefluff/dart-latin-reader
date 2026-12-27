@@ -56,7 +56,7 @@ class const ConcordanceSettings({
   /// Hits per page
   required final int pageSize,
 }) {
-  const ConcordanceSettings.defaults()
+  const new defaults()
     : this(
         pageSize: _defaultPageSize,
       );

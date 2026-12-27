@@ -112,7 +112,7 @@ enum FrequencyBand() {
 /// Lookup forms that compare equal regardless of their original order or duplicates.
 @immutable
 extension type const LookupForms._(ValueList<String> unm) implements ValueList<String> {
-  LookupForms(
+  new(
     Iterable<String> iter,
   ) : this._(ValueList(iter.toSet().sorted((a, b) => a.compareTo(b))));
 }
@@ -134,7 +134,7 @@ class const Lookup({
 }) {
   /// Creates a lookup that also searches lowercase when [properNounState] is
   /// [ProperNounState.either].
-  const Lookup.of(
+  const new of(
     String lookupForm,
     ProperNounState? properNounState, {
     required MacronizedForm macronized,

@@ -145,7 +145,7 @@ abstract interface class ISearchMorphologicalDataUseCase() {
 @immutable
 extension type const Results._(UnmodifiableListView<Result> unm)
     implements UnmodifiableListView<Result> {
-  Results(
+  new(
     Iterable<Result> iter,
   ) : this._(UnmodifiableListView(iter));
 }

@@ -56,7 +56,7 @@ class const DictionarySettings({
   /// Whether an entry with several senses starts with the first one open
   required final bool openFirstSense,
 }) {
-  const DictionarySettings.defaults()
+  const new defaults()
     : this(
         openFirstSense: _defaultOpenFirstSense,
       );

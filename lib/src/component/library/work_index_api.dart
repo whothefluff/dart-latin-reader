@@ -95,7 +95,7 @@ class const WorkIndexEntry({
   /// Source reference of its last token. Display only.
   required final String endReference,
 }) {
-  WorkIndexEntry.fromSql({
+  new fromSql({
     required String workId,
     required String node,
     required String? parent,
@@ -187,7 +187,7 @@ class const WorkIndexEntry({
 
 extension type const LabelWordIndexes._(UnmodifiableSetView<int> unm)
     implements UnmodifiableSetView<int> {
-  LabelWordIndexes.fromSql(
+  new fromSql(
     String? column,
   ) : this._(
         UnmodifiableSetView(
@@ -205,7 +205,7 @@ class WorkIndex._(
   /// Every entry in reading order
   final UnmodifiableListView<WorkIndexEntry> entries,
 ) {
-  WorkIndex(
+  new(
     Iterable<WorkIndexEntry> source,
   ) : this._(UnmodifiableListView(source.toList(growable: false)));
 

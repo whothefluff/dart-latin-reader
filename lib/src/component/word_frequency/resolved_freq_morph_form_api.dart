@@ -137,7 +137,7 @@ abstract interface class IGetLemmaMorphCandidatesUseCase() {
 /// The works a lookup is restricted to
 @immutable
 extension type const WorkIds._(ValueList<String> unm) implements ValueList<String> {
-  WorkIds(
+  new(
     Iterable<String> iter,
   ) : this._(ValueList(iter));
 }
@@ -145,7 +145,7 @@ extension type const WorkIds._(ValueList<String> unm) implements ValueList<Strin
 @immutable
 extension type const FrequencyMorphCandidates._(UnmodifiableListView<FrequencyMorphCandidate> unm)
     implements UnmodifiableListView<FrequencyMorphCandidate> {
-  FrequencyMorphCandidates(
+  new(
     Iterable<FrequencyMorphCandidate> iter,
   ) : this._(UnmodifiableListView(iter));
 }

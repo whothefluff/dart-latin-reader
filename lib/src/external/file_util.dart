@@ -5,11 +5,11 @@ const _fieldDelimiterInPlaceOfDetection = ',';
 
 @immutable
 extension type const CsvParser(CsvDecoder c) implements CsvDecoder {
-  const CsvParser.withNumbersAndBooleansTyped()
+  const new withNumbersAndBooleansTyped()
     : this(
         const CsvDecoder(fieldDelimiter: _fieldDelimiterInPlaceOfDetection, dynamicTyping: true),
       );
 
-  const CsvParser.withEveryCellAsText()
+  const new withEveryCellAsText()
     : this(const CsvDecoder(fieldDelimiter: _fieldDelimiterInPlaceOfDetection));
 }

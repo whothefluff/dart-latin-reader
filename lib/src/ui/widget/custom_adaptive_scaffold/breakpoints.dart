@@ -144,7 +144,7 @@ class Breakpoints() {
 ///    screen.
 class Breakpoint {
   /// Returns a const [Breakpoint] with the given constraints.
-  const Breakpoint({
+  const new({
     this.beginWidth,
     this.endWidth,
     this.beginHeight,
@@ -160,7 +160,7 @@ class Breakpoint {
 
   /// Returns a [Breakpoint] that can be used as a fallthrough in the
   /// case that no other breakpoint is active.
-  const Breakpoint.standard({this.platform})
+  const new standard({this.platform})
     : beginWidth = -1,
       endWidth = null,
       beginHeight = null,
@@ -173,7 +173,7 @@ class Breakpoint {
       andUp = true;
 
   /// Returns a [Breakpoint] with the given constraints for a small screen.
-  const Breakpoint.small({this.andUp = false, this.platform})
+  const new small({this.andUp = false, this.platform})
     : beginWidth = 0,
       endWidth = 600,
       beginHeight = null,
@@ -185,7 +185,7 @@ class Breakpoint {
       maxPanes = 1;
 
   /// Returns a [Breakpoint] with the given constraints for a medium screen.
-  const Breakpoint.medium({this.andUp = false, this.platform})
+  const new medium({this.andUp = false, this.platform})
     : beginWidth = 600,
       endWidth = 840,
       beginHeight = 480,
@@ -197,7 +197,7 @@ class Breakpoint {
       maxPanes = 2;
 
   /// Returns a [Breakpoint] with the given constraints for a mediumLarge screen.
-  const Breakpoint.mediumLarge({this.andUp = false, this.platform})
+  const new mediumLarge({this.andUp = false, this.platform})
     : beginWidth = 840,
       endWidth = 1200,
       beginHeight = 900,
@@ -209,7 +209,7 @@ class Breakpoint {
       maxPanes = 2;
 
   /// Returns a [Breakpoint] with the given constraints for a large screen.
-  const Breakpoint.large({this.andUp = false, this.platform})
+  const new large({this.andUp = false, this.platform})
     : beginWidth = 1200,
       endWidth = 1600,
       beginHeight = 900,
@@ -221,7 +221,7 @@ class Breakpoint {
       maxPanes = 2;
 
   /// Returns a [Breakpoint] with the given constraints for an extraLarge screen.
-  const Breakpoint.extraLarge({this.andUp = false, this.platform})
+  const new extraLarge({this.andUp = false, this.platform})
     : beginWidth = 1600,
       endWidth = null,
       beginHeight = 900,

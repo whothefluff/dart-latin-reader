@@ -381,29 +381,28 @@ class const _SlotDraft({
   /// How far after the previous slot (see [ConcordanceQuery.distances])
   final int? distance = 1,
 }) {
-  factory _SlotDraft.of(int id, ConcordanceCriterion criterion, int? distance) =>
-      switch (criterion) {
-        FormCriterion(:final text, :final exactCase, :final exactLetters) => _SlotDraft(
-          id: id,
-          text: text,
-          exactCase: exactCase,
-          exactLetters: exactLetters,
-          distance: distance,
-        ),
-        LemmaCriterion(:final lemma) => _SlotDraft(
-          id: id,
-          kind: _SlotKind.lemma,
-          lemma: lemma,
-          distance: distance,
-        ),
-        GrammarCriterion(:final grammar, :final lemma) => _SlotDraft(
-          id: id,
-          kind: _SlotKind.grammar,
-          lemma: lemma,
-          grammar: grammar,
-          distance: distance,
-        ),
-      };
+  factory of(int id, ConcordanceCriterion criterion, int? distance) => switch (criterion) {
+    FormCriterion(:final text, :final exactCase, :final exactLetters) => _SlotDraft(
+      id: id,
+      text: text,
+      exactCase: exactCase,
+      exactLetters: exactLetters,
+      distance: distance,
+    ),
+    LemmaCriterion(:final lemma) => _SlotDraft(
+      id: id,
+      kind: _SlotKind.lemma,
+      lemma: lemma,
+      distance: distance,
+    ),
+    GrammarCriterion(:final grammar, :final lemma) => _SlotDraft(
+      id: id,
+      kind: _SlotKind.grammar,
+      lemma: lemma,
+      grammar: grammar,
+      distance: distance,
+    ),
+  };
 
   /// Null while there's nothing to search for
   ConcordanceCriterion? get criterion {

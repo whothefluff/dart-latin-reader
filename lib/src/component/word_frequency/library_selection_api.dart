@@ -40,7 +40,7 @@ class LibrarySelectionNotifier() extends _$LibrarySelectionNotifier {
 class LibrarySelection {
   /// Copies [byAuthor] and its sets into unmodifiable collections,
   /// excluding entries with no selected works.
-  LibrarySelection(
+  new(
     Map<String?, Set<String>> byAuthor,
   ) : _byAuthor = UnmodifiableMapView(
         Map<String?, Set<String>>.fromEntries(
@@ -50,10 +50,10 @@ class LibrarySelection {
         ),
       );
 
-  const LibrarySelection.empty() : _byAuthor = const {};
+  const new empty() : _byAuthor = const {};
 
   /// Reads a selection written by [toJsonMap]
-  LibrarySelection.fromJsonMap(
+  new fromJsonMap(
     Map<String, Object?> map,
   ) : this(
         map.map(

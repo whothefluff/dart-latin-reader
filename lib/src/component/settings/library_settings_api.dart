@@ -67,7 +67,7 @@ class const LibrarySettings({
   /// The button in the app bar saves it, so the library opens with whichever was shown last
   required final LibraryView view,
 }) {
-  const LibrarySettings.defaults()
+  const new defaults()
     : this(
         view: _defaultView,
       );

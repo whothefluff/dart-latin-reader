@@ -50,7 +50,7 @@ Future<EnrichedFrequencyReport> enrichedFrequencyReport(
 @immutable
 extension type const EnrichedFrequencyRows._(UnmodifiableListView<EnrichedFrequencyRow> unm)
     implements UnmodifiableListView<EnrichedFrequencyRow> {
-  EnrichedFrequencyRows(
+  new(
     Iterable<EnrichedFrequencyRow> iter,
   ) : this._(UnmodifiableListView(iter));
 }

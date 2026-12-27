@@ -25,7 +25,7 @@ enum ProperNounState(
   ;
 
   /// Throws a [StateError] for a code the table's CHECK would reject
-  factory ProperNounState.fromCode(int code) => values.firstWhere((state) => state.code == code);
+  factory fromCode(int code) => values.firstWhere((state) => state.code == code);
 }
 
 /// Returns [form], plus its lowercase spelling when [state] is [ProperNounState.either].
