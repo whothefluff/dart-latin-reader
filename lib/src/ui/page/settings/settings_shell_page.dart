@@ -158,7 +158,7 @@ class _SettingsShellPageState() extends State<SettingsShellPage> {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               child: Row(
-                mainAxisSize: MainAxisSize.min,
+                mainAxisSize: .min,
                 children: [
                   IconTheme.merge(
                     data: IconThemeData(color: fg),
@@ -169,7 +169,7 @@ class _SettingsShellPageState() extends State<SettingsShellPage> {
                     d.label,
                     style: Theme.of(context).textTheme.labelSmall?.copyWith(
                       color: fg,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: .w600,
                     ),
                   ),
                 ],

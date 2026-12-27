@@ -153,8 +153,8 @@ class const _SenseTile(
   static final Map<bool,
                    ({int? maxLines, TextOverflow textOverflow})>
       _toggle = {
-    true: (textOverflow: TextOverflow.visible, maxLines: null),
-    false: (textOverflow: TextOverflow.ellipsis, maxLines: 1),
+    true: (textOverflow: .visible, maxLines: null),
+    false: (textOverflow: .ellipsis, maxLines: 1),
   };
   // dart format on
 
@@ -164,7 +164,7 @@ class const _SenseTile(
   @override
   Widget build(context) => collapsible
       ? Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           children: [
             header(context),
             body(),
@@ -172,7 +172,7 @@ class const _SenseTile(
         )
       : SelectionArea(
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: .start,
             children: [
               topSense(),
               subsenses(),
@@ -209,7 +209,7 @@ class const _SenseTile(
   Widget body() => AnimatedSize(
     duration: kThemeAnimationDuration,
     curve: Curves.fastOutSlowIn,
-    alignment: Alignment.topCenter,
+    alignment: .topCenter,
     child: open
         ? Align(
             alignment: AlignmentDirectional.centerStart,
@@ -241,7 +241,7 @@ class const _SenseTile(
       children: subsenses
           .map(
             (senses) => Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: .start,
               children: senses
                   .map(
                     (sense) => Padding(
@@ -307,7 +307,7 @@ class const TabulatedText({
   List<TextSpan> _textContent(BuildContext context) => [
     TextSpan(
       text: '$prettyLevel. ',
-      style: TextStyle(fontWeight: FontWeight.bold, color: ColorScheme.of(context).primary),
+      style: TextStyle(fontWeight: .bold, color: ColorScheme.of(context).primary),
     ),
     TextSpan(
       text: content,

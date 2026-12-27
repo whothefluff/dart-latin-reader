@@ -113,7 +113,7 @@ class AppState() extends ConsumerState<App> {
   Widget backToHome(BuildContext context, GoRouterState state) => SafeBodyScaffold(
     body: Center(
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisAlignment: .center,
         children: [
           SelectableText(state.error!.message),
           TextButton(

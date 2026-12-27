@@ -8,14 +8,13 @@ import 'package:latin_reader/src/component/settings/general_settings_api.dart';
 import 'package:latin_reader/src/core/semivowel_search.dart';
 import 'package:latin_reader/src/external/database.dart';
 import 'package:latin_reader/src/external/db_util.dart' as util;
-import 'package:material_ui/material_ui.dart' show ThemeMode;
 
 const _lewisAndShort = '00000000-0000-0000-0000-00000000000a';
 const _other = '00000000-0000-0000-0000-00000000000b';
 
 /// Settings with explicit values, so the tests don't depend on the defaults
 GeneralSettings _searching(SemivowelSearchRules rules) =>
-    GeneralSettings(themeMode: ThemeMode.system, accentColor: null, semivowelSearchRules: rules);
+    GeneralSettings(themeMode: .system, accentColor: null, semivowelSearchRules: rules);
 
 const _neither = SemivowelSearchRules(iFindsJ: false, uFindsV: false);
 const _iOnly = SemivowelSearchRules(iFindsJ: true, uFindsV: false);

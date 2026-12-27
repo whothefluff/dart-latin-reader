@@ -18,7 +18,7 @@ Future<({List<String> picked, List<String> otherTaps})> _pumpPage(WidgetTester t
         '/': (_) => const SizedBox(),
         '/library': (_) => Scaffold(
           body: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: .spaceBetween,
             children: [
               ChoiceMenu<String>(
                 labelsByChoice: const {_prose: 'Prose', _verse: 'Verse', _both: 'Both'},

@@ -192,7 +192,7 @@ class const _ReaderSettingsSection({
     color: Theme.of(context).colorScheme.surfaceContainer,
     child: const ListTile(
       leading: Icon(Icons.abc),
-      title: Text('Orthography', style: TextStyle(fontWeight: FontWeight.bold)),
+      title: Text('Orthography', style: TextStyle(fontWeight: .bold)),
       subtitle: Text('How the text writes u/v, and i/j'),
     ),
   );
@@ -264,7 +264,7 @@ class const _ReaderSettingsSection({
     color: Theme.of(context).colorScheme.surfaceContainer,
     child: ListTile(
       leading: const Icon(Icons.bar_chart),
-      title: const Text('Word Frequency', style: TextStyle(fontWeight: FontWeight.bold)),
+      title: const Text('Word Frequency', style: TextStyle(fontWeight: .bold)),
       subtitle: const Text('Mark words by how much of the text their lemma covers'),
       trailing: IconButton(
         tooltip: 'How it works',
@@ -280,8 +280,8 @@ class const _ReaderSettingsSection({
       title: const Text('Common and uncommon words'),
       content: const SingleChildScrollView(
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: .start,
+          mainAxisSize: .min,
           children: [
             Text(
               'The percentages measure how much of the selected texts to mark, counting '
@@ -406,11 +406,11 @@ class const _ReaderSettingsSection({
   Widget _typographyHeader(BuildContext context) => ColoredBox(
     color: Theme.of(context).colorScheme.surfaceContainer,
     child: const Column(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: .min,
       children: [
         ListTile(
           leading: Icon(Icons.font_download),
-          title: Text('Typography', style: TextStyle(fontWeight: FontWeight.bold)),
+          title: Text('Typography', style: TextStyle(fontWeight: .bold)),
           subtitle: Text('Font family, size, and spacing options'),
         ),
         Divider(height: 1),
@@ -612,7 +612,7 @@ class _LabeledSliderRowState() extends State<_LabeledSliderRow> {
 
   @override
   Widget build(context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
+    crossAxisAlignment: .start,
     children: [
       Row(
         children: [

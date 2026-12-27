@@ -296,7 +296,7 @@ class _AlphabetNavigationState() extends ConsumerState<AlphabetNavigation> {
 
   bool fits(BuildContext context, BoxConstraints constraints) {
     final textPainter = TextPainter(
-      textDirection: TextDirection.ltr,
+      textDirection: .ltr,
       text: TextSpan(text: '', style: TextTheme.of(context).bodyMedium),
     )..layout(maxWidth: constraints.maxWidth);
     final letterHeight = textPainter.height;
@@ -331,7 +331,7 @@ class const TappableAlphabetSidebar(
   Widget build(context) => SizedBox(
     width: 30,
     child: Column(
-      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisAlignment: .center,
       children: alphabet
           .map(
             (letter) => Expanded(
@@ -339,7 +339,7 @@ class const TappableAlphabetSidebar(
                 onTap: () => onLetterSelected(letter),
                 customBorder: const CircleBorder(),
                 child: Container(
-                  alignment: Alignment.center,
+                  alignment: .center,
                   child: Text(letter),
                 ),
               ),
@@ -384,12 +384,12 @@ class _ScrubbableAlphabetSidebarState() extends State<ScrubbableAlphabetSidebar>
       onLongPressMoveUpdate: (det) => updateBubble(det.localPosition),
       onLongPressEnd: (_) => hideBubble(and: widget.onLetterSelected),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisAlignment: .center,
         children: widget.alphabet
             .map(
               (letter) => Expanded(
                 child: Container(
-                  alignment: Alignment.center,
+                  alignment: .center,
                   child: Text(letter),
                 ),
               ),
@@ -471,7 +471,7 @@ class const AlphabetDropdown(
   //
   @override
   Widget build(context) => Align(
-    alignment: Alignment.bottomRight,
+    alignment: .bottomRight,
     child: ChoiceMenu<String>(
       labelsByChoice: Map.fromIterables(alphabet.letters, alphabet.letters),
       onPicked: onLetterSelected,

@@ -14,7 +14,6 @@ import 'package:latin_reader/src/component/settings/frequency_settings_api.dart'
 import 'package:latin_reader/src/component/settings/general_settings_api.dart';
 import 'package:latin_reader/src/component/settings/library_settings_api.dart';
 import 'package:latin_reader/src/component/settings/reader_settings_api.dart';
-import 'package:latin_reader/src/component/word_frequency/lookup_frequency_api.dart';
 import 'package:latin_reader/src/core/semivowel_search.dart';
 import 'package:latin_reader/src/external/database.dart';
 import 'package:latin_reader/src/external/db_util.dart' as util;
@@ -79,7 +78,7 @@ class _InMemorySettings() implements SettingsRepository {
 // Set explicitly so the tests don't depend on the defaults
 
 const _lightBaseline = GeneralSettings(
-  themeMode: ThemeMode.light,
+  themeMode: .light,
   accentColor: null,
   semivowelSearchRules: SemivowelSearchRules(iFindsJ: true, uFindsV: true),
 );
@@ -99,8 +98,8 @@ const _withoutMacronsOrMarks = ReaderSettings(
   commonWordsPercent: 25,
   markUncommonWords: false,
   uncommonWordsPercent: 5,
-  frequencyScope: FrequencyScope.library,
-  semivowelOrthographyChoice: SemivowelOrthographyChoice.manual,
+  frequencyScope: .library,
+  semivowelOrthographyChoice: .manual,
   uvLowercase: SemivowelForm.vocalicConsonantal,
   uvCapitals: null,
   ijLowercase: SemivowelForm.vocalicConsonantal,
@@ -111,20 +110,20 @@ const _openingFirstSense = DictionarySettings(openFirstSense: true);
 
 const _openingTheDictionary = FrequencySettings(
   showSummary: true,
-  formTapAction: FormTapAction.openDictionary,
-  narrowLemmaCoverage: NarrowLemmaCoverage.anyCandidate,
+  formTapAction: .openDictionary,
+  narrowLemmaCoverage: .anyCandidate,
 );
 
 const _openingMorphology = FrequencySettings(
   showSummary: true,
-  formTapAction: FormTapAction.openMorphology,
-  narrowLemmaCoverage: NarrowLemmaCoverage.anyCandidate,
+  formTapAction: .openMorphology,
+  narrowLemmaCoverage: .anyCandidate,
 );
 
 const _openingConcordance = FrequencySettings(
   showSummary: true,
-  formTapAction: FormTapAction.openConcordance,
-  narrowLemmaCoverage: NarrowLemmaCoverage.anyCandidate,
+  formTapAction: .openConcordance,
+  narrowLemmaCoverage: .anyCandidate,
 );
 
 const _byForm = FrequencyFilterSettings(
@@ -788,7 +787,7 @@ void main() {
     await tester
         .container()
         .read(generalSettingsProvider.notifier)
-        .updateSettings(_lightBaseline.copyWith(themeMode: ThemeMode.dark));
+        .updateSettings(_lightBaseline.copyWith(themeMode: .dark));
     await _settle(tester);
 
     expect(_colorsOfTheWorksPage(tester), _baselineInHighContrast(Brightness.dark));

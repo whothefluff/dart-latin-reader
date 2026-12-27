@@ -140,7 +140,7 @@ void main() {
       },
     );
     expect(mismatches.nonNulls, isEmpty);
-  }, timeout: Timeout.none);
+  }, timeout: .none);
 
   test('a macronized form has the hits frequency counts with macrons on', () async {
     final forms = await counted('macronForm', 'macronLookupForm');
@@ -154,7 +154,7 @@ void main() {
       },
     );
     expect(mismatches.nonNulls, isEmpty);
-  }, timeout: Timeout.none);
+  }, timeout: .none);
 
   test("a lemma has as many hits as frequency's possible occurrences", () async {
     final lemmas = await db.customSelect('''
@@ -174,7 +174,7 @@ void main() {
       },
     );
     expect(mismatches.nonNulls, isEmpty);
-  }, timeout: Timeout.none);
+  }, timeout: .none);
 
   test('pages hold every hit exactly once, in every sort', () async {
     final query = ConcordanceQuery(
@@ -200,7 +200,7 @@ void main() {
       },
     );
     expect(mismatches.nonNulls, isEmpty);
-  }, timeout: Timeout.none);
+  }, timeout: .none);
 
   test('hits come in the order of their sort word, then of work and position', () async {
     final phrases = [
@@ -244,7 +244,7 @@ void main() {
       },
     );
     expect(disorders.nonNulls, isEmpty);
-  }, timeout: Timeout.none);
+  }, timeout: .none);
 
   // Passes trivially once every title ends its sentence in the pipeline
   test('a phrase never runs from a title into the text after it', () async {
@@ -276,7 +276,7 @@ void main() {
       },
     );
     expect(crossed.nonNulls, isEmpty);
-  }, timeout: Timeout.none);
+  }, timeout: .none);
 
   test('titles only keeps the hits in titles, and titles excluded the rest', () async {
     final titleRows = await db
@@ -310,7 +310,7 @@ void main() {
     );
     expect(forms, isNotEmpty);
     expect(mismatches.nonNulls, isEmpty);
-  }, timeout: Timeout.none);
+  }, timeout: .none);
 }
 
 /// Where the query puts a hit: by its sort word (none goes last), then by work and by its words'

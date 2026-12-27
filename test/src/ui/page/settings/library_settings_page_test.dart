@@ -34,8 +34,8 @@ const _marking = ReaderSettings(
   commonWordsPercent: 25,
   markUncommonWords: true,
   uncommonWordsPercent: 5,
-  frequencyScope: FrequencyScope.work,
-  semivowelOrthographyChoice: SemivowelOrthographyChoice.manual,
+  frequencyScope: .work,
+  semivowelOrthographyChoice: .manual,
   uvLowercase: SemivowelForm.vocalicConsonantal,
   uvCapitals: null,
   ijLowercase: SemivowelForm.vocalicConsonantal,
@@ -119,7 +119,7 @@ void main() {
 
       expect(
         container.read(readerSettingsProvider).value,
-        _marking.copyWith(frequencyScope: FrequencyScope.author),
+        _marking.copyWith(frequencyScope: .author),
       );
     });
   });

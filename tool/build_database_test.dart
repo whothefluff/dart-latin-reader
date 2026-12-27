@@ -21,7 +21,7 @@ void main() {
       Logger.root.level = originalLogLevel;
       await subscription.cancel();
     }
-  }, timeout: Timeout.none);
+  }, timeout: .none);
 }
 
 void _writeLogRecord(LogRecord record) {

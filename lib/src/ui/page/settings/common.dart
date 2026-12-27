@@ -24,8 +24,8 @@ class const SettingsSection({
   //
   @override
   Widget build(context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: .stretch,
+    mainAxisSize: .min,
     children: [
       _header(context),
       ..._cards(),
@@ -51,7 +51,7 @@ class const SettingsSection({
         const SizedBox(width: 16),
         Text(
           title,
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: .bold),
         ),
       ],
     ),
@@ -106,7 +106,7 @@ class const SettingsGroup({
   @override
   Widget build(context) => fitContent
       ? Align(
-          alignment: Alignment.centerLeft,
+          alignment: .centerLeft,
           child: _card(),
         )
       : _card();
@@ -115,7 +115,7 @@ class const SettingsGroup({
     margin: EdgeInsets.zero, // flush with section column; Card default adds unwanted margin
     clipBehavior: Clip.antiAlias, // clips children (e.g. ColoredBox headers) to rounded corners
     child: Column(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: .min,
       crossAxisAlignment: fitContent ? _hugWidestRow : _fillCardWidth,
       children: rows,
     ),
@@ -139,7 +139,7 @@ class const ChipChoice({
       // ListTile's start padding, so the text lines up with the switch's title above
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: .start,
         children: [
           Text(title, style: theme.textTheme.bodyLarge),
           Text(

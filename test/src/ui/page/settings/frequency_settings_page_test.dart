@@ -20,8 +20,8 @@ class _InMemoryView() extends FrequencyViewSettingsNotifier {
 /// Set explicitly so the tests don't depend on the defaults
 const _anyCandidate = FrequencySettings(
   showSummary: true,
-  formTapAction: FormTapAction.ask,
-  narrowLemmaCoverage: NarrowLemmaCoverage.anyCandidate,
+  formTapAction: .ask,
+  narrowLemmaCoverage: .anyCandidate,
 );
 
 // keep ProviderScope directly inside pumpWidget for riverpod_lint
@@ -74,7 +74,7 @@ void main() {
 
       expect(
         container.read(frequencyViewSettingsProvider).value,
-        _anyCandidate.copyWith(narrowLemmaCoverage: NarrowLemmaCoverage.certain),
+        _anyCandidate.copyWith(narrowLemmaCoverage: .certain),
       );
     });
   });

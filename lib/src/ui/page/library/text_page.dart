@@ -690,7 +690,7 @@ class const _VisibleSegmentRange._({
   ) {
     //match the SelectableText strut so measurement and rendering use the same layout settings
     final painter = TextPainter(
-      textDirection: TextDirection.ltr,
+      textDirection: .ltr,
       textScaler: textScaler,
       strutStyle: strutStyle,
     );
@@ -842,7 +842,7 @@ class _StyledWordListState() extends ConsumerState<_StyledWordList> {
       page.text,
       strutStyle: _readerStrut,
       textScaler: MediaQuery.textScalerOf(context),
-      textDirection: TextDirection.ltr,
+      textDirection: .ltr,
       cursorWidth: _readerCursorWidth,
       onSelectionChanged: (selection, _) => _preloadSelectionLookups(page, selection),
       contextMenuBuilder: (_, state) => _buildContextMenu(state, page),

@@ -45,7 +45,7 @@ void main() {
     test('an accent color is kept after a restart', () async {
       final repository = _InMemorySettings({'app.themeMode': const PrefString('dark')});
       const teal = GeneralSettings(
-        themeMode: ThemeMode.dark,
+        themeMode: .dark,
         accentColor: Color(0xFF009688),
         semivowelSearchRules: SemivowelSearchRules(iFindsJ: false, uFindsV: false),
       );
@@ -61,7 +61,7 @@ void main() {
         'app.accentColor': const PrefInt(0xFF009688),
       });
       const baseline = GeneralSettings(
-        themeMode: ThemeMode.dark,
+        themeMode: .dark,
         accentColor: null,
         semivowelSearchRules: SemivowelSearchRules(iFindsJ: false, uFindsV: false),
       );
@@ -74,7 +74,7 @@ void main() {
     test('the letters a typed i and u find are kept after a restart', () async {
       final repository = _InMemorySettings({'app.themeMode': const PrefString('dark')});
       const iFindsJ = GeneralSettings(
-        themeMode: ThemeMode.dark,
+        themeMode: .dark,
         accentColor: null,
         semivowelSearchRules: SemivowelSearchRules(iFindsJ: true, uFindsV: false),
       );

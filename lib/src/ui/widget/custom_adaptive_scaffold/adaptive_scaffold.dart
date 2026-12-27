@@ -791,7 +791,7 @@ class const BrickLayout({
   Widget build(context) {
     var i = -1;
     return Column(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: .min,
       children: <Widget>[
         Expanded(
           child: CustomMultiChildLayout(

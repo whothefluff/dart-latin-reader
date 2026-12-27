@@ -134,7 +134,7 @@ class const PseudoCover({
           child: Text(
             bookAuthor ?? 'Unknown',
             style: TextStyle(color: themeColor.onPrimary),
-            textAlign: TextAlign.center,
+            textAlign: .center,
           ),
         ),
       ),
@@ -148,7 +148,7 @@ class const PseudoCover({
           child: Text(
             bookTitle,
             style: TextStyle(color: themeColor.onSecondary),
-            textAlign: TextAlign.center,
+            textAlign: .center,
           ),
         ),
       ),
@@ -187,10 +187,10 @@ class const Details({
     child: AspectRatio(
       aspectRatio: 3 / 2,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: .start,
         children: [
           Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: .start,
             children: [Text('Number of words: $numberOfWords')],
           ),
           const Spacer(),
@@ -201,8 +201,8 @@ class const Details({
               child: ConstrainedBox(
                 constraints: BoxConstraints(minWidth: constraints.maxWidth),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: .spaceBetween,
+                  crossAxisAlignment: .start,
                   children: [
                     readButton(context),
                     ?_toAuthorButton(context),

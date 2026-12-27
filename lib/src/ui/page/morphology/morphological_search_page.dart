@@ -149,8 +149,8 @@ class const _SearchHelp() extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 480),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: .start,
+            mainAxisSize: .min,
             children: [
               Text(
                 'Search a form to see how it can be analyzed',
@@ -161,8 +161,8 @@ class const _SearchHelp() extends StatelessWidget {
                 (example) => Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.baseline,
-                    textBaseline: TextBaseline.alphabetic,
+                    crossAxisAlignment: .baseline,
+                    textBaseline: .alphabetic,
                     children: [
                       SizedBox(
                         width: 72,

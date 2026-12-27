@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latin_reader/src/component/concordance/concordance_query.dart';
-import 'package:latin_reader/src/component/library/proper_noun_state.dart';
 import 'package:latin_reader/src/component/morph_analysis/morphological_details_api.dart';
 import 'package:latin_reader/src/component/settings/frequency_filter_settings_api.dart';
 import 'package:latin_reader/src/component/settings/frequency_settings_api.dart';
@@ -141,8 +140,8 @@ const _byLemma = FrequencyFilterSettings(
 /// Set explicitly so the tests don't depend on the defaults
 const _anyCandidateView = FrequencySettings(
   showSummary: true,
-  formTapAction: FormTapAction.ask,
-  narrowLemmaCoverage: NarrowLemmaCoverage.anyCandidate,
+  formTapAction: .ask,
+  narrowLemmaCoverage: .anyCandidate,
 );
 
 void main() {
@@ -259,7 +258,7 @@ void main() {
           tester,
           corpus.db,
           _byLemma,
-          view: _anyCandidateView.copyWith(narrowLemmaCoverage: NarrowLemmaCoverage.certain),
+          view: _anyCandidateView.copyWith(narrowLemmaCoverage: .certain),
         );
 
         expect(find.text('CERT.'), findsOneWidget);
@@ -274,7 +273,7 @@ void main() {
           tester,
           corpus.db,
           _byLemma,
-          view: _anyCandidateView.copyWith(formTapAction: FormTapAction.openConcordance),
+          view: _anyCandidateView.copyWith(formTapAction: .openConcordance),
         );
         final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
         addTearDown(mouse.removePointer);
@@ -326,7 +325,7 @@ void main() {
     // bonīs may be bonus or its sublemma bonae, Cybeleia only Cybele's sublemma Cybeleius
     setUp(() async {
       await corpus.addWord(fables, 'bonis', times: 2, macronizedWord: 'bonīs');
-      await corpus.addWord(fables, 'Cybeleia', properNounState: ProperNounState.proper);
+      await corpus.addWord(fables, 'Cybeleia', properNounState: .proper);
       await corpus.addAnalysis('bonis', 'bonus', macronizedForm: 'bonīs');
       await corpus.addAnalysis('bonis', 'bonus', sublemma: 'bonae', macronizedForm: 'bonīs');
       await corpus.addAnalysis('Cybeleia', 'Cybele', sublemma: 'Cybeleius');
@@ -340,7 +339,7 @@ void main() {
         tester,
         corpus.db,
         _byLemma,
-        view: _anyCandidateView.copyWith(formTapAction: FormTapAction.openDictionary),
+        view: _anyCandidateView.copyWith(formTapAction: .openDictionary),
       );
 
       await tester.tap(find.text(lemmaLabel('Cybele', 'Cybeleius')));
@@ -356,7 +355,7 @@ void main() {
         tester,
         corpus.db,
         _byLemma,
-        view: _anyCandidateView.copyWith(formTapAction: FormTapAction.openConcordance),
+        view: _anyCandidateView.copyWith(formTapAction: .openConcordance),
       );
 
       await tester.tap(find.text(lemmaLabel('bonus', 'bonae')));
@@ -380,7 +379,7 @@ void main() {
             tester,
             corpus.db,
             _byForm.copyWith(showMacrons: showMacrons),
-            view: _anyCandidateView.copyWith(formTapAction: FormTapAction.openMorphology),
+            view: _anyCandidateView.copyWith(formTapAction: .openMorphology),
           );
 
           await tester.tap(find.text(showMacrons ? 'bonīs' : 'bonis'));
@@ -406,7 +405,7 @@ void main() {
         tester,
         corpus.db,
         _byForm,
-        view: _anyCandidateView.copyWith(formTapAction: FormTapAction.openDictionary),
+        view: _anyCandidateView.copyWith(formTapAction: .openDictionary),
       );
 
       await tester.tap(find.text('bonīs'));

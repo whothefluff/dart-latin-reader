@@ -38,9 +38,9 @@ final Map<String, List<Entry>> _found = {
   'missing': [_entry('missing')],
 };
 
-final _dark = ThemeData(brightness: Brightness.dark);
+final _dark = ThemeData(brightness: .dark);
 
-final _compact = ThemeData(visualDensity: VisualDensity.compact);
+final _compact = ThemeData(visualDensity: .compact);
 
 final Matcher _highlighted = isNot(Colors.transparent);
 

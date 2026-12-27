@@ -82,7 +82,7 @@ class const _WordFrequencyBody({
       narrowLemmaCoverage: view.narrowLemmaCoverage,
     );
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      crossAxisAlignment: .stretch,
       children: [
         _FilterSummaryBar(key: WordFrequencyPage.filterKey, layout: layout),
         const Divider(height: 1),
@@ -229,8 +229,8 @@ class _FilterSheetState() extends State<_FilterSheet> {
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: .stretch,
+        mainAxisSize: .min,
         children: [
           _LibraryFilterField(
             summary: _selectionSummary(_selection, count),
@@ -327,7 +327,7 @@ class const _LibraryFilterField({
   @override
   Widget build(context) => InkWell(
     onTap: onTap,
-    borderRadius: const BorderRadius.all(Radius.circular(4)), // OutlineInputBorder's default
+    borderRadius: const .all(Radius.circular(4)), // OutlineInputBorder's default
     child: InputDecorator(
       decoration: InputDecoration(
         labelText: 'Library Filter',
@@ -383,7 +383,7 @@ class const _LabeledCheckbox({
       onTap: onChanged == null ? null : () => onChanged(!value),
       borderRadius: _controlBorderRadius,
       child: Row(
-        mainAxisSize: MainAxisSize.min,
+        mainAxisSize: .min,
         children: [
           Padding(
             padding: const EdgeInsetsDirectional.only(start: 8),
@@ -442,7 +442,7 @@ class const _ReportView({
     final hasNextPage = filter.offset + report.rows.length < total;
     final formats = _Formats(Localizations.localeOf(context));
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      crossAxisAlignment: .stretch,
       children: [
         if (view.showSummary) ...[
           _ReportSummary(filter: filter, report: report, formats: formats, layout: layout),
@@ -481,19 +481,19 @@ class const _ReportView({
         ),
         const Divider(height: 1),
         Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: .center,
           children: [
             IconButton(
               icon: const Icon(Icons.chevron_left),
               tooltip: 'Previous page',
-              visualDensity: VisualDensity.compact,
+              visualDensity: .compact,
               onPressed: filter.offset > 0 ? () => _loadPrevPage(offsetNotifier) : null,
             ),
             Text(_pageRange(formats.count, total)),
             IconButton(
               icon: const Icon(Icons.chevron_right),
               tooltip: 'Next page',
-              visualDensity: VisualDensity.compact,
+              visualDensity: .compact,
               onPressed: hasNextPage ? () => _loadNextPage(offsetNotifier) : null,
             ),
           ],
@@ -558,7 +558,7 @@ class const _ReportSummary({
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: layout.margin, vertical: 6),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: .center,
           children: [
             Flexible(
               child: Text(_headline(), style: note, maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -587,8 +587,8 @@ class const _ReportSummary({
       title: const Text('Counted units'),
       content: SingleChildScrollView(
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: .start,
+          mainAxisSize: .min,
           children: [
             const Text(
               'A unit is one counted word. A word written with an enclitic '
@@ -815,7 +815,7 @@ class const _TableRow({
       rank: Text('${count.format(rank)}.', style: numberStyle?.copyWith(color: muted)),
       main: layout.lemmaUnderForm && lemmas.isNotEmpty
           ? Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: .start,
               children: [
                 Text(_rowLabel(row), style: textTheme.bodyLarge),
                 Text(lemmas, style: textTheme.bodySmall?.copyWith(color: muted)),
@@ -976,8 +976,8 @@ class const _TableLine({
         verticalPadding,
       ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.baseline,
-        textBaseline: TextBaseline.alphabetic,
+        crossAxisAlignment: .baseline,
+        textBaseline: .alphabetic,
         children: [
           _fixed(layout.rankWidth, AlignmentDirectional.centerStart, rank),
           Expanded(child: main),
