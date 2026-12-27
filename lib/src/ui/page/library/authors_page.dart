@@ -37,12 +37,12 @@ class const AuthorsPage({
                 child: GridTile(
                   footer: DecoratedBox(
                     decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(12)),
+                      borderRadius: const .vertical(bottom: Radius.circular(12)),
                       color: ColorScheme.of(context).shadow.withValues(alpha: 0.2),
                     ),
                     child: GridTileBar(
                       title: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        mainAxisAlignment: .spaceBetween,
                         children: [
                           Text(authors[index].name),
                           Text(authors[index].numberOfWorks.toString()),

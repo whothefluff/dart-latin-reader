@@ -148,29 +148,29 @@ class const _ThemeTile({
     final cs = Theme.of(context).colorScheme;
     final labelStyle = Theme.of(context).textTheme.labelSmall?.copyWith(
       color: selected ? cs.onPrimaryContainer : cs.onSurfaceVariant,
-      fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+      fontWeight: selected ? .bold : .normal,
     );
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       curve: Curves.easeInOut,
       decoration: BoxDecoration(
         color: selected ? cs.primaryContainer : Colors.transparent,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(
+        borderRadius: .circular(10),
+        border: .all(
           color: selected ? cs.primary : cs.outlineVariant,
           width: 1.5,
         ),
       ),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: .circular(10),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
             child: Column(
-              mainAxisSize: MainAxisSize.min,
+              mainAxisSize: .min,
               children: [
                 Icon(icon, size: 20, color: selected ? cs.onPrimaryContainer : cs.onSurfaceVariant),
                 const SizedBox(height: 4),
@@ -317,7 +317,7 @@ class const _ColorSwatch({
           padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            border: Border.all(
+            border: .all(
               color: selected ? ColorScheme.of(context).primary : Colors.transparent,
               width: 2,
             ),
@@ -368,10 +368,10 @@ class _ImageColorsDialogState() extends State<_ImageColorsDialog> {
         // The image and the colors don't fit a phone on its side
         scrollable: true,
         content: Column(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisSize: .min,
           children: [
             ClipRRect(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: .circular(12),
               child: Image.memory(
                 widget.image,
                 height: _shownImageHeight.toDouble(),

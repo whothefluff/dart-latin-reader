@@ -215,8 +215,8 @@ void main() {
     test('a word read as either a name or a common word has the candidates of both', () async {
       // Venere (either) is Venus1 or venio (4, with venit); Venere (a name) only Venus1 (2)
       await corpus.addWord(fables, 'venit', times: 3);
-      await corpus.addWord(fables, 'Venere', properNounState: ProperNounState.either);
-      await corpus.addWord(fables, 'Venere', properNounState: ProperNounState.proper);
+      await corpus.addWord(fables, 'Venere', properNounState: .either);
+      await corpus.addWord(fables, 'Venere', properNounState: .proper);
       await corpus.addAnalysis('venit', 'venio');
       await corpus.addAnalysis('Venere', 'Venus1');
       await corpus.addAnalysis('venere', 'venio');
@@ -259,7 +259,7 @@ void main() {
 
     test('a word without candidate lemmas is in neither band', () async {
       await corpus.addWord(fables, 'amat', times: 2);
-      await corpus.addWord(fables, 'Xanthus', properNounState: ProperNounState.proper);
+      await corpus.addWord(fables, 'Xanthus', properNounState: .proper);
       await corpus.addAnalysis('amat', 'amo1');
       await corpus.populate();
 
@@ -548,9 +548,9 @@ void main() {
         'L.',
         times: 4,
         expansion: 'Lūcius',
-        properNounState: ProperNounState.proper,
+        properNounState: .proper,
       );
-      await corpus.addWord(fables, 'Lucii', properNounState: ProperNounState.proper);
+      await corpus.addWord(fables, 'Lucii', properNounState: .proper);
       await corpus.addAnalysis('Lucius', 'Lucius1', macronizedForm: 'Lūcius');
       await corpus.addAnalysis('Lucius', 'Lucius2', macronizedForm: 'Lūcīus');
       await corpus.addAnalysis('Lucii', 'Lucius2');

@@ -22,7 +22,7 @@ class _InMemoryGeneral(
 
 /// Set explicitly so the tests don't depend on the defaults
 const _tealInTheDark = GeneralSettings(
-  themeMode: ThemeMode.dark,
+  themeMode: .dark,
   accentColor: Color(0xFF009688),
   semivowelSearchRules: SemivowelSearchRules(iFindsJ: false, uFindsV: false),
 );

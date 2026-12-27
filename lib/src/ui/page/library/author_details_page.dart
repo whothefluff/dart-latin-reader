@@ -79,7 +79,7 @@ class const AuthorDetailsPage(
     padding: const EdgeInsets.all(8.0),
     child: Image.memory(
       image,
-      filterQuality: FilterQuality.high,
+      filterQuality: .high,
       isAntiAlias: true,
       height: 200,
     ),

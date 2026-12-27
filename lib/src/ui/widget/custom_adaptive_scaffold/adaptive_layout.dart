@@ -227,7 +227,7 @@ class _AdaptiveLayoutState() extends State<AdaptiveLayout> with TickerProviderSt
         _controller.value = 1.0;
       }
     } else {
-      _controller = AnimationController(duration: Duration.zero, vsync: this);
+      _controller = AnimationController(duration: .zero, vsync: this);
     }
     for (final item in _SlotIds.values) {
       notifiers[item.name] = ValueNotifier<Key?>(null)

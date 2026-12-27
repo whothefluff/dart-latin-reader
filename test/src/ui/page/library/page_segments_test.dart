@@ -99,7 +99,7 @@ PageSegments _contractionPage({required bool showMacrons}) => _pageOf(
   ],
   showMacrons: showMacrons,
   showIctus: false,
-  semivowelOrthography: SemivowelOrthography.allVocalicConsonantal,
+  semivowelOrthography: .allVocalicConsonantal,
 );
 
 /// A verse with the abbreviation L. before a name, and the name before a period that ends the
@@ -113,7 +113,7 @@ PageSegments _abbreviationPage() => _pageOf(
   ],
   showMacrons: false,
   showIctus: false,
-  semivowelOrthography: SemivowelOrthography.allVocalicConsonantal,
+  semivowelOrthography: .allVocalicConsonantal,
 );
 
 PageSegments _pageOf(
@@ -224,7 +224,7 @@ void main() {
         ],
         showMacrons: false,
         showIctus: false,
-        semivowelOrthography: SemivowelOrthography.allVocalicConsonantal,
+        semivowelOrthography: .allVocalicConsonantal,
       );
 
       expect(indented.selectedSegment(_select(indented, 'cum'))?.idx, 17);

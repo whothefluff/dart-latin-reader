@@ -53,8 +53,8 @@ class const _QueryDialog({
     insetPadding: const EdgeInsets.all(24),
     constraints: const BoxConstraints(maxWidth: 720),
     child: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: .min,
+      crossAxisAlignment: .stretch,
       children: [
         Padding(
           padding: const EdgeInsetsDirectional.fromSTEB(24, 16, 12, 0),
@@ -155,8 +155,8 @@ class _QueryEditorState() extends ConsumerState<QueryEditor> {
     final enabled = widget.onSearch != null;
     final singleWork = catalog == null ? null : _onlyWork(catalog);
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: .stretch,
+      mainAxisSize: .min,
       children: [
         ..._slots.mapIndexed(
           (i, slot) => _SlotEditor(
@@ -207,9 +207,9 @@ class _QueryEditorState() extends ConsumerState<QueryEditor> {
               message: 'A typed word only matches the same macrons (rosa is not rosā)',
               child: InkWell(
                 onTap: enabled ? () => setState(() => _matchMacrons = !_matchMacrons) : null,
-                borderRadius: const BorderRadius.all(Radius.circular(8)),
+                borderRadius: const .all(Radius.circular(8)),
                 child: Row(
-                  mainAxisSize: MainAxisSize.min,
+                  mainAxisSize: .min,
                   children: [
                     Checkbox(
                       value: _matchMacrons,
@@ -335,7 +335,7 @@ class _QueryEditorState() extends ConsumerState<QueryEditor> {
       context: context,
       workId: work.id,
       workName: work.name,
-      semivowelOrthography: SemivowelOrthography.allVocalicConsonantal,
+      semivowelOrthography: .allVocalicConsonantal,
       currentIndex: _part?.fromIndex ?? -1,
     );
     if (entry != null && mounted) {
@@ -505,7 +505,7 @@ class const _SlotEditor({
       distance: _distances[distance] ?? 'within $distance words after',
     };
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      crossAxisAlignment: .stretch,
       children: [
         if (number > 1)
           Padding(
@@ -536,7 +536,7 @@ class const _SlotEditor({
                 alignment: AlignmentDirectional.centerStart,
                 child: SegmentedButton<_SlotKind>(
                   showSelectedIcon: false,
-                  style: const ButtonStyle(visualDensity: VisualDensity.compact),
+                  style: const ButtonStyle(visualDensity: .compact),
                   segments: const [
                     ButtonSegment(value: _SlotKind.form, label: Text('Form')),
                     ButtonSegment(value: _SlotKind.lemma, label: Text('Lemma')),
@@ -611,7 +611,7 @@ class _FormFieldState() extends State<_FormField> {
       enabled: onChanged != null,
       autocorrect: false,
       enableSuggestions: false,
-      textInputAction: TextInputAction.search,
+      textInputAction: .search,
       decoration: InputDecoration(
         labelText: 'Word form',
         hintText: 'e.g. puellam, Marcus, que',
@@ -705,12 +705,12 @@ class _LemmaFieldState() extends ConsumerState<_LemmaField> {
         },
         onSubmitted: (_) => onFieldSubmitted(),
       ),
-      optionsViewOpenDirection: OptionsViewOpenDirection.mostSpace,
+      optionsViewOpenDirection: .mostSpace,
       optionsViewBuilder: (context, onSelected, options) {
         final highlightedIndex = AutocompleteHighlightedOption.of(context);
         return Material(
           elevation: 4,
-          borderRadius: const BorderRadius.all(Radius.circular(8)),
+          borderRadius: const .all(Radius.circular(8)),
           clipBehavior: Clip.antiAlias,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxHeight: 280, maxWidth: 420),
@@ -718,7 +718,7 @@ class _LemmaFieldState() extends ConsumerState<_LemmaField> {
               padding: EdgeInsets.zero,
               shrinkWrap: true,
               // Builds every suggestion, because one that isn't built can't scroll into view
-              scrollCacheExtent: ScrollCacheExtent.viewport(options.length.toDouble()),
+              scrollCacheExtent: .viewport(options.length.toDouble()),
               children: options
                   .mapIndexed(
                     (i, choice) => _LemmaSuggestion(
@@ -801,7 +801,7 @@ class const _GrammarFields({
     final grammar = draft.grammar;
     final partOfSpeech = grammar.values[GrammarFeature.partOfSpeech];
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      crossAxisAlignment: .stretch,
       children: [
         Wrap(
           spacing: 12,
@@ -899,7 +899,7 @@ class const _FeatureDropdown({
         onPicked: onChanged,
         buttonBuilder: (openOrClose) => InkWell(
           onTap: openOrClose,
-          borderRadius: const BorderRadius.all(Radius.circular(4)), // OutlineInputBorder's default
+          borderRadius: const .all(Radius.circular(4)), // OutlineInputBorder's default
           child: InputDecorator(
             decoration: InputDecoration(
               labelText: featureLabel(feature),
@@ -948,7 +948,7 @@ class const _FieldButton({
     final onClear = this.onClear;
     return InkWell(
       onTap: onTap,
-      borderRadius: const BorderRadius.all(Radius.circular(4)), // OutlineInputBorder's default
+      borderRadius: const .all(Radius.circular(4)), // OutlineInputBorder's default
       child: InputDecorator(
         decoration: InputDecoration(
           labelText: label,

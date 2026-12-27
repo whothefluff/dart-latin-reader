@@ -17,7 +17,7 @@ class const LabeledDropdown<T>({
   //
   @override
   Widget build(context) => Row(
-    mainAxisSize: MainAxisSize.min,
+    mainAxisSize: .min,
     children: [
       Text(label),
       const SizedBox(width: 4),

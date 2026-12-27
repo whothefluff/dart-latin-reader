@@ -88,7 +88,7 @@ class const _WorkIndexPanel({
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: .start,
                   children: [
                     Text(workIndexLabel, style: Theme.of(context).textTheme.titleLarge),
                     Text(
@@ -117,7 +117,7 @@ class const _WorkIndexPanel({
                           padding: EdgeInsets.all(24),
                           child: Text(
                             'No navigable subdivisions are available for this work.',
-                            textAlign: TextAlign.center,
+                            textAlign: .center,
                           ),
                         ),
                       )
@@ -211,7 +211,7 @@ class _WorkIndexTreeState() extends State<_WorkIndexTree> {
         Expanded(
           child: TextField(
             controller: _searchController,
-            textInputAction: TextInputAction.search,
+            textInputAction: .search,
             decoration: InputDecoration(
               hintText: 'Search sections',
               prefixIcon: const Icon(Icons.search),
@@ -225,8 +225,8 @@ class _WorkIndexTreeState() extends State<_WorkIndexTree> {
               isDense: true,
               filled: true,
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16),
-                borderSide: BorderSide.none,
+                borderRadius: .circular(16),
+                borderSide: .none,
               ),
             ),
             onChanged: _search,
@@ -284,8 +284,8 @@ class _WorkIndexTreeState() extends State<_WorkIndexTree> {
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                     child: SizedBox.expand(
                       child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: .center,
+                        crossAxisAlignment: .start,
                         children: [
                           Text(
                             _label(entry),
@@ -294,7 +294,7 @@ class _WorkIndexTreeState() extends State<_WorkIndexTree> {
                             style: TextStyle(
                               fontSize: 16,
                               height: 1.4,
-                              fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
+                              fontWeight: selected ? .w600 : .normal,
                               color: selected ? colors.onSecondaryContainer : colors.onSurface,
                             ),
                           ),

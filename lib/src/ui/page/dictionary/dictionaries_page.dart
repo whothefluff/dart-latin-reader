@@ -84,14 +84,14 @@ class const DictionariesPage({
     final textPainter = TextPainter(
       text: TextSpan(text: text, style: style),
       maxLines: 1,
-      textDirection: TextDirection.ltr,
+      textDirection: .ltr,
     )..layout();
     return textPainter.width;
   }
 
   Row _row(BuildContext context, String left, Widget right) => Row(
-    crossAxisAlignment: CrossAxisAlignment.baseline,
-    textBaseline: TextBaseline.alphabetic,
+    crossAxisAlignment: .baseline,
+    textBaseline: .alphabetic,
     children: [
       Expanded(child: Text(left)),
       right,

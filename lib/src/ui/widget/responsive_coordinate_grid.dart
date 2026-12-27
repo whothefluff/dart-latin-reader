@@ -29,8 +29,8 @@ class const ResponsiveCoordinateGrid({
       });
     if (numColumns == 1) {
       return Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: .min,
+        crossAxisAlignment: .stretch,
         children: sorted.map((s) => s.child).toList(),
       );
     } else {
@@ -46,8 +46,8 @@ class const ResponsiveCoordinateGrid({
             (i, column) => [
               Expanded(
                 child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: .min,
+                  crossAxisAlignment: .stretch,
                   children: column,
                 ),
               ),
@@ -56,7 +56,7 @@ class const ResponsiveCoordinateGrid({
           )
           .toList();
       return Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: .start,
         children: rowChildren,
       );
     }

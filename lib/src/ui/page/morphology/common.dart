@@ -110,7 +110,7 @@ class _MorphDataSlidesState() extends State<_MorphDataSlides> with TickerProvide
         .toList();
     final cardInsets = const EdgeInsets.all(16.0).add(const EdgeInsets.only(bottom: 12));
     return Stack(
-      alignment: Alignment.bottomCenter,
+      alignment: .bottomCenter,
       children: [
         PageView(
           controller: _pageViewController,
@@ -121,7 +121,7 @@ class _MorphDataSlidesState() extends State<_MorphDataSlides> with TickerProvide
           children: analysisCards
               .map(
                 (c) => Align(
-                  alignment: Alignment.topCenter,
+                  alignment: .topCenter,
                   child: Padding(padding: cardInsets, child: c),
                 ),
               )
@@ -301,7 +301,7 @@ class const _MorphEntryCard({
     final textTheme = theme.textTheme;
     final themeColor = theme.colorScheme;
     final labelStyle = textTheme.bodyMedium?.copyWith(
-      fontWeight: FontWeight.bold,
+      fontWeight: .bold,
       color: themeColor.primary,
     );
     return Padding(
@@ -407,7 +407,7 @@ class const _PageIndicator({
   Widget build(context) => totalPages <= 1
       ? const SizedBox.shrink()
       : Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: .center,
           children: [
             ?goLeftButtonForDesktop(),
             // Use Flexible to allow TabPageSelector to take necessary space but not more

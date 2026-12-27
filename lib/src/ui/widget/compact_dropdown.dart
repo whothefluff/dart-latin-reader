@@ -24,16 +24,16 @@ class const CompactDropdown<T>({
         foregroundColor: ColorScheme.of(context).onSurface,
         textStyle: TextTheme.of(context).titleMedium,
         iconSize: 24,
-        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8))),
+        shape: const RoundedRectangleBorder(borderRadius: .all(Radius.circular(8))),
         // Padding keeps the highlight clear of the text
         padding: const EdgeInsetsDirectional.fromSTEB(8, 4, 4, 4),
         minimumSize: Size.zero,
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        visualDensity: VisualDensity.standard,
+        visualDensity: .standard,
       ),
       onPressed: openOrClose,
       child: Row(
-        mainAxisSize: MainAxisSize.min,
+        mainAxisSize: .min,
         children: [
           // As wide as the widest label, so that another value moves nothing beside it
           IndexedStack(

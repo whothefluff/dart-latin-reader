@@ -1,7 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:latin_reader/src/component/library/proper_noun_state.dart';
 import 'package:latin_reader/src/component/word_frequency/resolved_freq_morph_form_api.dart'
     show WorkIds;
 import 'package:latin_reader/src/component/word_frequency/text_coverage_api.dart';
@@ -252,7 +251,7 @@ void main() {
       await corpus.addWord(fables, 'edit', times: 2);
       await corpus.addWord(fables, 'amat', times: 2);
       await corpus.addWord(fables, 'Xanthus');
-      await corpus.addWord(fables, 'Venere', properNounState: ProperNounState.either);
+      await corpus.addWord(fables, 'Venere', properNounState: .either);
       await corpus.addWord(fables, 'venit', times: 3);
       await corpus.addAnalysis('est', 'sum1');
       await corpus.addAnalysis('est', 'edo1');
@@ -277,7 +276,7 @@ void main() {
 
     test('units with no candidate lemma are never covered by lemmas', () async {
       await corpus.addWord(fables, 'amat', times: 2);
-      await corpus.addWord(fables, 'Xanthus', properNounState: ProperNounState.proper);
+      await corpus.addWord(fables, 'Xanthus', properNounState: .proper);
       await corpus.addAnalysis('amat', 'amo1');
       await corpus.populate();
 
@@ -295,8 +294,8 @@ void main() {
     test('a word read as either a name or a common word has the candidates of both', () async {
       // Both Venere tokens share a display form; only the one read as either also matches venio.
       await corpus.addWord(fables, 'venit', times: 3);
-      await corpus.addWord(fables, 'Venere', properNounState: ProperNounState.either);
-      await corpus.addWord(fables, 'Venere', properNounState: ProperNounState.proper);
+      await corpus.addWord(fables, 'Venere', properNounState: .either);
+      await corpus.addWord(fables, 'Venere', properNounState: .proper);
       await corpus.addAnalysis('venit', 'venio');
       await corpus.addAnalysis('Venere', 'Venus1');
       await corpus.addAnalysis('venere', 'venio');

@@ -11,7 +11,6 @@ import 'package:latin_reader/src/component/settings/frequency_settings_api.dart'
 import 'package:latin_reader/src/component/settings/general_settings_api.dart';
 import 'package:latin_reader/src/component/settings/library_settings_api.dart';
 import 'package:latin_reader/src/component/settings/reader_settings_api.dart';
-import 'package:latin_reader/src/component/word_frequency/lookup_frequency_api.dart';
 import 'package:latin_reader/src/core/semivowel_search.dart';
 import 'package:latin_reader/src/external/provider_ext.dart';
 import 'package:latin_reader/src/external/provider_failure_logger.dart';
@@ -54,7 +53,7 @@ class _InMemorySettings() implements SettingsRepository {
 // Set explicitly so the tests don't depend on the defaults
 
 const _lightBaseline = GeneralSettings(
-  themeMode: ThemeMode.light,
+  themeMode: .light,
   accentColor: null,
   semivowelSearchRules: SemivowelSearchRules(iFindsJ: true, uFindsV: true),
 );
@@ -73,8 +72,8 @@ const _markingCommonAndUncommon = ReaderSettings(
   commonWordsPercent: 25,
   markUncommonWords: true,
   uncommonWordsPercent: 5,
-  frequencyScope: FrequencyScope.library,
-  semivowelOrthographyChoice: SemivowelOrthographyChoice.manual,
+  frequencyScope: .library,
+  semivowelOrthographyChoice: .manual,
   uvLowercase: SemivowelForm.vocalicConsonantal,
   uvCapitals: null,
   ijLowercase: SemivowelForm.vocalicConsonantal,
@@ -85,8 +84,8 @@ const _openingFirstSense = DictionarySettings(openFirstSense: true);
 
 const _anyCandidateView = FrequencySettings(
   showSummary: true,
-  formTapAction: FormTapAction.ask,
-  narrowLemmaCoverage: NarrowLemmaCoverage.anyCandidate,
+  formTapAction: .ask,
+  narrowLemmaCoverage: .anyCandidate,
 );
 
 const _byLemma = FrequencyFilterSettings(

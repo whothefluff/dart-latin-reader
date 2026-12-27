@@ -10,7 +10,7 @@ Widget Function(Object error, StackTrace _) showError(
 ) =>
     (e, _) => Center(
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisAlignment: .center,
         children: [
           Text(e.toString()),
           TextButton(

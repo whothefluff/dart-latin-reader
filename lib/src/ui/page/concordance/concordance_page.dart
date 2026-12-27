@@ -108,7 +108,7 @@ class const _Editor({
       // The hits' margin, so the form lines up with them
       padding: EdgeInsets.all(_margin(context)),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: .stretch,
         children: [
           if (initial == null) ...[
             Text(
@@ -146,7 +146,7 @@ class const _Results({
   Widget build(context, ref) {
     final provider = concordanceSettingsProvider;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      crossAxisAlignment: .stretch,
       children: [
         _QuerySummary(query: query, locked: locked),
         const Divider(height: 1),
@@ -220,7 +220,7 @@ class const _QuerySummary({
             const SizedBox(width: 12),
             Expanded(
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: .start,
                 children: [
                   Text(describePhrase(query), maxLines: 2, overflow: TextOverflow.ellipsis),
                   Text(
@@ -281,7 +281,7 @@ class const _HitList({
     final wide = Breakpoints.mediumAndUp.isActive(context);
     final margin = _margin(context);
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      crossAxisAlignment: .stretch,
       children: [
         Padding(
           padding: EdgeInsetsDirectional.fromSTEB(margin, 0, margin - 8, 0),
@@ -332,12 +332,12 @@ class const _HitList({
         ),
         const Divider(height: 1),
         Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: .center,
           children: [
             IconButton(
               icon: const Icon(Icons.chevron_left),
               tooltip: 'Previous page',
-              visualDensity: VisualDensity.compact,
+              visualDensity: .compact,
               onPressed: hits.offset > 0
                   ? () => _search(
                       context,
@@ -351,7 +351,7 @@ class const _HitList({
             IconButton(
               icon: const Icon(Icons.chevron_right),
               tooltip: 'Next page',
-              visualDensity: VisualDensity.compact,
+              visualDensity: .compact,
               onPressed: hits.hasNextPage
                   ? () => _search(
                       context,
@@ -523,13 +523,13 @@ class const _KwicLine({
   Widget build(context) {
     final theme = Theme.of(context);
     final body = theme.textTheme.bodyLarge;
-    final slotStyle = TextStyle(fontWeight: FontWeight.bold, color: theme.colorScheme.primary);
+    final slotStyle = TextStyle(fontWeight: .bold, color: theme.colorScheme.primary);
     final lineBreakStyle = TextStyle(color: theme.colorScheme.outline);
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: margin, vertical: 8),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.baseline,
-        textBaseline: TextBaseline.alphabetic,
+        crossAxisAlignment: .baseline,
+        textBaseline: .alphabetic,
         children: [
           SizedBox(
             width: 200,
@@ -594,13 +594,13 @@ class const _HitCard({
   @override
   Widget build(context) {
     final theme = Theme.of(context);
-    final slotStyle = TextStyle(fontWeight: FontWeight.bold, color: theme.colorScheme.primary);
+    final slotStyle = TextStyle(fontWeight: .bold, color: theme.colorScheme.primary);
     final lineBreakStyle = TextStyle(color: theme.colorScheme.outline);
     final before = text.before(lineBreakStyle, words: _before);
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: margin, vertical: 8),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: .start,
         children: [
           _Source(work: work, reference: hit.reference),
           const SizedBox(height: 4),
@@ -636,7 +636,7 @@ class const _FadingEdge({
 
   @override
   Widget build(context) => ShaderMask(
-    blendMode: BlendMode.dstIn,
+    blendMode: .dstIn,
     shaderCallback: (bounds) {
       final stop = min(1, _fade / max(bounds.width, 1)).toDouble();
       return LinearGradient(
