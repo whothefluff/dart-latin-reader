@@ -76,7 +76,7 @@ class SettingsRepository {
   //
 }
 
-sealed class Pref {}
+sealed class Pref;
 
 class PrefString implements Pref {
   const PrefString(

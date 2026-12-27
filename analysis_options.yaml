@@ -138,6 +138,7 @@ linter:
     - no_dynamic_casts
     - future_sync_value
     - unnecessary_const_in_enum_constructor
+    - empty_container_bodies
 #experimental
     - annotate_redeclares
     - avoid_futureor_void
