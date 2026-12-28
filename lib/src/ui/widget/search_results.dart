@@ -29,16 +29,20 @@ class const SearchResults<T>({
   //
 }
 
-/// A search view's list of the [SearchResults] its suggestions builder returns
+/// A search view's list of the slivers that its suggestions builder returns
 ///
 /// [SearchAnchor]'s own list takes finished tiles, so its builder would have to await the search,
 /// and it can't build them again for a Retry. Returning [SearchResults] right away avoids both,
-/// and this list lays them out lazily. It's padded at the bottom for the system bars.
+/// and this list lays them out lazily.
+/// It ends above the on-screen keyboard, and it's padded at the bottom for the system bars.
 Widget searchResultsView(Iterable<Widget> results) => Builder(
-  builder: (context) => CustomScrollView(
-    slivers: [
-      ...results,
-      SliverPadding(padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom)),
-    ],
+  builder: (context) => Padding(
+    padding: MediaQuery.viewInsetsOf(context),
+    child: CustomScrollView(
+      slivers: [
+        ...results,
+        SliverPadding(padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom)),
+      ],
+    ),
   ),
 );
