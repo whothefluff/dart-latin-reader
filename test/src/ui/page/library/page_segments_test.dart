@@ -414,20 +414,6 @@ void main() {
     });
   });
 
-  group('staysWithPrevious', () {
-    test('a raised point stays on the page of the Greek word before it', () {
-      expect(staysWithPrevious(_segment(1, 'ὀνομάζουσιν'), _segment(2, '·')), isTrue);
-    });
-
-    test('a page can start at a raised point after a Latin word', () {
-      expect(staysWithPrevious(_segment(1, 'IMP'), _segment(2, '·')), isFalse);
-    });
-
-    test('punctuation that closes a clause stays on the page of the word before it', () {
-      expect(staysWithPrevious(_segment(1, 'est'), _segment(2, ',')), isTrue);
-    });
-  });
-
   group('PageUnits', () {
     final greekWithARaisedPoint = PageUnits(
       WorkContentsSegments([
@@ -444,6 +430,39 @@ void main() {
 
     test('a raised point goes to the previous page with the Greek word before it', () {
       expect(greekWithARaisedPoint.settleStart(2), 3);
+    });
+
+    final quotedWord = PageUnits(
+      WorkContentsSegments([
+        _paragraph(1, 'resisteretur', node: 'paragraph', piece: 'chapter 1'),
+        _paragraph(2, '“', node: 'paragraph', piece: 'chapter 1'),
+        _paragraph(3, 'Vincite', node: 'paragraph', piece: 'chapter 1'),
+        _paragraph(4, ',', node: 'paragraph', piece: 'chapter 1'),
+        _paragraph(5, '”', node: 'paragraph', piece: 'chapter 1'),
+        _paragraph(6, 'inquit', node: 'paragraph', piece: 'chapter 1'),
+      ]),
+    );
+
+    test('a word goes to the next page with the quotation marks and the comma around it', () {
+      expect([1, 2, 3].map(quotedWord.settleEnd), everyElement(0));
+    });
+
+    test('a word goes to the previous page with the quotation marks and the comma around it', () {
+      expect([2, 3, 4].map(quotedWord.settleStart), everyElement(5));
+    });
+
+    test('the two words of a contraction go to the next page together', () {
+      const paragraph = SubdivisionType.paragraph;
+      final contraction = PageUnits(
+        WorkContentsSegments([
+          _segment(1, 'sic', typ: paragraph),
+          _segment(2, 'locutu', typ: paragraph, isPrintedShort: true),
+          _segment(3, "'", typ: paragraph),
+          _segment(4, 's', typ: paragraph, isPrintedShort: true),
+        ]),
+      );
+
+      expect([1, 2].map(contraction.settleEnd), everyElement(0));
     });
 
     test("a letter's greeting goes to the next page with the text after it", () {

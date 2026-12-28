@@ -105,11 +105,6 @@ bool isSpacedFromNext(
   return !(nextGoesRightAfter || endsWithOpeningSign || joinsContraction);
 }
 
-/// Returns whether [segment] is a sign that a page break never separates from [previous].
-bool staysWithPrevious(WorkContentsSegment previous, WorkContentsSegment segment) =>
-    closingPunctSigns.any(segment.word.startsWith) ||
-    isGreekRaisedPoint(segment.word, wordBefore: previous.word);
-
 /// Whether tokens of [type] introduce the text after them
 bool _isHeadingType(SubdivisionType type) => switch (type) {
   (SubdivisionType.book ||
@@ -165,7 +160,13 @@ class const PageUnits(
       index < _length &&
       (_isUnbreakableType(_segments[index].typ)
           ? _segments[index - 1].node == _segments[index].node
-          : staysWithPrevious(_segments[index - 1], _segments[index]));
+          : _goesRightAfterPrevious(index));
+
+  bool _goesRightAfterPrevious(int index) => !isSpacedFromNext(
+    index > 1 ? _segments[index - 2] : null,
+    _segments[index - 1],
+    _segments[index],
+  );
 
   bool _isHeading(int index) => _isHeadingType(_segments[index].typ);
   //
