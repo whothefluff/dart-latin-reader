@@ -51,3 +51,4 @@ flutter:
     - assets/preprocessed_data/
     - config.yaml
     - assets/google_fonts/
+    - assets/font_previews/
