@@ -6,6 +6,10 @@
 /// The Latin of every font preview, beside its font's name.
 const fontPreviewLine = 'Gallia est omnis dīvīsa in partēs trēs';
 
+/// The SHA-256 over each family's files in google_fonts, at the weights of the reader's page.
+const googleFontsFilesFingerprint =
+    '9df766cbd432e51476457ac32f1b1236986234e4c1dcc5515ce0036eb657598d';
+
 /// The families of google_fonts with every macron vowel, each Latin design once.
 const fontsForMacronizedLatin = {
   'ABeeZee',

@@ -345,6 +345,13 @@ def _commit_of(checkout: Path) -> str:
                           text=True).stdout.strip()
 
 
+def _fingerprint_of_the_files(google_fonts: Path) -> str:
+    """The same between two releases of the package with the same files at the page's weights"""
+    lines = [' '.join([name, *(_closest(variants, weight).sha256 for weight in PAGE_WEIGHTS)])
+             for name, variants in sorted(variants_by_family(google_fonts).items())]
+    return hashlib.sha256('\n'.join(lines).encode()).hexdigest()
+
+
 def write_font_list(families: List[Family], checkout: Path, google_fonts: Path) -> None:
     names = '\n'.join(f"  '{name}'," for name in sorted(family.name for family in families))
     FONT_LIST.write_text(f'''\
@@ -355,6 +362,10 @@ def write_font_list(families: List[Family], checkout: Path, google_fonts: Path) 
 
 /// The Latin of every font preview, beside its font's name.
 const fontPreviewLine = '{PREVIEW_LINE}';
+
+/// The SHA-256 over each family's files in google_fonts, at the weights of the reader's page.
+const googleFontsFilesFingerprint =
+    '{_fingerprint_of_the_files(google_fonts)}';
 
 /// The families of google_fonts with every macron vowel, each Latin design once.
 const fontsForMacronizedLatin = {{
