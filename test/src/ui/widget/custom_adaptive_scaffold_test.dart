@@ -123,6 +123,13 @@ void _breakpoint(_Layout layout, List<double> widths) {
   });
 }
 
+void _firstFrame(_Layout layout) {
+  testWidgets('the first frame has the final ${layout.name} layout', (tester) async {
+    await openNavigation(tester, layout.window);
+    _expectLayout(tester, layout, layout.window);
+  });
+}
+
 void _transition(_Layout from, _Layout to) {
   testWidgets('${from.name} to ${to.name}', (tester) async {
     final selections = await openNavigation(tester, from.window);
@@ -194,6 +201,8 @@ void main() {
     _breakpoint(_Layout.extended, [840, 1199.5, 1200, 1599.5, 1600]);
   });
 
+  group('opening', () => _Layout.values.forEach(_firstFrame));
+
   group('hovering', () => _Layout.values.forEach(_hover));
 
   group('resizing', () {
@@ -203,6 +212,26 @@ void main() {
     _transition(_Layout.compact, _Layout.extended);
     _transition(_Layout.extended, _Layout.bottom);
     _transition(_Layout.extended, _Layout.compact);
+
+    testWidgets("starts a second transition from the bar's real height after a passing inset", (
+      tester,
+    ) async {
+      await openNavigation(tester, _Layout.compact.window);
+      tester.view.physicalSize = _Layout.bottom.window;
+      await tester.pumpAndSettle();
+      tester.view.padding = const FakeViewPadding(bottom: 20);
+      await tester.pump();
+      tester.view.padding = FakeViewPadding.zero;
+      await tester.pump();
+
+      tester.view.physicalSize = _Layout.compact.window;
+      await tester.pump();
+
+      expect(
+        tester.getRect(find.byKey(pageContent)),
+        _Layout.bottom.bodyIn(_Layout.compact.window),
+      );
+    });
 
     testWidgets('switches once per tap after interrupted transitions in both directions', (
       tester,
