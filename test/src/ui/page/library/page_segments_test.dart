@@ -451,6 +451,22 @@ void main() {
       expect([2, 3, 4].map(quotedWord.settleStart), everyElement(5));
     });
 
+    test('a start between a word and the marks around it moves to the next word', () {
+      expect([1, 2, 3, 4].map(quotedWord.skipSplitUnit), [1, 5, 5, 5]);
+    });
+
+    test('a start right after a heading stays at the first word of its text', () {
+      final firstBook = PageUnits(
+        WorkContentsSegments([
+          _segment(1, 'Primus', node: 'book', typ: SubdivisionType.book, piece: null),
+          _paragraph(2, 'Gallia', node: 'paragraph', piece: 'chapter 1'),
+          _paragraph(3, 'est', node: 'paragraph', piece: 'chapter 1'),
+        ]),
+      );
+
+      expect(firstBook.skipSplitUnit(1), 1);
+    });
+
     test('the two words of a contraction go to the next page together', () {
       const paragraph = SubdivisionType.paragraph;
       final contraction = PageUnits(
