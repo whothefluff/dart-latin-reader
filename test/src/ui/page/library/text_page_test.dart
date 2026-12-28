@@ -1,4 +1,5 @@
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/component/library/semivowel_orthography.dart';
@@ -157,11 +158,38 @@ Future<AppDb> _expansions() async {
   return db;
 }
 
+/// [fables] as a section of one paragraph, longer than a page.
+Future<AppDb> _longParagraph() async {
+  final db = await smallLibrary();
+  await db.customStatement(
+    '''
+    WITH RECURSIVE Tokens( idx ) AS ( SELECT 0 UNION ALL SELECT idx + 1 FROM Tokens WHERE idx < 999 )
+    INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx, wordIdx,
+                              macronizedWord, uncertaintyBitMask, isTitle )
+        SELECT unhex( ?, '-' ), idx, 'Gallia', '1', 1, 0, idx, 'Gallia', 0, FALSE
+        FROM Tokens
+    ''',
+    [fables],
+  );
+  await db.customStatement(
+    '''
+    INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex, toIndex,
+                                         editionLabel )
+        VALUES ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000d1', '-' ), 'SECT', 0, '', NULL, 0, 999, '1' ),
+               ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000d2', '-' ), 'PARA', 0, 'Gallia',
+                 unhex( '00000000-0000-0000-0000-0000000000d1', '-' ), 0, 999, NULL )
+    ''',
+    List.filled(2, fables),
+  );
+  return db;
+}
+
 Future<void> _openFables(
   WidgetTester tester,
   AppDb db, {
   required int startingPoint,
   ReaderSettings settings = _withoutMacronsOrMarks,
+  ThemeData? theme,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -169,7 +197,10 @@ Future<void> _openFables(
         dbProvider.overrideWith((_) => db),
         readerSettingsProvider.overrideWithBuild((_, _) async => settings),
       ],
-      child: MaterialApp(home: TextPage(fables, startingPoint: startingPoint)),
+      child: MaterialApp(
+        theme: theme,
+        home: TextPage(fables, startingPoint: startingPoint),
+      ),
     ),
   );
   await tester.pumpAndSettle();
@@ -177,8 +208,11 @@ Future<void> _openFables(
 
 Future<String> _fablesPageText(WidgetTester tester, AppDb db, {required int startingPoint}) async {
   await _openFables(tester, db, startingPoint: startingPoint);
-  return tester.widget<SelectableText>(find.byType(SelectableText)).textSpan!.toPlainText();
+  return _shownText(tester);
 }
+
+String _shownText(WidgetTester tester) =>
+    tester.widget<SelectableText>(find.byType(SelectableText)).textSpan!.toPlainText();
 
 /// Selects the first [text] on the page and opens the menu of the selection.
 Future<void> _select(WidgetTester tester, String text) async {
@@ -338,5 +372,29 @@ void main() {
       expect(find.byType(AdaptiveTextSelectionToolbar), findsOneWidget);
       expect(_menuButtonNaming('Pisone'), findsNothing);
     }, variant: TargetPlatformVariant.mobile());
+  });
+
+  group('TextPage of a long paragraph', () {
+    setUp(() async {
+      db = await _longParagraph();
+    });
+
+    testWidgets('a page holds the same words in a font that loads after it', (tester) async {
+      const family = 'Late font';
+      final inLateFont = ThemeData(fontFamily: family);
+      final font = FontLoader(family)
+        ..addFont(rootBundle.load('assets/google_fonts/Cardo-Regular.ttf'));
+      await _openFables(tester, db, startingPoint: 0, theme: inLateFont);
+      final beforeTheFont = _shownText(tester);
+
+      await tester.runAsync(font.load);
+      await tester.pumpAndSettle();
+
+      final afterTheFont = _shownText(tester);
+      expect(afterTheFont, isNot(beforeTheFont));
+      await tester.pumpWidget(const SizedBox.shrink());
+      await _openFables(tester, db, startingPoint: 0, theme: inLateFont);
+      expect(_shownText(tester), afterTheFont);
+    });
   });
 }
