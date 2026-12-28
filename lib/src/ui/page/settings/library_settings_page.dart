@@ -7,7 +7,7 @@ import '../../../component/settings/reader_settings_api.dart';
 import '../../../component/word_frequency/lookup_frequency_api.dart' show FrequencyScope;
 import '../../../core/bundled_fonts.dart';
 import '../../../core/contains_text.dart';
-import '../../../core/latin_ext_fonts.dart';
+import '../../../core/fonts_for_macronized_latin.dart';
 import '../../widget/page_scaffold.dart';
 import '../../widget/responsive_coordinate_grid.dart';
 import '../../widget/search_results.dart';
@@ -509,10 +509,6 @@ class const _FontPicker({
 
 class _FontPickerState() extends State<_FontPicker> {
   //
-  late final Set<String> _supportedByPackage = GoogleFontsLite.fontsMap.keys.toSet();
-  late final List<String> _safeLatinExtFonts = latinExtFonts
-      .where((font) => _supportedByPackage.contains(font))
-      .toList();
   static const _minQueryLength = 3;
   static final Set<String> _curatedDefaults = bundledFonts.map((f) => f.family).toSet();
 
@@ -539,7 +535,7 @@ class _FontPickerState() extends State<_FontPicker> {
       } else if (query.length < _minQueryLength) {
         results = [];
       } else {
-        results = _safeLatinExtFonts.where((font) => containsText([font], query)).toList();
+        results = fontsForMacronizedLatin.where((font) => containsText([font], query)).toList();
       }
       return [_resultsSliver(results, query, controller)];
     },
