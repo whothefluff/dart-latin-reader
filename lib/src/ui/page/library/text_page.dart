@@ -817,6 +817,18 @@ class _StyledWordListState() extends ConsumerState<_StyledWordList> {
   var _layoutRevision = 0;
 
   @override
+  void initState() {
+    super.initState();
+    PaintingBinding.instance.systemFonts.addListener(_measurePageInLoadedFont);
+  }
+
+  @override
+  void dispose() {
+    PaintingBinding.instance.systemFonts.removeListener(_measurePageInLoadedFont);
+    super.dispose();
+  }
+
+  @override
   Widget build(context) {
     _rebuildOnScreenSizeChange(context);
     final readerSettings =
@@ -1159,6 +1171,9 @@ class _StyledWordListState() extends ConsumerState<_StyledWordList> {
   void _rebuildOnScreenSizeChange(BuildContext context) {
     MediaQuery.of(context);
   }
+
+  /// The words that fit in a page change with the font.
+  void _measurePageInLoadedFont() => setState(() {});
 
   PageSegments _buildTextWithOverflowDetection(
     BuildContext context,
