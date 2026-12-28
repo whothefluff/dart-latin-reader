@@ -1,8 +1,14 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts_lite.dart';
 import 'package:latin_reader/src/component/library/semivowel_orthography.dart';
 import 'package:latin_reader/src/component/settings/reader_settings_api.dart';
 import 'package:latin_reader/src/component/word_frequency/lookup_frequency_api.dart';
+import 'package:latin_reader/src/core/bundled_fonts.dart';
 import 'package:latin_reader/src/ui/page/settings/library_settings_page.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,6 +22,35 @@ class _InMemoryReader(
   @override
   Future<void> updateSettings(ReaderSettings newSettings) async {
     state = AsyncData(newSettings);
+  }
+
+  //
+}
+
+/// A network without answers, so google_fonts asks for a font once in all the tests of this file.
+class _SilentNetwork() extends HttpOverrides {
+  //
+  final _requestedUrls = <String>{};
+
+  Set<String> get requestedFonts => GoogleFontsLite.fontsMap.entries
+      .where((font) => font.value.values.any((file) => _requestedUrls.contains(file.url)))
+      .map((font) => font.key)
+      .toSet();
+
+  @override
+  HttpClient createHttpClient(SecurityContext? context) => _SilentHttpClient(_requestedUrls);
+
+  //
+}
+
+class _SilentHttpClient(
+  final Set<String> _requestedUrls,
+) extends Fake implements HttpClient {
+  //
+  @override
+  Future<HttpClientRequest> openUrl(String method, Uri url) {
+    _requestedUrls.add('$url');
+    return Completer<HttpClientRequest>().future;
   }
 
   //
@@ -53,6 +88,12 @@ Future<ProviderContainer> _pumpPage(WidgetTester tester) async {
   await tester.pumpAndSettle();
   return tester.container();
 }
+
+/// Loads the recommended fonts ahead of the tests, because one that loads after a test's last frame
+/// fails it.
+Future<void> _loadBundledFonts() async => await GoogleFontsLite.pendingFonts(
+  bundledFonts.map((font) => GoogleFontsLite.getFont(font.family)).toList(),
+);
 
 Future<void> _tap(WidgetTester tester, Finder finder) async {
   await tester.ensureVisible(finder);
@@ -97,6 +138,76 @@ void main() {
         container.read(readerSettingsProvider).value,
         _marking.copyWith(wordSpacing: 10.0),
       );
+    });
+
+    group('Font Family', () {
+      final network = _SilentNetwork();
+      final results = find.descendant(
+        of: find.byType(CustomScrollView),
+        matching: find.byType(Scrollable),
+      );
+
+      setUpAll(() async {
+        await _loadBundledFonts();
+        HttpOverrides.global = network;
+        // google_fonts looks for a font in the app's folder before it asks the network
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (_) async => null,
+        );
+      });
+
+      Future<ProviderContainer> openPicker(WidgetTester tester) async {
+        final container = await _pumpPage(tester);
+        await _tap(tester, find.byType(SearchAnchor));
+        return container;
+      }
+
+      Future<void> search(WidgetTester tester, String text) async {
+        await tester.enterText(find.byType(SearchBar), text);
+        await tester.pumpAndSettle();
+      }
+
+      testWidgets('a search downloads a font at the scroll to it', (tester) async {
+        const firstMatch = 'Azeret Mono';
+        const lastMatch = 'Xanh Mono';
+        await openPicker(tester);
+
+        await search(tester, 'mono');
+
+        expect(network.requestedFonts, contains(firstMatch));
+        expect(network.requestedFonts, isNot(contains(lastMatch)));
+        await tester.scrollUntilVisible(find.text(lastMatch), 1000, scrollable: results);
+        await tester.pumpAndSettle();
+        expect(network.requestedFonts, contains(lastMatch));
+      });
+
+      testWidgets('a longer search downloads the fonts of its first results alone', (tester) async {
+        await openPicker(tester);
+        await search(tester, 'noto s');
+        await tester.drag(results, const Offset(0, -4000));
+        await tester.pumpAndSettle();
+
+        await search(tester, 'noto se');
+
+        expect(network.requestedFonts, contains('Noto Serif'));
+        expect(network.requestedFonts, isNot(contains('Noto Serif Yezidi')));
+      });
+
+      testWidgets('the pick of a recommended font saves only that, with no download', (
+        tester,
+      ) async {
+        final container = await openPicker(tester);
+        final requestedBefore = network.requestedFonts;
+
+        await _tap(tester, find.text('Lora'));
+
+        expect(
+          container.read(readerSettingsProvider).value,
+          _marking.copyWith(fontFamily: 'Lora'),
+        );
+        expect(network.requestedFonts, requestedBefore);
+      });
     });
   });
 
