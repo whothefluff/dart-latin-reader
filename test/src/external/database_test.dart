@@ -50,6 +50,28 @@ void main() {
       expect(_countTokens(database), 43);
     });
   });
+
+  test('opens beside another client with the file in WAL mode', () async {
+    final directory = Directory.systemTemp.createTempSync('latin_reader_database_');
+    addTearDown(() => directory.deleteSync(recursive: true));
+    final path = p.join(directory.path, 'data.db');
+    await _launchOver(_openUntilTheEnd(path), const _TwoWorksCsvFiles());
+    final otherClient = _openUntilTheEnd(path)..execute('PRAGMA journal_mode = WAL');
+    // A client in WAL mode locks out a change of mode only after its first read
+    expect(_countTokens(otherClient), 43);
+
+    final database = _openUntilTheEnd(path);
+    await _launchOver(database, const _TwoWorksCsvFiles());
+
+    expect(_countTokens(database), 43);
+  });
+}
+
+/// Opens the file at [path], and closes it at the end of the test.
+Database _openUntilTheEnd(String path) {
+  final database = sqlite3.open(path);
+  addTearDown(database.close);
+  return database;
 }
 
 /// Opens the app's own database over [database], with a population from [csvFiles], and closes it.
