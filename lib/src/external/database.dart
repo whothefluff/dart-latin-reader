@@ -82,7 +82,6 @@ class AppDb({
         await _checkBundledDataVersion();
       }
       log.fine(() => 'Setting pragmas for normal DB operation');
-      await customStatement('PRAGMA journal_mode = OFF;');
       await customStatement('PRAGMA temp_store = MEMORY;');
     } on Object catch (error, stack) {
       log.severe('Database initialization failed', error, stack);
