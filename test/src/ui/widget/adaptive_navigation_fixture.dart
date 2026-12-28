@@ -50,6 +50,5 @@ Future<List<String>> openNavigation(
       ),
     ),
   );
-  await tester.pumpAndSettle();
   return selections;
 }

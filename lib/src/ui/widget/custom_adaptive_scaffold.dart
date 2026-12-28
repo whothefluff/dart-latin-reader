@@ -560,6 +560,7 @@ class CustomAdaptiveScaffoldState extends State<CustomAdaptiveScaffold> {
         bodyOrientation: widget.bodyOrientation,
         bodyRatio: widget.bodyRatio,
         internalAnimations: widget.internalAnimations,
+        animateInitialLayout: false,
         primaryNavigation: SlotLayout(
           config: <Breakpoint, SlotLayoutConfig>{
             widget.mediumBreakpoint: SlotLayout.from(

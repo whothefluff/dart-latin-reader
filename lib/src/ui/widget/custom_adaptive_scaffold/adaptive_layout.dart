@@ -646,7 +646,10 @@ class _AdaptiveLayoutDelegate({
   }
 
   void updateSize(String id, Size childSize) {
-    if (slotSizes[id] == null || slotSizes[id] != childSize) {
+    // At rest a listener would stay until the next transition, one more after each layout
+    if (controller.isCompleted) {
+      slotSizes[id] = childSize;
+    } else if (slotSizes[id] == null || slotSizes[id] != childSize) {
       void listener(AnimationStatus status) {
         if ((status == AnimationStatus.completed || status == AnimationStatus.dismissed) &&
             (slotSizes[id] == null || slotSizes[id] != childSize)) {
