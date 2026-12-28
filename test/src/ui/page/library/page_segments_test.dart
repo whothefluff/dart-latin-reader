@@ -283,9 +283,9 @@ void main() {
       );
     });
 
-    test('a word goes right after an opening parenthesis or quotation mark', () {
+    test('a word goes right after an opening parenthesis, square bracket or quotation mark', () {
       expect(
-        ['(', '“', '‘'].map((sign) => isSpacedFromNext(word, _segment(2, sign), word)),
+        ['(', '[', '“', '‘'].map((sign) => isSpacedFromNext(word, _segment(2, sign), word)),
         everyElement(isFalse),
       );
     });

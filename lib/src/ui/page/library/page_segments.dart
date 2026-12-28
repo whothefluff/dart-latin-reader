@@ -96,7 +96,7 @@ bool isSpacedFromNext(
       (signsWithoutSpaceBefore.any(next.word.startsWith) ||
           isGreekRaisedPoint(next.word, wordBefore: segment.word) ||
           isDividedWordHyphen(next.word, wordBeforeIsPrintedShort: segment.isPrintedShort));
-  final endsWithOpeningSign = ['(', ...openingQuotationMarks].any(segment.word.endsWith);
+  final endsWithOpeningSign = signsWithoutSpaceAfter.any(segment.word.endsWith);
   final joinsContraction = isContractionApostrophe(
     segment.word,
     wordBeforeIsPrintedShort: previous?.isPrintedShort ?? false,
