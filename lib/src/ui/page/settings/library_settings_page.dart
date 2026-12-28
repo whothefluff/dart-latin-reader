@@ -10,6 +10,7 @@ import '../../../core/contains_text.dart';
 import '../../../core/latin_ext_fonts.dart';
 import '../../widget/page_scaffold.dart';
 import '../../widget/responsive_coordinate_grid.dart';
+import '../../widget/search_results.dart';
 import '../../widget/show_error.dart';
 import '../../widget/show_loading.dart';
 import 'common.dart';
@@ -529,6 +530,7 @@ class _FontPickerState() extends State<_FontPicker> {
         ..clear()
         ..openView(),
     ),
+    viewBuilder: _resultsFromTheFirst,
     suggestionsBuilder: (context, controller) {
       final query = controller.text.trim().toLowerCase();
       final List<String> results;
@@ -539,21 +541,28 @@ class _FontPickerState() extends State<_FontPicker> {
       } else {
         results = _safeLatinExtFonts.where((font) => containsText([font], query)).toList();
       }
-      return [_buildListView(results, query, controller)];
+      return [_resultsSliver(results, query, controller)];
     },
   );
 
-  Widget _buildListView(List<String> results, String query, SearchController controller) =>
+  /// The scroll position of an earlier search would build every row above it.
+  Widget _resultsFromTheFirst(Iterable<Widget> results) =>
+      KeyedSubtree(key: ValueKey(results), child: searchResultsView(results));
+
+  Widget _resultsSliver(List<String> results, String query, SearchController controller) =>
       results.isEmpty
-      ? ListTile(
-          title: Text(
-            query.isNotEmpty && query.length < _minQueryLength ? 'Keep typing…' : 'No fonts found',
+      ? SliverToBoxAdapter(
+          child: ListTile(
+            title: Text(
+              query.isNotEmpty && query.length < _minQueryLength
+                  ? 'Keep typing…'
+                  : 'No fonts found',
+            ),
           ),
         )
-      : ListView.builder(
-          shrinkWrap: true,
-          physics: const ClampingScrollPhysics(),
+      : SliverList.builder(
           itemCount: results.length,
+          // Lazy, because google_fonts downloads the font of every built row
           itemBuilder: (context, index) {
             final fontName = results[index];
             return ListTile(
@@ -563,7 +572,7 @@ class _FontPickerState() extends State<_FontPicker> {
               ),
               onTap: () {
                 widget.onFontSelected(fontName == 'System Default' ? null : fontName);
-                controller.closeView(fontName);
+                controller.closeView(controller.text);
                 FocusScope.of(context).unfocus();
               },
             );
