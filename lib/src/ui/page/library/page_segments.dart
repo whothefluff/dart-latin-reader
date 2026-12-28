@@ -132,6 +132,8 @@ class const PageUnits(
   final WorkContentsSegments _segments,
 ) {
   //
+  static const segmentsReadBeforeAnIndex = 2;
+
   int get _length => _segments.length;
 
   /// Moves [end] back to avoid splitting a unit or stranding a heading
@@ -149,6 +151,9 @@ class const PageUnits(
     final nextUnit = _unitEnd(start) + 1;
     return (splitsUnit || strandsHeading) && nextUnit < _length ? settleStart(nextUnit) : start;
   }
+
+  /// Moves [start] forward to avoid splitting a unit, and leaves it right after a heading
+  int skipSplitUnit(int start) => _continuesPrevious(start) ? _unitEnd(start) + 1 : start;
 
   int _unitStart(int index) => _continuesPrevious(index) ? _unitStart(index - 1) : index;
 

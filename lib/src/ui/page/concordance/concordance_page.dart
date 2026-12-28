@@ -11,6 +11,7 @@ import '../../../component/concordance/concordance_query.dart';
 import '../../../component/library/catalog_api.dart';
 import '../../../component/library/punctuation.dart';
 import '../../../component/library/reading_start_api.dart';
+import '../../../component/library/work_contents_api.dart';
 import '../../../component/settings/concordance_settings_api.dart';
 import '../../../component/settings/reader_settings_api.dart';
 import '../../router/config.dart';
@@ -19,6 +20,7 @@ import '../../widget/custom_adaptive_scaffold/breakpoints.dart';
 import '../../widget/page_scaffold.dart';
 import '../../widget/show_error.dart';
 import '../../widget/show_loading.dart';
+import '../library/page_segments.dart';
 import '../settings/settings_shell_page.dart' show SettingsTab;
 import 'common.dart';
 import 'query_editor.dart';
@@ -321,7 +323,7 @@ class const _HitList({
                       final work = labels[hit.workId] ?? '';
                       final text = _HitText(hit, showMacrons: showMacrons);
                       return InkWell(
-                        onTap: () => _openInReader(context, ref, hit),
+                        onTap: () => _openInReader(context, hit),
                         child: wide
                             ? _KwicLine(work: work, hit: hit, text: text, margin: margin)
                             : _HitCard(work: work, hit: hit, text: text, margin: margin),
@@ -378,9 +380,9 @@ class const _HitList({
   }
 
   /// Opens the reader where the hit can be seen, with its words marked
-  Future<void> _openInReader(BuildContext context, WidgetRef ref, ConcordanceHit hit) async {
+  Future<void> _openInReader(BuildContext context, ConcordanceHit hit) async {
     log.info(() => 'opening $hit in the reader');
-    final start = await ref.read(readingStartProvider(hit.workId, hit.firstIdx).future);
+    final start = await _pageStart(ProviderScope.containerOf(context, listen: false), hit);
     if (context.mounted) {
       await ReaderRoute(
         hit.workId,
@@ -388,6 +390,22 @@ class const _HitList({
         highlights: hit.slotIndices,
       ).push<void>(context);
     }
+  }
+
+  /// Returns the token that starts the reader's page for [hit], never between a word and its signs.
+  Future<int> _pageStart(ProviderContainer providers, ConcordanceHit hit) async {
+    final readingStart = await providers.read(
+      readingStartProvider(hit.workId, hit.firstIdx).future,
+    );
+    final segments = await providers.read(
+      workContentsProvider(
+        hit.workId,
+        readingStart - PageUnits.segmentsReadBeforeAnIndex,
+        hit.firstIdx,
+      ).future,
+    );
+    final position = segments.indexWhere((segment) => segment.idx == readingStart);
+    return segments[PageUnits(segments).skipSplitUnit(position)].idx;
   }
 
   //
