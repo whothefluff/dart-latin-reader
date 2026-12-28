@@ -12,6 +12,7 @@ const List<String> signsWithoutSpaceBefore = [
   ...closingQuotationMarks,
   apostrophe,
 ];
+const List<String> signsWithoutSpaceAfter = ['(', '[', ...openingQuotationMarks];
 
 /// Returns `true` when [sign] and the words around it correspond to something like `locutu's`.
 bool isContractionApostrophe(

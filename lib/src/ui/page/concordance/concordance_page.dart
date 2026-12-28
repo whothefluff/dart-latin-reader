@@ -404,7 +404,6 @@ class _HitText(
   required final bool showMacrons,
 }) {
   //
-  static const List<String> _openingSigns = ['(', '[', ...openingQuotationMarks];
   static const _lineBreak = ' / ';
 
   /// Each token of the context as shown, and what separates it from the one
@@ -429,7 +428,7 @@ class _HitText(
                   token.word,
                   wordBeforeIsPrintedShort: previous.isPrintedShort,
                 ) ||
-                _openingSigns.any(previous.word.endsWith) ||
+                signsWithoutSpaceAfter.any(previous.word.endsWith) ||
                 followsContractionApostrophe =>
           '',
         _ => ' ',
