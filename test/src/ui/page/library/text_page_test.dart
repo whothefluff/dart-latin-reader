@@ -184,6 +184,33 @@ Future<AppDb> _longParagraph() async {
   return db;
 }
 
+/// [fables] as a poem with the same word for its title and for its verse.
+Future<AppDb> _titledPoem() async {
+  final db = await smallLibrary();
+  await db.customStatement(
+    '''
+    INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx, wordIdx,
+                              macronizedWord, uncertaintyBitMask, isTitle )
+        VALUES ( unhex( ?, '-' ), 0, 'Vulpes', '1.1', 1, 0, 0, 'Vulpes', 0, TRUE ),
+               ( unhex( ?, '-' ), 1, 'Vulpes', '1.1', 1, 1, 0, 'Vulpes', 0, FALSE )
+    ''',
+    List.filled(2, fables),
+  );
+  await db.customStatement(
+    '''
+    INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex, toIndex,
+                                         editionLabel )
+        VALUES ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 'POEM', 0, 'Vulpes', NULL, 0, 1, '1' ),
+               ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c2', '-' ), 'TITL', 0, 'Vulpes',
+                 unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 0, 0, NULL ),
+               ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c3', '-' ), 'VERS', 0, 'Vulpes',
+                 unhex( '00000000-0000-0000-0000-0000000000c1', '-' ), 1, 1, '1' )
+    ''',
+    List.filled(3, fables),
+  );
+  return db;
+}
+
 Future<void> _openFables(
   WidgetTester tester,
   AppDb db, {
@@ -372,6 +399,30 @@ void main() {
       expect(find.byType(AdaptiveTextSelectionToolbar), findsOneWidget);
       expect(_menuButtonNaming('Pisone'), findsNothing);
     }, variant: TargetPlatformVariant.mobile());
+  });
+
+  group('TextPage of a titled poem', () {
+    setUp(() async {
+      db = await _titledPoem();
+    });
+
+    testWidgets("a title falls back to its verse's font, and then to that one's own fallbacks", (
+      tester,
+    ) async {
+      const fontOutsideTheBundle = 'Cormorant Garamond';
+      await _openFables(
+        tester,
+        db,
+        startingPoint: 0,
+        settings: _withoutMacronsOrMarks.copyWith(fontFamily: fontOutsideTheBundle),
+      );
+
+      final page = tester.widget<SelectableText>(find.byType(SelectableText)).textSpan!;
+      final [title, verse] = page.children!.map((word) => word.style!).toList();
+      expect(title.fontFamily, isNot(verse.fontFamily));
+      // By its style, because the test engine draws every missing font in one of its own
+      expect(title.fontFamilyFallback, [verse.fontFamily, ...verse.fontFamilyFallback!]);
+    });
   });
 
   group('TextPage of a long paragraph', () {

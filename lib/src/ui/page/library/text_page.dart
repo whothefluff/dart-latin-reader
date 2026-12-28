@@ -440,14 +440,16 @@ class _TextRenderer(
       letterSpacing: readerSettings.letterSpacing,
       wordSpacing: readerSettings.wordSpacing,
     );
+    final font = readerSettings.fontFamily;
+    final regularFamily = font == null ? null : GoogleFontsLite.getFont(font).fontFamily;
     return workSegments.mapIndexed((i, segment) {
       final previousSegment = i > 0 ? workSegments[i - 1] : null;
       final currStyle = segment.typ;
       // Merge the theme style for this block (e.g. TITL vs VERS) with the user settings
       final blockThemeStyle = _themeStyle(currStyle);
       final mergedStyle = blockThemeStyle.merge(baseTextStyle);
-      final finalStyle = readerSettings.fontFamily != null
-          ? GoogleFontsLite.getFont(readerSettings.fontFamily!, textStyle: mergedStyle)
+      final finalStyle = font != null
+          ? _withFallbackTo(regularFamily, GoogleFontsLite.getFont(font, textStyle: mergedStyle))
           : mergedStyle;
       // Pagination expects one outer span per segment
       return TextSpan(
@@ -462,6 +464,15 @@ class _TextRenderer(
       );
     }).toList();
   }
+
+  /// Returns [style] with [regularFamily] ahead of its other fallbacks, unless it's in that family.
+  TextStyle _withFallbackTo(String? regularFamily, TextStyle style) =>
+      style.fontFamily == regularFamily
+      ? style
+      : style.copyWith(
+          // google_fonts downloads each weight apart, so a title's can be missing offline
+          fontFamilyFallback: [?regularFamily, ...?style.fontFamilyFallback],
+        );
 
   /// Spans for segments [first]..[last], as laid out on a page
   static List<TextSpan> pageSpans(
