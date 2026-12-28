@@ -422,10 +422,18 @@ class const _ReaderSettingsSection({
 
   _FontPicker _fontFamilyPicker() => _FontPicker(
     currentFont: settings.fontFamily,
-    onFontSelected: (font) => notifier.updateSettings(
-      settings.copyWith(fontFamily: font),
-    ),
+    onFontSelected: _selectFont,
   );
+
+  Future<void> _selectFont(String? font) async {
+    if (font != null) {
+      _downloadTitleWeightOf(font);
+    }
+    await notifier.updateSettings(settings.copyWith(fontFamily: font));
+  }
+
+  /// Downloads the weight of most titles, because the first page with one can lack a network.
+  void _downloadTitleWeightOf(String font) => GoogleFontsLite.getFont(font, fontWeight: .w500);
 
   _LabeledSliderRow _fontSizeSlider() => _LabeledSliderRow(
     label: 'Font Size',

@@ -34,10 +34,7 @@ class _SilentNetwork() extends HttpOverrides {
   //
   final _requestedUrls = <String>{};
 
-  Set<String> get requestedFonts => GoogleFontsLite.fontsMap.entries
-      .where((font) => font.value.values.any((file) => _requestedUrls.contains(file.url)))
-      .map((font) => font.key)
-      .toSet();
+  Set<String> get requestedUrls => {..._requestedUrls};
 
   @override
   HttpClient createHttpClient(SecurityContext? context) => _SilentHttpClient(_requestedUrls);
@@ -91,11 +88,19 @@ Future<ProviderContainer> _pumpPage(WidgetTester tester) async {
   return tester.container();
 }
 
+const List<FontWeight> _weightsOnTheReadersPage = [FontWeight.w400, FontWeight.w500];
+
 /// Loads the bundled fonts and previews ahead of the tests, because one that loads after a test's
 /// last frame fails it.
 Future<void> _loadBundledFontsAndPreviews() async {
   await GoogleFontsLite.pendingFonts(
-    bundledFonts.map((font) => GoogleFontsLite.getFont(font.family)).toList(),
+    bundledFonts
+        .expand(
+          (font) => _weightsOnTheReadersPage.map(
+            (weight) => GoogleFontsLite.getFont(font.family, fontWeight: weight),
+          ),
+        )
+        .toList(),
   );
   await Future.wait(fontsForMacronizedLatin.map(loadFontPreview));
 }
@@ -175,13 +180,13 @@ void main() {
 
       testWidgets('a search downloads no font', (tester) async {
         await openPicker(tester);
-        final requestedBefore = network.requestedFonts;
+        final requestedBefore = network.requestedUrls;
 
         await search(tester, 'mono');
         await tester.scrollUntilVisible(find.text('Xanh Mono'), 1000, scrollable: results);
         await tester.pumpAndSettle();
 
-        expect(network.requestedFonts, requestedBefore);
+        expect(network.requestedUrls, requestedBefore);
       });
 
       testWidgets('a longer search starts at its first result', (tester) async {
@@ -201,7 +206,7 @@ void main() {
         tester,
       ) async {
         final container = await openPicker(tester);
-        final requestedBefore = network.requestedFonts;
+        final requestedBefore = network.requestedUrls;
 
         await _tap(tester, find.text('Lora'));
 
@@ -209,13 +214,15 @@ void main() {
           container.read(readerSettingsProvider).value,
           _marking.copyWith(fontFamily: 'Lora'),
         );
-        expect(network.requestedFonts, requestedBefore);
+        expect(network.requestedUrls, requestedBefore);
       });
 
-      testWidgets('the pick of a font outside the bundle downloads it alone', (tester) async {
+      testWidgets("the pick of a font outside the bundle downloads the page's two weights alone", (
+        tester,
+      ) async {
         const fontOutsideTheBundle = 'Cormorant Garamond';
         final container = await openPicker(tester);
-        final requestedBefore = network.requestedFonts;
+        final requestedBefore = network.requestedUrls;
         await search(tester, 'garamond');
 
         await _tap(tester, find.text(fontOutsideTheBundle));
@@ -224,7 +231,17 @@ void main() {
           container.read(readerSettingsProvider).value,
           _marking.copyWith(fontFamily: fontOutsideTheBundle),
         );
-        expect(network.requestedFonts.difference(requestedBefore), {fontOutsideTheBundle});
+        expect(
+          network.requestedUrls.difference(requestedBefore),
+          GoogleFontsLite.fontsMap[fontOutsideTheBundle]!.entries
+              .where(
+                (file) =>
+                    file.key.fontStyle == FontStyle.normal &&
+                    _weightsOnTheReadersPage.contains(file.key.fontWeight),
+              )
+              .map((file) => file.value.url)
+              .toSet(),
+        );
       });
     });
   });
