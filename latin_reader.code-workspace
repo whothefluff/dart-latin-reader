@@ -5,18 +5,24 @@
 		}
 	],
 	"settings": {
-		"sqltools.useNodeRuntime": true,
-		"sqltools.connections": [
+		"dbcode.connections": [
 			{
-				"previewLimit": 250,
-				"driver": "SQLite",
+				"connectionId": "latin-reader-data",
 				"name": "data",
-				"database": "%USERPROFILE%\\AppData\\Roaming\\com.magnetys\\latin_reader\\data.db"
+				"driver": "sqlite",
+				"connectionType": "socket",
+				"socket": "${env:LOCALAPPDATA}/com.magnetys/latin_reader/data.db"
 			}
 		],
 		"editor.inlayHints.maximumLength": 0,
 		"editor.inlayHints.padding": true,
 		"files.eol": "\n",
+		"dbcode.transactions.defaultAutoCommit": false
+	},
+	"extensions": {
+		"recommendations": [
+			"dbcode.dbcode"
+		]
 	},
 	"launch": {
 		"version": "0.2.0",
