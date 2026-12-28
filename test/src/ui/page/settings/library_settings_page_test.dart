@@ -182,16 +182,17 @@ void main() {
         expect(network.requestedFonts, contains(lastMatch));
       });
 
-      testWidgets('a longer search downloads the fonts of its first results alone', (tester) async {
+      testWidgets('a longer search starts at its first result', (tester) async {
+        final firstMatch = find.text('AR One Sans');
         await openPicker(tester);
-        await search(tester, 'noto s');
+        await search(tester, 'san');
         await tester.drag(results, const Offset(0, -4000));
         await tester.pumpAndSettle();
+        expect(firstMatch, findsNothing);
 
-        await search(tester, 'noto se');
+        await search(tester, 'sans');
 
-        expect(network.requestedFonts, contains('Noto Serif'));
-        expect(network.requestedFonts, isNot(contains('Noto Serif Yezidi')));
+        expect(firstMatch, findsOneWidget);
       });
 
       testWidgets('the pick of a recommended font saves only that, with no download', (

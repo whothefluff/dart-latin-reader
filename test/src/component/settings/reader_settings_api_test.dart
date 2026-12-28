@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/component/library/semivowel_orthography.dart';
 import 'package:latin_reader/src/component/settings/reader_settings_api.dart';
+import 'package:latin_reader/src/core/fonts_for_macronized_latin.dart';
 import 'package:latin_reader/src/external/settings.dart';
 
 /// Set explicitly so the tests don't depend on the defaults
@@ -78,6 +79,18 @@ void main() {
       await _save(repository, inLora);
 
       expect(await _loadAfterRestart(repository), inLora);
+    });
+
+    test('a saved font outside the picker is kept after a restart', () async {
+      const duplicateOfNotoSans = 'Noto Sans Adlam';
+      expect(fontsForMacronizedLatin, isNot(contains(duplicateOfNotoSans)));
+      final repository = _InMemorySettings({
+        'reader.fontFamily': const PrefString(duplicateOfNotoSans),
+      });
+
+      final settings = await _loadAfterRestart(repository);
+
+      expect(settings.fontFamily, duplicateOfNotoSans);
     });
 
     test("a saved font that google_fonts lacks gives way to the system's font", () async {
