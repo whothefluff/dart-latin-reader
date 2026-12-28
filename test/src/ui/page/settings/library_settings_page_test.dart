@@ -9,6 +9,8 @@ import 'package:latin_reader/src/component/library/semivowel_orthography.dart';
 import 'package:latin_reader/src/component/settings/reader_settings_api.dart';
 import 'package:latin_reader/src/component/word_frequency/lookup_frequency_api.dart';
 import 'package:latin_reader/src/core/bundled_fonts.dart';
+import 'package:latin_reader/src/core/font_previews.dart';
+import 'package:latin_reader/src/core/fonts_for_macronized_latin.dart';
 import 'package:latin_reader/src/ui/page/settings/library_settings_page.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -89,11 +91,14 @@ Future<ProviderContainer> _pumpPage(WidgetTester tester) async {
   return tester.container();
 }
 
-/// Loads the recommended fonts ahead of the tests, because one that loads after a test's last frame
-/// fails it.
-Future<void> _loadBundledFonts() async => await GoogleFontsLite.pendingFonts(
-  bundledFonts.map((font) => GoogleFontsLite.getFont(font.family)).toList(),
-);
+/// Loads the bundled fonts and previews ahead of the tests, because one that loads after a test's
+/// last frame fails it.
+Future<void> _loadBundledFontsAndPreviews() async {
+  await GoogleFontsLite.pendingFonts(
+    bundledFonts.map((font) => GoogleFontsLite.getFont(font.family)).toList(),
+  );
+  await Future.wait(fontsForMacronizedLatin.map(loadFontPreview));
+}
 
 Future<void> _tap(WidgetTester tester, Finder finder) async {
   await tester.ensureVisible(finder);
@@ -148,7 +153,7 @@ void main() {
       );
 
       setUpAll(() async {
-        await _loadBundledFonts();
+        await _loadBundledFontsAndPreviews();
         HttpOverrides.global = network;
         // google_fonts looks for a font in the app's folder before it asks the network
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
@@ -168,18 +173,15 @@ void main() {
         await tester.pumpAndSettle();
       }
 
-      testWidgets('a search downloads a font at the scroll to it', (tester) async {
-        const firstMatch = 'Azeret Mono';
-        const lastMatch = 'Xanh Mono';
+      testWidgets('a search downloads no font', (tester) async {
         await openPicker(tester);
+        final requestedBefore = network.requestedFonts;
 
         await search(tester, 'mono');
-
-        expect(network.requestedFonts, contains(firstMatch));
-        expect(network.requestedFonts, isNot(contains(lastMatch)));
-        await tester.scrollUntilVisible(find.text(lastMatch), 1000, scrollable: results);
+        await tester.scrollUntilVisible(find.text('Xanh Mono'), 1000, scrollable: results);
         await tester.pumpAndSettle();
-        expect(network.requestedFonts, contains(lastMatch));
+
+        expect(network.requestedFonts, requestedBefore);
       });
 
       testWidgets('a longer search starts at its first result', (tester) async {
@@ -208,6 +210,21 @@ void main() {
           _marking.copyWith(fontFamily: 'Lora'),
         );
         expect(network.requestedFonts, requestedBefore);
+      });
+
+      testWidgets('the pick of a font outside the bundle downloads it alone', (tester) async {
+        const fontOutsideTheBundle = 'Cormorant Garamond';
+        final container = await openPicker(tester);
+        final requestedBefore = network.requestedFonts;
+        await search(tester, 'garamond');
+
+        await _tap(tester, find.text(fontOutsideTheBundle));
+
+        expect(
+          container.read(readerSettingsProvider).value,
+          _marking.copyWith(fontFamily: fontOutsideTheBundle),
+        );
+        expect(network.requestedFonts.difference(requestedBefore), {fontOutsideTheBundle});
       });
     });
   });

@@ -7,6 +7,7 @@ import '../../../component/settings/reader_settings_api.dart';
 import '../../../component/word_frequency/lookup_frequency_api.dart' show FrequencyScope;
 import '../../../core/bundled_fonts.dart';
 import '../../../core/contains_text.dart';
+import '../../../core/font_previews.dart';
 import '../../../core/fonts_for_macronized_latin.dart';
 import '../../widget/page_scaffold.dart';
 import '../../widget/responsive_coordinate_grid.dart';
@@ -558,13 +559,17 @@ class _FontPickerState() extends State<_FontPicker> {
         )
       : SliverList.builder(
           itemCount: results.length,
-          // Lazy, because google_fonts downloads the font of every built row
+          // Lazy, because a row outside the screen would load its preview too
           itemBuilder: (context, index) {
             final fontName = results[index];
+            final previewStyle = fontName == 'System Default' ? null : fontPreviewStyle(fontName);
             return ListTile(
-              title: Text(
-                fontName,
-                style: fontName == 'System Default' ? null : GoogleFontsLite.getFont(fontName),
+              title: Text(fontName, style: previewStyle),
+              subtitle: Text(
+                fontPreviewLine,
+                style: previewStyle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
               onTap: () {
                 widget.onFontSelected(fontName == 'System Default' ? null : fontName);

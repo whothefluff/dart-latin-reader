@@ -1,7 +1,10 @@
 // GENERATED FILE - DO NOT EDIT BY HAND
 // Run `python3 tool/generate_fonts_for_macronized_latin.py <google/fonts checkout>` to update this list.
 // From the font files of google_fonts-9.0.0,
-// and from the scripts of google/fonts at d50d12f162efc7bde4ce60f64b03949c56c9f317.
+// and from the scripts and licenses of google/fonts at d50d12f162efc7bde4ce60f64b03949c56c9f317.
+
+/// The Latin of every font preview, beside its font's name.
+const fontPreviewLine = 'Gallia est omnis dīvīsa in partēs trēs';
 
 /// The families of google_fonts with every macron vowel, each Latin design once.
 const fontsForMacronizedLatin = {

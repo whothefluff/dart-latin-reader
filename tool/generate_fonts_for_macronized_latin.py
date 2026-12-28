@@ -1,15 +1,21 @@
 """Writes lib/src/core/fonts_for_macronized_latin.dart: the families of google_fonts that draw every macron vowel right,
-without the ones whose Latin another family draws as well or better.
+without the ones whose Latin another family draws as well or better. Writes assets/font_previews too: each family's
+font, cut down to the letters of its name and of one Latin line.
 
 Usage, with uharfbuzz and fonttools installed, and after `flutter pub get`:
     python3 tool/generate_fonts_for_macronized_latin.py <checkout of github.com/google/fonts>
 """
 import argparse
 import hashlib
+import io
 import json
+import logging
 import re
+import shutil
 import string
 import subprocess
+import unicodedata
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from itertools import accumulate
@@ -21,11 +27,17 @@ from urllib.request import url2pathname, urlopen
 import uharfbuzz as hb
 from fontTools.pens.areaPen import AreaPen
 from fontTools.pens.recordingPen import RecordingPen
+from fontTools.subset import Options, Subsetter
+from fontTools.ttLib import TTFont
 
 READER = Path(__file__).resolve().parents[1]
 FONT_LIST = READER / 'lib' / 'src' / 'core' / 'fonts_for_macronized_latin.dart'
 BUNDLED_FONTS = READER / 'assets' / 'google_fonts'
 DOWNLOADS = READER / '.dart_tool' / 'google_fonts_files'
+PREVIEWS = READER / 'assets' / 'font_previews'
+PREVIEW_LINE = 'Gallia est omnis dīvīsa in partēs trēs'
+PREVIEW_WEIGHT = 400
+PREVIEWS_NOTICE = 'Each font preview is a modified version of its font: the letters of its name and of one line alone.'
 
 MACRON = '\u0304'
 BREVE = '\u0306'
@@ -39,6 +51,11 @@ LETTER_PAIRS = [first + second for first in string.ascii_letters for second in s
 PAGE_WEIGHTS = (400, 500)
 #: In the names of the bundled files, from 100 to 900
 WEIGHT_NAMES = ('Thin', 'ExtraLight', 'Light', 'Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold', 'Black')
+
+COPYRIGHT_NAME_ID = 0
+#: The copyright, the license and its address
+LICENSE_NAME_IDS = (COPYRIGHT_NAME_ID, 13, 14)
+WINDOWS_UNICODE_ENGLISH = (3, 1, 0x409)
 
 UNITS_PER_EM = 10_000
 #: Two drawings of one letter differ by this much between releases of one design
@@ -129,8 +146,27 @@ class Font:
         return tuple(pen.value)
 
 
+class License(NamedTuple):
+    #: Its directory in google/fonts
+    directory: str
+    file_name: str
+    #: The copyright notice stands before them
+    first_words_of_its_terms: str
+    asset_name: str
+    #: A modified font under the Ubuntu license keeps its name, and one under the Open Font License may not
+    keeps_the_name_of_a_modified_font: bool
+
+
+LICENSES = (
+    License('ofl', 'OFL.txt', 'This Font Software is licensed under the SIL Open Font License', 'OFL.txt', False),
+    License('apache', 'LICENSE.txt', 'Apache License', 'Apache.txt', False),
+    License('ufl', 'LICENCE.txt', '-------------------------------\nUBUNTU FONT LICENCE', 'UFL.txt', True),
+)
+
+
 class Family(NamedTuple):
     name: str
+    directory: Path
     font_by_page_weight: Dict[int, Font]
     #: The page's weights with a file of their own, where google_fonts gives the closest file for the others
     own_weights: FrozenSet[int]
@@ -276,6 +312,7 @@ def read_family(name: str, directory: Path, variants: List[Variant]) -> Family:
     variant_by_weight = {weight: _closest(variants, weight) for weight in PAGE_WEIGHTS}
     return Family(
         name=name,
+        directory=directory,
         font_by_page_weight={
             weight: Font(file_in_the_app(name, variant)) for weight, variant in variant_by_weight.items()
         },
@@ -295,7 +332,7 @@ def _directories_by_family(checkout: Path) -> Dict[str, Path]:
 
 
 def read_families(checkout: Path, google_fonts: Path) -> List[Family]:
-    """The families of the package with their scripts in google/fonts"""
+    """The families of the package with their scripts and license in google/fonts"""
     directories = _directories_by_family(checkout)
     families = {name: variants for name, variants in variants_by_family(google_fonts).items() if name in directories}
     DOWNLOADS.mkdir(parents=True, exist_ok=True)
@@ -314,7 +351,10 @@ def write_font_list(families: List[Family], checkout: Path, google_fonts: Path) 
 // GENERATED FILE - DO NOT EDIT BY HAND
 // Run `python3 tool/{Path(__file__).name} <google/fonts checkout>` to update this list.
 // From the font files of {google_fonts.name},
-// and from the scripts of google/fonts at {_commit_of(checkout)}.
+// and from the scripts and licenses of google/fonts at {_commit_of(checkout)}.
+
+/// The Latin of every font preview, beside its font's name.
+const fontPreviewLine = '{PREVIEW_LINE}';
 
 /// The families of google_fonts with every macron vowel, each Latin design once.
 const fontsForMacronizedLatin = {{
@@ -323,7 +363,96 @@ const fontsForMacronizedLatin = {{
 ''', encoding='utf-8', newline='\n')
 
 
+def _license_of(family: Family) -> License:
+    [license] = [license for license in LICENSES if license.directory == family.directory.parent.name]
+    return license
+
+
+def _license_text_of(family: Family) -> str:
+    """The license as google/fonts has it beside the family, or nothing: two families lack the file"""
+    file = family.directory / _license_of(family).file_name
+    return file.read_text(encoding='utf-8-sig').replace('\r\n', '\n') if file.exists() else ''
+
+
+def _copyright_of(family: Family) -> str:
+    """The notice of google/fonts, and the font file's own where its release has another one"""
+    notice = _license_text_of(family).split(_license_of(family).first_words_of_its_terms)[0].strip()
+    file = TTFont(family.font_by_page_weight[PREVIEW_WEIGHT].path, lazy=True)
+    own_notice = (file['name'].getDebugName(COPYRIGHT_NAME_ID) or '').strip()
+    return notice if own_notice in notice else f'{notice}\n{own_notice}'.strip()
+
+
+def _preview_name_of(family: Family) -> str:
+    if _license_of(family).keeps_the_name_of_a_modified_font:
+        name = f'{family.name} derivative Preview'
+    else:
+        name = f'Preview {hashlib.sha256(family.name.encode()).hexdigest()[:8]}'
+    return name
+
+
+def _rename_as_a_preview(font: TTFont, family: Family) -> None:
+    name = _preview_name_of(family)
+    kept = {name_id: font['name'].getDebugName(name_id) for name_id in LICENSE_NAME_IDS}
+    records = {
+        **{name_id: text for name_id, text in kept.items() if text},
+        1: name, 2: 'Regular', 4: name, 5: 'Modified: cut down to a preview', 6: name.replace(' ', '-'),
+    }
+    font['name'].names = []
+    for name_id, text in sorted(records.items()):
+        font['name'].setName(text, name_id, *WINDOWS_UNICODE_ENGLISH)
+
+
+def _cut_to(text: str, font: TTFont) -> None:
+    options = Options()
+    options.hinting = False
+    options.name_IDs = list(LICENSE_NAME_IDS)
+    options.notdef_outline = True
+    subsetter = Subsetter(options)
+    # A font without a finished letter draws it from its parts
+    subsetter.populate(text=text + unicodedata.normalize('NFD', text))
+    subsetter.subset(font)
+
+
+def preview_of(family: Family) -> bytes:
+    font = TTFont(family.font_by_page_weight[PREVIEW_WEIGHT].path, recalcTimestamp=False)
+    _cut_to(family.name + PREVIEW_LINE, font)
+    _rename_as_a_preview(font, family)
+    data = io.BytesIO()
+    font.save(data)
+    return data.getvalue()
+
+
+def _check_the_preview(path: Path, family: Family) -> None:
+    preview = Font(path)
+    whole = family.font_by_page_weight[PREVIEW_WEIGHT]
+    for text in (family.name, PREVIEW_LINE):
+        if preview.lacks(text) or preview.width(text) != whole.width(text):
+            raise SystemExit(f"{path.name} doesn't draw {text!r} like its font")
+
+
+def write_previews(families: List[Family]) -> None:
+    shutil.rmtree(PREVIEWS, ignore_errors=True)
+    PREVIEWS.mkdir(parents=True)
+    for family in families:
+        path = PREVIEWS / f"{family.name.replace(' ', '')}.ttf"
+        path.write_bytes(preview_of(family))
+        _check_the_preview(path, family)
+
+
+def write_licenses(families: List[Family]) -> None:
+    for license in LICENSES:
+        licensed = sorted((family for family in families if _license_of(family) == license), key=lambda each: each.name)
+        terms = Counter(license.first_words_of_its_terms + text.split(license.first_words_of_its_terms, 1)[1]
+                        for text in map(_license_text_of, licensed) if text)
+        notices = '\n\n'.join(f'{family.name}\n{_copyright_of(family)}' for family in licensed)
+        [(most_common_terms, _)] = terms.most_common(1)
+        text = f'{PREVIEWS_NOTICE}\n\n{notices}\n\n{most_common_terms.strip()}\n'
+        (PREVIEWS / license.asset_name).write_text(re.sub(r'[^\S\n]+$', '', text, flags=re.MULTILINE), encoding='utf-8',
+                                                   newline='\n')
+
+
 def main() -> None:
+    logging.getLogger('fontTools').setLevel(logging.ERROR)
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('checkout', type=Path)
     checkout = parser.parse_args().checkout
@@ -335,6 +464,8 @@ def main() -> None:
     kept = without_duplicates_for_other_scripts(right)
     print(f'{len(kept)} of those are left without the duplicates for other scripts')
     write_font_list(kept, checkout, google_fonts)
+    write_previews(kept)
+    write_licenses(kept)
 
 
 if __name__ == '__main__':

@@ -4,9 +4,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'bundled_fonts.dart';
+import 'font_previews.dart';
 
 void registerLicenses() {
   registerFontLicenses();
+  registerFontPreviewLicenses();
   registerPictureLicenses();
 }
 
@@ -14,6 +16,17 @@ void registerFontLicenses() {
   LicenseRegistry.addLicense(
     () => Stream.fromIterable(bundledFonts).asyncMap(
       (f) async => LicenseEntryWithLineBreaks(['fonts'], await rootBundle.loadString(f.oflPath)),
+    ),
+  );
+}
+
+void registerFontPreviewLicenses() {
+  LicenseRegistry.addLicense(
+    () => Stream.fromIterable(fontPreviewLicensePaths).asyncMap(
+      (path) async => LicenseEntryWithLineBreaks(
+        ['font previews'],
+        await rootBundle.loadString(path),
+      ),
     ),
   );
 }
