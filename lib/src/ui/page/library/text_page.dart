@@ -730,7 +730,7 @@ class const _VisibleSegmentRange._({
 /// Where a page over the fetched buffer may start or end
 ///
 /// A page never splits a unit (a verse, a heading, or a word and the
-/// punctuation after it) and never separates a heading from the start of the
+/// signs right around it) and never separates a heading from the start of the
 /// text it introduces. Neither rule may leave the page empty
 class _PageBreaks(
   final TextPainter _painter,
