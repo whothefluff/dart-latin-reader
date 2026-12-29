@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -63,3 +65,48 @@ Future<AppDb> smallLibrary({util.CsvSource? csvSource}) async {
   );
   return db;
 }
+
+/// The verses of Catullus's poems 84 to 88, by their references.
+final List<String> _poems84To88 = const {
+  84: 12,
+  85: 2,
+  86: 6,
+  87: 4,
+  88: 8,
+}.entries.expand((poem) => List.generate(poem.value, (i) => '${poem.key}.${i + 1}')).toList();
+
+/// [fables] as Catullus's poems 84 to 88, with two words for each verse and a period at the end.
+Future<AppDb> poems84To88() async {
+  final db = await smallLibrary();
+  await db.customStatement(
+    '''
+    WITH Verses( verse, reference ) AS ( SELECT "key", value FROM json_each( ? ) ),
+         Words( wordIdx ) AS ( VALUES ( 0 ), ( 1 ) )
+    INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx, wordIdx,
+                              macronizedWord, uncertaintyBitMask, isTitle )
+        SELECT unhex( ?, '-' ), 2 * verse + wordIdx, 'verbum', reference, 1, 0, 2 * verse + wordIdx, 'verbum', 0, FALSE
+            FROM Verses, Words
+        UNION ALL
+        SELECT unhex( ?, '-' ), 2 * MAX( verse ) + 2, '.', reference, 4, 0, NULL, '.', 0, FALSE
+            FROM Verses
+    ''',
+    [jsonEncode(_poems84To88), fables, fables],
+  );
+  await db.customStatement(
+    '''
+    INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex, toIndex,
+                                         editionLabel )
+        SELECT workId, unhex( printf( '%032x', MIN( idx ) ) ), 'VERS', MIN( idx ) / 2, '', NULL, MIN( idx ), MAX( idx ),
+               sourceReference
+            FROM WorkContents
+            GROUP BY workId, sourceReference
+    ''',
+  );
+  return db;
+}
+
+/// The first word of [verse] in [poems84To88].
+int firstTokenOf(String verse) => 2 * _poems84To88.indexOf(verse);
+
+/// The last word of [verse] in [poems84To88].
+int lastTokenOf(String verse) => firstTokenOf(verse) + 1;

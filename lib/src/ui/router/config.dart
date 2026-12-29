@@ -234,6 +234,9 @@ class const ReaderRoute(
 
   /// Tokens marked on the page
   final List<int> highlights = const [],
+
+  /// Whether the work's reading places follow the visit
+  final bool savesReadingPlaces = false,
 }) extends GoRouteData with $ReaderRoute {
   //
   @override
@@ -243,6 +246,7 @@ class const ReaderRoute(
       workId,
       startingPoint: startingPoint,
       highlights: highlights,
+      savesReadingPlaces: savesReadingPlaces,
     ),
   );
   //

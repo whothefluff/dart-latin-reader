@@ -11,6 +11,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../logger.dart';
 import '../../../component/library/proper_noun_state.dart';
+import '../../../component/library/reading_places_api.dart';
 import '../../../component/library/semivowel_orthography.dart';
 import '../../../component/library/subdivision_type.dart';
 import '../../../component/library/work_contents_api.dart';
@@ -56,6 +57,9 @@ class const TextPage(
 
   /// Tokens marked on a page
   final List<int> highlights = const [],
+
+  /// Whether the work's reading places follow the visit
+  final bool savesReadingPlaces = false,
 }) extends ConsumerStatefulWidget {
   //
   @override
@@ -78,6 +82,9 @@ class TextPageState() extends ConsumerState<TextPage> {
   var _navMenuOpen = false;
   int _toIndex = _initialBufferSize - 1;
   _PageFlow _pageFlow = _PageFlow.next;
+
+  // An opening has the page flow of a page turn forward, so the flow can't tell the two apart
+  var _cameByTurnForwardOrJump = false;
 
   @override
   void initState() {
@@ -184,6 +191,10 @@ class TextPageState() extends ConsumerState<TextPage> {
     },
   );
 
+  // A reader gets new layouts while it closes, in a hidden tab, and under its menu, whose flag
+  // holds for the contents and the settings behind it too
+  bool get _isOnScreen => !_navMenuOpen && isTopPageOfOpenTab(context);
+
   void _updateVisibleIndices(
     int first,
     int last, {
@@ -207,6 +218,52 @@ class TextPageState() extends ConsumerState<TextPage> {
       _currentLastVisibleIndex = last;
       _pageReady = true;
       _shrinkBufferIfOversized(first, last, fitsWholeBuffer: fitsWholeBuffer);
+      if (_isOnScreen) {
+        _savePageOnScreen(
+          (first: first, last: last),
+          cameByTurnForwardOrJump: _cameByTurnForwardOrJump,
+        );
+      }
+    }
+  }
+
+  void _savePageOnScreen(TokenRange page, {required bool cameByTurnForwardOrJump}) => unawaited(
+    _updateReadingPlaces(
+      page,
+      (places) => places.withPageOnScreen(
+        page,
+        cameByTurnForwardOrJump: cameByTurnForwardOrJump,
+        lastIndex: _lastIndex,
+      ),
+    ),
+  );
+
+  void _saveTurnForward() {
+    final page = (first: _currentFirstVisibleIndex, last: _currentLastVisibleIndex);
+    unawaited(
+      _updateReadingPlaces(
+        page,
+        (places) => places.withTurnForwardFrom(page, lastIndex: _lastIndex),
+      ),
+    );
+  }
+
+  /// Saves the result of [change] over the saved places, or over a first visit at [page].
+  Future<void> _updateReadingPlaces(
+    TokenRange page,
+    ReadingPlaces Function(ReadingPlaces places) change,
+  ) async {
+    if (widget.savesReadingPlaces) {
+      final provider = readingPlacesProvider(widget.workId);
+      // In place of ref, because the reader can close during the wait
+      final container = ProviderScope.containerOf(context, listen: false);
+      // A restored app opens the reader before the work's page has loaded the places
+      await container.read(provider.future);
+      // Not the future's value, because an earlier page can have waited for it too
+      final savedPlaces = container.read(provider).requireValue;
+      await container
+          .read(provider.notifier)
+          .updatePlaces(change(savedPlaces ?? ReadingPlaces.firstVisit(page.first)));
     }
   }
 
@@ -241,10 +298,12 @@ class TextPageState() extends ConsumerState<TextPage> {
   void _loadNextPage() {
     log.info(() => 'attempting to navigate to next page');
     if (_pageReady && _currentLastVisibleIndex < _lastIndex) {
+      _saveTurnForward();
       setState(() {
         _contentGeneration++;
         _pageReady = false;
         _pageFlow = _PageFlow.next;
+        _cameByTurnForwardOrJump = true;
         _fromIndex = _currentLastVisibleIndex + 1;
         _toIndex = min(_currentLastVisibleIndex + _bufferSize, _lastIndex);
       });
@@ -258,6 +317,7 @@ class TextPageState() extends ConsumerState<TextPage> {
         _contentGeneration++;
         _pageReady = false;
         _pageFlow = _PageFlow.previous;
+        _cameByTurnForwardOrJump = false;
         _currentLastVisibleIndex = _currentFirstVisibleIndex - 1;
         _fromIndex = max(0, _currentLastVisibleIndex - _bufferSize + 1);
         _toIndex = _currentLastVisibleIndex;
@@ -282,6 +342,7 @@ class TextPageState() extends ConsumerState<TextPage> {
     _fromIndex = start;
     _toIndex = start + _bufferSize - 1;
     _pageFlow = _PageFlow.next;
+    _cameByTurnForwardOrJump = false;
   }
 
   Future<void> _openMenu() async {
@@ -318,7 +379,10 @@ class TextPageState() extends ConsumerState<TextPage> {
           await action();
         }
       } finally {
-        _navMenuOpen = false;
+        // Built again, because the page on screen can have a layout from under the menu
+        if (mounted) {
+          setState(() => _navMenuOpen = false);
+        }
       }
     }
   }
@@ -370,6 +434,7 @@ class TextPageState() extends ConsumerState<TextPage> {
         _contentGeneration++;
         _pageReady = false;
         _pageFlow = _PageFlow.next; //the selected subdivision starts the page
+        _cameByTurnForwardOrJump = true;
         _fromIndex = target;
         _toIndex = min(target + _bufferSize - 1, _lastIndex);
         _currentFirstVisibleIndex = target;

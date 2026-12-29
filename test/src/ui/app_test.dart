@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/logger.dart';
+import 'package:latin_reader/src/component/library/reading_places_api.dart';
 import 'package:latin_reader/src/component/library/semivowel_orthography.dart';
 import 'package:latin_reader/src/component/settings/concordance_settings_api.dart';
 import 'package:latin_reader/src/component/settings/dictionary_settings_api.dart';
@@ -144,6 +145,14 @@ const _speculo = 'speculo';
 
 /// A word of Carmina Altera, vel, typed with a u for its v.
 const _velWithoutV = 'uel';
+
+/// The tokens of poem 10's two verses, in Carmina Altera.
+const TokenRange _versesOfPoem10 = (first: 2, last: 9);
+
+/// The token right behind poem 10, in Carmina Altera.
+const _startOfPoem10a = 10;
+
+const _roomForAWholeWork = Size(1280, 1600);
 
 /// Search rules that take i and u for themselves alone.
 const _asTyped = SemivowelSearchRules(iFindsJ: false, uFindsV: false);
@@ -668,6 +677,134 @@ void main() {
     });
   });
 
+  group('the reading places', () {
+    testWidgets('open a work again at the page that the reader left', (tester) async {
+      await _launch(tester);
+      await _read(tester, 'Carmina Altera');
+      await _showTwoVerses(tester);
+      await _turnThePage(tester);
+      await _resize(tester, 1280);
+      final lastPage = _pageText(tester);
+      await _goBack(tester);
+
+      await tester.tap(find.textContaining('1.10.2'));
+      await _settle(tester);
+
+      expect(_pageText(tester), lastPage);
+    });
+
+    testWidgets('lose the progress at a jump from the contents to the last poem, right behind it', (
+      tester,
+    ) async {
+      await _launch(tester);
+      await _read(tester, 'Carmina Altera');
+      final places = _placesOfTheOpenWork(tester);
+      await tester
+          .container()
+          .read(places.notifier)
+          .updatePlaces(
+            const ReadingPlaces(lastVisitedPageStart: 0, progress: _versesOfPoem10),
+          );
+
+      await _jumpTo(tester, 'Poem 10a');
+
+      expect(
+        tester.container().read(places).value,
+        const ReadingPlaces.firstVisit(_startOfPoem10a),
+      );
+    });
+
+    testWidgets("keep the reader's last page while the navigation bar cuts it short", (
+      tester,
+    ) async {
+      await _launch(tester);
+      await _read(tester, 'Carmina Altera');
+      final places = _placesOfTheOpenWork(tester);
+      await _jumpTo(tester, 'Poem 10a');
+      // Room for the whole poem 10, and not for the bar too
+      tester.view.physicalSize = const Size(400, 160);
+      await _settle(tester);
+      await _turnThePageBack(tester);
+      expect(tester.container().read(places).value, const ReadingPlaces.firstVisit(0));
+
+      await _goBack(tester);
+
+      expect(find.byType(NavigationBar), findsOneWidget);
+      expect(tester.container().read(places).value, const ReadingPlaces.firstVisit(0));
+    });
+
+    testWidgets('wait for the return of a reader from under another tab', (tester) async {
+      const firstPageTurn = (first: 13, last: 19);
+      await _launch(tester);
+      await _read(tester, 'Carmina Altera');
+      final places = _placesOfTheOpenWork(tester);
+      await _showLargeLetters(tester);
+      await _turnThePage(tester);
+      final placesOnScreen = tester.container().read(places).value;
+      expect(
+        placesOnScreen,
+        const ReadingPlaces(lastVisitedPageStart: 13, progress: firstPageTurn),
+      );
+
+      await _openTabFromTheReaderMenu(tester, Icons.translate);
+      tester.view.physicalSize = _roomForAWholeWork;
+      await _settle(tester);
+      expect(tester.container().read(places).value, placesOnScreen);
+
+      await _openTab(tester, Icons.auto_stories);
+      expect(tester.container().read(places).value, const ReadingPlaces.firstVisit(13));
+    });
+
+    testWidgets("wait for the end of the reader's menu, and of the contents behind it", (
+      tester,
+    ) async {
+      const firstPageTurn = (first: 13, last: 19);
+      await _launch(tester);
+      await _read(tester, 'Carmina Altera');
+      final places = _placesOfTheOpenWork(tester);
+      await _showLargeLetters(tester);
+      await _turnThePage(tester);
+      final placesOnScreen = tester.container().read(places).value;
+      expect(
+        placesOnScreen,
+        const ReadingPlaces(lastVisitedPageStart: 13, progress: firstPageTurn),
+      );
+
+      await _openTheReaderMenu(tester);
+      tester.view.physicalSize = _roomForAWholeWork;
+      await _settle(tester);
+      expect(tester.container().read(places).value, placesOnScreen);
+
+      await tester.tap(_contentsButtonInTheReaderMenu);
+      await _settle(tester);
+      expect(tester.container().read(places).value, placesOnScreen);
+
+      await _goBack(tester);
+      expect(tester.container().read(places).value, const ReadingPlaces.firstVisit(13));
+    });
+
+    testWidgets("don't follow a visit from the concordance, page turns and jumps included", (
+      tester,
+    ) async {
+      const savedPlaces = ReadingPlaces(lastVisitedPageStart: 0, progress: _versesOfPoem10);
+      await _launch(tester);
+      await _openTab(tester, Icons.manage_search);
+      await _readTheFirstHitOf(tester, _speculum);
+      final places = _placesOfTheOpenWork(tester);
+      await tester.container().read(places.future);
+      await tester.container().read(places.notifier).updatePlaces(savedPlaces);
+
+      await _showTwoVerses(tester);
+      final hitPage = _pageText(tester);
+      await _turnThePage(tester);
+      expect(_pageText(tester), isNot(hitPage));
+      await _resize(tester, 1280);
+      await _jumpTo(tester, 'Poem 10a');
+
+      expect(tester.container().read(places).value, savedPlaces);
+    });
+  });
+
   group("Android's back gesture", () {
     testWidgets('leaves the page of a hidden tab open', (tester) async {
       await _launch(tester);
@@ -801,7 +938,7 @@ Future<void> _launch(
   FrequencySettings frequencyView = _openingTheDictionary,
 }) async {
   tester.view
-    ..physicalSize = const Size(1280, 1600)
+    ..physicalSize = _roomForAWholeWork
     ..devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   // keep ProviderScope directly inside pumpWidget for riverpod_lint
@@ -994,6 +1131,46 @@ Future<void> _openTheReaderMenu(WidgetTester tester) async {
   final text = tester.getRect(find.byType(SelectableText));
   await tester.longPressAt(Offset(text.left / 2, text.center.dy));
   await _settle(tester);
+}
+
+/// Jumps to [section] of the open work, from the contents in the reader's menu.
+Future<void> _jumpTo(WidgetTester tester, String section) async {
+  await _openTheReaderMenu(tester);
+  await tester.tap(_contentsButtonInTheReaderMenu);
+  await _settle(tester);
+  await tester.tap(find.text(section));
+  await _settle(tester);
+}
+
+ReadingPlacesNotifierProvider _placesOfTheOpenWork(WidgetTester tester) =>
+    readingPlacesProvider(tester.widget<TextPage>(find.byType(TextPage)).workId);
+
+Future<void> _turnThePage(WidgetTester tester) async {
+  await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+  await _settle(tester);
+}
+
+Future<void> _turnThePageBack(WidgetTester tester) async {
+  await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+  await _settle(tester);
+}
+
+/// Leaves room for two verses on the reader's page.
+Future<void> _showTwoVerses(WidgetTester tester) async {
+  tester.view.physicalSize = const Size(1280, 130);
+  await _settle(tester);
+}
+
+String _pageText(WidgetTester tester) =>
+    tester.widget<SelectableText>(find.byType(SelectableText)).textSpan!.toPlainText();
+
+/// Leaves too little room for a whole work on the reader's page.
+Future<void> _showLargeLetters(WidgetTester tester) async {
+  await tester
+      .container()
+      .read(readerSettingsProvider.notifier)
+      .updateSettings(_withoutMacronsOrMarks.copyWith(fontSize: 50));
+  await _resize(tester, 1280);
 }
 
 /// Opens the tab with [icon] from the reader's menu.

@@ -34,7 +34,8 @@ Local builds refill data but never change the tables in an existing `data.db`. D
 - **Linux:** delete `~/.cache/com.magnetys.latin_reader/data.db`.
 - **macOS:** delete `~/Library/Containers/com.magnetys.latinReader/Data/Library/Caches/com.magnetys.latinReader/data.db`.
 
-Your settings live elsewhere, so they survive. Builds from GitHub need nothing.
+Your settings and your reading places live elsewhere, so they survive the deletion.
+Builds from GitHub need nothing.
 
 ## Navigation golden tests
 
@@ -73,13 +74,20 @@ GitHub runs them on Linux with the run's database, as **Integration tests**.
 - **Linux:** extract it and run `latin_reader/latin_reader`. It needs GTK 3, which desktop distros already have.
 - **macOS:** unzip it, run `xattr -dr com.apple.quarantine latin_reader.app` once (the app isn't notarized, so macOS blocks it otherwise), then open it.
 - **iOS:** the IPA is unsigned, so iOS won't install it as is. Sign and install it with your Apple ID through a sideloading tool such as AltStore or Sideloadly. With a free Apple ID the app stops opening after 7 days, until you install it again.
-- **Windows, Linux and macOS** share settings with your local build on the same OS, but not data: they keep their own database.
+- **Windows, Linux and macOS** share settings and reading places with your local build on the same OS, but not data:
+  they keep their own database.
 
 Each `data.db` is the exact file packaged inside that build, for opening in an SQLite browser. The pre-release pages ([Android](https://github.com/whothefluff/dart-latin-reader/releases/tag/android-preview), [Windows](https://github.com/whothefluff/dart-latin-reader/releases/tag/windows-preview), [Linux](https://github.com/whothefluff/dart-latin-reader/releases/tag/linux-preview), [macOS](https://github.com/whothefluff/dart-latin-reader/releases/tag/macos-preview), [iOS](https://github.com/whothefluff/dart-latin-reader/releases/tag/ios-preview)) say when each build was made (UTC), from which commit, and the database's data version and SHA-256. The date GitHub shows next to the title is when the pre-release was first created, not the latest build.
 
 ### Updating
 
-**Installing over the old build is enough. No uninstall needed**, not even when the data or the DB schema changed. Every build from GitHub carries its own `data.db`: on its first launch it copies it to `bundled-data-<SHA-256>.db` in the app's data folder and deletes the previous build's copy. Settings survive.
+**Installing over the old build is enough.
+No uninstall needed**, not even when the data or the DB schema changed.
+Every build from GitHub carries its own `data.db`:
+on its first launch it copies it to `bundled-data-<SHA-256>.db` in the app's data folder
+and deletes the previous build's copy.
+Your settings and your reading places survive the update.
+After a change in a work's text, its places can be some words off, or hundreds after a rework of the whole text.
 
 - **Android preview:** install the new APK over the old one.
 - **Windows and Linux:** delete the old `latin_reader` folder and extract the new one in its place. Extracting on top also works, but can leave behind files the new build no longer has.
