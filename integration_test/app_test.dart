@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:latin_reader/app_config.dart';
 import 'package:latin_reader/logger.dart';
+import 'package:latin_reader/src/component/library/reading_places_api.dart';
 import 'package:latin_reader/src/component/library/semivowel_orthography.dart';
 import 'package:latin_reader/src/component/settings/concordance_settings_api.dart';
 import 'package:latin_reader/src/component/settings/dictionary_settings_api.dart';
@@ -58,7 +59,10 @@ const _lightBaseline = GeneralSettings(
   semivowelSearchRules: SemivowelSearchRules(iFindsJ: true, uFindsV: true),
 );
 
-const _listingWorks = LibrarySettings(view: LibraryView.works);
+const _listingWorks = LibrarySettings(
+  view: LibraryView.works,
+  mainReadingPlace: ReadingPlace.lastVisit,
+);
 
 const _markingCommonAndUncommon = ReaderSettings(
   showMacrons: true,

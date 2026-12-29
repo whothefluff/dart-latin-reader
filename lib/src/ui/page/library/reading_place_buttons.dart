@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../component/library/reading_places_api.dart';
 import '../../../component/library/reading_start_api.dart';
 import '../../../component/library/work_contents_api.dart';
+import '../../../component/settings/library_settings_api.dart';
 import '../../router/config.dart';
 import '../../widget/show_error.dart';
 import '../../widget/show_loading.dart';
@@ -47,11 +48,16 @@ class const ReadingPlaceButtons({
     final lastVisitStart = places.lastVisitedPageStart >= lastIndex
         ? ref.watch(lastVerseStart)
         : AsyncData(places.lastVisitedPageStart);
+    final librarySettings =
+        ref.watch(librarySettingsProvider).value ?? const LibrarySettings.defaults();
     return lastVisitStart.when(
       data: (start) => IntrinsicWidth(
         child: Column(
           crossAxisAlignment: .stretch,
-          children: _buttons(lastVisitStart: start),
+          children: _buttons(
+            lastVisitStart: start,
+            mainPlace: librarySettings.mainReadingPlace,
+          ),
         ),
       ),
       loading: showLoading,
@@ -59,14 +65,20 @@ class const ReadingPlaceButtons({
     );
   }
 
-  List<_PlaceButton> _buttons({required int lastVisitStart}) {
+  List<_PlaceButton> _buttons({required int lastVisitStart, required ReadingPlace mainPlace}) {
     final progressStart = places.progress?.first;
     return progressStart == null || progressStart == lastVisitStart
         ? [_onlyButton(lastVisitStart)]
-        : [
-            _lastVisitButton(lastVisitStart),
-            _progressButton(progressStart),
-          ];
+        : switch (mainPlace) {
+            ReadingPlace.lastVisit => [
+              _lastVisitButton(lastVisitStart, isMain: true),
+              _progressButton(progressStart, isMain: false),
+            ],
+            ReadingPlace.progress => [
+              _progressButton(progressStart, isMain: true),
+              _lastVisitButton(lastVisitStart, isMain: false),
+            ],
+          };
   }
 
   _PlaceButton _onlyButton(int start) => _PlaceButton(
@@ -77,19 +89,19 @@ class const ReadingPlaceButtons({
     placesLeftOnceForgotten: null,
   );
 
-  _PlaceButton _lastVisitButton(int start) => _PlaceButton(
+  _PlaceButton _lastVisitButton(int start, {required bool isMain}) => _PlaceButton(
     workId: workId,
     place: .lastVisit,
     start: start,
-    isMain: true,
+    isMain: isMain,
     placesLeftOnceForgotten: places.withoutLastVisit(),
   );
 
-  _PlaceButton _progressButton(int start) => _PlaceButton(
+  _PlaceButton _progressButton(int start, {required bool isMain}) => _PlaceButton(
     workId: workId,
     place: .progress,
     start: start,
-    isMain: false,
+    isMain: isMain,
     placesLeftOnceForgotten: places.withoutProgress(),
   );
 

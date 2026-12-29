@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latin_reader/src/component/library/reading_places_api.dart';
+import 'package:latin_reader/src/component/settings/library_settings_api.dart';
 import 'package:latin_reader/src/external/database.dart';
 import 'package:latin_reader/src/external/settings.dart';
 import 'package:latin_reader/src/ui/page/library/work_details_page.dart';
@@ -41,6 +42,18 @@ class const _OpenedReader(
   //
 }
 
+// Set explicitly so the tests don't depend on the defaults
+
+const _lastVisitAsTheMainPlace = LibrarySettings(
+  view: LibraryView.works,
+  mainReadingPlace: ReadingPlace.lastVisit,
+);
+
+const _progressAsTheMainPlace = LibrarySettings(
+  view: LibraryView.works,
+  mainReadingPlace: ReadingPlace.progress,
+);
+
 final int _lastIndex = lastTokenOf('88.8') + 1;
 
 /// Shows the page of [fables], a work with [savedPlaces].
@@ -48,6 +61,7 @@ Future<void> _pumpPage(
   WidgetTester tester,
   AppDb db, {
   required ReadingPlaces? savedPlaces,
+  LibrarySettings settings = _lastVisitAsTheMainPlace,
 }) async {
   final router = GoRouter(
     initialLocation: '/library/works/$fables',
@@ -68,6 +82,7 @@ Future<void> _pumpPage(
       overrides: [
         dbProvider.overrideWith((_) => db),
         settingsRepositoryProvider.overrideWithValue(_InMemorySettings()),
+        librarySettingsProvider.overrideWithBuild((_, _) async => settings),
         readingPlacesProvider(fables).overrideWithBuild((_, _) async => savedPlaces),
       ],
       child: MaterialApp.router(routerConfig: router),
@@ -206,6 +221,16 @@ void main() {
       expect(_isSolid(tester, '85.1'), isTrue);
       expect(_isSolid(tester, '84.1'), isFalse);
       expect(_topOfButton(tester, '85.1'), lessThan(_topOfButton(tester, '84.1')));
+    });
+
+    testWidgets('has the progress first, in a solid button, with it as the main place', (
+      tester,
+    ) async {
+      await _pumpPage(tester, db, savedPlaces: thenAt85v1, settings: _progressAsTheMainPlace);
+
+      expect(_isSolid(tester, '84.1'), isTrue);
+      expect(_isSolid(tester, '85.1'), isFalse);
+      expect(_topOfButton(tester, '84.1'), lessThan(_topOfButton(tester, '85.1')));
     });
 
     testWidgets("has two buttons for a last visit inside the progress's page", (tester) async {

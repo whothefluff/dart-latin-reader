@@ -5,7 +5,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts_lite.dart';
+import 'package:latin_reader/src/component/library/reading_places_api.dart';
 import 'package:latin_reader/src/component/library/semivowel_orthography.dart';
+import 'package:latin_reader/src/component/settings/library_settings_api.dart';
 import 'package:latin_reader/src/component/settings/reader_settings_api.dart';
 import 'package:latin_reader/src/component/word_frequency/lookup_frequency_api.dart';
 import 'package:latin_reader/src/core/bundled_fonts.dart';
@@ -13,6 +15,21 @@ import 'package:latin_reader/src/core/font_previews.dart';
 import 'package:latin_reader/src/core/fonts_for_macronized_latin.dart';
 import 'package:latin_reader/src/ui/page/settings/library_settings_page.dart';
 import 'package:material_ui/material_ui.dart';
+
+class _InMemoryLibrary(
+  final LibrarySettings _initial,
+) extends LibrarySettingsNotifier {
+  //
+  @override
+  Future<LibrarySettings> build() async => _initial;
+
+  @override
+  Future<void> updateSettings(LibrarySettings newSettings) async {
+    state = AsyncData(newSettings);
+  }
+
+  //
+}
 
 class _InMemoryReader(
   final ReaderSettings _initial,
@@ -55,7 +72,13 @@ class _SilentHttpClient(
   //
 }
 
-/// Set explicitly so the tests don't depend on the defaults
+// Set explicitly so the tests don't depend on the defaults
+
+const _lastVisitAsTheMainPlace = LibrarySettings(
+  view: LibraryView.works,
+  mainReadingPlace: ReadingPlace.lastVisit,
+);
+
 const _marking = ReaderSettings(
   showMacrons: true,
   showIctus: true,
@@ -80,7 +103,10 @@ const _marking = ReaderSettings(
 Future<ProviderContainer> _pumpPage(WidgetTester tester) async {
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [readerSettingsProvider.overrideWith(() => _InMemoryReader(_marking))],
+      overrides: [
+        librarySettingsProvider.overrideWith(() => _InMemoryLibrary(_lastVisitAsTheMainPlace)),
+        readerSettingsProvider.overrideWith(() => _InMemoryReader(_marking)),
+      ],
       child: const MaterialApp(home: LibrarySettingsPage()),
     ),
   );
@@ -121,6 +147,21 @@ Future<void> _drag(WidgetTester tester, Finder finder, Offset offset) async {
 }
 
 void main() {
+  group('Reading Places', () {
+    testWidgets('choosing the reading progress selects it and saves only that', (tester) async {
+      final container = await _pumpPage(tester);
+      final progressChip = find.byKey(const ValueKey(ReadingPlace.progress));
+
+      await _tap(tester, progressChip);
+
+      expect(tester.widget<ChoiceChip>(progressChip).selected, isTrue);
+      expect(
+        container.read(librarySettingsProvider).value,
+        _lastVisitAsTheMainPlace.copyWith(mainReadingPlace: ReadingPlace.progress),
+      );
+    });
+  });
+
   group('Diacritics', () {
     testWidgets('hiding the ictus saves only that', (tester) async {
       final container = await _pumpPage(tester);
