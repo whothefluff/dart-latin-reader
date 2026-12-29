@@ -84,7 +84,10 @@ const _lightBaseline = GeneralSettings(
   semivowelSearchRules: SemivowelSearchRules(iFindsJ: true, uFindsV: true),
 );
 
-const _listingWorks = LibrarySettings(view: LibraryView.works);
+const _listingWorks = LibrarySettings(
+  view: LibraryView.works,
+  mainReadingPlace: ReadingPlace.lastVisit,
+);
 
 /// Shows each word as the fixture spells it.
 const _withoutMacronsOrMarks = ReaderSettings(

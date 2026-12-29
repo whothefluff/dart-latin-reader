@@ -69,6 +69,12 @@ class ReadingPlacesNotifier() extends _$ReadingPlacesNotifier {
 
 typedef TokenRange = ({int first, int last});
 
+/// Either of the two places in [ReadingPlaces].
+enum ReadingPlace() {
+  lastVisit,
+  progress,
+}
+
 /// The places where a reader can go on with a work.
 @immutable
 class const ReadingPlaces({

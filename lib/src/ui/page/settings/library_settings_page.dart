@@ -2,7 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts_lite.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../component/library/reading_places_api.dart' show ReadingPlace;
 import '../../../component/library/semivowel_orthography.dart';
+import '../../../component/settings/library_settings_api.dart';
 import '../../../component/settings/reader_settings_api.dart';
 import '../../../component/word_frequency/lookup_frequency_api.dart' show FrequencyScope;
 import '../../../core/bundled_fonts.dart';
@@ -16,10 +18,11 @@ import '../../widget/show_error.dart';
 import '../../widget/show_loading.dart';
 import 'common.dart';
 
-/// Displays the reader typography settings.
+/// Displays the settings of the works' pages and of the reader.
 ///
-/// When a user changes a setting, the [ReaderSettingsNotifier] is updated and
-/// widgets that listen to [readerSettingsProvider] are rebuilt.
+/// When a user changes a setting, the [LibrarySettingsNotifier] or the [ReaderSettingsNotifier] is
+/// updated and widgets that listen to [librarySettingsProvider] or [readerSettingsProvider] are
+/// rebuilt.
 class const LibrarySettingsPage({
   super.key,
 }) extends ConsumerWidget {
@@ -43,8 +46,13 @@ class const LibrarySettingsPage({
               children: [
                 ResponsiveCoordinateGrid(
                   slots: [
-                    GridSlot(
+                    const GridSlot(
                       row: 1,
+                      col: 1,
+                      child: _ReadingPlacesSection(),
+                    ),
+                    GridSlot(
+                      row: 2,
                       col: 1,
                       child: _ReaderSettingsSection(settings: settings, notifier: notifier),
                     ),
@@ -55,6 +63,51 @@ class const LibrarySettingsPage({
           },
         ),
   );
+  //
+}
+
+class const _ReadingPlacesSection() extends ConsumerWidget {
+  //
+  @override
+  Widget build(context, ref) => ref
+      .watch(librarySettingsProvider)
+      .when(
+        loading: showLoading,
+        error: showError(ref, librarySettingsProvider),
+        data: (settings) => SettingsSection(
+          title: 'Reading Places',
+          icon: Icons.menu_book,
+          groups: [
+            _mainReadingPlaceGroup(settings, ref.read(librarySettingsProvider.notifier)),
+          ],
+        ),
+      );
+
+  SettingsGroup _mainReadingPlaceGroup(
+    LibrarySettings settings,
+    LibrarySettingsNotifier notifier,
+  ) => SettingsGroup(
+    rows: [
+      ChipChoice(
+        title: 'Main Button of a Work',
+        subtitle:
+            'Comes first while your last visit and your reading progress are at different pages',
+        chips: choiceChips(
+          values: ReadingPlace.values,
+          current: settings.mainReadingPlace,
+          label: _readingPlaceLabel,
+          onChanged: (place) => notifier.updateSettings(
+            settings.copyWith(mainReadingPlace: place),
+          ),
+        ),
+      ),
+    ],
+  );
+
+  static String _readingPlaceLabel(ReadingPlace place) => switch (place) {
+    ReadingPlace.lastVisit => 'Last Visit',
+    ReadingPlace.progress => 'Reading Progress',
+  };
   //
 }
 
