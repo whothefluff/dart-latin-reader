@@ -307,6 +307,13 @@ mixin $ReaderRoute on GoRouteData {
             .cast<int>()
             .toList() ??
         const [],
+    savesReadingPlaces:
+        _$convertMapValue(
+          'saves-reading-places',
+          state.uri.queryParameters,
+          _$boolConverter,
+        ) ??
+        false,
   );
 
   ReaderRoute get _self => this as ReaderRoute;
@@ -319,6 +326,8 @@ mixin $ReaderRoute on GoRouteData {
         'starting-point': _self.startingPoint!.toString(),
       if (!_$iterablesEqual(_self.highlights, const []))
         'highlights': _self.highlights.map((e) => e.toString()).toList(),
+      if (_self.savesReadingPlaces != false)
+        'saves-reading-places': _self.savesReadingPlaces.toString(),
     },
   );
 
@@ -574,6 +583,17 @@ T? _$convertMapValue<T>(
   return value == null ? null : converter(value);
 }
 
+bool _$boolConverter(String value) {
+  switch (value) {
+    case 'true':
+      return true;
+    case 'false':
+      return false;
+    default:
+      throw UnsupportedError('Cannot convert "$value" into a bool.');
+  }
+}
+
 bool _$iterablesEqual<T>(Iterable<T>? iterable1, Iterable<T>? iterable2) {
   if (identical(iterable1, iterable2)) return true;
   if (iterable1 == null || iterable2 == null) return false;
@@ -585,16 +605,5 @@ bool _$iterablesEqual<T>(Iterable<T>? iterable1, Iterable<T>? iterable2) {
     if (hasNext1 != hasNext2) return false;
     if (!hasNext1) return true;
     if (iterator1.current != iterator2.current) return false;
-  }
-}
-
-bool _$boolConverter(String value) {
-  switch (value) {
-    case 'true':
-      return true;
-    case 'false':
-      return false;
-    default:
-      throw UnsupportedError('Cannot convert "$value" into a bool.');
   }
 }

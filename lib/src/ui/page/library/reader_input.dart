@@ -276,6 +276,9 @@ class _Stroke(
   //
 }
 
+bool isTopPageOfOpenTab(BuildContext context) =>
+    Visibility.of(context) && ModalRoute.isCurrentOf(context)!;
+
 /// Adds keyboard and pointer-scroll page navigation around [child].
 ///
 /// ←, PgUp and Shift+Space turn back; →, PgDn and Space turn forward. Esc opens
@@ -319,7 +322,7 @@ class _ReaderKeysAndWheelState() extends State<ReaderKeysAndWheel> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     final wasTopPageOfOpenTab = _isTopPageOfOpenTab;
-    _isTopPageOfOpenTab = Visibility.of(context) && ModalRoute.isCurrentOf(context)!;
+    _isTopPageOfOpenTab = isTopPageOfOpenTab(context);
     if (_isTopPageOfOpenTab && !wasTopPageOfOpenTab) {
       // another tab can take the focus, and neither Flutter nor go_router gives it back
       _focusScopeNode.requestFocus();

@@ -1,14 +1,40 @@
+import 'dart:async';
+
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:latin_reader/src/component/library/reading_places_api.dart';
 import 'package:latin_reader/src/component/library/semivowel_orthography.dart';
 import 'package:latin_reader/src/component/settings/reader_settings_api.dart';
 import 'package:latin_reader/src/external/database.dart';
+import 'package:latin_reader/src/external/settings.dart';
 import 'package:latin_reader/src/ui/page/library/text_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../component/library/library_fixture.dart';
+
+/// Storage kept in memory, so the tests never change the device's settings.
+class _InMemorySettings() implements SettingsRepository {
+  //
+  final Map<String, Pref> _values = {};
+
+  @override
+  Future<T?> get<T extends Pref>(String key, T typeHint) async => _values[key] as T?;
+
+  @override
+  Future<void> set(String key, Pref? value) async {
+    if (value == null) {
+      _values.remove(key);
+    } else {
+      _values[key] = value;
+    }
+  }
+
+  @override
+  Future<void> clearAll() async => _values.clear();
+  //
+}
 
 /// Shows each word as the fixture spells it.
 const _withoutMacronsOrMarks = ReaderSettings(
@@ -233,6 +259,54 @@ Future<void> _openFables(
   await tester.pumpAndSettle();
 }
 
+/// Opens [fables] at [startingPoint] in a visit that saves its reading places, over [savedPlaces].
+Future<void> _visitFables(
+  WidgetTester tester,
+  AppDb db, {
+  required int startingPoint,
+  required FutureOr<ReadingPlaces?> savedPlaces,
+}) async {
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        dbProvider.overrideWith((_) => db),
+        readerSettingsProvider.overrideWithBuild((_, _) async => _withoutMacronsOrMarks),
+        settingsRepositoryProvider.overrideWithValue(_InMemorySettings()),
+        readingPlacesProvider(fables).overrideWithBuild((_, _) => savedPlaces),
+      ],
+      child: MaterialApp(
+        home: TextPage(fables, startingPoint: startingPoint, savesReadingPlaces: true),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+ReadingPlaces _placesInFables(WidgetTester tester) =>
+    tester.container().read(readingPlacesProvider(fables)).requireValue!;
+
+/// Resizes the window to one with room for [verses] verses of [poems84To88].
+Future<void> _showVerses(WidgetTester tester, int verses) => _resize(
+  tester,
+  // An empty line opens the page
+  Size(400, (verses + 1) * _withoutMacronsOrMarks.fontSize * _withoutMacronsOrMarks.lineHeight),
+);
+
+Future<void> _resize(WidgetTester tester, Size window) async {
+  tester.view.physicalSize = window * tester.view.devicePixelRatio;
+  addTearDown(tester.view.resetPhysicalSize);
+  await tester.pumpAndSettle();
+}
+
+Future<void> _turnForward(WidgetTester tester) => _press(tester, LogicalKeyboardKey.arrowRight);
+
+Future<void> _turnBack(WidgetTester tester) => _press(tester, LogicalKeyboardKey.arrowLeft);
+
+Future<void> _press(WidgetTester tester, LogicalKeyboardKey key) async {
+  await tester.sendKeyEvent(key);
+  await tester.pumpAndSettle();
+}
+
 Future<String> _fablesPageText(WidgetTester tester, AppDb db, {required int startingPoint}) async {
   await _openFables(tester, db, startingPoint: startingPoint);
   return _shownText(tester);
@@ -446,6 +520,188 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       await _openFables(tester, db, startingPoint: 0, theme: inLateFont);
       expect(_shownText(tester), afterTheFont);
+    });
+
+    testWidgets('a work opened again and again in other windows starts at the same word', (
+      tester,
+    ) async {
+      const lastVisit = ReadingPlaces.firstVisit(137);
+
+      await Future.forEach(const [Size(400, 250), Size(900, 700), Size(500, 300)], (window) async {
+        await _resize(tester, window);
+        await tester.pumpWidget(const SizedBox.shrink());
+        await _visitFables(
+          tester,
+          db,
+          startingPoint: lastVisit.lastVisitedPageStart,
+          savedPlaces: lastVisit,
+        );
+        expect(_placesInFables(tester), lastVisit);
+      });
+    });
+  });
+
+  group('TextPage over the reading places', () {
+    TokenRange page(String firstVerse, String lastVerse) =>
+        (first: firstTokenOf(firstVerse), last: lastTokenOf(lastVerse));
+
+    setUp(() async {
+      db = await poems84To88();
+    });
+
+    testWidgets('a page turn forward moves both places to the next page', (tester) async {
+      await _showVerses(tester, 7);
+      await _visitFables(tester, db, startingPoint: 0, savedPlaces: null);
+      expect(_placesInFables(tester), const ReadingPlaces.firstVisit(0));
+
+      await _turnForward(tester);
+
+      final nextPage = page('84.8', '85.2');
+      expect(
+        _placesInFables(tester),
+        ReadingPlaces(lastVisitedPageStart: nextPage.first, progress: nextPage),
+      );
+    });
+
+    testWidgets('a page turn forward counts again after a change of the window', (tester) async {
+      final savedPlaces = ReadingPlaces(lastVisitedPageStart: 0, progress: page('84.10', '84.11'));
+      await _showVerses(tester, 4);
+      await _visitFables(tester, db, startingPoint: 0, savedPlaces: savedPlaces);
+      await _turnForward(tester);
+      expect(_placesInFables(tester).progress, savedPlaces.progress);
+
+      await _showVerses(tester, 10);
+
+      final largerPage = page('84.5', '85.2');
+      expect(
+        _placesInFables(tester),
+        ReadingPlaces(lastVisitedPageStart: largerPage.first, progress: largerPage),
+      );
+    });
+
+    testWidgets('a page back moves the last visit alone', (tester) async {
+      final progress = page('84.1', '84.7');
+      await _showVerses(tester, 7);
+      await _visitFables(
+        tester,
+        db,
+        startingPoint: firstTokenOf('85.1'),
+        savedPlaces: ReadingPlaces(lastVisitedPageStart: 0, progress: progress),
+      );
+      await _turnForward(tester);
+      await _turnBack(tester);
+
+      await _turnBack(tester);
+
+      expect(
+        _placesInFables(tester),
+        ReadingPlaces(lastVisitedPageStart: firstTokenOf('84.6'), progress: progress),
+      );
+    });
+
+    testWidgets('a reopened page back leaves the progress alone until a page turn forward', (
+      tester,
+    ) async {
+      final lastVisitAt84v6 = ReadingPlaces(
+        lastVisitedPageStart: firstTokenOf('84.6'),
+        progress: page('84.1', '84.7'),
+      );
+      await _showVerses(tester, 7);
+      await _visitFables(
+        tester,
+        db,
+        startingPoint: lastVisitAt84v6.lastVisitedPageStart,
+        savedPlaces: lastVisitAt84v6,
+      );
+      expect(_placesInFables(tester), lastVisitAt84v6);
+
+      await _showVerses(tester, 10);
+      expect(_placesInFables(tester), lastVisitAt84v6);
+
+      await _turnForward(tester);
+      final nextPage = page('86.2', '88.1');
+      expect(
+        _placesInFables(tester),
+        ReadingPlaces(lastVisitedPageStart: nextPage.first, progress: nextPage),
+      );
+    });
+
+    testWidgets('a new starting point after a page turn is an opening too', (tester) async {
+      final places = ReadingPlaces(lastVisitedPageStart: 0, progress: page('84.1', '84.7'));
+      final at84v6 = firstTokenOf('84.6');
+      await _showVerses(tester, 7);
+      await _visitFables(
+        tester,
+        db,
+        startingPoint: firstTokenOf('85.1'),
+        savedPlaces: places,
+      );
+      await _turnForward(tester);
+
+      await _visitFables(tester, db, startingPoint: at84v6, savedPlaces: places);
+
+      expect(
+        _placesInFables(tester),
+        ReadingPlaces(lastVisitedPageStart: at84v6, progress: places.progress),
+      );
+    });
+
+    testWidgets('a page turn before the saved places are there counts all the same', (
+      tester,
+    ) async {
+      final savedPlaces = Completer<ReadingPlaces?>();
+      await _showVerses(tester, 7);
+      await _visitFables(tester, db, startingPoint: 0, savedPlaces: savedPlaces.future);
+      await _turnForward(tester);
+
+      savedPlaces.complete(null);
+      await tester.pumpAndSettle();
+
+      final nextPage = page('84.8', '85.2');
+      expect(
+        _placesInFables(tester),
+        ReadingPlaces(lastVisitedPageStart: nextPage.first, progress: nextPage),
+      );
+    });
+
+    testWidgets('a page closed before the saved places are there is the last visit all the same', (
+      tester,
+    ) async {
+      final savedPlaces = Completer<ReadingPlaces?>();
+      final start = firstTokenOf('85.1');
+      await _visitFables(tester, db, startingPoint: start, savedPlaces: savedPlaces.future);
+      final container = tester.container();
+      final anotherPage = MaterialPageRoute<void>(builder: (_) => const SizedBox.shrink());
+      tester.state<NavigatorState>(find.byType(Navigator)).pushReplacement(anotherPage);
+      await tester.pumpAndSettle();
+      expect(find.byType(TextPage, skipOffstage: false), findsNothing);
+
+      savedPlaces.complete(null);
+      await tester.pumpAndSettle();
+
+      expect(
+        container.read(readingPlacesProvider(fables)).requireValue,
+        ReadingPlaces.firstVisit(start),
+      );
+    });
+
+    testWidgets('a page on screen before the saved places keeps the saved progress', (
+      tester,
+    ) async {
+      final progress = page('86.1', '87.1');
+      final savedPlaces = Completer<ReadingPlaces?>();
+      await _visitFables(tester, db, startingPoint: 0, savedPlaces: savedPlaces.future);
+      expect(find.byType(SelectableText), findsOneWidget);
+
+      savedPlaces.complete(
+        ReadingPlaces(lastVisitedPageStart: progress.first, progress: progress),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        _placesInFables(tester),
+        ReadingPlaces(lastVisitedPageStart: 0, progress: progress),
+      );
     });
   });
 }

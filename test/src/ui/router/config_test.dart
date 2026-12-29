@@ -6,11 +6,17 @@ import 'package:latin_reader/src/ui/router/config.dart';
 void main() {
   test('reader and concordance URLs keep positions and every criterion', () {
     final reader = Uri.parse(
-      const ReaderRoute('work', startingPoint: 42, highlights: [43, 45]).location,
+      const ReaderRoute(
+        'work',
+        startingPoint: 42,
+        highlights: [43, 45],
+        savesReadingPlaces: true,
+      ).location,
     );
     expect(reader.path, '/library/reader/work');
     expect(reader.queryParameters['starting-point'], '42');
     expect(reader.queryParametersAll['highlights'], ['43', '45']);
+    expect(reader.queryParameters['saves-reading-places'], 'true');
     final query = ConcordanceQuery(
       slots: [
         const FormCriterion('rosā', exactCase: true, exactLetters: true),
