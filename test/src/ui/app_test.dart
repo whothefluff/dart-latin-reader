@@ -882,6 +882,72 @@ void main() {
     expect(find.byType(WorkDetailsPage), findsOneWidget);
   });
 
+  testWidgets('a restored app shows the last page on screen, with the same places', (tester) async {
+    await _launch(tester);
+    await _read(tester, 'Carmina Altera');
+    final places = _placesOfTheOpenWork(tester);
+    await _showTwoVerses(tester);
+    await _turnThePage(tester);
+    final lastPage = _pageText(tester);
+    final placesOfTheVisit = tester.container().read(places).value;
+    expect(placesOfTheVisit!.lastVisitedPageStart, isNot(0));
+
+    await tester.restartAndRestore();
+    await _settle(tester);
+
+    expect(_pageText(tester), lastPage);
+    expect(tester.container().read(places).value, placesOfTheVisit);
+  });
+
+  testWidgets("a restored app shows the last page before the contents' keyboard", (tester) async {
+    await _launch(tester);
+    await _read(tester, 'Carmina Altera');
+    final places = _placesOfTheOpenWork(tester);
+    await _showLargeLetters(tester);
+    await _jumpTo(tester, 'Poem 10a');
+    await _turnThePageBack(tester);
+    final lastPage = _pageText(tester);
+
+    await _openTheReaderMenu(tester);
+    await tester.tap(_contentsButtonInTheReaderMenu);
+    await _settle(tester);
+    // A page back keeps its end, so it starts later over the keyboard
+    tester.view.viewInsets = const FakeViewPadding(bottom: 270);
+    await _settle(tester);
+    expect(_pageText(tester), isNot(lastPage));
+
+    tester.view.resetViewInsets();
+    await tester.restartAndRestore();
+    await _settle(tester);
+
+    expect(_pageText(tester), startsWith(lastPage));
+    expect(tester.container().read(places).value, const ReadingPlaces.firstVisit(0));
+  });
+
+  testWidgets('a restored visit from the concordance shows its last page, and saves none', (
+    tester,
+  ) async {
+    await _launch(tester);
+    await _read(tester, 'Carmina Altera');
+    final places = _placesOfTheOpenWork(tester);
+    final placesBefore = tester.container().read(places).value;
+    await _openTabFromTheReaderMenu(tester, Icons.manage_search);
+    await _readTheFirstHitOf(tester, _speculum);
+    await _jumpTo(tester, 'Poem 10a');
+    await _turnThePageBack(tester);
+    final pageBack = _pageText(tester);
+    // A page back keeps its end, so it starts later in a smaller window
+    await _showTwoVerses(tester);
+    final lastPage = _pageText(tester);
+    expect(lastPage, isNot(pageBack));
+
+    await tester.restartAndRestore();
+    await _settle(tester);
+
+    expect(_pageText(tester), lastPage);
+    expect(await tester.container().read(places.future), placesBefore);
+  });
+
   testWidgets('Tab shows the tooltip of the next control', (tester) async {
     await tester.pumpWidget(
       MaterialApp(

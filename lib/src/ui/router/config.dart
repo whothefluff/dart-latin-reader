@@ -242,11 +242,15 @@ class const ReaderRoute(
   @override
   Page<void> buildPage(context, state) => MaterialPage(
     fullscreenDialog: true,
-    child: TextPage(
-      workId,
-      startingPoint: startingPoint,
-      highlights: highlights,
-      savesReadingPlaces: savesReadingPlaces,
+    // The root's, because the router gives its pages no restoration scope
+    child: RootRestorationScope(
+      restorationId: state.pageKey.value,
+      child: TextPage(
+        workId,
+        startingPoint: startingPoint,
+        highlights: highlights,
+        savesReadingPlaces: savesReadingPlaces,
+      ),
     ),
   );
   //

@@ -67,7 +67,7 @@ class const TextPage(
   //
 }
 
-class TextPageState() extends ConsumerState<TextPage> {
+class TextPageState() extends ConsumerState<TextPage> with RestorationMixin {
   //
   /// Fetch buffer for pagination. Grows when necessary to be reused by later pages
   static const _initialBufferSize = 250;
@@ -86,10 +86,21 @@ class TextPageState() extends ConsumerState<TextPage> {
   // An opening has the page flow of a page turn forward, so the flow can't tell the two apart
   var _cameByTurnForwardOrJump = false;
 
+  final _restorablePageStart = RestorableIntN(null);
+
   @override
-  void initState() {
-    super.initState();
-    _restartAt(widget.startingPoint ?? 0);
+  String get restorationId => 'reader';
+
+  @override
+  void restoreState(RestorationBucket? oldBucket, bool initialRestore) {
+    registerForRestoration(_restorablePageStart, 'pageStart');
+    _restartAt(_restorablePageStart.value ?? widget.startingPoint ?? 0);
+  }
+
+  @override
+  void dispose() {
+    _restorablePageStart.dispose();
+    super.dispose();
   }
 
   @override
@@ -219,6 +230,7 @@ class TextPageState() extends ConsumerState<TextPage> {
       _pageReady = true;
       _shrinkBufferIfOversized(first, last, fitsWholeBuffer: fitsWholeBuffer);
       if (_isOnScreen) {
+        _restorablePageStart.value = first;
         _savePageOnScreen(
           (first: first, last: last),
           cameByTurnForwardOrJump: _cameByTurnForwardOrJump,
