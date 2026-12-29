@@ -88,7 +88,11 @@ class _SettingsShellPageState() extends State<SettingsShellPage> {
     selectedIndex: _currentIndex,
     onSelectedIndexChange: (i) => setState(() => _currentIndex = i),
     destinations: _destinations,
-    bottomNavigationBarBuilder: _bottomBar,
+    bottomNavigationBarBuilder: (context) => MediaQuery.removePadding(
+      context: context,
+      removeTop: true,
+      child: _bottomBar(context),
+    ),
     body: (ctx) => _buildBody(ctx, _tabIds[_currentIndex]),
   );
 
