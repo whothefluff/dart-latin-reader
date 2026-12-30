@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../component/concordance/concordance_query.dart';
+import '../../component/library/printed_numeral.dart';
 import '../../component/morph_analysis/morphological_details_api.dart';
 import '../../component/settings/library_settings_api.dart';
 import '../page/concordance/concordance_page.dart';
@@ -315,14 +316,22 @@ class const MorphologicalDataRoute(
   //
 }
 
-/// The readings of each word of a numeral of several words
+/// The readings of each word of a numeral
 class const NumeralReadingsRoute(
   final String expansion, {
   required final bool matchMacrons,
+
+  /// Null for an expansion that stands for several tokens
+  @TypedQueryParameter(encoder: _printedNumeralToJson, decoder: PrintedNumeral.fromJson)
+  final PrintedNumeral? printedNumeral,
 }) extends GoRouteData with $NumeralReadingsRoute {
   //
   @override
-  Widget build(context, state) => NumeralReadingsPage(expansion, matchMacrons: matchMacrons);
+  Widget build(context, state) => NumeralReadingsPage(
+    expansion,
+    matchMacrons: matchMacrons,
+    printedNumeral: printedNumeral,
+  );
   //
 }
 
@@ -359,5 +368,7 @@ class const ConcordanceHitsRoute({
 }
 
 String _keysToJson(AnalysisKeys keys) => keys.toJson();
+
+String _printedNumeralToJson(PrintedNumeral numeral) => numeral.toJson();
 
 String _queryToJson(ConcordanceQuery query) => query.toJson();
