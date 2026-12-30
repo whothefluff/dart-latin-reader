@@ -31,8 +31,8 @@ Future<AppDb> _roses() async {
   final db = _EmptyDb();
   addTearDown(db.close);
   await db.customStatement(
-    "INSERT INTO MorphologicalDetails VALUES ( 'rosa', 0, 'rosa', '' ), "
-    "( 'rosae', 0, 'rosa', '' ), ( 'rosarum', 0, 'rosa', '' )",
+    "INSERT INTO MorphologicalDetails VALUES ( 'rosa', 0, 'rosa', '', FALSE ), "
+    "( 'rosae', 0, 'rosa', '', FALSE ), ( 'rosarum', 0, 'rosa', '', FALSE )",
   );
   await db.customStatement(
     '''
@@ -54,8 +54,8 @@ Future<AppDb> _numeralAndIrregular() async {
   final db = _EmptyDb();
   addTearDown(db.close);
   await db.customStatement(
-    "INSERT INTO MorphologicalDetails VALUES ( 'tres', 0, 'tres', '' ), "
-    "( 'nequam', 0, 'nequam', '' )",
+    "INSERT INTO MorphologicalDetails VALUES ( 'tres', 0, 'tres', '', TRUE ), "
+    "( 'nequam', 0, 'nequam', '', FALSE )",
   );
   await db.customStatement(
     '''
@@ -76,8 +76,8 @@ Future<AppDb> _servusJusAndIam() async {
   final db = _EmptyDb();
   addTearDown(db.close);
   await db.customStatement(
-    "INSERT INTO MorphologicalDetails VALUES ( 'servus', 0, 'servus', '' ), "
-    "( 'jus', 0, 'jus1', '' ), ( 'iam', 0, 'jam', '' )",
+    "INSERT INTO MorphologicalDetails VALUES ( 'servus', 0, 'servus', '', FALSE ), "
+    "( 'jus', 0, 'jus1', '', FALSE ), ( 'iam', 0, 'jam', '', FALSE )",
   );
   await db.customStatement(
     '''

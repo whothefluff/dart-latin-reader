@@ -88,12 +88,15 @@ Future<void> analysis(
   String? verbForm,
   String? person,
 }) async {
-  await db.customStatement('INSERT OR IGNORE INTO MorphologicalDetails VALUES (?, ?, ?, ?)', [
-    form,
-    item,
-    reference,
-    sublemma,
-  ]);
+  await db.customStatement(
+    'INSERT OR IGNORE INTO MorphologicalDetails VALUES (?, ?, ?, ?, FALSE)',
+    [
+      form,
+      item,
+      reference,
+      sublemma,
+    ],
+  );
   await db.customStatement(
     '''
     INSERT INTO MorphologicalDetailInflections(form, item, cnt, partOfSpeech, stem,

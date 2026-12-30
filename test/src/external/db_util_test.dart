@@ -80,29 +80,29 @@ void main() {
         'UnambiguousMacronizations': 21,
         'WorkMacronizations': 6,
         'AuthorsAndWorks': 2,
-        'MorphologicalDetails': 21,
-        'MorphologicalDetailInflections': 69,
-        'SearchableMorphDetInflections': 69,
-        'CountableWordCandidateAnalyses': 30,
+        'MorphologicalDetails': 26,
+        'MorphologicalDetailInflections': 88,
+        'SearchableMorphDetInflections': 88,
+        'CountableWordCandidateAnalyses': 35,
         'Dictionaries': 1,
-        'DictionaryEntries': 23,
+        'DictionaryEntries': 28,
         'DictEntrySenses': 0,
         'DictEntrySenseQuotes': 0,
-        'DictionaryAlphabets': 9,
-        'SearchableDictionaryEntries': 23,
-        'LnsRefResolutions': 18,
+        'DictionaryAlphabets': 11,
+        'SearchableDictionaryEntries': 28,
+        'LnsRefResolutions': 23,
         'ScopedFormFreq': 24,
-        'ResolvedFreqMorphForms': 22,
-        'ScopedFormLemmaFreq': 22,
-        'ScopedLemmaFreq': 19,
+        'ResolvedFreqMorphForms': 27,
+        'ScopedFormLemmaFreq': 27,
+        'ScopedLemmaFreq': 24,
         'ScopedFreqTotals': 2,
         'ScopedLookupFreq': 24,
-        'ScopedLookupLemmas': 22,
-        'ConcordanceDetails': 16,
-        'ConcordanceDetailInflections': 54,
-        'ConcordanceResolvedLnsRefs': 14,
+        'ScopedLookupLemmas': 27,
+        'ConcordanceDetails': 21,
+        'ConcordanceDetailInflections': 73,
+        'ConcordanceResolvedLnsRefs': 19,
         'ConcordanceWorkContents': 43,
-        'ConcordanceCountableWordCandidateAnalyses': 30,
+        'ConcordanceCountableWordCandidateAnalyses': 35,
         'ConcordanceSpellingsWithSemivowels': 3,
         'DataVersion': 1,
       },
@@ -367,9 +367,13 @@ void main() {
             GROUP BY Details.form, Details.item
             ORDER BY Details.form, Details.item'''),
       [
+        ['Apriles', 0, 'Aprilis', 9],
+        ['Kalendas', 0, 'Kalendae', 1],
         ['Roma', 0, 'Roma', 3],
         ['Tertium', 1, 'Tertius', 2],
         ['ad', 0, 'ad', 1],
+        ['amicum', 0, 'amicus1', 6],
+        ['amicum', 1, 'amicus2', 2],
         ['aura', 0, 'aura', 3],
         ['aura', 1, 'auro', 1],
         ['aura', 2, 'aurum', 3],
@@ -384,10 +388,25 @@ void main() {
         ['levi', 2, 'lino', 1],
         ['levis', 0, 'levis1', 9],
         ['levis', 1, 'levis2', 9],
+        ['pridie', 0, 'pridie', 1],
         ['speculo', 0, 'speculum', 2],
         ['speculum', 0, 'speculum', 4],
         ['tertium', 0, 'tertius', 6],
         ['vel', 0, 'vel', 1],
+      ],
+    );
+  });
+
+  test('marks the ordinal tertius as a number word, and not the name Tertius', () async {
+    expect(
+      await rows('''
+        SELECT form, dictionaryRef, isNumberWord
+            FROM MorphologicalDetails
+            WHERE LOWER( form ) = 'tertium'
+            ORDER BY form'''),
+      [
+        ['Tertium', 'Tertius', 0],
+        ['tertium', 'tertius', 1],
       ],
     );
   });
@@ -411,6 +430,9 @@ void main() {
       ),
       [
         ['ad', 'preposition', null, 667],
+        ['amicus1', 'adjective', 'a, um', 2248],
+        ['amicus2', 'noun', 'i', 2249],
+        ['Aprilis', 'adjective', 'is', 3230],
         ['aura', 'noun', 'ae', 4536],
         ['auro', 'verb', 'āre', 4584],
         ['aurum', 'noun', 'i', 4592],
@@ -423,9 +445,11 @@ void main() {
         ['ille', 'adverb', 'a, ud', 21518],
         ['illic1', 'adverb', null, 21544],
         ['illic2', 'adverb', 'indeclinable', 21545],
+        ['Kalendae', 'noun', 'ārum', 25476],
         ['levis1', 'adjective', 'e', 26442],
         ['levis2', 'adjective', 'e', 26443],
         ['lino', 'verb', 'lēvi', 26742],
+        ['pridie', 'adverb', 'indeclinable', 38340],
         ['Roma', 'adjective', 'ae', 41885],
         ['speculum', 'noun', 'i', 45002],
         ['sum1', 'verb', 'fŭi, esse', 46579],
@@ -441,9 +465,13 @@ void main() {
     expect(
       await rows('SELECT dictionaryRef, lnsEntryKey FROM LnsRefResolutions ORDER BY dictionaryRef'),
       [
+        ['Aprilis', 'Aprilis'],
+        ['Kalendae', 'Kalendae'],
         ['Roma', 'Roma'],
         ['Tertius', null],
         ['ad', 'ad'],
+        ['amicus1', 'amicus1'],
+        ['amicus2', 'amicus2'],
         ['aura', 'aura'],
         ['auro', 'auro'],
         ['aurum', 'aurum'],
@@ -455,6 +483,7 @@ void main() {
         ['levis1', 'levis1'],
         ['levis2', 'levis2'],
         ['lino', 'lino'],
+        ['pridie', 'pridie'],
         ['speculum', 'speculum'],
         ['sum1', 'sum1'],
         ['tertius', 'tertius'],
@@ -470,8 +499,12 @@ void main() {
             FROM ConcordanceResolvedLnsRefs
             ORDER BY dictionaryRef'''),
       [
+        ['Aprilis', 'Aprilis', 'adjective', 'is'],
+        ['Kalendae', 'Kalendae', 'noun', 'ārum'],
         ['Roma', 'Roma', 'adjective', 'ae'],
         ['ad', 'ad', 'preposition', null],
+        ['amicus1', 'amicus1', 'adjective', 'a, um'],
+        ['amicus2', 'amicus2', 'noun', 'i'],
         ['aura', 'aura', 'noun', 'ae'],
         ['aurum', 'aurum', 'noun', 'i'],
         ['de', 'de1', 'adverb', 'indeclinable'],
@@ -480,6 +513,7 @@ void main() {
         ['illic1', 'illic1', 'adverb', null],
         ['levis1', 'levis1', 'adjective', 'e'],
         ['levis2', 'levis2', 'adjective', 'e'],
+        ['pridie', 'pridie', 'adverb', 'indeclinable'],
         ['speculum', 'speculum', 'noun', 'i'],
         ['sum1', 'sum1', 'verb', 'fŭi, esse'],
         ['tertius', 'tertius', 'adjective', 'a, um'],
@@ -563,6 +597,8 @@ void main() {
             ORDER BY Candidate.workId, Candidate.idx, Details.dictionaryRef'''),
       [
         [_carminaPrima, 0, 'Ad', 0, 'ad'],
+        [_carminaPrima, 1, 'amīcum', 0, 'amicus1'],
+        [_carminaPrima, 1, 'amīcum', 0, 'amicus2'],
         [_carminaPrima, 2, 'Levis', 0, 'levis1'],
         [_carminaPrima, 3, 'et', 0, 'et'],
         [_carminaPrima, 4, 'Rōma', 0, 'Roma'],
@@ -591,6 +627,9 @@ void main() {
         [_carminaAltera, 20, 'Tertium', 0, 'Tertius'],
         [_carminaAltera, 20, 'Tertium', 0, 'tertius'],
         [_carminaAltera, 21, 'vel', 0, 'vel'],
+        [_carminaAltera, 22, 'prīdiē', 0, 'pridie'],
+        [_carminaAltera, 23, 'Kalendās', 0, 'Kalendae'],
+        [_carminaAltera, 24, 'Aprīlēs', 0, 'Aprilis'],
         [_carminaAltera, 25, 'est', 0, 'sum1'],
       ],
     );
@@ -607,8 +646,8 @@ void main() {
                 ON Works.id = Totals.workId
             ORDER BY Totals.workId'''),
       [
-        [_carminaPrima, 10, 10, 9, 13, 3, 8, 2],
-        [_carminaAltera, 13, 14, 10, 18, 4, 10, 4],
+        [_carminaPrima, 10, 10, 11, 13, 2, 8, 3],
+        [_carminaAltera, 13, 14, 13, 18, 1, 13, 4],
       ],
     );
   });

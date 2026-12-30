@@ -7,6 +7,7 @@ CREATE TABLE "MorphologicalDetails"(
     "item" INTEGER NOT NULL CHECK( item >= 0 ),
     "dictionaryRef" TEXT NOT NULL,
     "sublemma" TEXT NOT NULL, -- '': the entry's own lemma
+    "isNumberWord" BOOLEAN NOT NULL,
     PRIMARY KEY( form, item )
 ) 
 STRICT, 
