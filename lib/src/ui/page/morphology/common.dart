@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../component/dictionary/lewis_and_short_api.dart';
 import '../../../component/morph_analysis/enriched_morph_details_api.dart';
 import '../../../component/morph_analysis/morphological_details_api.dart';
+import '../../../component/morph_analysis/numeral_readings_api.dart';
 import '../../router/config.dart';
 import '../../widget/lemma_text.dart';
 import '../../widget/show_error.dart';
@@ -48,25 +49,69 @@ class const MorphologicalDataView({
       .when(
         data: (data) => data.isEmpty
             ? const Center(child: Text('No morphological analysis is available'))
-            : _MorphDataSlides(key: ObjectKey(data), analyses: data),
+            : _MorphDataSlides(key: ObjectKey(data), cards: _cardsOf(data)),
         error: showError(ref, enrichedMorphologicalAnalysesProvider(keys)),
         loading: showLoading,
       );
   //
 }
 
-/// There will be one "slide" for each entry in the grouping logic, which is
+/// Loads and displays the readings of each word of [expansion], one word after another
+class const NumeralReadingsView({
+  super.key,
+  required final String expansion,
+  required final bool matchMacrons,
+}) extends ConsumerWidget {
+  //
+  @override
+  Widget build(context, ref) {
+    final provider = numeralReadingsProvider(expansion, matchMacrons: matchMacrons);
+    return ref
+        .watch(provider)
+        .when(
+          data: (words) => _MorphDataSlides(
+            key: ObjectKey(words),
+            cards: words.expand(_cardsOfWord).toList(),
+          ),
+          error: showError(ref, provider),
+          loading: showLoading,
+        );
+  }
+
+  /// One card holds every spelling of a lemma, because the card starts with the word itself.
+  Iterable<Widget> _cardsOfWord(NumeralWordReadings word) => word.analyses.isEmpty
+      ? [_CardWithoutReadings(word)]
+      : word.analyses
+            .groupListsBy((a) => (a.dictionaryRef, a.sublemma, a.partOfSpeech, a.additional))
+            .values
+            .map(
+              (group) => _MorphEntryCard(
+                wordOfANumeral: _WordOfANumeral(word.word),
+                analyses: EnrichedAnalyses(group),
+              ),
+            );
+  //
+}
+
+/// There will be one card for each entry in the grouping logic, which is
 /// the the same grouping used to display entries when searching for analyses
 ///
-/// That means, when coming from the search page, there will only be one slide.
+/// That means, when coming from the search page, there will only be one card.
 /// Only when coming from other sources (like the reader), there will be
-/// several slides potentially
+/// several cards potentially
+List<Widget> _cardsOf(EnrichedAnalyses analyses) => analyses
+    .groupListsBy(consolidatedForm())
+    .values
+    .map((group) => _MorphEntryCard(analyses: EnrichedAnalyses(group)))
+    .toList();
+
+/// There will be one "slide" for each card
 ///
 /// On mobile, the user should drag to navigate between slides, while on other
 /// platforms the user will use the buttons
 class const _MorphDataSlides({
   super.key,
-  required final EnrichedAnalyses analyses,
+  required final List<Widget> cards,
 }) extends StatefulWidget {
   //
   @override
@@ -76,12 +121,6 @@ class const _MorphDataSlides({
 
 class _MorphDataSlidesState() extends State<_MorphDataSlides> with TickerProviderStateMixin {
   //
-  /// Each entry will correspond to a slide
-  // dart format off
-  late final Map<({String? add, String dictRef, String? pos, String sublemma, String title}),
-                  List<EnrichedAnalysis>>
-      _groupedAnalyses;
-  // dart format on
   final Duration _animationDuration = kTabScrollDuration;
   late PageController _pageViewController;
   late TabController _tabController;
@@ -92,8 +131,7 @@ class _MorphDataSlidesState() extends State<_MorphDataSlides> with TickerProvide
   void initState() {
     super.initState();
     _pageViewController = PageController(initialPage: _currentPageIndex);
-    _groupedAnalyses = widget.analyses.groupListsBy(consolidatedForm());
-    _tabController = TabController(length: _groupedAnalyses.length, vsync: this);
+    _tabController = TabController(length: widget.cards.length, vsync: this);
   }
 
   @override
@@ -105,9 +143,6 @@ class _MorphDataSlidesState() extends State<_MorphDataSlides> with TickerProvide
 
   @override
   Widget build(context) {
-    final analysisCards = _groupedAnalyses.values
-        .map((value) => _MorphEntryCard(analyses: EnrichedAnalyses(value)))
-        .toList();
     final cardInsets = const EdgeInsets.all(16.0).add(const EdgeInsets.only(bottom: 12));
     return Stack(
       alignment: .bottomCenter,
@@ -115,10 +150,10 @@ class _MorphDataSlidesState() extends State<_MorphDataSlides> with TickerProvide
         PageView(
           controller: _pageViewController,
           onPageChanged: _handlePageViewChanged,
-          // Each MorphEntryCard is a page
+          // Each card is a page
           // Some padding so it doesn't fill the entire screen
           // Wrapped in Align to make the card only as tall as its contents
-          children: analysisCards
+          children: widget.cards
               .map(
                 (c) => Align(
                   alignment: .topCenter,
@@ -132,7 +167,7 @@ class _MorphDataSlidesState() extends State<_MorphDataSlides> with TickerProvide
           currentPageIndex: _currentPageIndex,
           onPageChangeRequestedByButton: _onPageChangeRequestedByButton,
           isOnDesktopOrWeb: _isOnDesktopOrWeb(),
-          totalPages: analysisCards.length,
+          totalPages: widget.cards.length,
         ),
       ],
     );
@@ -185,6 +220,7 @@ bool _isOnDesktopOrWeb() {
 
 /// One will be used inside each PageView element
 class const _MorphEntryCard({
+  final Widget? wordOfANumeral,
   required final EnrichedAnalyses analyses,
 }) extends ConsumerWidget {
   //
@@ -194,21 +230,15 @@ class const _MorphEntryCard({
   Widget build(context, ref) {
     final theme = Theme.of(context);
     final groupedData = _GroupedAnalysisData(analyses);
-    return Card(
-      child: SingleChildScrollView(
-        // add some padding so that the contents don't touch the borders
-        padding: const EdgeInsets.all(12.0),
-        child: Column(
-          crossAxisAlignment: _cardContentAlignment,
-          children: [
-            _header(context, theme, ref),
-            const SizedBox(height: 10),
-            const Divider(thickness: 3),
-            _commonSection(theme, groupedData.commonProperties),
-            ?_differencesSection(theme, groupedData),
-          ],
-        ),
-      ),
+    return _CardFrame(
+      children: [
+        ?wordOfANumeral,
+        _header(context, theme, ref),
+        const SizedBox(height: 10),
+        const Divider(thickness: 3),
+        _commonSection(theme, groupedData.commonProperties),
+        ?_differencesSection(theme, groupedData),
+      ],
     );
   }
 
@@ -321,6 +351,47 @@ class const _MorphEntryCard({
   //
 }
 
+class const _CardWithoutReadings(
+  final NumeralWordReadings word,
+) extends StatelessWidget {
+  //
+  @override
+  Widget build(context) => _CardFrame(
+    children: [
+      _WordOfANumeral(word.word),
+      const Divider(thickness: 3),
+      Text(
+        word.hasOtherMacronsInMorpheus ? 'No reading has these macrons' : 'No reading found',
+      ),
+    ],
+  );
+  //
+}
+
+class const _CardFrame({
+  required final List<Widget> children,
+}) extends StatelessWidget {
+  //
+  @override
+  Widget build(context) => Card(
+    child: SingleChildScrollView(
+      // add some padding so that the contents don't touch the borders
+      padding: const EdgeInsets.all(12.0),
+      child: Column(crossAxisAlignment: .start, children: children),
+    ),
+  );
+  //
+}
+
+class const _WordOfANumeral(
+  final String word,
+) extends StatelessWidget {
+  //
+  @override
+  Widget build(context) => Text(word, style: TextTheme.of(context).titleLarge);
+  //
+}
+
 /// Helper class to encapsulate the grouping logic *within* a PageView Card
 ///
 /// Meant to be used inside independent PageView elements
@@ -353,9 +424,9 @@ class _GroupedAnalysisData(
   ];
 
   void _computeGroupedProperties() {
-    // The card already groups analyses by displayed form, dictionary reference, sublemma,
-    // part of speech, and additional information. Compare the remaining displayed
-    // properties to show identical readings only once.
+    // The card already groups analyses by dictionary reference, sublemma, part of speech,
+    // and additional information. Compare the remaining displayed properties to show
+    // identical readings only once.
     const equality = MapEquality<String, String>();
     final readings = LinkedHashSet<Map<String, String>>(
       equals: equality.equals,

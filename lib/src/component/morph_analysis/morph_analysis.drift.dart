@@ -3722,6 +3722,143 @@ class MorphologyLookupFormCandidateInflections
   };
 }
 
+class MorphologyNumberWordInflection extends i0.DataClass {
+  final String form;
+  final int item;
+  final int cnt;
+  const MorphologyNumberWordInflection({
+    required this.form,
+    required this.item,
+    required this.cnt,
+  });
+  factory MorphologyNumberWordInflection.fromJson(
+    Map<String, dynamic> json, {
+    i0.ValueSerializer? serializer,
+  }) {
+    serializer ??= i0.driftRuntimeOptions.defaultSerializer;
+    return MorphologyNumberWordInflection(
+      form: serializer.fromJson<String>(json['form']),
+      item: serializer.fromJson<int>(json['item']),
+      cnt: serializer.fromJson<int>(json['cnt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({i0.ValueSerializer? serializer}) {
+    serializer ??= i0.driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'form': serializer.toJson<String>(form),
+      'item': serializer.toJson<int>(item),
+      'cnt': serializer.toJson<int>(cnt),
+    };
+  }
+
+  i1.MorphologyNumberWordInflection copyWith({
+    String? form,
+    int? item,
+    int? cnt,
+  }) => i1.MorphologyNumberWordInflection(
+    form: form ?? this.form,
+    item: item ?? this.item,
+    cnt: cnt ?? this.cnt,
+  );
+  @override
+  String toString() {
+    return (StringBuffer('MorphologyNumberWordInflection(')
+          ..write('form: $form, ')
+          ..write('item: $item, ')
+          ..write('cnt: $cnt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(form, item, cnt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is i1.MorphologyNumberWordInflection &&
+          other.form == this.form &&
+          other.item == this.item &&
+          other.cnt == this.cnt);
+}
+
+class MorphologyNumberWordInflections
+    extends
+        i0.ViewInfo<
+          i1.MorphologyNumberWordInflections,
+          i1.MorphologyNumberWordInflection
+        >
+    implements i0.HasResultSet {
+  final String? _alias;
+  @override
+  final i0.GeneratedDatabase attachedDatabase;
+  MorphologyNumberWordInflections(this.attachedDatabase, [this._alias]);
+  @override
+  List<i0.GeneratedColumn> get $columns => [form, item, cnt];
+  @override
+  String get aliasedName => _alias ?? entityName;
+  @override
+  String get entityName => 'morphology.NumberWordInflections';
+  @override
+  Map<i0.SqlDialect, String> get createViewStatements => {
+    i0.SqlDialect.sqlite: 'CREATE VIEW "morphology.NumberWordInflections" AS SELECT Infl.form, Infl.item, Infl.cnt FROM MorphologicalDetails INNER JOIN MorphologicalDetailInflections AS Infl ON Infl.form = MorphologicalDetails.form AND Infl.item = MorphologicalDetails.item WHERE MorphologicalDetails.isNumberWord',
+  };
+  @override
+  MorphologyNumberWordInflections get asDslTable => this;
+  @override
+  i1.MorphologyNumberWordInflection map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return i1.MorphologyNumberWordInflection(
+      form: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.string,
+        data['${effectivePrefix}form'],
+      )!,
+      item: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.int,
+        data['${effectivePrefix}item'],
+      )!,
+      cnt: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.int,
+        data['${effectivePrefix}cnt'],
+      )!,
+    );
+  }
+
+  late final i0.GeneratedColumn<String> form = i0.GeneratedColumn<String>(
+    'form',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.string,
+  );
+  late final i0.GeneratedColumn<int> item = i0.GeneratedColumn<int>(
+    'item',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.int,
+  );
+  late final i0.GeneratedColumn<int> cnt = i0.GeneratedColumn<int>(
+    'cnt',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.int,
+  );
+  @override
+  MorphologyNumberWordInflections createAlias(String alias) {
+    return MorphologyNumberWordInflections(attachedDatabase, alias);
+  }
+
+  @override
+  i0.Query? get query => null;
+  @override
+  Set<String> get readTables => const {
+    'MorphologicalDetails',
+    'MorphologicalDetailInflections',
+  };
+}
+
 class MorphologyAnalyses extends i0.ViewInfo<i1.MorphologyAnalyses, i4.Analysis>
     implements i0.HasResultSet {
   final String? _alias;
@@ -4219,6 +4356,23 @@ class MorphAnalysisDrift extends i5.ModularAccessor {
     );
   }
 
+  i0.Selectable<i4.AnalysisKey> getNumberWordAnalysisKeysOf(String var1) {
+    return customSelect(
+      'SELECT form, item, cnt FROM "morphology.NumberWordInflections" WHERE form = ?1 ORDER BY form, item, cnt',
+      variables: [i0.Variable<String>(var1)],
+      readsFrom: {
+        this.morphologicalDetails,
+        this.morphologicalDetailInflections,
+      },
+    ).map(
+      (i0.QueryRow row) => i4.AnalysisKey.fromSql(
+        form: row.read<String>('form'),
+        item: row.read<int>('item'),
+        cnt: row.read<int>('cnt'),
+      ),
+    );
+  }
+
   i0.Selectable<i4.Analysis> dummy() {
     return customSelect(
       'SELECT * FROM "morphology.Analyses"',
@@ -4256,6 +4410,11 @@ class MorphAnalysisDrift extends i5.ModularAccessor {
       i5.ReadDatabaseContainer(attachedDatabase)
           .resultSet<i1.CountableWordCandidateAnalyses>(
             'CountableWordCandidateAnalyses',
+          );
+  i1.MorphologyNumberWordInflections get morphologyNumberWordInflections =>
+      i5.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.MorphologyNumberWordInflections>(
+            'morphology.NumberWordInflections',
           );
   i1.MorphologyAnalyses get morphologyAnalyses =>
       i5.ReadDatabaseContainer(attachedDatabase)

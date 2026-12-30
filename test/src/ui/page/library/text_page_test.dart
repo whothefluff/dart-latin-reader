@@ -4,6 +4,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:latin_reader/src/component/library/reading_places_api.dart';
 import 'package:latin_reader/src/component/library/semivowel_orthography.dart';
 import 'package:latin_reader/src/component/settings/reader_settings_api.dart';
@@ -184,6 +185,42 @@ Future<AppDb> _expansions() async {
   return db;
 }
 
+/// [_expansions] with the numerals CCXL and XIII after them, and with the readings of the words of
+/// XXV and CCXL.
+Future<AppDb> _numeralsWithReadings() async {
+  final db = await _expansions();
+  await db.customStatement(
+    '''
+    INSERT INTO WorkContents( workId, idx, word, sourceReference, properNounState, tokenType, sentenceIdx,
+                              wordIdx, expansion, macronizedWord, uncertaintyBitMask, isTitle )
+        VALUES ( unhex( ?, '-' ), 7, 'CCXL', '1', 0, 3, 0, 5, 'ducenta quadrāgintā', 'CCXL', 0, FALSE ),
+               ( unhex( ?, '-' ), 8, 'XIII', '1', 0, 3, 0, 6, 'tertiae decimae', 'XIII', 0, FALSE )
+    ''',
+    List.filled(2, fables),
+  );
+  await db.customStatement('UPDATE WorkContentSubdivisions SET toIndex = 8');
+  await db.customStatement(
+    '''
+    INSERT INTO MorphologicalDetails
+        VALUES ( 'viginti', 0, 'viginti', '', TRUE ),
+               ( 'quinque', 0, 'quinque1', '', TRUE ),
+               ( 'ducenta', 0, 'ducenti', '', TRUE ),
+               ( 'quadraginta', 0, 'quadraginta', '', TRUE )
+    ''',
+  );
+  await db.customStatement(
+    '''
+    INSERT INTO MorphologicalDetailInflections( form, item, cnt, partOfSpeech, stem, suffix )
+        VALUES ( 'viginti', 0, 0, 'numeral', 'vīgintī', NULL ),
+               ( 'quinque', 0, 0, 'numeral', 'quīnque', NULL ),
+               ( 'ducenta', 0, 0, 'adjective', 'ducent', 'a' ),
+               ( 'ducenta', 0, 1, 'adjective', 'ducent', 'ā' ),
+               ( 'quadraginta', 0, 0, 'numeral', 'quadrāgintā', NULL )
+    ''',
+  );
+  return db;
+}
+
 /// [fables] as a section of one paragraph, longer than a page.
 Future<AppDb> _longParagraph() async {
   final db = await smallLibrary();
@@ -257,6 +294,54 @@ Future<void> _openFables(
     ),
   );
   await tester.pumpAndSettle();
+}
+
+/// Stands in for the page of a numeral's readings
+class const _OpenedNumeral(
+  final String expansion, {
+  required final String? matchMacrons,
+}) extends StatelessWidget {
+  //
+  @override
+  Widget build(context) => const Scaffold();
+  //
+}
+
+/// Opens [fables] in a router, to check where the Morph button of a numeral goes.
+Future<void> _openNumerals(WidgetTester tester, AppDb db, {required bool showMacrons}) async {
+  final router = GoRouter(
+    routes: [
+      GoRoute(path: '/', builder: (_, _) => const TextPage(fables, startingPoint: 0)),
+      GoRoute(
+        path: '/morph-numeral/:expansion',
+        builder: (_, state) => _OpenedNumeral(
+          state.pathParameters['expansion']!,
+          matchMacrons: state.uri.queryParameters['match-macrons'],
+        ),
+      ),
+    ],
+  );
+  addTearDown(router.dispose);
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        dbProvider.overrideWith((_) => db),
+        readerSettingsProvider.overrideWithBuild(
+          (_, _) async => _withoutMacronsOrMarks.copyWith(showMacrons: showMacrons),
+        ),
+      ],
+      child: MaterialApp.router(routerConfig: router),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+/// Returns the expansion in the opened URL, with its flag for the macrons.
+Future<(String, String?)> _numeralOpenedBy(WidgetTester tester, Finder button) async {
+  await tester.tap(button);
+  await tester.pumpAndSettle();
+  final opened = tester.widget<_OpenedNumeral>(find.byType(_OpenedNumeral));
+  return (opened.expansion, opened.matchMacrons);
 }
 
 /// Opens [fables] at [startingPoint] in a visit that saves its reading places, over [savedPlaces].
@@ -334,6 +419,9 @@ Finder _menuButtonNaming(String word) => find.descendant(
   of: find.byType(AdaptiveTextSelectionToolbar),
   matching: find.textContaining(word),
 );
+
+// The toolbar's buttons share a widget type, and ContextMenuButtonItem takes no key.
+Finder get _buttonIgnoringMacrons => find.text('Morph (plain)');
 
 RenderParagraph _visibleLabelNaming(WidgetTester tester, String word) =>
     tester.renderObject(_menuButtonNaming(word).hitTestable());
@@ -473,6 +561,65 @@ void main() {
       expect(find.byType(AdaptiveTextSelectionToolbar), findsOneWidget);
       expect(_menuButtonNaming('Pisone'), findsNothing);
     }, variant: TargetPlatformVariant.mobile());
+  });
+
+  group('TextPage with numerals of several words', () {
+    setUp(() async {
+      db = await _numeralsWithReadings();
+    });
+
+    testWidgets("the menu opens the readings with the numeral's macrons", (tester) async {
+      await _openNumerals(tester, db, showMacrons: true);
+
+      await _select(tester, 'CCXL');
+      expect(
+        await _numeralOpenedBy(tester, _menuButtonNaming('ducenta quadrāgintā')),
+        ('ducenta quadrāgintā', 'true'),
+      );
+    });
+
+    testWidgets('the menu compares the macrons of a numeral without any too', (tester) async {
+      await _openNumerals(tester, db, showMacrons: true);
+
+      await _select(tester, ' XIII');
+      expect(
+        await _numeralOpenedBy(tester, _menuButtonNaming('tertiae decimae')),
+        ('tertiae decimae', 'true'),
+      );
+    });
+
+    testWidgets('the menu can ignore the macrons where a word has a reading with others', (
+      tester,
+    ) async {
+      await _openNumerals(tester, db, showMacrons: true);
+
+      await _select(tester, 'CCXL');
+      expect(
+        await _numeralOpenedBy(tester, _buttonIgnoringMacrons),
+        ('ducenta quadrāgintā', 'false'),
+      );
+    });
+
+    testWidgets('the menu has no second button where every reading has the macrons', (
+      tester,
+    ) async {
+      await _openNumerals(tester, db, showMacrons: true);
+
+      await _select(tester, 'XXV');
+      expect(_menuButtonNaming('vīgintī quīnque'), findsOneWidget);
+      expect(_buttonIgnoringMacrons, findsNothing);
+    });
+
+    testWidgets('the menu opens every reading while the page hides its macrons', (tester) async {
+      await _openNumerals(tester, db, showMacrons: false);
+
+      await _select(tester, 'CCXL');
+      expect(_buttonIgnoringMacrons, findsNothing);
+      expect(
+        await _numeralOpenedBy(tester, _menuButtonNaming('ducenta quadraginta')),
+        ('ducenta quadraginta', 'false'),
+      );
+    });
   });
 
   group('TextPage of a titled poem', () {

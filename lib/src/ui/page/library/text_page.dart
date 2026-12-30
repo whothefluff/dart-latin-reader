@@ -17,7 +17,9 @@ import '../../../component/library/subdivision_type.dart';
 import '../../../component/library/work_contents_api.dart';
 import '../../../component/library/work_details_api.dart';
 import '../../../component/morph_analysis/enriched_morph_details_api.dart';
+import '../../../component/morph_analysis/macronization.dart';
 import '../../../component/morph_analysis/morphological_details_api.dart';
+import '../../../component/morph_analysis/numeral_readings_api.dart';
 import '../../../component/settings/reader_settings_api.dart';
 import '../../../component/word_frequency/lookup_frequency_api.dart';
 import '../../../external/provider_ext.dart';
@@ -645,14 +647,12 @@ class _TextRenderer(
 typedef _WordReadings = ({AnalysisKeys keys, EnrichedAnalyses analyses});
 
 /// Wiktionary pages, morphology lookups, and macron comparison status for a word.
-///
-/// Candidate readings have not been ruled out by the word's certain macrons.
 typedef _WordLookups = ({
   Set<String> wiktionaryPages,
   bool hasExpansion,
   String shownLookupForm,
-  Future<_WordReadings> Function() lookUpReadings,
-  Future<_WordReadings> Function() lookUpCandidateReadings,
+  Future<void> Function() openReadings,
+  Future<void> Function() openReadingsIgnoringMacrons,
   ({bool pending, bool showIgnoringMacrons}) macronComparison,
 });
 
@@ -663,8 +663,7 @@ class _WordDetailsButton({
   required String word,
   String? expansion,
   bool expansionStartsALine = false,
-  required Future<_WordReadings> Function() lookUp,
-  required BuildContext pageContext,
+  required super.onPressed,
   required bool compact,
   bool ignoreMacrons = false,
 }) extends ContextMenuButtonItem {
@@ -677,7 +676,6 @@ class _WordDetailsButton({
           compact: compact,
           ignoreMacrons: ignoreMacrons,
         ),
-        onPressed: () => open(lookUp, pageContext),
       );
 
   static String labelFor(
@@ -698,7 +696,7 @@ class _WordDetailsButton({
     };
   }
 
-  static Future<void> open(
+  static Future<void> openWord(
     Future<_WordReadings> Function() lookUp,
     BuildContext pageContext,
   ) async {
@@ -726,6 +724,23 @@ class _WordDetailsButton({
           ),
         );
     }
+  }
+
+  static Future<void> openNumeral(
+    String expansion,
+    BuildContext pageContext, {
+    required bool matchMacrons,
+  }) async {
+    ContextMenuController.removeAny();
+    await lookUpThenOpen(
+      pageContext,
+      lookUp: () => ProviderScope.containerOf(
+        pageContext,
+        listen: false,
+      ).readRetryingFailures(numeralReadingsProvider(expansion, matchMacrons: matchMacrons)),
+      open: (_) =>
+          NumeralReadingsRoute(expansion, matchMacrons: matchMacrons).push<void>(pageContext),
+    );
   }
 
   //
@@ -981,7 +996,9 @@ class _StyledWordListState() extends ConsumerState<_StyledWordList> {
   /// Preloads morphology results for [word].
   Future<void> _preloadLookups(PageSegments page, WorkContentsSegment word) async {
     final lookupForm = word.lookupForm;
-    if (lookupForm != null && page.showMacrons) {
+    if (lookupForm != null && isNumeralOfSeveralWords(lookupForm)) {
+      await _providers.readRetryingFailures(_numeralReadingsOf(page, word, lookupForm));
+    } else if (lookupForm != null && page.showMacrons) {
       await _lookUpCandidateReadings(word);
     } else if (lookupForm != null) {
       await _lookUpAllReadings(word, lookupForm);
@@ -1054,13 +1071,22 @@ class _StyledWordListState() extends ConsumerState<_StyledWordList> {
     WorkContentsSegment segment,
   ) {
     final lookupForm = segment.lookupForm;
-    return lookupForm == null ? null : _watchLookupsOf(menuRef, page, segment, lookupForm);
+    return switch (lookupForm) {
+      null => null,
+      final form when isNumeralOfSeveralWords(form) => _watchLookupsOfNumeral(
+        menuRef,
+        page,
+        segment,
+        form,
+      ),
+      final form => _watchLookupsOf(menuRef, page, segment, form),
+    };
   }
 
   /// Lookups for [segment], based on [page]'s macron setting.
   ///
-  /// `lookUpReadings` returns all readings when macrons are hidden. Otherwise,
-  /// it returns candidate readings, matching the macrons of the form that the word is looked up by
+  /// `openReadings` opens all readings when macrons are hidden. Otherwise,
+  /// it opens candidate readings, matching the macrons of the form that the word is looked up by
   /// if it has any. Readings are compared with that form, not with the letters shown.
   _WordLookups _watchLookupsOf(
     WidgetRef menuRef,
@@ -1070,40 +1096,79 @@ class _StyledWordListState() extends ConsumerState<_StyledWordList> {
   ) {
     final macronized = macronizedFormToMatch(segment, showMacrons: page.showMacrons);
     Future<_WordReadings> lookUpCandidateReadings() => _lookUpCandidateReadings(segment);
+    final lookUpReadings = switch ((page.showMacrons, macronized)) {
+      (false, _) => () => _lookUpAllReadings(segment, lookupForm),
+      (true, null) => lookUpCandidateReadings,
+      (true, final macronized?) => () async => _readingsMacronizedAs(
+        await lookUpCandidateReadings(),
+        macronized,
+      ),
+    };
     return (
       wiktionaryPages: wiktionaryPagesOf(segment, widget.segments),
       hasExpansion: segment.isNumeral || segment.isAbbreviation || segment.isPrintedShort,
       shownLookupForm: page.semivowelOrthography.respell(macronized ?? lookupForm),
-      lookUpReadings: switch ((page.showMacrons, macronized)) {
-        (false, _) => () => _lookUpAllReadings(segment, lookupForm),
-        (true, null) => lookUpCandidateReadings,
-        (true, final macronized?) => () async => _readingsMacronizedAs(
-          await lookUpCandidateReadings(),
-          macronized,
-        ),
-      },
-      lookUpCandidateReadings: lookUpCandidateReadings,
-      macronComparison: macronized == null
-          ? (pending: false, showIgnoringMacrons: false)
-          : _compareWithMacrons(_watchCandidateReadings(menuRef, segment), macronized),
+      openReadings: () => _WordDetailsButton.openWord(lookUpReadings, context),
+      openReadingsIgnoringMacrons: () =>
+          _WordDetailsButton.openWord(lookUpCandidateReadings, context),
+      macronComparison: _compareWithMacrons(
+        macronized == null
+            ? const AsyncData(false)
+            : _watchCandidateReadings(menuRef, segment).whenData(
+                (readings) =>
+                    readings.analyses.any((analysis) => !_isMacronizedAs(analysis, macronized)),
+              ),
+      ),
     );
   }
 
-  /// Compares the candidate readings with [macronized].
-  ///
-  /// `pending` is true while loading without an error.
-  /// `showIgnoringMacrons` is true if a candidate has a different spelling or the lookup failed.
-  ({bool pending, bool showIgnoringMacrons}) _compareWithMacrons(
-    AsyncValue<_WordReadings> readings,
-    String macronized,
-  ) => (
-    pending: readings.isLoading && !readings.hasError,
-    showIgnoringMacrons: readings.hasError || _ignoringMacronsFindsMore(readings.value, macronized),
+  /// Lookups for [numeral], with the readings of each of its words.
+  _WordLookups _watchLookupsOfNumeral(
+    WidgetRef menuRef,
+    PageSegments page,
+    WorkContentsSegment numeral,
+    String lookupForm,
+  ) {
+    final expansion = _shownExpansion(page, numeral, lookupForm);
+    Future<void> open({required bool matchMacrons}) =>
+        _WordDetailsButton.openNumeral(expansion, context, matchMacrons: matchMacrons);
+    return (
+      wiktionaryPages: wiktionaryPagesOf(numeral, widget.segments),
+      hasExpansion: true,
+      shownLookupForm: page.semivowelOrthography.respell(expansion),
+      openReadings: () => open(matchMacrons: page.showMacrons),
+      openReadingsIgnoringMacrons: () => open(matchMacrons: false),
+      macronComparison: _compareWithMacrons(
+        page.showMacrons
+            ? menuRef
+                  .watch(_numeralReadingsOf(page, numeral, lookupForm))
+                  .whenData((words) => words.any((word) => word.hasOtherMacronsInMorpheus))
+            : const AsyncData(false),
+      ),
+    );
+  }
+
+  NumeralReadingsProvider _numeralReadingsOf(
+    PageSegments page,
+    WorkContentsSegment numeral,
+    String lookupForm,
+  ) => numeralReadingsProvider(
+    _shownExpansion(page, numeral, lookupForm),
+    matchMacrons: page.showMacrons,
   );
 
-  bool _ignoringMacronsFindsMore(_WordReadings? readings, String macronized) =>
-      readings != null &&
-      readings.analyses.any((analysis) => !_isMacronizedAs(analysis, macronized));
+  String _shownExpansion(PageSegments page, WorkContentsSegment numeral, String lookupForm) =>
+      macronizedFormToMatch(numeral, showMacrons: page.showMacrons) ?? lookupForm;
+
+  /// `pending` is true while loading without an error.
+  /// `showIgnoringMacrons` is true after a failed lookup, or if a reading has other macrons.
+  ({bool pending, bool showIgnoringMacrons}) _compareWithMacrons(
+    AsyncValue<bool> hasOtherMacronsInMorpheus,
+  ) => (
+    pending: hasOtherMacronsInMorpheus.isLoading && !hasOtherMacronsInMorpheus.hasError,
+    showIgnoringMacrons:
+        hasOtherMacronsInMorpheus.hasError || (hasOtherMacronsInMorpheus.value ?? false),
+  );
 
   /// Returns only the analyses matching [macronized], along with their keys.
   _WordReadings _readingsMacronizedAs(_WordReadings readings, String macronized) {
@@ -1142,6 +1207,7 @@ class _StyledWordListState() extends ConsumerState<_StyledWordList> {
       .watch(enrichedMorphologicalAnalysesProvider(keys))
       .whenData((analyses) => (keys: keys, analyses: analyses));
 
+  /// Returns the readings that the word's certain macrons have not ruled out.
   Future<_WordReadings> _lookUpCandidateReadings(WorkContentsSegment segment) => _lookUpReadings(
     _providers.readRetryingFailures(
       lookupFormCandidateAnalysisKeysProvider(segment.workId, segment.idx),
@@ -1185,15 +1251,13 @@ class _StyledWordListState() extends ConsumerState<_StyledWordList> {
           expansion: word.hasExpansion ? word.shownLookupForm : null,
           // Flutter's buttons wrap no label on iOS and macOS, and Android's bar has a fixed height
           expansionStartsALine: Theme.of(context).platform != TargetPlatform.android,
-          lookUp: word.lookUpReadings,
-          pageContext: context,
+          onPressed: word.openReadings,
           compact: compact,
         ),
         if (word.macronComparison.showIgnoringMacrons)
           _WordDetailsButton(
             word: selected,
-            lookUp: word.lookUpCandidateReadings,
-            pageContext: context,
+            onPressed: word.openReadingsIgnoringMacrons,
             compact: compact,
             ignoreMacrons: true,
           ),
@@ -1205,12 +1269,7 @@ class _StyledWordListState() extends ConsumerState<_StyledWordList> {
           anchor: anchor,
           pageContext: context,
           choices: words
-              .map(
-                (word) => (
-                  label: word.shownLookupForm,
-                  open: () => _WordDetailsButton.open(word.lookUpReadings, context),
-                ),
-              )
+              .map((word) => (label: word.shownLookupForm, open: word.openReadings))
               .toList(),
         ),
         if (wordsIgnoringMacrons.isNotEmpty)
@@ -1220,10 +1279,7 @@ class _StyledWordListState() extends ConsumerState<_StyledWordList> {
             pageContext: context,
             choices: wordsIgnoringMacrons
                 .map(
-                  (word) => (
-                    label: word.shownLookupForm,
-                    open: () => _WordDetailsButton.open(word.lookUpCandidateReadings, context),
-                  ),
+                  (word) => (label: word.shownLookupForm, open: word.openReadingsIgnoringMacrons),
                 )
                 .toList(),
           ),

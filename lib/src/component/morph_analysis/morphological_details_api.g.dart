@@ -237,3 +237,80 @@ final class LookupFormCandidateAnalysisKeysFamily extends $Family
   @override
   String toString() => r'lookupFormCandidateAnalysisKeysProvider';
 }
+
+@ProviderFor(numberWordAnalysisKeys)
+final numberWordAnalysisKeysProvider = NumberWordAnalysisKeysFamily._();
+
+final class NumberWordAnalysisKeysProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<AnalysisKeys>,
+          AnalysisKeys,
+          FutureOr<AnalysisKeys>
+        >
+    with $FutureModifier<AnalysisKeys>, $FutureProvider<AnalysisKeys> {
+  NumberWordAnalysisKeysProvider._({
+    required NumberWordAnalysisKeysFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'numberWordAnalysisKeysProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$numberWordAnalysisKeysHash();
+
+  @override
+  String toString() {
+    return r'numberWordAnalysisKeysProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<AnalysisKeys> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<AnalysisKeys> create(Ref ref) {
+    final argument = this.argument as String;
+    return numberWordAnalysisKeys(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is NumberWordAnalysisKeysProvider &&
+        other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$numberWordAnalysisKeysHash() =>
+    r'c24e2911a381fa2bb144ad810b63290b0d2873f1';
+
+final class NumberWordAnalysisKeysFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<AnalysisKeys>, String> {
+  NumberWordAnalysisKeysFamily._()
+    : super(
+        retry: null,
+        name: r'numberWordAnalysisKeysProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  NumberWordAnalysisKeysProvider call(String form) =>
+      NumberWordAnalysisKeysProvider._(argument: form, from: this);
+
+  @override
+  String toString() => r'numberWordAnalysisKeysProvider';
+}

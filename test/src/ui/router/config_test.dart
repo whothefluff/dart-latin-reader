@@ -58,4 +58,12 @@ void main() {
     expect(details.pathSegments.first, 'morph-detail');
     expect(AnalysisKeys.fromJson(details.pathSegments.last), keys);
   });
+
+  test("the URL of a numeral's readings keeps its words and the comparison of their macrons", () {
+    final readings = Uri.parse(
+      const NumeralReadingsRoute('ducenta quadrāgintā', matchMacrons: true).location,
+    );
+    expect(readings.pathSegments, ['morph-numeral', 'ducenta quadrāgintā']);
+    expect(readings.queryParameters['match-macrons'], 'true');
+  });
 }

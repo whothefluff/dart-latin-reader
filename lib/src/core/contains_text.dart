@@ -1,11 +1,10 @@
 /// Whether [text], trimmed, is part of any of [values], whatever the case and the macrons
 bool containsText(Iterable<String> values, String text) {
-  final plainText = _plain(text.trim());
-  return values.any((value) => _plain(value).contains(plainText));
+  final plainText = lowercaseWithoutMacrons(text.trim());
+  return values.any((value) => lowercaseWithoutMacrons(value).contains(plainText));
 }
 
-/// [value] in lowercase and without macrons
-String _plain(String value) =>
+String lowercaseWithoutMacrons(String value) =>
     value.toLowerCase().replaceAllMapped(_macrons, (macron) => _unmacronized[macron[0]]!);
 
 final _macrons = RegExp('[āēīōūȳ]');
