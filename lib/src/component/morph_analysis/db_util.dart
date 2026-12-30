@@ -31,6 +31,7 @@ final operations = [
                   item: Value(row[1] as int),
                   dictionaryRef: Value(row[2].toString()),
                   sublemma: Value(row[3].toString()),
+                  isNumberWord: Value(bool.parse(row[4].toString(), caseSensitive: false)),
                 ),
               ),
           mode: InsertMode.insertOrRollback,

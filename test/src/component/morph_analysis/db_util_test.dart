@@ -33,10 +33,10 @@ void main() {
     final db = _EmptyDb(
       const _CsvFiles({
         'morphological_details.csv':
-            'form,item,dictionaryRef,sublemma\n'
-            'Dardaniae,0,Dardanus1,Dardania\n'
-            'Dardaniae,1,Dardani,Dardania\n'
-            'Dardanum,0,Dardanus1,\n',
+            'form,item,dictionaryRef,sublemma,isNumberWord\n'
+            'Dardaniae,0,Dardanus1,Dardania,False\n'
+            'Dardaniae,1,Dardani,Dardania,False\n'
+            'Dardanum,0,Dardanus1,,False\n',
       }),
     );
     addTearDown(db.close);

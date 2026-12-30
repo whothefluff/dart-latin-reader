@@ -22,8 +22,8 @@ Future<AppDb> _numeralAndIrregular() async {
   final db = _EmptyDb();
   addTearDown(db.close);
   await db.customStatement(
-    "INSERT INTO MorphologicalDetails VALUES ( 'tres', 0, 'tres', '' ), "
-    "( 'nequam', 0, 'nequam', '' )",
+    "INSERT INTO MorphologicalDetails VALUES ( 'tres', 0, 'tres', '', TRUE ), "
+    "( 'nequam', 0, 'nequam', '', FALSE )",
   );
   await db.customStatement(
     '''
@@ -40,8 +40,8 @@ Future<AppDb> _venereTwice() async {
   final db = _EmptyDb();
   addTearDown(db.close);
   await db.customStatement(
-    "INSERT INTO MorphologicalDetails VALUES ( 'Venere', 0, 'Venus', '' ), "
-    "( 'venere', 0, 'venio', '' )",
+    "INSERT INTO MorphologicalDetails VALUES ( 'Venere', 0, 'Venus', '', FALSE ), "
+    "( 'venere', 0, 'venio', '', FALSE )",
   );
   await db.customStatement(
     '''
@@ -60,9 +60,9 @@ Future<AppDb> _magnoque() async {
   addTearDown(db.close);
   await db.customStatement(
     '''
-    INSERT INTO MorphologicalDetails VALUES ( 'Magnoque', 0, 'magnus', '' ),
-                                            ( '-que', 0, 'que', '' ),
-                                            ( 'magno', 0, 'magnus', '' )
+    INSERT INTO MorphologicalDetails VALUES ( 'Magnoque', 0, 'magnus', '', FALSE ),
+                                            ( '-que', 0, 'que', '', FALSE ),
+                                            ( 'magno', 0, 'magnus', '', FALSE )
     ''',
   );
   await db.customStatement(

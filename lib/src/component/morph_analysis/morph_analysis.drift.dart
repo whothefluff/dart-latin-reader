@@ -19,6 +19,7 @@ typedef $MorphologicalDetailsCreateCompanionBuilder =
       required int item,
       required String dictionaryRef,
       required String sublemma,
+      required bool isNumberWord,
     });
 typedef $MorphologicalDetailsUpdateCompanionBuilder =
     i1.MorphologicalDetailsCompanion Function({
@@ -26,6 +27,7 @@ typedef $MorphologicalDetailsUpdateCompanionBuilder =
       i0.Value<int> item,
       i0.Value<String> dictionaryRef,
       i0.Value<String> sublemma,
+      i0.Value<bool> isNumberWord,
     });
 
 class $MorphologicalDetailsFilterComposer
@@ -54,6 +56,11 @@ class $MorphologicalDetailsFilterComposer
 
   i0.ColumnFilters<String> get sublemma => $composableBuilder(
     column: $table.sublemma,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<bool> get isNumberWord => $composableBuilder(
+    column: $table.isNumberWord,
     builder: (column) => i0.ColumnFilters(column),
   );
 }
@@ -86,6 +93,11 @@ class $MorphologicalDetailsOrderingComposer
     column: $table.sublemma,
     builder: (column) => i0.ColumnOrderings(column),
   );
+
+  i0.ColumnOrderings<bool> get isNumberWord => $composableBuilder(
+    column: $table.isNumberWord,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
 }
 
 class $MorphologicalDetailsAnnotationComposer
@@ -110,6 +122,11 @@ class $MorphologicalDetailsAnnotationComposer
 
   i0.GeneratedColumn<String> get sublemma =>
       $composableBuilder(column: $table.sublemma, builder: (column) => column);
+
+  i0.GeneratedColumn<bool> get isNumberWord => $composableBuilder(
+    column: $table.isNumberWord,
+    builder: (column) => column,
+  );
 }
 
 class $MorphologicalDetailsTableManager
@@ -153,11 +170,13 @@ class $MorphologicalDetailsTableManager
                 i0.Value<int> item = const i0.Value.absent(),
                 i0.Value<String> dictionaryRef = const i0.Value.absent(),
                 i0.Value<String> sublemma = const i0.Value.absent(),
+                i0.Value<bool> isNumberWord = const i0.Value.absent(),
               }) => i1.MorphologicalDetailsCompanion(
                 form: form,
                 item: item,
                 dictionaryRef: dictionaryRef,
                 sublemma: sublemma,
+                isNumberWord: isNumberWord,
               ),
           createCompanionCallback:
               ({
@@ -165,11 +184,13 @@ class $MorphologicalDetailsTableManager
                 required int item,
                 required String dictionaryRef,
                 required String sublemma,
+                required bool isNumberWord,
               }) => i1.MorphologicalDetailsCompanion.insert(
                 form: form,
                 item: item,
                 dictionaryRef: dictionaryRef,
                 sublemma: sublemma,
+                isNumberWord: isNumberWord,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -1196,12 +1217,23 @@ class MorphologicalDetails extends i0.Table
     requiredDuringInsert: true,
     $customConstraints: 'NOT NULL',
   );
+  static const i0.VerificationMeta _isNumberWordMeta =
+      const i0.VerificationMeta('isNumberWord');
+  late final i0.GeneratedColumn<bool> isNumberWord = i0.GeneratedColumn<bool>(
+    'isNumberWord',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.bool,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL',
+  );
   @override
   List<i0.GeneratedColumn> get $columns => [
     form,
     item,
     dictionaryRef,
     sublemma,
+    isNumberWord,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1250,6 +1282,17 @@ class MorphologicalDetails extends i0.Table
     } else if (isInserting) {
       context.missing(_sublemmaMeta);
     }
+    if (data.containsKey('isNumberWord')) {
+      context.handle(
+        _isNumberWordMeta,
+        isNumberWord.isAcceptableOrUnknown(
+          data['isNumberWord']!,
+          _isNumberWordMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_isNumberWordMeta);
+    }
     return context;
   }
 
@@ -1275,6 +1318,10 @@ class MorphologicalDetails extends i0.Table
         i0.DriftSqlType.string,
         data['${effectivePrefix}sublemma'],
       )!,
+      isNumberWord: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.bool,
+        data['${effectivePrefix}isNumberWord'],
+      )!,
     );
   }
 
@@ -1299,11 +1346,15 @@ class MorphologicalDetail extends i0.DataClass
   final int item;
   final String dictionaryRef;
   final String sublemma;
+
+  /// '': the entry's own lemma
+  final bool isNumberWord;
   const MorphologicalDetail({
     required this.form,
     required this.item,
     required this.dictionaryRef,
     required this.sublemma,
+    required this.isNumberWord,
   });
   @override
   Map<String, i0.Expression> toColumns(bool nullToAbsent) {
@@ -1312,6 +1363,7 @@ class MorphologicalDetail extends i0.DataClass
     map['item'] = i0.Variable<int>(item);
     map['dictionaryRef'] = i0.Variable<String>(dictionaryRef);
     map['sublemma'] = i0.Variable<String>(sublemma);
+    map['isNumberWord'] = i0.Variable<bool>(isNumberWord);
     return map;
   }
 
@@ -1321,6 +1373,7 @@ class MorphologicalDetail extends i0.DataClass
       item: i0.Value(item),
       dictionaryRef: i0.Value(dictionaryRef),
       sublemma: i0.Value(sublemma),
+      isNumberWord: i0.Value(isNumberWord),
     );
   }
 
@@ -1334,6 +1387,7 @@ class MorphologicalDetail extends i0.DataClass
       item: serializer.fromJson<int>(json['item']),
       dictionaryRef: serializer.fromJson<String>(json['dictionaryRef']),
       sublemma: serializer.fromJson<String>(json['sublemma']),
+      isNumberWord: serializer.fromJson<bool>(json['isNumberWord']),
     );
   }
   @override
@@ -1344,6 +1398,7 @@ class MorphologicalDetail extends i0.DataClass
       'item': serializer.toJson<int>(item),
       'dictionaryRef': serializer.toJson<String>(dictionaryRef),
       'sublemma': serializer.toJson<String>(sublemma),
+      'isNumberWord': serializer.toJson<bool>(isNumberWord),
     };
   }
 
@@ -1352,11 +1407,13 @@ class MorphologicalDetail extends i0.DataClass
     int? item,
     String? dictionaryRef,
     String? sublemma,
+    bool? isNumberWord,
   }) => i1.MorphologicalDetail(
     form: form ?? this.form,
     item: item ?? this.item,
     dictionaryRef: dictionaryRef ?? this.dictionaryRef,
     sublemma: sublemma ?? this.sublemma,
+    isNumberWord: isNumberWord ?? this.isNumberWord,
   );
   MorphologicalDetail copyWithCompanion(i1.MorphologicalDetailsCompanion data) {
     return MorphologicalDetail(
@@ -1366,6 +1423,9 @@ class MorphologicalDetail extends i0.DataClass
           ? data.dictionaryRef.value
           : this.dictionaryRef,
       sublemma: data.sublemma.present ? data.sublemma.value : this.sublemma,
+      isNumberWord: data.isNumberWord.present
+          ? data.isNumberWord.value
+          : this.isNumberWord,
     );
   }
 
@@ -1375,13 +1435,15 @@ class MorphologicalDetail extends i0.DataClass
           ..write('form: $form, ')
           ..write('item: $item, ')
           ..write('dictionaryRef: $dictionaryRef, ')
-          ..write('sublemma: $sublemma')
+          ..write('sublemma: $sublemma, ')
+          ..write('isNumberWord: $isNumberWord')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(form, item, dictionaryRef, sublemma);
+  int get hashCode =>
+      Object.hash(form, item, dictionaryRef, sublemma, isNumberWord);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1389,7 +1451,8 @@ class MorphologicalDetail extends i0.DataClass
           other.form == this.form &&
           other.item == this.item &&
           other.dictionaryRef == this.dictionaryRef &&
-          other.sublemma == this.sublemma);
+          other.sublemma == this.sublemma &&
+          other.isNumberWord == this.isNumberWord);
 }
 
 class MorphologicalDetailsCompanion
@@ -1398,32 +1461,38 @@ class MorphologicalDetailsCompanion
   final i0.Value<int> item;
   final i0.Value<String> dictionaryRef;
   final i0.Value<String> sublemma;
+  final i0.Value<bool> isNumberWord;
   const MorphologicalDetailsCompanion({
     this.form = const i0.Value.absent(),
     this.item = const i0.Value.absent(),
     this.dictionaryRef = const i0.Value.absent(),
     this.sublemma = const i0.Value.absent(),
+    this.isNumberWord = const i0.Value.absent(),
   });
   MorphologicalDetailsCompanion.insert({
     required String form,
     required int item,
     required String dictionaryRef,
     required String sublemma,
+    required bool isNumberWord,
   }) : form = i0.Value(form),
        item = i0.Value(item),
        dictionaryRef = i0.Value(dictionaryRef),
-       sublemma = i0.Value(sublemma);
+       sublemma = i0.Value(sublemma),
+       isNumberWord = i0.Value(isNumberWord);
   static i0.Insertable<i1.MorphologicalDetail> custom({
     i0.Expression<String>? form,
     i0.Expression<int>? item,
     i0.Expression<String>? dictionaryRef,
     i0.Expression<String>? sublemma,
+    i0.Expression<bool>? isNumberWord,
   }) {
     return i0.RawValuesInsertable({
       if (form != null) 'form': form,
       if (item != null) 'item': item,
       if (dictionaryRef != null) 'dictionaryRef': dictionaryRef,
       if (sublemma != null) 'sublemma': sublemma,
+      if (isNumberWord != null) 'isNumberWord': isNumberWord,
     });
   }
 
@@ -1432,12 +1501,14 @@ class MorphologicalDetailsCompanion
     i0.Value<int>? item,
     i0.Value<String>? dictionaryRef,
     i0.Value<String>? sublemma,
+    i0.Value<bool>? isNumberWord,
   }) {
     return i1.MorphologicalDetailsCompanion(
       form: form ?? this.form,
       item: item ?? this.item,
       dictionaryRef: dictionaryRef ?? this.dictionaryRef,
       sublemma: sublemma ?? this.sublemma,
+      isNumberWord: isNumberWord ?? this.isNumberWord,
     );
   }
 
@@ -1456,6 +1527,9 @@ class MorphologicalDetailsCompanion
     if (sublemma.present) {
       map['sublemma'] = i0.Variable<String>(sublemma.value);
     }
+    if (isNumberWord.present) {
+      map['isNumberWord'] = i0.Variable<bool>(isNumberWord.value);
+    }
     return map;
   }
 
@@ -1465,7 +1539,8 @@ class MorphologicalDetailsCompanion
           ..write('form: $form, ')
           ..write('item: $item, ')
           ..write('dictionaryRef: $dictionaryRef, ')
-          ..write('sublemma: $sublemma')
+          ..write('sublemma: $sublemma, ')
+          ..write('isNumberWord: $isNumberWord')
           ..write(')'))
         .toString();
   }

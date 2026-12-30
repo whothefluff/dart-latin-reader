@@ -78,8 +78,8 @@ class FrequencyCorpus() {
   }) async {
     await db.customStatement(
       '''
-      INSERT INTO MorphologicalDetails( form, item, dictionaryRef, sublemma )
-          SELECT ?, COUNT( * ), ?, ? FROM MorphologicalDetails WHERE form = ?
+      INSERT INTO MorphologicalDetails( form, item, dictionaryRef, sublemma, isNumberWord )
+          SELECT ?, COUNT( * ), ?, ?, FALSE FROM MorphologicalDetails WHERE form = ?
       ''',
       [form, dictionaryRef, sublemma, form],
     );
