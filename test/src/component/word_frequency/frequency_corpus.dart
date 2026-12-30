@@ -42,6 +42,7 @@ class FrequencyCorpus() {
     ProperNounState properNounState = ProperNounState.common,
     String? enclitic,
     String? expansion,
+    bool isNumeral = false,
   }) => Future.wait(
     List.generate(times, (_) => _nextIdx.update(workId, (i) => i + 1, ifAbsent: () => 0)).map(
       (idx) => db.customStatement(
@@ -56,8 +57,8 @@ class FrequencyCorpus() {
           idx,
           word,
           properNounState.code,
-          // tokenType: a word, or an abbreviation when it has an expansion
-          if (expansion == null) 1 else 2,
+          // tokenType: a numeral, a word, or an abbreviation when it has an expansion
+          if (isNumeral) 3 else if (expansion == null) 1 else 2,
           idx,
           enclitic,
           expansion,

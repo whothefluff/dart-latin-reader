@@ -87,6 +87,7 @@ Future<void> _pumpRoutedPage(
         builder: (_, state) => _Opened(state),
       ),
       GoRoute(path: '/morph-detail/:keys', builder: (_, state) => _Opened(state)),
+      GoRoute(path: '/morph-numeral/:expansion', builder: (_, state) => _Opened(state)),
       GoRoute(path: '/concordance/hits', builder: (_, state) => _Opened(state)),
     ],
   );
@@ -412,6 +413,56 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(_opened(tester).pathParameters['entryKey'], 'bonus');
+    });
+  });
+
+  group('rows of numerals', () {
+    setUp(() async {
+      await corpus.addWord(fables, 'CCXL', expansion: 'ducenta quadrāgintā', isNumeral: true);
+      await corpus.addWord(fables, 'XX', expansion: 'vīgintī', isNumeral: true);
+      await corpus.addAnalysis('ducenta quadraginta', 'ducenti', macronizedForm: 'ducenta');
+      await corpus.addAnalysis('viginti', 'viginti', macronizedForm: 'vīgintī');
+      await corpus.populate();
+    });
+
+    for (final (showMacrons, form) in [
+      (true, 'ducenta quadrāgintā'),
+      (false, 'ducenta quadraginta'),
+    ]) {
+      testWidgets('morphology opens every word of a numeral (macrons: $showMacrons)', (
+        tester,
+      ) async {
+        await _pumpRoutedPage(
+          tester,
+          corpus.db,
+          _byForm.copyWith(showMacrons: showMacrons),
+          view: _anyCandidateView.copyWith(formTapAction: .openMorphology),
+        );
+
+        await tester.tap(find.text(form));
+        await tester.pumpAndSettle();
+
+        final opened = _opened(tester);
+        expect(opened.pathParameters['expansion'], form);
+        expect(opened.uri.queryParameters['match-macrons'], '$showMacrons');
+      });
+    }
+
+    testWidgets('morphology opens the analyses of a numeral of one word', (tester) async {
+      await _pumpRoutedPage(
+        tester,
+        corpus.db,
+        _byForm,
+        view: _anyCandidateView.copyWith(formTapAction: .openMorphology),
+      );
+
+      await tester.tap(find.text('vīgintī'));
+      await tester.pumpAndSettle();
+
+      expect(
+        AnalysisKeys.fromJson(_opened(tester).pathParameters['keys']!),
+        AnalysisKeys(const [AnalysisKey(form: 'viginti', item: 0, cnt: 0)]),
+      );
     });
   });
 }

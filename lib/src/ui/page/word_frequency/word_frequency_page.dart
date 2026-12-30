@@ -9,6 +9,7 @@ import '../../../component/dictionary/lewis_and_short_api.dart';
 import '../../../component/dictionary/lewis_and_short_basic_info_api.dart';
 import '../../../component/library/catalog_api.dart';
 import '../../../component/morph_analysis/morphological_details_api.dart';
+import '../../../component/morph_analysis/numeral_readings_api.dart';
 import '../../../component/settings/frequency_filter_settings_api.dart';
 import '../../../component/settings/frequency_settings_api.dart'
     show FormTapAction, FrequencySettings, NarrowLemmaCoverage, frequencyViewSettingsProvider;
@@ -1047,6 +1048,12 @@ Future<void> _onRowTapped(
         await _goToConcordance(context, ref, filter, row);
       case (LemmaFrequencyRow(:final lemma), _):
         await _goToDictionaryForLemma(context, ref, lemma.dictionaryRef);
+      case (FormFrequencyRow(:final displayForm, :final lookupForm), _RowDestination.morphology)
+          when isNumeralOfSeveralWords(lookupForm):
+        await NumeralReadingsRoute(
+          displayForm,
+          matchMacrons: filter.showMacrons,
+        ).push<void>(context);
       case (final FormFrequencyRow form, _RowDestination.morphology):
         await _goToMorphologyForForm(context, ref, filter, form);
       case (FormFrequencyRow(), _RowDestination.dictionary):
