@@ -307,18 +307,35 @@ void main() {
       expect(coverage.unitsCovered(atLeast: 2), 5);
     });
 
-    test('a numeral and a word with one spelling count once each', () async {
-      await corpus.addWord(fables, 'IX', expansion: 'novem', numeralValue: 9);
-      await corpus.addWord(fables, 'novem', times: 2);
-      await corpus.addAnalysis('novem', 'novem');
-      await corpus.populate();
+    test(
+      'a numeral is covered by its number word alone, unlike a word with the same spelling',
+      () async {
+        await corpus.addWord(fables, 'X', expansion: 'decimae', numeralValue: 10);
+        await corpus.addWord(fables, 'decimae');
+        await corpus.addWord(fables, 'decimus', times: 3);
+        await corpus.addWord(fables, 'IX', expansion: 'novem', numeralValue: 9);
+        await corpus.addWord(fables, 'novem');
+        await corpus.addWord(fables, 'novat', times: 2);
+        await corpus.addAnalysis('decimae', 'decimus', isNumberWord: true);
+        await corpus.addAnalysis('decimae', 'decima');
+        await corpus.addAnalysis('decimus', 'decimus', isNumberWord: true);
+        await corpus.addAnalysis('novem', 'novem', isNumberWord: true);
+        await corpus.addAnalysis('novem', 'novo');
+        await corpus.addAnalysis('novat', 'novo');
+        await corpus.populate();
 
-      final any = await _readCoverage(corpus.db, [fables], CoverageBasis.anyCandidateLemma);
-      final certain = await _readCoverage(corpus.db, [fables], CoverageBasis.allCandidateLemmas);
+        final any = await _readCoverage(corpus.db, [fables], CoverageBasis.anyCandidateLemma);
+        final certain = await _readCoverage(corpus.db, [fables], CoverageBasis.allCandidateLemmas);
 
-      expect(any.unitsCovered(atLeast: 3), 3);
-      expect(certain.unitsCovered(atLeast: 3), 3);
-    });
+        const counts = [5, 3, 2, 1];
+        // X and the word decimae come with decimus (5), the word novem with novo (3), and IX with
+        // novem (2)
+        expect(counts.map((n) => any.unitsCovered(atLeast: n)), [5, 8, 9, 9]);
+        // X comes with decimus (5), IX and the word novem with novem (2), and the word decimae with
+        // decima (1)
+        expect(counts.map((n) => certain.unitsCovered(atLeast: n)), [4, 6, 8, 9]);
+      },
+    );
 
     test('the lemmas of one entry are covered apart, with any candidate and with all', () async {
       // Here bonos has only bonus as a candidate, and bonae only the sublemma bonae

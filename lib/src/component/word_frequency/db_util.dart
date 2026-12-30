@@ -183,7 +183,8 @@ final operations = [
       // Each of those units contributes to only one lemma.
       // Subtract units with zero or one candidate from totalTokens to get
       // multipleCandidateTokens.
-      // Narrowing never removes all of a unit's candidates, so a unit without any has no analyses.
+      // Macrons never rule out all of a unit's candidates, so a unit without any has no analyses,
+      // or, for a numeral, none of a number word.
       await db.customStatement('''
         INSERT INTO ScopedFreqTotals( workId, totalForms, totalMacronForms, totalLemmas, totalTokens,
                                       noCandidateTokens, singleCandidateTokens, multipleCandidateTokens )

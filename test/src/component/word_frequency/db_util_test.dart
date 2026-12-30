@@ -42,7 +42,8 @@ void main() {
     await corpus.addAnalysis('ne', 'ne1');
     await corpus.addAnalysis('tune', 'tu');
     await corpus.addAnalysis('-ne', 'ne2');
-    await corpus.addAnalysis('novem', 'novem');
+    await corpus.addAnalysis('novem', 'novem', isNumberWord: true);
+    await corpus.addAnalysis('novem', 'novo');
     await corpus.populate();
   });
 

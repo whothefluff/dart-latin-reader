@@ -113,6 +113,7 @@ final operations = [
                                  WHEN 0 THEN WorkContents.properNounState
                                  ELSE 0 -- a detached enclitic is never a proper noun
                             END AS properNounState,
+                            WorkContents.tokenType = 3 AS isNumeral,
                             CASE TokenComponents.ordinal
                                  WHEN 0 THEN WorkContents.macronLookupForm
                                  ELSE WorkContents.enclitic
@@ -143,6 +144,8 @@ final operations = [
                              ON Details.form = Word.lookupForm
                                 OR ( Word.properNounState = 2 -- a name or a common word
                                      AND Details.form = LOWER( Word.lookupForm ) )
+                         WHERE Details.isNumberWord
+                               OR NOT Word.isNumeral -- before the macrons, or a numeral could lose every lemma
                  ),
                  Letters( position ) AS (
                      SELECT 1

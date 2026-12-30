@@ -15,6 +15,7 @@ import 'package:latin_reader/src/ui/page/library/text_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../component/library/library_fixture.dart';
+import '../../../component/word_frequency/frequency_corpus.dart' show populateFrequencyTables;
 
 /// Storage kept in memory, so the tests never change the device's settings.
 class _InMemorySettings() implements SettingsRepository {
@@ -228,6 +229,45 @@ Future<AppDb> _numeralsWithReadings() async {
                ( 'septima', 0, 1, 'adjective', 'septim', 'ā' )
     ''',
   );
+  return db;
+}
+
+/// [fables] as a paragraph with the numeral IX and the word novem, which is the number (2 times,
+/// with IX) or a form of novo (4 times, with novat).
+Future<AppDb> _numeralAndItsWord() async {
+  final db = await smallLibrary();
+  await db.customStatement(
+    '''
+    INSERT INTO WorkContents( workId, idx, word, sourceReference, properNounState, tokenType, sentenceIdx,
+                              wordIdx, expansion, macronizedWord, uncertaintyBitMask, isTitle,
+                              numeralValue )
+        VALUES ( unhex( ?, '-' ), 0, 'IX', '1', 0, 3, 0, 0, 'novem', 'IX', 0, FALSE, 9 ),
+               ( unhex( ?, '-' ), 1, 'novem', '1', 0, 1, 0, 1, NULL, 'novem', 0, FALSE, NULL ),
+               ( unhex( ?, '-' ), 2, 'novat', '1', 0, 1, 0, 2, NULL, 'novat', 0, FALSE, NULL ),
+               ( unhex( ?, '-' ), 3, 'novat', '1', 0, 1, 0, 3, NULL, 'novat', 0, FALSE, NULL ),
+               ( unhex( ?, '-' ), 4, 'novat', '1', 0, 1, 0, 4, NULL, 'novat', 0, FALSE, NULL )
+    ''',
+    List.filled(5, fables),
+  );
+  await db.customStatement(
+    '''
+    INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex, toIndex,
+                                         editionLabel )
+        VALUES ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000b1', '-' ), 'SECT', 0, '', NULL, 0, 4, '1' ),
+               ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000b2', '-' ), 'PARA', 0,
+                 'IX novem novat novat novat', unhex( '00000000-0000-0000-0000-0000000000b1', '-' ), 0, 4, NULL )
+    ''',
+    List.filled(2, fables),
+  );
+  await db.customStatement(
+    '''
+    INSERT INTO MorphologicalDetails
+        VALUES ( 'novem', 0, 'novem', '', TRUE ),
+               ( 'novem', 1, 'novo', '', FALSE ),
+               ( 'novat', 0, 'novo', '', FALSE )
+    ''',
+  );
+  await populateFrequencyTables(db);
   return db;
 }
 
@@ -669,6 +709,36 @@ void main() {
         await _numeralOpenedBy(tester, _menuButtonNaming('ducenta quadraginta')),
         ('ducenta quadraginta', 'false', _ccxl),
       );
+    });
+  });
+
+  group('TextPage of a numeral and its word', () {
+    setUp(() async {
+      db = await _numeralAndItsWord();
+    });
+
+    testWidgets('each has the color of its own frequency', (tester) async {
+      await _openFables(
+        tester,
+        db,
+        startingPoint: 0,
+        settings: _withoutMacronsOrMarks.copyWith(
+          markCommonWords: true,
+          commonWordsPercent: 50,
+          markUncommonWords: true,
+          uncommonWordsPercent: 20,
+          frequencyScope: .work,
+        ),
+      );
+
+      final page = tester.widget<SelectableText>(find.byType(SelectableText)).textSpan!;
+      final [numeral, word, ...] = page.children!
+          .cast<TextSpan>()
+          .map((segment) => segment.children!.first.style?.color)
+          .toList();
+      final theme = Theme.of(tester.element(find.byType(TextPage)));
+      expect(numeral, theme.textTheme.bodyMedium!.color!.withValues(alpha: 0.65));
+      expect(word, theme.colorScheme.primary);
     });
   });
 
