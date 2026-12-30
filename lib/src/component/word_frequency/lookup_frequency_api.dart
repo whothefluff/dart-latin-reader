@@ -128,6 +128,7 @@ typedef MacronizedForm = ({String form, int uncertaintyBitMask});
 class const Lookup({
   required final String lookupForm,
   required final bool alsoLowercase,
+  required final bool isNumeral,
 
   /// [lookupForm] as the text macronizes it
   required final MacronizedForm macronized,
@@ -137,16 +138,19 @@ class const Lookup({
   const new of(
     String lookupForm,
     ProperNounState? properNounState, {
+    required bool isNumeral,
     required MacronizedForm macronized,
   }) : this(
          lookupForm: lookupForm,
          alsoLowercase: properNounState == ProperNounState.either,
+         isNumeral: isNumeral,
          macronized: macronized,
        );
 
   @override
   String toString() =>
-      'Lookup{lookupForm: $lookupForm, alsoLowercase: $alsoLowercase, macronized: $macronized}';
+      'Lookup{lookupForm: $lookupForm, alsoLowercase: $alsoLowercase, isNumeral: $isNumeral, '
+      'macronized: $macronized}';
 
   @override
   bool operator ==(Object other) =>
@@ -154,10 +158,11 @@ class const Lookup({
       (other is Lookup &&
           other.lookupForm == lookupForm &&
           other.alsoLowercase == alsoLowercase &&
+          other.isNumeral == isNumeral &&
           other.macronized == macronized);
 
   @override
-  int get hashCode => Object.hash(lookupForm, alsoLowercase, macronized);
+  int get hashCode => Object.hash(lookupForm, alsoLowercase, isNumeral, macronized);
   //
 }
 
@@ -166,6 +171,7 @@ class const Lookup({
 class const LookupCount({
   required final String lookupForm,
   required final bool alsoLowercase,
+  required final bool isNumeral,
   required String macronLookupForm,
   required int uncertaintyBitMask,
   // nullable: drift types the MAX as nullable
@@ -180,7 +186,7 @@ class const LookupCount({
 
   @override
   String toString() =>
-      'LookupCount{lookupForm: $lookupForm, alsoLowercase: $alsoLowercase, '
+      'LookupCount{lookupForm: $lookupForm, alsoLowercase: $alsoLowercase, isNumeral: $isNumeral, '
       'macronized: $macronized, occurrences: $occurrences}';
 
   @override
@@ -189,11 +195,12 @@ class const LookupCount({
       (other is LookupCount &&
           other.lookupForm == lookupForm &&
           other.alsoLowercase == alsoLowercase &&
+          other.isNumeral == isNumeral &&
           other.macronized == macronized &&
           other.occurrences == occurrences);
 
   @override
-  int get hashCode => Object.hash(lookupForm, alsoLowercase, macronized, occurrences);
+  int get hashCode => Object.hash(lookupForm, alsoLowercase, isNumeral, macronized, occurrences);
   //
 }
 
@@ -213,6 +220,7 @@ class LookupFrequencies({
           Lookup(
             lookupForm: count.lookupForm,
             alsoLowercase: count.alsoLowercase,
+            isNumeral: count.isNumeral,
             macronized: count.macronized,
           ),
           count.occurrences,

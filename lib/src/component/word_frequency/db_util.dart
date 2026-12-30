@@ -43,6 +43,7 @@ const _countUnits = '''WITH TokenComponents( ordinal ) AS ( VALUES (0), (1) ),
                                  WHEN 0 THEN WorkContents.properNounState
                                  ELSE 0 -- a detached enclitic is never a proper noun
                             END AS properNounState,
+                            WorkContents.tokenType = 3 AS isNumeral,
                             CASE TokenComponents.ordinal
                                  WHEN 0 THEN WorkContents.macronLookupForm
                                  ELSE WorkContents.enclitic
@@ -231,12 +232,13 @@ final operations = [
     insert: (AppDb db) async {
       //`IS 2` maps an unknown proper-noun state to false
       await db.customStatement('''
-        INSERT INTO ScopedLookupFreq( workId, lookupForm, alsoLowercase, macronLookupForm,
+        INSERT INTO ScopedLookupFreq( workId, lookupForm, alsoLowercase, isNumeral, macronLookupForm,
                                       uncertaintyBitMask, occurrences )
             $_countUnits
                 SELECT workId,
                        lookupForm,
                        properNounState IS 2,
+                       isNumeral,
                        macronLookupForm,
                        uncertaintyBitMask,
                        COUNT( * )
@@ -244,6 +246,7 @@ final operations = [
                     GROUP BY workId,
                              lookupForm,
                              properNounState IS 2,
+                             isNumeral,
                              macronLookupForm,
                              uncertaintyBitMask
       ''');
@@ -257,12 +260,13 @@ final operations = [
     insert: (AppDb db) async {
       // several analyses can point to the same lemma
       await db.customStatement('''
-        INSERT INTO ScopedLookupLemmas( workId, lookupForm, alsoLowercase, macronLookupForm,
+        INSERT INTO ScopedLookupLemmas( workId, lookupForm, alsoLowercase, isNumeral, macronLookupForm,
                                         uncertaintyBitMask, dictionaryRef, sublemma )
             $_countUnits
                 SELECT DISTINCT workId,
                                 lookupForm,
                                 properNounState IS 2,
+                                isNumeral,
                                 macronLookupForm,
                                 uncertaintyBitMask,
                                 dictionaryRef,
@@ -293,6 +297,7 @@ const List<DbOracle> oracles = [
                           LEFT JOIN ( SELECT workId,
                                              lookupForm,
                                              alsoLowercase,
+                                             isNumeral,
                                              macronLookupForm,
                                              uncertaintyBitMask,
                                              COUNT( * ) AS candidates
@@ -300,11 +305,13 @@ const List<DbOracle> oracles = [
                                           GROUP BY workId,
                                                    lookupForm,
                                                    alsoLowercase,
+                                                   isNumeral,
                                                    macronLookupForm,
                                                    uncertaintyBitMask ) AS c
                               ON c.workId = l.workId
                                  AND c.lookupForm = l.lookupForm
                                  AND c.alsoLowercase = l.alsoLowercase
+                                 AND c.isNumeral = l.isNumeral
                                  AND c.macronLookupForm = l.macronLookupForm
                                  AND c.uncertaintyBitMask = l.uncertaintyBitMask
                           GROUP BY l.workId ) AS k

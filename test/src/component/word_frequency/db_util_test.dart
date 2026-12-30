@@ -29,6 +29,8 @@ void main() {
     await corpus.addWord(fables, 'populusque', enclitic: 'que');
     await corpus.addWord(fables, 'ne');
     await corpus.addWord(fables, 'tune', enclitic: 'ne');
+    await corpus.addWord(fables, 'IX', expansion: 'novem', numeralValue: 9);
+    await corpus.addWord(fables, 'novem');
     await corpus.addWord(letters, 'est', macronizedWord: 'ēst');
     await corpus.addAnalysis('est', 'sum1');
     await corpus.addAnalysis('est', 'edo1');
@@ -40,6 +42,7 @@ void main() {
     await corpus.addAnalysis('ne', 'ne1');
     await corpus.addAnalysis('tune', 'tu');
     await corpus.addAnalysis('-ne', 'ne2');
+    await corpus.addAnalysis('novem', 'novem');
     await corpus.populate();
   });
 
@@ -51,6 +54,19 @@ void main() {
     };
 
     expect(violations.values, everyElement(0), reason: '$violations');
+  });
+
+  test('a numeral and a word with one spelling have a lookup each', () async {
+    final rows = await corpus.db.customSelect('''
+      SELECT isNumeral, occurrences
+          FROM ScopedLookupFreq
+          WHERE lookupForm = 'novem'
+          ORDER BY isNumeral''').get();
+
+    expect(rows.map((row) => (row.read<bool>('isNumeral'), row.read<int>('occurrences'))), [
+      (false, 1),
+      (true, 1),
+    ]);
   });
 
   test('the lookup check catches lookups that no longer match the totals', () async {

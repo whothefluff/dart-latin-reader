@@ -92,10 +92,11 @@ CREATE TABLE "ScopedLookupFreq"(
     "workId" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
     "lookupForm" TEXT NOT NULL,
     "alsoLowercase" BOOLEAN NOT NULL, -- properNounState = 2
+    "isNumeral" BOOLEAN NOT NULL,
     "macronLookupForm" TEXT NOT NULL,
     "uncertaintyBitMask" INTEGER NOT NULL,
     "occurrences" INTEGER NOT NULL CHECK( occurrences > 0 ),
-    PRIMARY KEY( workId, lookupForm, alsoLowercase, macronLookupForm, uncertaintyBitMask )
+    PRIMARY KEY( workId, lookupForm, alsoLowercase, isNumeral, macronLookupForm, uncertaintyBitMask )
 )
 STRICT,
 WITHOUT ROWID;
@@ -105,11 +106,12 @@ CREATE TABLE "ScopedLookupLemmas"(
     "workId" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
     "lookupForm" TEXT NOT NULL,
     "alsoLowercase" BOOLEAN NOT NULL,
+    "isNumeral" BOOLEAN NOT NULL,
     "macronLookupForm" TEXT NOT NULL,
     "uncertaintyBitMask" INTEGER NOT NULL,
     "dictionaryRef" TEXT NOT NULL,
     "sublemma" TEXT NOT NULL,
-    PRIMARY KEY( workId, lookupForm, alsoLowercase, macronLookupForm, uncertaintyBitMask, dictionaryRef, sublemma )
+    PRIMARY KEY( workId, lookupForm, alsoLowercase, isNumeral, macronLookupForm, uncertaintyBitMask, dictionaryRef, sublemma )
 )
 STRICT,
 WITHOUT ROWID;
@@ -271,6 +273,7 @@ getAnyCandidateLemmaCoverageSteps WITH TextCoverageStep:
          LookupMaxCounts AS ( SELECT ScopedLookupLemmas.workId,
                                      ScopedLookupLemmas.lookupForm,
                                      ScopedLookupLemmas.alsoLowercase,
+                                     ScopedLookupLemmas.isNumeral,
                                      ScopedLookupLemmas.macronLookupForm,
                                      ScopedLookupLemmas.uncertaintyBitMask,
                                      MAX( Lemmas.occurrences ) AS occurrences
@@ -282,6 +285,7 @@ getAnyCandidateLemmaCoverageSteps WITH TextCoverageStep:
                                   GROUP BY ScopedLookupLemmas.workId,
                                            ScopedLookupLemmas.lookupForm,
                                            ScopedLookupLemmas.alsoLowercase,
+                                           ScopedLookupLemmas.isNumeral,
                                            ScopedLookupLemmas.macronLookupForm,
                                            ScopedLookupLemmas.uncertaintyBitMask ),
          Steps AS ( SELECT LookupMaxCounts.occurrences AS minOccurrences,
@@ -291,6 +295,7 @@ getAnyCandidateLemmaCoverageSteps WITH TextCoverageStep:
                             ON ScopedLookupFreq.workId = LookupMaxCounts.workId
                                AND ScopedLookupFreq.lookupForm = LookupMaxCounts.lookupForm
                                AND ScopedLookupFreq.alsoLowercase = LookupMaxCounts.alsoLowercase
+                               AND ScopedLookupFreq.isNumeral = LookupMaxCounts.isNumeral
                                AND ScopedLookupFreq.macronLookupForm = LookupMaxCounts.macronLookupForm
                                AND ScopedLookupFreq.uncertaintyBitMask = LookupMaxCounts.uncertaintyBitMask
                         GROUP BY LookupMaxCounts.occurrences )
@@ -310,6 +315,7 @@ getAllCandidateLemmasCoverageSteps WITH TextCoverageStep:
          LookupMinCounts AS ( SELECT ScopedLookupLemmas.workId,
                                      ScopedLookupLemmas.lookupForm,
                                      ScopedLookupLemmas.alsoLowercase,
+                                     ScopedLookupLemmas.isNumeral,
                                      ScopedLookupLemmas.macronLookupForm,
                                      ScopedLookupLemmas.uncertaintyBitMask,
                                      MIN( Lemmas.occurrences ) AS occurrences
@@ -321,6 +327,7 @@ getAllCandidateLemmasCoverageSteps WITH TextCoverageStep:
                                   GROUP BY ScopedLookupLemmas.workId,
                                            ScopedLookupLemmas.lookupForm,
                                            ScopedLookupLemmas.alsoLowercase,
+                                           ScopedLookupLemmas.isNumeral,
                                            ScopedLookupLemmas.macronLookupForm,
                                            ScopedLookupLemmas.uncertaintyBitMask ),
          Steps AS ( SELECT LookupMinCounts.occurrences AS minOccurrences,
@@ -330,6 +337,7 @@ getAllCandidateLemmasCoverageSteps WITH TextCoverageStep:
                             ON ScopedLookupFreq.workId = LookupMinCounts.workId
                                AND ScopedLookupFreq.lookupForm = LookupMinCounts.lookupForm
                                AND ScopedLookupFreq.alsoLowercase = LookupMinCounts.alsoLowercase
+                               AND ScopedLookupFreq.isNumeral = LookupMinCounts.isNumeral
                                AND ScopedLookupFreq.macronLookupForm = LookupMinCounts.macronLookupForm
                                AND ScopedLookupFreq.uncertaintyBitMask = LookupMinCounts.uncertaintyBitMask
                         GROUP BY LookupMinCounts.occurrences )
@@ -342,6 +350,7 @@ getAllCandidateLemmasCoverageSteps WITH TextCoverageStep:
 getLookupBestCounts WITH LookupCount:
     WITH Candidates AS ( SELECT DISTINCT lookupForm,
                                          alsoLowercase,
+                                         isNumeral,
                                          macronLookupForm,
                                          uncertaintyBitMask,
                                          dictionaryRef,
@@ -358,6 +367,7 @@ getLookupBestCounts WITH LookupCount:
                          GROUP BY dictionaryRef, sublemma )
         SELECT Candidates.lookupForm,
                Candidates.alsoLowercase,
+               Candidates.isNumeral,
                Candidates.macronLookupForm,
                Candidates.uncertaintyBitMask,
                MAX( Lemmas.occurrences ) AS occurrences
@@ -367,6 +377,7 @@ getLookupBestCounts WITH LookupCount:
                    AND Lemmas.sublemma = Candidates.sublemma
             GROUP BY Candidates.lookupForm,
                      Candidates.alsoLowercase,
+                     Candidates.isNumeral,
                      Candidates.macronLookupForm,
                      Candidates.uncertaintyBitMask;
 
