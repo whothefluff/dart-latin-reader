@@ -131,6 +131,19 @@ void main() {
       }
     });
 
+    test('by form, the numerals and the words with one spelling are one row', () async {
+      await corpus.addWord(fables, 'X', times: 5, expansion: 'decimae', numeralValue: 10);
+      await corpus.addWord(fables, 'decimae', times: 2);
+      await corpus.populate();
+
+      final report = await _readReport(corpus.db, groupByLemma: false);
+
+      expect(
+        report.rows.cast<FormFrequencyRow>().map((row) => (row.displayForm, row.occurrences)),
+        [('decimae', 7)],
+      );
+    });
+
     test('two analyses of one lemma count once, as the only candidate of their form', () async {
       await corpus.addWord(fables, 'bonis');
       await corpus.addAnalysis('bonis', 'bonus', sublemma: 'bonae');

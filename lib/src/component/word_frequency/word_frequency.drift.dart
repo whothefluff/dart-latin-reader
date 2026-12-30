@@ -1253,6 +1253,7 @@ typedef $ScopedLookupFreqCreateCompanionBuilder =
       required String workId,
       required String lookupForm,
       required bool alsoLowercase,
+      required bool isNumeral,
       required String macronLookupForm,
       required int uncertaintyBitMask,
       required int occurrences,
@@ -1262,6 +1263,7 @@ typedef $ScopedLookupFreqUpdateCompanionBuilder =
       i0.Value<String> workId,
       i0.Value<String> lookupForm,
       i0.Value<bool> alsoLowercase,
+      i0.Value<bool> isNumeral,
       i0.Value<String> macronLookupForm,
       i0.Value<int> uncertaintyBitMask,
       i0.Value<int> occurrences,
@@ -1289,6 +1291,11 @@ class $ScopedLookupFreqFilterComposer
 
   i0.ColumnFilters<bool> get alsoLowercase => $composableBuilder(
     column: $table.alsoLowercase,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<bool> get isNumeral => $composableBuilder(
+    column: $table.isNumeral,
     builder: (column) => i0.ColumnFilters(column),
   );
 
@@ -1332,6 +1339,11 @@ class $ScopedLookupFreqOrderingComposer
     builder: (column) => i0.ColumnOrderings(column),
   );
 
+  i0.ColumnOrderings<bool> get isNumeral => $composableBuilder(
+    column: $table.isNumeral,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
   i0.ColumnOrderings<String> get macronLookupForm => $composableBuilder(
     column: $table.macronLookupForm,
     builder: (column) => i0.ColumnOrderings(column),
@@ -1369,6 +1381,9 @@ class $ScopedLookupFreqAnnotationComposer
     column: $table.alsoLowercase,
     builder: (column) => column,
   );
+
+  i0.GeneratedColumn<bool> get isNumeral =>
+      $composableBuilder(column: $table.isNumeral, builder: (column) => column);
 
   i0.GeneratedColumn<String> get macronLookupForm => $composableBuilder(
     column: $table.macronLookupForm,
@@ -1426,6 +1441,7 @@ class $ScopedLookupFreqTableManager
                 i0.Value<String> workId = const i0.Value.absent(),
                 i0.Value<String> lookupForm = const i0.Value.absent(),
                 i0.Value<bool> alsoLowercase = const i0.Value.absent(),
+                i0.Value<bool> isNumeral = const i0.Value.absent(),
                 i0.Value<String> macronLookupForm = const i0.Value.absent(),
                 i0.Value<int> uncertaintyBitMask = const i0.Value.absent(),
                 i0.Value<int> occurrences = const i0.Value.absent(),
@@ -1433,6 +1449,7 @@ class $ScopedLookupFreqTableManager
                 workId: workId,
                 lookupForm: lookupForm,
                 alsoLowercase: alsoLowercase,
+                isNumeral: isNumeral,
                 macronLookupForm: macronLookupForm,
                 uncertaintyBitMask: uncertaintyBitMask,
                 occurrences: occurrences,
@@ -1442,6 +1459,7 @@ class $ScopedLookupFreqTableManager
                 required String workId,
                 required String lookupForm,
                 required bool alsoLowercase,
+                required bool isNumeral,
                 required String macronLookupForm,
                 required int uncertaintyBitMask,
                 required int occurrences,
@@ -1449,6 +1467,7 @@ class $ScopedLookupFreqTableManager
                 workId: workId,
                 lookupForm: lookupForm,
                 alsoLowercase: alsoLowercase,
+                isNumeral: isNumeral,
                 macronLookupForm: macronLookupForm,
                 uncertaintyBitMask: uncertaintyBitMask,
                 occurrences: occurrences,
@@ -1498,6 +1517,7 @@ typedef $ScopedLookupLemmasCreateCompanionBuilder =
       required String workId,
       required String lookupForm,
       required bool alsoLowercase,
+      required bool isNumeral,
       required String macronLookupForm,
       required int uncertaintyBitMask,
       required String dictionaryRef,
@@ -1508,6 +1528,7 @@ typedef $ScopedLookupLemmasUpdateCompanionBuilder =
       i0.Value<String> workId,
       i0.Value<String> lookupForm,
       i0.Value<bool> alsoLowercase,
+      i0.Value<bool> isNumeral,
       i0.Value<String> macronLookupForm,
       i0.Value<int> uncertaintyBitMask,
       i0.Value<String> dictionaryRef,
@@ -1536,6 +1557,11 @@ class $ScopedLookupLemmasFilterComposer
 
   i0.ColumnFilters<bool> get alsoLowercase => $composableBuilder(
     column: $table.alsoLowercase,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<bool> get isNumeral => $composableBuilder(
+    column: $table.isNumeral,
     builder: (column) => i0.ColumnFilters(column),
   );
 
@@ -1584,6 +1610,11 @@ class $ScopedLookupLemmasOrderingComposer
     builder: (column) => i0.ColumnOrderings(column),
   );
 
+  i0.ColumnOrderings<bool> get isNumeral => $composableBuilder(
+    column: $table.isNumeral,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
   i0.ColumnOrderings<String> get macronLookupForm => $composableBuilder(
     column: $table.macronLookupForm,
     builder: (column) => i0.ColumnOrderings(column),
@@ -1626,6 +1657,9 @@ class $ScopedLookupLemmasAnnotationComposer
     column: $table.alsoLowercase,
     builder: (column) => column,
   );
+
+  i0.GeneratedColumn<bool> get isNumeral =>
+      $composableBuilder(column: $table.isNumeral, builder: (column) => column);
 
   i0.GeneratedColumn<String> get macronLookupForm => $composableBuilder(
     column: $table.macronLookupForm,
@@ -1686,6 +1720,7 @@ class $ScopedLookupLemmasTableManager
                 i0.Value<String> workId = const i0.Value.absent(),
                 i0.Value<String> lookupForm = const i0.Value.absent(),
                 i0.Value<bool> alsoLowercase = const i0.Value.absent(),
+                i0.Value<bool> isNumeral = const i0.Value.absent(),
                 i0.Value<String> macronLookupForm = const i0.Value.absent(),
                 i0.Value<int> uncertaintyBitMask = const i0.Value.absent(),
                 i0.Value<String> dictionaryRef = const i0.Value.absent(),
@@ -1694,6 +1729,7 @@ class $ScopedLookupLemmasTableManager
                 workId: workId,
                 lookupForm: lookupForm,
                 alsoLowercase: alsoLowercase,
+                isNumeral: isNumeral,
                 macronLookupForm: macronLookupForm,
                 uncertaintyBitMask: uncertaintyBitMask,
                 dictionaryRef: dictionaryRef,
@@ -1704,6 +1740,7 @@ class $ScopedLookupLemmasTableManager
                 required String workId,
                 required String lookupForm,
                 required bool alsoLowercase,
+                required bool isNumeral,
                 required String macronLookupForm,
                 required int uncertaintyBitMask,
                 required String dictionaryRef,
@@ -1712,6 +1749,7 @@ class $ScopedLookupLemmasTableManager
                 workId: workId,
                 lookupForm: lookupForm,
                 alsoLowercase: alsoLowercase,
+                isNumeral: isNumeral,
                 macronLookupForm: macronLookupForm,
                 uncertaintyBitMask: uncertaintyBitMask,
                 dictionaryRef: dictionaryRef,
@@ -4110,6 +4148,17 @@ class ScopedLookupFreq extends i0.Table
     requiredDuringInsert: true,
     $customConstraints: 'NOT NULL',
   );
+  static const i0.VerificationMeta _isNumeralMeta = const i0.VerificationMeta(
+    'isNumeral',
+  );
+  late final i0.GeneratedColumn<bool> isNumeral = i0.GeneratedColumn<bool>(
+    'isNumeral',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.bool,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL',
+  );
   static const i0.VerificationMeta _macronLookupFormMeta =
       const i0.VerificationMeta('macronLookupForm');
   late final i0.GeneratedColumn<String> macronLookupForm =
@@ -4148,6 +4197,7 @@ class ScopedLookupFreq extends i0.Table
     workId,
     lookupForm,
     alsoLowercase,
+    isNumeral,
     macronLookupForm,
     uncertaintyBitMask,
     occurrences,
@@ -4182,6 +4232,14 @@ class ScopedLookupFreq extends i0.Table
       );
     } else if (isInserting) {
       context.missing(_alsoLowercaseMeta);
+    }
+    if (data.containsKey('isNumeral')) {
+      context.handle(
+        _isNumeralMeta,
+        isNumeral.isAcceptableOrUnknown(data['isNumeral']!, _isNumeralMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_isNumeralMeta);
     }
     if (data.containsKey('macronLookupForm')) {
       context.handle(
@@ -4224,6 +4282,7 @@ class ScopedLookupFreq extends i0.Table
     workId,
     lookupForm,
     alsoLowercase,
+    isNumeral,
     macronLookupForm,
     uncertaintyBitMask,
   };
@@ -4247,6 +4306,10 @@ class ScopedLookupFreq extends i0.Table
       alsoLowercase: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.bool,
         data['${effectivePrefix}alsoLowercase'],
+      )!,
+      isNumeral: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.bool,
+        data['${effectivePrefix}isNumeral'],
       )!,
       macronLookupForm: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
@@ -4276,7 +4339,7 @@ class ScopedLookupFreq extends i0.Table
   bool get isStrict => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY (workId, lookupForm, alsoLowercase, macronLookupForm, uncertaintyBitMask)',
+    'PRIMARY KEY (workId, lookupForm, alsoLowercase, isNumeral, macronLookupForm, uncertaintyBitMask)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -4289,6 +4352,7 @@ class ScopedLookupFreqData extends i0.DataClass
   final bool alsoLowercase;
 
   /// properNounState = 2
+  final bool isNumeral;
   final String macronLookupForm;
   final int uncertaintyBitMask;
   final int occurrences;
@@ -4296,6 +4360,7 @@ class ScopedLookupFreqData extends i0.DataClass
     required this.workId,
     required this.lookupForm,
     required this.alsoLowercase,
+    required this.isNumeral,
     required this.macronLookupForm,
     required this.uncertaintyBitMask,
     required this.occurrences,
@@ -4310,6 +4375,7 @@ class ScopedLookupFreqData extends i0.DataClass
     }
     map['lookupForm'] = i0.Variable<String>(lookupForm);
     map['alsoLowercase'] = i0.Variable<bool>(alsoLowercase);
+    map['isNumeral'] = i0.Variable<bool>(isNumeral);
     map['macronLookupForm'] = i0.Variable<String>(macronLookupForm);
     map['uncertaintyBitMask'] = i0.Variable<int>(uncertaintyBitMask);
     map['occurrences'] = i0.Variable<int>(occurrences);
@@ -4321,6 +4387,7 @@ class ScopedLookupFreqData extends i0.DataClass
       workId: i0.Value(workId),
       lookupForm: i0.Value(lookupForm),
       alsoLowercase: i0.Value(alsoLowercase),
+      isNumeral: i0.Value(isNumeral),
       macronLookupForm: i0.Value(macronLookupForm),
       uncertaintyBitMask: i0.Value(uncertaintyBitMask),
       occurrences: i0.Value(occurrences),
@@ -4336,6 +4403,7 @@ class ScopedLookupFreqData extends i0.DataClass
       workId: serializer.fromJson<String>(json['workId']),
       lookupForm: serializer.fromJson<String>(json['lookupForm']),
       alsoLowercase: serializer.fromJson<bool>(json['alsoLowercase']),
+      isNumeral: serializer.fromJson<bool>(json['isNumeral']),
       macronLookupForm: serializer.fromJson<String>(json['macronLookupForm']),
       uncertaintyBitMask: serializer.fromJson<int>(json['uncertaintyBitMask']),
       occurrences: serializer.fromJson<int>(json['occurrences']),
@@ -4348,6 +4416,7 @@ class ScopedLookupFreqData extends i0.DataClass
       'workId': serializer.toJson<String>(workId),
       'lookupForm': serializer.toJson<String>(lookupForm),
       'alsoLowercase': serializer.toJson<bool>(alsoLowercase),
+      'isNumeral': serializer.toJson<bool>(isNumeral),
       'macronLookupForm': serializer.toJson<String>(macronLookupForm),
       'uncertaintyBitMask': serializer.toJson<int>(uncertaintyBitMask),
       'occurrences': serializer.toJson<int>(occurrences),
@@ -4358,6 +4427,7 @@ class ScopedLookupFreqData extends i0.DataClass
     String? workId,
     String? lookupForm,
     bool? alsoLowercase,
+    bool? isNumeral,
     String? macronLookupForm,
     int? uncertaintyBitMask,
     int? occurrences,
@@ -4365,6 +4435,7 @@ class ScopedLookupFreqData extends i0.DataClass
     workId: workId ?? this.workId,
     lookupForm: lookupForm ?? this.lookupForm,
     alsoLowercase: alsoLowercase ?? this.alsoLowercase,
+    isNumeral: isNumeral ?? this.isNumeral,
     macronLookupForm: macronLookupForm ?? this.macronLookupForm,
     uncertaintyBitMask: uncertaintyBitMask ?? this.uncertaintyBitMask,
     occurrences: occurrences ?? this.occurrences,
@@ -4378,6 +4449,7 @@ class ScopedLookupFreqData extends i0.DataClass
       alsoLowercase: data.alsoLowercase.present
           ? data.alsoLowercase.value
           : this.alsoLowercase,
+      isNumeral: data.isNumeral.present ? data.isNumeral.value : this.isNumeral,
       macronLookupForm: data.macronLookupForm.present
           ? data.macronLookupForm.value
           : this.macronLookupForm,
@@ -4396,6 +4468,7 @@ class ScopedLookupFreqData extends i0.DataClass
           ..write('workId: $workId, ')
           ..write('lookupForm: $lookupForm, ')
           ..write('alsoLowercase: $alsoLowercase, ')
+          ..write('isNumeral: $isNumeral, ')
           ..write('macronLookupForm: $macronLookupForm, ')
           ..write('uncertaintyBitMask: $uncertaintyBitMask, ')
           ..write('occurrences: $occurrences')
@@ -4408,6 +4481,7 @@ class ScopedLookupFreqData extends i0.DataClass
     workId,
     lookupForm,
     alsoLowercase,
+    isNumeral,
     macronLookupForm,
     uncertaintyBitMask,
     occurrences,
@@ -4419,6 +4493,7 @@ class ScopedLookupFreqData extends i0.DataClass
           other.workId == this.workId &&
           other.lookupForm == this.lookupForm &&
           other.alsoLowercase == this.alsoLowercase &&
+          other.isNumeral == this.isNumeral &&
           other.macronLookupForm == this.macronLookupForm &&
           other.uncertaintyBitMask == this.uncertaintyBitMask &&
           other.occurrences == this.occurrences);
@@ -4429,6 +4504,7 @@ class ScopedLookupFreqCompanion
   final i0.Value<String> workId;
   final i0.Value<String> lookupForm;
   final i0.Value<bool> alsoLowercase;
+  final i0.Value<bool> isNumeral;
   final i0.Value<String> macronLookupForm;
   final i0.Value<int> uncertaintyBitMask;
   final i0.Value<int> occurrences;
@@ -4436,6 +4512,7 @@ class ScopedLookupFreqCompanion
     this.workId = const i0.Value.absent(),
     this.lookupForm = const i0.Value.absent(),
     this.alsoLowercase = const i0.Value.absent(),
+    this.isNumeral = const i0.Value.absent(),
     this.macronLookupForm = const i0.Value.absent(),
     this.uncertaintyBitMask = const i0.Value.absent(),
     this.occurrences = const i0.Value.absent(),
@@ -4444,12 +4521,14 @@ class ScopedLookupFreqCompanion
     required String workId,
     required String lookupForm,
     required bool alsoLowercase,
+    required bool isNumeral,
     required String macronLookupForm,
     required int uncertaintyBitMask,
     required int occurrences,
   }) : workId = i0.Value(workId),
        lookupForm = i0.Value(lookupForm),
        alsoLowercase = i0.Value(alsoLowercase),
+       isNumeral = i0.Value(isNumeral),
        macronLookupForm = i0.Value(macronLookupForm),
        uncertaintyBitMask = i0.Value(uncertaintyBitMask),
        occurrences = i0.Value(occurrences);
@@ -4457,6 +4536,7 @@ class ScopedLookupFreqCompanion
     i0.Expression<i2.Uint8List>? workId,
     i0.Expression<String>? lookupForm,
     i0.Expression<bool>? alsoLowercase,
+    i0.Expression<bool>? isNumeral,
     i0.Expression<String>? macronLookupForm,
     i0.Expression<int>? uncertaintyBitMask,
     i0.Expression<int>? occurrences,
@@ -4465,6 +4545,7 @@ class ScopedLookupFreqCompanion
       if (workId != null) 'workId': workId,
       if (lookupForm != null) 'lookupForm': lookupForm,
       if (alsoLowercase != null) 'alsoLowercase': alsoLowercase,
+      if (isNumeral != null) 'isNumeral': isNumeral,
       if (macronLookupForm != null) 'macronLookupForm': macronLookupForm,
       if (uncertaintyBitMask != null) 'uncertaintyBitMask': uncertaintyBitMask,
       if (occurrences != null) 'occurrences': occurrences,
@@ -4475,6 +4556,7 @@ class ScopedLookupFreqCompanion
     i0.Value<String>? workId,
     i0.Value<String>? lookupForm,
     i0.Value<bool>? alsoLowercase,
+    i0.Value<bool>? isNumeral,
     i0.Value<String>? macronLookupForm,
     i0.Value<int>? uncertaintyBitMask,
     i0.Value<int>? occurrences,
@@ -4483,6 +4565,7 @@ class ScopedLookupFreqCompanion
       workId: workId ?? this.workId,
       lookupForm: lookupForm ?? this.lookupForm,
       alsoLowercase: alsoLowercase ?? this.alsoLowercase,
+      isNumeral: isNumeral ?? this.isNumeral,
       macronLookupForm: macronLookupForm ?? this.macronLookupForm,
       uncertaintyBitMask: uncertaintyBitMask ?? this.uncertaintyBitMask,
       occurrences: occurrences ?? this.occurrences,
@@ -4503,6 +4586,9 @@ class ScopedLookupFreqCompanion
     if (alsoLowercase.present) {
       map['alsoLowercase'] = i0.Variable<bool>(alsoLowercase.value);
     }
+    if (isNumeral.present) {
+      map['isNumeral'] = i0.Variable<bool>(isNumeral.value);
+    }
     if (macronLookupForm.present) {
       map['macronLookupForm'] = i0.Variable<String>(macronLookupForm.value);
     }
@@ -4521,6 +4607,7 @@ class ScopedLookupFreqCompanion
           ..write('workId: $workId, ')
           ..write('lookupForm: $lookupForm, ')
           ..write('alsoLowercase: $alsoLowercase, ')
+          ..write('isNumeral: $isNumeral, ')
           ..write('macronLookupForm: $macronLookupForm, ')
           ..write('uncertaintyBitMask: $uncertaintyBitMask, ')
           ..write('occurrences: $occurrences')
@@ -4559,6 +4646,17 @@ class ScopedLookupLemmas extends i0.Table
       const i0.VerificationMeta('alsoLowercase');
   late final i0.GeneratedColumn<bool> alsoLowercase = i0.GeneratedColumn<bool>(
     'alsoLowercase',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.bool,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL',
+  );
+  static const i0.VerificationMeta _isNumeralMeta = const i0.VerificationMeta(
+    'isNumeral',
+  );
+  late final i0.GeneratedColumn<bool> isNumeral = i0.GeneratedColumn<bool>(
+    'isNumeral',
     aliasedName,
     false,
     type: i0.DriftSqlType.bool,
@@ -4614,6 +4712,7 @@ class ScopedLookupLemmas extends i0.Table
     workId,
     lookupForm,
     alsoLowercase,
+    isNumeral,
     macronLookupForm,
     uncertaintyBitMask,
     dictionaryRef,
@@ -4649,6 +4748,14 @@ class ScopedLookupLemmas extends i0.Table
       );
     } else if (isInserting) {
       context.missing(_alsoLowercaseMeta);
+    }
+    if (data.containsKey('isNumeral')) {
+      context.handle(
+        _isNumeralMeta,
+        isNumeral.isAcceptableOrUnknown(data['isNumeral']!, _isNumeralMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_isNumeralMeta);
     }
     if (data.containsKey('macronLookupForm')) {
       context.handle(
@@ -4699,6 +4806,7 @@ class ScopedLookupLemmas extends i0.Table
     workId,
     lookupForm,
     alsoLowercase,
+    isNumeral,
     macronLookupForm,
     uncertaintyBitMask,
     dictionaryRef,
@@ -4721,6 +4829,10 @@ class ScopedLookupLemmas extends i0.Table
       alsoLowercase: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.bool,
         data['${effectivePrefix}alsoLowercase'],
+      )!,
+      isNumeral: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.bool,
+        data['${effectivePrefix}isNumeral'],
       )!,
       macronLookupForm: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.string,
@@ -4754,7 +4866,7 @@ class ScopedLookupLemmas extends i0.Table
   bool get isStrict => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY (workId, lookupForm, alsoLowercase, macronLookupForm, uncertaintyBitMask, dictionaryRef, sublemma)',
+    'PRIMARY KEY (workId, lookupForm, alsoLowercase, isNumeral, macronLookupForm, uncertaintyBitMask, dictionaryRef, sublemma)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -4765,6 +4877,7 @@ class ScopedLookupLemma extends i0.DataClass
   final String workId;
   final String lookupForm;
   final bool alsoLowercase;
+  final bool isNumeral;
   final String macronLookupForm;
   final int uncertaintyBitMask;
   final String dictionaryRef;
@@ -4773,6 +4886,7 @@ class ScopedLookupLemma extends i0.DataClass
     required this.workId,
     required this.lookupForm,
     required this.alsoLowercase,
+    required this.isNumeral,
     required this.macronLookupForm,
     required this.uncertaintyBitMask,
     required this.dictionaryRef,
@@ -4788,6 +4902,7 @@ class ScopedLookupLemma extends i0.DataClass
     }
     map['lookupForm'] = i0.Variable<String>(lookupForm);
     map['alsoLowercase'] = i0.Variable<bool>(alsoLowercase);
+    map['isNumeral'] = i0.Variable<bool>(isNumeral);
     map['macronLookupForm'] = i0.Variable<String>(macronLookupForm);
     map['uncertaintyBitMask'] = i0.Variable<int>(uncertaintyBitMask);
     map['dictionaryRef'] = i0.Variable<String>(dictionaryRef);
@@ -4800,6 +4915,7 @@ class ScopedLookupLemma extends i0.DataClass
       workId: i0.Value(workId),
       lookupForm: i0.Value(lookupForm),
       alsoLowercase: i0.Value(alsoLowercase),
+      isNumeral: i0.Value(isNumeral),
       macronLookupForm: i0.Value(macronLookupForm),
       uncertaintyBitMask: i0.Value(uncertaintyBitMask),
       dictionaryRef: i0.Value(dictionaryRef),
@@ -4816,6 +4932,7 @@ class ScopedLookupLemma extends i0.DataClass
       workId: serializer.fromJson<String>(json['workId']),
       lookupForm: serializer.fromJson<String>(json['lookupForm']),
       alsoLowercase: serializer.fromJson<bool>(json['alsoLowercase']),
+      isNumeral: serializer.fromJson<bool>(json['isNumeral']),
       macronLookupForm: serializer.fromJson<String>(json['macronLookupForm']),
       uncertaintyBitMask: serializer.fromJson<int>(json['uncertaintyBitMask']),
       dictionaryRef: serializer.fromJson<String>(json['dictionaryRef']),
@@ -4829,6 +4946,7 @@ class ScopedLookupLemma extends i0.DataClass
       'workId': serializer.toJson<String>(workId),
       'lookupForm': serializer.toJson<String>(lookupForm),
       'alsoLowercase': serializer.toJson<bool>(alsoLowercase),
+      'isNumeral': serializer.toJson<bool>(isNumeral),
       'macronLookupForm': serializer.toJson<String>(macronLookupForm),
       'uncertaintyBitMask': serializer.toJson<int>(uncertaintyBitMask),
       'dictionaryRef': serializer.toJson<String>(dictionaryRef),
@@ -4840,6 +4958,7 @@ class ScopedLookupLemma extends i0.DataClass
     String? workId,
     String? lookupForm,
     bool? alsoLowercase,
+    bool? isNumeral,
     String? macronLookupForm,
     int? uncertaintyBitMask,
     String? dictionaryRef,
@@ -4848,6 +4967,7 @@ class ScopedLookupLemma extends i0.DataClass
     workId: workId ?? this.workId,
     lookupForm: lookupForm ?? this.lookupForm,
     alsoLowercase: alsoLowercase ?? this.alsoLowercase,
+    isNumeral: isNumeral ?? this.isNumeral,
     macronLookupForm: macronLookupForm ?? this.macronLookupForm,
     uncertaintyBitMask: uncertaintyBitMask ?? this.uncertaintyBitMask,
     dictionaryRef: dictionaryRef ?? this.dictionaryRef,
@@ -4862,6 +4982,7 @@ class ScopedLookupLemma extends i0.DataClass
       alsoLowercase: data.alsoLowercase.present
           ? data.alsoLowercase.value
           : this.alsoLowercase,
+      isNumeral: data.isNumeral.present ? data.isNumeral.value : this.isNumeral,
       macronLookupForm: data.macronLookupForm.present
           ? data.macronLookupForm.value
           : this.macronLookupForm,
@@ -4881,6 +5002,7 @@ class ScopedLookupLemma extends i0.DataClass
           ..write('workId: $workId, ')
           ..write('lookupForm: $lookupForm, ')
           ..write('alsoLowercase: $alsoLowercase, ')
+          ..write('isNumeral: $isNumeral, ')
           ..write('macronLookupForm: $macronLookupForm, ')
           ..write('uncertaintyBitMask: $uncertaintyBitMask, ')
           ..write('dictionaryRef: $dictionaryRef, ')
@@ -4894,6 +5016,7 @@ class ScopedLookupLemma extends i0.DataClass
     workId,
     lookupForm,
     alsoLowercase,
+    isNumeral,
     macronLookupForm,
     uncertaintyBitMask,
     dictionaryRef,
@@ -4906,6 +5029,7 @@ class ScopedLookupLemma extends i0.DataClass
           other.workId == this.workId &&
           other.lookupForm == this.lookupForm &&
           other.alsoLowercase == this.alsoLowercase &&
+          other.isNumeral == this.isNumeral &&
           other.macronLookupForm == this.macronLookupForm &&
           other.uncertaintyBitMask == this.uncertaintyBitMask &&
           other.dictionaryRef == this.dictionaryRef &&
@@ -4917,6 +5041,7 @@ class ScopedLookupLemmasCompanion
   final i0.Value<String> workId;
   final i0.Value<String> lookupForm;
   final i0.Value<bool> alsoLowercase;
+  final i0.Value<bool> isNumeral;
   final i0.Value<String> macronLookupForm;
   final i0.Value<int> uncertaintyBitMask;
   final i0.Value<String> dictionaryRef;
@@ -4925,6 +5050,7 @@ class ScopedLookupLemmasCompanion
     this.workId = const i0.Value.absent(),
     this.lookupForm = const i0.Value.absent(),
     this.alsoLowercase = const i0.Value.absent(),
+    this.isNumeral = const i0.Value.absent(),
     this.macronLookupForm = const i0.Value.absent(),
     this.uncertaintyBitMask = const i0.Value.absent(),
     this.dictionaryRef = const i0.Value.absent(),
@@ -4934,6 +5060,7 @@ class ScopedLookupLemmasCompanion
     required String workId,
     required String lookupForm,
     required bool alsoLowercase,
+    required bool isNumeral,
     required String macronLookupForm,
     required int uncertaintyBitMask,
     required String dictionaryRef,
@@ -4941,6 +5068,7 @@ class ScopedLookupLemmasCompanion
   }) : workId = i0.Value(workId),
        lookupForm = i0.Value(lookupForm),
        alsoLowercase = i0.Value(alsoLowercase),
+       isNumeral = i0.Value(isNumeral),
        macronLookupForm = i0.Value(macronLookupForm),
        uncertaintyBitMask = i0.Value(uncertaintyBitMask),
        dictionaryRef = i0.Value(dictionaryRef),
@@ -4949,6 +5077,7 @@ class ScopedLookupLemmasCompanion
     i0.Expression<i2.Uint8List>? workId,
     i0.Expression<String>? lookupForm,
     i0.Expression<bool>? alsoLowercase,
+    i0.Expression<bool>? isNumeral,
     i0.Expression<String>? macronLookupForm,
     i0.Expression<int>? uncertaintyBitMask,
     i0.Expression<String>? dictionaryRef,
@@ -4958,6 +5087,7 @@ class ScopedLookupLemmasCompanion
       if (workId != null) 'workId': workId,
       if (lookupForm != null) 'lookupForm': lookupForm,
       if (alsoLowercase != null) 'alsoLowercase': alsoLowercase,
+      if (isNumeral != null) 'isNumeral': isNumeral,
       if (macronLookupForm != null) 'macronLookupForm': macronLookupForm,
       if (uncertaintyBitMask != null) 'uncertaintyBitMask': uncertaintyBitMask,
       if (dictionaryRef != null) 'dictionaryRef': dictionaryRef,
@@ -4969,6 +5099,7 @@ class ScopedLookupLemmasCompanion
     i0.Value<String>? workId,
     i0.Value<String>? lookupForm,
     i0.Value<bool>? alsoLowercase,
+    i0.Value<bool>? isNumeral,
     i0.Value<String>? macronLookupForm,
     i0.Value<int>? uncertaintyBitMask,
     i0.Value<String>? dictionaryRef,
@@ -4978,6 +5109,7 @@ class ScopedLookupLemmasCompanion
       workId: workId ?? this.workId,
       lookupForm: lookupForm ?? this.lookupForm,
       alsoLowercase: alsoLowercase ?? this.alsoLowercase,
+      isNumeral: isNumeral ?? this.isNumeral,
       macronLookupForm: macronLookupForm ?? this.macronLookupForm,
       uncertaintyBitMask: uncertaintyBitMask ?? this.uncertaintyBitMask,
       dictionaryRef: dictionaryRef ?? this.dictionaryRef,
@@ -4998,6 +5130,9 @@ class ScopedLookupLemmasCompanion
     }
     if (alsoLowercase.present) {
       map['alsoLowercase'] = i0.Variable<bool>(alsoLowercase.value);
+    }
+    if (isNumeral.present) {
+      map['isNumeral'] = i0.Variable<bool>(isNumeral.value);
     }
     if (macronLookupForm.present) {
       map['macronLookupForm'] = i0.Variable<String>(macronLookupForm.value);
@@ -5020,6 +5155,7 @@ class ScopedLookupLemmasCompanion
           ..write('workId: $workId, ')
           ..write('lookupForm: $lookupForm, ')
           ..write('alsoLowercase: $alsoLowercase, ')
+          ..write('isNumeral: $isNumeral, ')
           ..write('macronLookupForm: $macronLookupForm, ')
           ..write('uncertaintyBitMask: $uncertaintyBitMask, ')
           ..write('dictionaryRef: $dictionaryRef, ')
@@ -5333,7 +5469,7 @@ class WordFrequencyDrift extends i4.ModularAccessor {
     final expandedworkIds = $expandVar($arrayStartIndex, workIds.length);
     $arrayStartIndex += workIds.length;
     return customSelect(
-      'WITH Lemmas AS (SELECT dictionaryRef, sublemma, SUM(possibleOccurrences) AS occurrences FROM ScopedLemmaFreq WHERE workId IN ($expandedworkIds) GROUP BY dictionaryRef, sublemma), LookupMaxCounts AS (SELECT ScopedLookupLemmas.workId, ScopedLookupLemmas.lookupForm, ScopedLookupLemmas.alsoLowercase, ScopedLookupLemmas.macronLookupForm, ScopedLookupLemmas.uncertaintyBitMask, MAX(Lemmas.occurrences) AS occurrences FROM ScopedLookupLemmas INNER JOIN Lemmas ON Lemmas.dictionaryRef = ScopedLookupLemmas.dictionaryRef AND Lemmas.sublemma = ScopedLookupLemmas.sublemma WHERE ScopedLookupLemmas.workId IN ($expandedworkIds) GROUP BY ScopedLookupLemmas.workId, ScopedLookupLemmas.lookupForm, ScopedLookupLemmas.alsoLowercase, ScopedLookupLemmas.macronLookupForm, ScopedLookupLemmas.uncertaintyBitMask), Steps AS (SELECT LookupMaxCounts.occurrences AS minOccurrences, SUM(ScopedLookupFreq.occurrences) AS units FROM LookupMaxCounts INNER JOIN ScopedLookupFreq ON ScopedLookupFreq.workId = LookupMaxCounts.workId AND ScopedLookupFreq.lookupForm = LookupMaxCounts.lookupForm AND ScopedLookupFreq.alsoLowercase = LookupMaxCounts.alsoLowercase AND ScopedLookupFreq.macronLookupForm = LookupMaxCounts.macronLookupForm AND ScopedLookupFreq.uncertaintyBitMask = LookupMaxCounts.uncertaintyBitMask GROUP BY LookupMaxCounts.occurrences) SELECT minOccurrences, SUM(units) OVER (ORDER BY minOccurrences DESC) AS coveredUnits FROM Steps ORDER BY minOccurrences DESC',
+      'WITH Lemmas AS (SELECT dictionaryRef, sublemma, SUM(possibleOccurrences) AS occurrences FROM ScopedLemmaFreq WHERE workId IN ($expandedworkIds) GROUP BY dictionaryRef, sublemma), LookupMaxCounts AS (SELECT ScopedLookupLemmas.workId, ScopedLookupLemmas.lookupForm, ScopedLookupLemmas.alsoLowercase, ScopedLookupLemmas.isNumeral, ScopedLookupLemmas.macronLookupForm, ScopedLookupLemmas.uncertaintyBitMask, MAX(Lemmas.occurrences) AS occurrences FROM ScopedLookupLemmas INNER JOIN Lemmas ON Lemmas.dictionaryRef = ScopedLookupLemmas.dictionaryRef AND Lemmas.sublemma = ScopedLookupLemmas.sublemma WHERE ScopedLookupLemmas.workId IN ($expandedworkIds) GROUP BY ScopedLookupLemmas.workId, ScopedLookupLemmas.lookupForm, ScopedLookupLemmas.alsoLowercase, ScopedLookupLemmas.isNumeral, ScopedLookupLemmas.macronLookupForm, ScopedLookupLemmas.uncertaintyBitMask), Steps AS (SELECT LookupMaxCounts.occurrences AS minOccurrences, SUM(ScopedLookupFreq.occurrences) AS units FROM LookupMaxCounts INNER JOIN ScopedLookupFreq ON ScopedLookupFreq.workId = LookupMaxCounts.workId AND ScopedLookupFreq.lookupForm = LookupMaxCounts.lookupForm AND ScopedLookupFreq.alsoLowercase = LookupMaxCounts.alsoLowercase AND ScopedLookupFreq.isNumeral = LookupMaxCounts.isNumeral AND ScopedLookupFreq.macronLookupForm = LookupMaxCounts.macronLookupForm AND ScopedLookupFreq.uncertaintyBitMask = LookupMaxCounts.uncertaintyBitMask GROUP BY LookupMaxCounts.occurrences) SELECT minOccurrences, SUM(units) OVER (ORDER BY minOccurrences DESC) AS coveredUnits FROM Steps ORDER BY minOccurrences DESC',
       variables: [
         for (var $ in workIds)
           i0.Variable<i2.Uint8List>(
@@ -5360,7 +5496,7 @@ class WordFrequencyDrift extends i4.ModularAccessor {
     final expandedworkIds = $expandVar($arrayStartIndex, workIds.length);
     $arrayStartIndex += workIds.length;
     return customSelect(
-      'WITH Lemmas AS (SELECT dictionaryRef, sublemma, SUM(possibleOccurrences) AS occurrences FROM ScopedLemmaFreq WHERE workId IN ($expandedworkIds) GROUP BY dictionaryRef, sublemma), LookupMinCounts AS (SELECT ScopedLookupLemmas.workId, ScopedLookupLemmas.lookupForm, ScopedLookupLemmas.alsoLowercase, ScopedLookupLemmas.macronLookupForm, ScopedLookupLemmas.uncertaintyBitMask, MIN(Lemmas.occurrences) AS occurrences FROM ScopedLookupLemmas INNER JOIN Lemmas ON Lemmas.dictionaryRef = ScopedLookupLemmas.dictionaryRef AND Lemmas.sublemma = ScopedLookupLemmas.sublemma WHERE ScopedLookupLemmas.workId IN ($expandedworkIds) GROUP BY ScopedLookupLemmas.workId, ScopedLookupLemmas.lookupForm, ScopedLookupLemmas.alsoLowercase, ScopedLookupLemmas.macronLookupForm, ScopedLookupLemmas.uncertaintyBitMask), Steps AS (SELECT LookupMinCounts.occurrences AS minOccurrences, SUM(ScopedLookupFreq.occurrences) AS units FROM LookupMinCounts INNER JOIN ScopedLookupFreq ON ScopedLookupFreq.workId = LookupMinCounts.workId AND ScopedLookupFreq.lookupForm = LookupMinCounts.lookupForm AND ScopedLookupFreq.alsoLowercase = LookupMinCounts.alsoLowercase AND ScopedLookupFreq.macronLookupForm = LookupMinCounts.macronLookupForm AND ScopedLookupFreq.uncertaintyBitMask = LookupMinCounts.uncertaintyBitMask GROUP BY LookupMinCounts.occurrences) SELECT minOccurrences, SUM(units) OVER (ORDER BY minOccurrences DESC) AS coveredUnits FROM Steps ORDER BY minOccurrences DESC',
+      'WITH Lemmas AS (SELECT dictionaryRef, sublemma, SUM(possibleOccurrences) AS occurrences FROM ScopedLemmaFreq WHERE workId IN ($expandedworkIds) GROUP BY dictionaryRef, sublemma), LookupMinCounts AS (SELECT ScopedLookupLemmas.workId, ScopedLookupLemmas.lookupForm, ScopedLookupLemmas.alsoLowercase, ScopedLookupLemmas.isNumeral, ScopedLookupLemmas.macronLookupForm, ScopedLookupLemmas.uncertaintyBitMask, MIN(Lemmas.occurrences) AS occurrences FROM ScopedLookupLemmas INNER JOIN Lemmas ON Lemmas.dictionaryRef = ScopedLookupLemmas.dictionaryRef AND Lemmas.sublemma = ScopedLookupLemmas.sublemma WHERE ScopedLookupLemmas.workId IN ($expandedworkIds) GROUP BY ScopedLookupLemmas.workId, ScopedLookupLemmas.lookupForm, ScopedLookupLemmas.alsoLowercase, ScopedLookupLemmas.isNumeral, ScopedLookupLemmas.macronLookupForm, ScopedLookupLemmas.uncertaintyBitMask), Steps AS (SELECT LookupMinCounts.occurrences AS minOccurrences, SUM(ScopedLookupFreq.occurrences) AS units FROM LookupMinCounts INNER JOIN ScopedLookupFreq ON ScopedLookupFreq.workId = LookupMinCounts.workId AND ScopedLookupFreq.lookupForm = LookupMinCounts.lookupForm AND ScopedLookupFreq.alsoLowercase = LookupMinCounts.alsoLowercase AND ScopedLookupFreq.isNumeral = LookupMinCounts.isNumeral AND ScopedLookupFreq.macronLookupForm = LookupMinCounts.macronLookupForm AND ScopedLookupFreq.uncertaintyBitMask = LookupMinCounts.uncertaintyBitMask GROUP BY LookupMinCounts.occurrences) SELECT minOccurrences, SUM(units) OVER (ORDER BY minOccurrences DESC) AS coveredUnits FROM Steps ORDER BY minOccurrences DESC',
       variables: [
         for (var $ in workIds)
           i0.Variable<i2.Uint8List>(
@@ -5393,7 +5529,7 @@ class WordFrequencyDrift extends i4.ModularAccessor {
     );
     $arrayStartIndex += lookupForms.length;
     return customSelect(
-      'WITH Candidates AS (SELECT DISTINCT lookupForm, alsoLowercase, macronLookupForm, uncertaintyBitMask, dictionaryRef, sublemma FROM ScopedLookupLemmas WHERE workId IN ($expandedworkIds) AND lookupForm IN ($expandedlookupForms)), Lemmas AS (SELECT dictionaryRef, sublemma, SUM(possibleOccurrences) AS occurrences FROM ScopedLemmaFreq WHERE workId IN ($expandedworkIds) AND (dictionaryRef, sublemma) IN (SELECT dictionaryRef, sublemma FROM Candidates) GROUP BY dictionaryRef, sublemma) SELECT Candidates.lookupForm, Candidates.alsoLowercase, Candidates.macronLookupForm, Candidates.uncertaintyBitMask, MAX(Lemmas.occurrences) AS occurrences FROM Candidates INNER JOIN Lemmas ON Lemmas.dictionaryRef = Candidates.dictionaryRef AND Lemmas.sublemma = Candidates.sublemma GROUP BY Candidates.lookupForm, Candidates.alsoLowercase, Candidates.macronLookupForm, Candidates.uncertaintyBitMask',
+      'WITH Candidates AS (SELECT DISTINCT lookupForm, alsoLowercase, isNumeral, macronLookupForm, uncertaintyBitMask, dictionaryRef, sublemma FROM ScopedLookupLemmas WHERE workId IN ($expandedworkIds) AND lookupForm IN ($expandedlookupForms)), Lemmas AS (SELECT dictionaryRef, sublemma, SUM(possibleOccurrences) AS occurrences FROM ScopedLemmaFreq WHERE workId IN ($expandedworkIds) AND (dictionaryRef, sublemma) IN (SELECT dictionaryRef, sublemma FROM Candidates) GROUP BY dictionaryRef, sublemma) SELECT Candidates.lookupForm, Candidates.alsoLowercase, Candidates.isNumeral, Candidates.macronLookupForm, Candidates.uncertaintyBitMask, MAX(Lemmas.occurrences) AS occurrences FROM Candidates INNER JOIN Lemmas ON Lemmas.dictionaryRef = Candidates.dictionaryRef AND Lemmas.sublemma = Candidates.sublemma GROUP BY Candidates.lookupForm, Candidates.alsoLowercase, Candidates.isNumeral, Candidates.macronLookupForm, Candidates.uncertaintyBitMask',
       variables: [
         for (var $ in workIds)
           i0.Variable<i2.Uint8List>(
@@ -5406,6 +5542,7 @@ class WordFrequencyDrift extends i4.ModularAccessor {
       (i0.QueryRow row) => i7.LookupCount(
         lookupForm: row.read<String>('lookupForm'),
         alsoLowercase: row.read<bool>('alsoLowercase'),
+        isNumeral: row.read<bool>('isNumeral'),
         macronLookupForm: row.read<String>('macronLookupForm'),
         uncertaintyBitMask: row.read<int>('uncertaintyBitMask'),
         occurrences: row.readNullable<int>('occurrences'),

@@ -307,6 +307,19 @@ void main() {
       expect(coverage.unitsCovered(atLeast: 2), 5);
     });
 
+    test('a numeral and a word with one spelling count once each', () async {
+      await corpus.addWord(fables, 'IX', expansion: 'novem', numeralValue: 9);
+      await corpus.addWord(fables, 'novem', times: 2);
+      await corpus.addAnalysis('novem', 'novem');
+      await corpus.populate();
+
+      final any = await _readCoverage(corpus.db, [fables], CoverageBasis.anyCandidateLemma);
+      final certain = await _readCoverage(corpus.db, [fables], CoverageBasis.allCandidateLemmas);
+
+      expect(any.unitsCovered(atLeast: 3), 3);
+      expect(certain.unitsCovered(atLeast: 3), 3);
+    });
+
     test('the lemmas of one entry are covered apart, with any candidate and with all', () async {
       // Here bonos has only bonus as a candidate, and bonae only the sublemma bonae
       await corpus.addWord(fables, 'bonos', times: 3);

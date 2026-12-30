@@ -31,12 +31,22 @@ LibraryCatalog _catalog() => LibraryCatalog(
 Lookup _common(String form) => Lookup(
   lookupForm: form,
   alsoLowercase: false,
+  isNumeral: false,
+  macronized: (form: form, uncertaintyBitMask: 0),
+);
+
+/// The lookup of a numeral with the expansion [form], written without macrons
+Lookup _numeral(String form) => Lookup(
+  lookupForm: form,
+  alsoLowercase: false,
+  isNumeral: true,
   macronized: (form: form, uncertaintyBitMask: 0),
 );
 
 LookupCount _countOf(String form, int occurrences) => LookupCount(
   lookupForm: form,
   alsoLowercase: false,
+  isNumeral: false,
   macronLookupForm: form,
   uncertaintyBitMask: 0,
   occurrences: occurrences,
@@ -91,6 +101,12 @@ void main() {
     });
   });
 
+  group('Lookup', () {
+    test('a numeral has another lookup than a word with the same spelling', () {
+      expect(_numeral('novem'), isNot(_common('novem')));
+    });
+  });
+
   group('FrequencyBands', () {
     test('common words are the most frequent, uncommon the rarest', () {
       final bands = _formsOfTenUnits().bandsFor(
@@ -129,6 +145,7 @@ void main() {
           const Lookup(
             lookupForm: 'et',
             alsoLowercase: true,
+            isNumeral: false,
             macronized: (form: 'et', uncertaintyBitMask: 0),
           ),
         ),
@@ -240,6 +257,7 @@ void main() {
           const Lookup.of(
             'Venere',
             ProperNounState.either,
+            isNumeral: false,
             macronized: (form: 'Venere', uncertaintyBitMask: 0),
           ),
         ),
@@ -250,11 +268,37 @@ void main() {
           const Lookup.of(
             'Venere',
             ProperNounState.proper,
+            isNumeral: false,
             macronized: (form: 'Venere', uncertaintyBitMask: 0),
           ),
         ),
         FrequencyBand.uncommon,
       );
+    });
+
+    test('a numeral and a word with one spelling are looked up apart', () async {
+      await corpus.addWord(fables, 'IX', expansion: 'novem', numeralValue: 9);
+      await corpus.addWord(fables, 'novem');
+      await corpus.addWord(fables, 'X', expansion: 'decem', numeralValue: 10);
+      await corpus.addAnalysis('novem', 'novem');
+      await corpus.addAnalysis('decem', 'decem');
+      await corpus.populate();
+
+      final frequencies = await _readFrequencies(corpus.db, fables, FrequencyScope.work, [
+        'novem',
+        'decem',
+      ]);
+      final bands = frequencies.bandsFor(
+        commonPercent: 100,
+        uncommonPercent: 5,
+        markCommon: true,
+        markUncommon: false,
+      );
+
+      expect(bands.bandOf(_numeral('novem')), FrequencyBand.common);
+      expect(bands.bandOf(_common('novem')), FrequencyBand.common);
+      expect(bands.bandOf(_numeral('decem')), FrequencyBand.common);
+      expect(bands.bandOf(_common('decem')), isNull);
     });
 
     test('a word without candidate lemmas is in neither band', () async {
@@ -282,6 +326,7 @@ void main() {
           const Lookup.of(
             'Xanthus',
             ProperNounState.proper,
+            isNumeral: false,
             macronized: (form: 'Xanthus', uncertaintyBitMask: 0),
           ),
         ),
@@ -385,6 +430,7 @@ void main() {
           const Lookup.of(
             'veneunt',
             ProperNounState.common,
+            isNumeral: false,
             macronized: (form: 'vēneunt', uncertaintyBitMask: 0),
           ),
         ),
@@ -441,6 +487,7 @@ void main() {
           const Lookup.of(
             'serpens',
             ProperNounState.common,
+            isNumeral: false,
             macronized: (form: 'serpēns', uncertaintyBitMask: 0),
           ),
         ),
@@ -579,6 +626,7 @@ void main() {
           Lookup.of(
             abbreviation.read<String>('lookupForm'),
             ProperNounState.proper,
+            isNumeral: false,
             macronized: (
               form: abbreviation.read<String>('macronLookupForm'),
               uncertaintyBitMask: abbreviation.read<int>('uncertaintyBitMask'),
@@ -592,6 +640,7 @@ void main() {
           const Lookup.of(
             'Lucii',
             ProperNounState.proper,
+            isNumeral: false,
             macronized: (form: 'Lucii', uncertaintyBitMask: 0),
           ),
         ),

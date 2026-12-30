@@ -637,6 +637,7 @@ class _TextRenderer(
             Lookup.of(
               lookupForm,
               segment.properNounState,
+              isNumeral: segment.isNumeral,
               macronized: (form: macronLookupForm, uncertaintyBitMask: segment.uncertaintyBitMask),
             ),
           );
