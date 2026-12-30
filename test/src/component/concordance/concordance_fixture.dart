@@ -48,11 +48,13 @@ Future<void> token(
   ProperNounState proper = ProperNounState.common,
   String? enclitic,
   String? expansion,
+  int? numeralValue,
 }) => db.customStatement(
   '''
   INSERT INTO WorkContents(workId, idx, word, sourceReference, properNounState,
-    tokenType, sentenceIdx, wordIdx, enclitic, expansion, macronizedWord, uncertaintyBitMask)
-  VALUES (unhex( ?, '-' ), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    tokenType, sentenceIdx, wordIdx, enclitic, expansion, macronizedWord, uncertaintyBitMask,
+    numeralValue)
+  VALUES (unhex( ?, '-' ), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 ''',
   [
     workId,
@@ -67,6 +69,7 @@ Future<void> token(
     expansion,
     macron ?? word,
     uncertaintyBitMask,
+    numeralValue,
   ],
 );
 

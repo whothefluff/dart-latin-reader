@@ -70,6 +70,7 @@ CREATE TABLE "WorkContents"(
     "boldBitMask" INTEGER NOT NULL DEFAULT 0, --bit N: the Nth character of word in bold
     "overlineBitMask" INTEGER NOT NULL DEFAULT 0, --bit N: the Nth character of word under an overline
     "boxBitMask" INTEGER NOT NULL DEFAULT 0, --bit N: the Nth character of word in a box
+    "numeralValue" INTEGER,
     "isTitle" BOOLEAN NOT NULL DEFAULT FALSE, --TRUE when part of a TITL sequence
     -- aux (internal use only)
     "aux_expansionNoMacrons" TEXT GENERATED ALWAYS AS (
@@ -165,6 +166,7 @@ CREATE TABLE "WorkContents"(
     CHECK( expansion IS NULL OR enclitic IS NULL ),
     CHECK( properNounState IS NULL OR tokenType <= 3 ),
     CHECK( expansion IS NULL OR tokenType <= 3 ),
+    CHECK( ( numeralValue IS NOT NULL ) = ( tokenType = 3 ) ),
     CHECK( enclitic IS NULL
            OR ( LENGTH( enclitic ) > 0
                 AND LENGTH( enclitic ) < LENGTH( word )
@@ -470,6 +472,7 @@ CREATE VIEW "library.WorkContents" AS
                                         WorkContents.properNounState,
                                         COALESCE( Languages.val, 'la' ) AS language,
                                         WorkContents.tokenType = 3 AS isNumeral,
+                                        WorkContents.numeralValue,
                                         WorkContents.tokenType = 2 AS isAbbreviation,
                                         WorkContents.tokenType = 1 AND WorkContents.expansion IS NOT NULL AS isPrintedShort,
                                         Blockquotes.workId IS NOT NULL AS isUnderBlockquote,
@@ -519,6 +522,7 @@ CREATE VIEW "library.WorkContents" AS
                properNounState,
                language,
                isNumeral,
+               numeralValue,
                isAbbreviation,
                language = 'la' AS isLatin,
                isPrintedShort,

@@ -820,6 +820,7 @@ typedef $WorkContentsCreateCompanionBuilder =
       i0.Value<int> boldBitMask,
       i0.Value<int> overlineBitMask,
       i0.Value<int> boxBitMask,
+      i0.Value<int?> numeralValue,
       i0.Value<bool> isTitle,
     });
 typedef $WorkContentsUpdateCompanionBuilder =
@@ -841,6 +842,7 @@ typedef $WorkContentsUpdateCompanionBuilder =
       i0.Value<int> boldBitMask,
       i0.Value<int> overlineBitMask,
       i0.Value<int> boxBitMask,
+      i0.Value<int?> numeralValue,
       i0.Value<bool> isTitle,
     });
 
@@ -941,6 +943,11 @@ class $WorkContentsFilterComposer
 
   i0.ColumnFilters<int> get boxBitMask => $composableBuilder(
     column: $table.boxBitMask,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<int> get numeralValue => $composableBuilder(
+    column: $table.numeralValue,
     builder: (column) => i0.ColumnFilters(column),
   );
 
@@ -1099,6 +1106,11 @@ class $WorkContentsOrderingComposer
     builder: (column) => i0.ColumnOrderings(column),
   );
 
+  i0.ColumnOrderings<int> get numeralValue => $composableBuilder(
+    column: $table.numeralValue,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
   i0.ColumnOrderings<bool> get isTitle => $composableBuilder(
     column: $table.isTitle,
     builder: (column) => i0.ColumnOrderings(column),
@@ -1241,6 +1253,11 @@ class $WorkContentsAnnotationComposer
     builder: (column) => column,
   );
 
+  i0.GeneratedColumn<int> get numeralValue => $composableBuilder(
+    column: $table.numeralValue,
+    builder: (column) => column,
+  );
+
   i0.GeneratedColumn<bool> get isTitle =>
       $composableBuilder(column: $table.isTitle, builder: (column) => column);
 
@@ -1351,6 +1368,7 @@ class $WorkContentsTableManager
                 i0.Value<int> boldBitMask = const i0.Value.absent(),
                 i0.Value<int> overlineBitMask = const i0.Value.absent(),
                 i0.Value<int> boxBitMask = const i0.Value.absent(),
+                i0.Value<int?> numeralValue = const i0.Value.absent(),
                 i0.Value<bool> isTitle = const i0.Value.absent(),
               }) => i1.WorkContentsCompanion(
                 workId: workId,
@@ -1370,6 +1388,7 @@ class $WorkContentsTableManager
                 boldBitMask: boldBitMask,
                 overlineBitMask: overlineBitMask,
                 boxBitMask: boxBitMask,
+                numeralValue: numeralValue,
                 isTitle: isTitle,
               ),
           createCompanionCallback:
@@ -1392,6 +1411,7 @@ class $WorkContentsTableManager
                 i0.Value<int> boldBitMask = const i0.Value.absent(),
                 i0.Value<int> overlineBitMask = const i0.Value.absent(),
                 i0.Value<int> boxBitMask = const i0.Value.absent(),
+                i0.Value<int?> numeralValue = const i0.Value.absent(),
                 i0.Value<bool> isTitle = const i0.Value.absent(),
               }) => i1.WorkContentsCompanion.insert(
                 workId: workId,
@@ -1411,6 +1431,7 @@ class $WorkContentsTableManager
                 boldBitMask: boldBitMask,
                 overlineBitMask: overlineBitMask,
                 boxBitMask: boxBitMask,
+                numeralValue: numeralValue,
                 isTitle: isTitle,
               ),
           withReferenceMapper: (p0) => p0
@@ -4362,6 +4383,16 @@ class WorkContents extends i0.Table
     $customConstraints: 'NOT NULL DEFAULT 0',
     defaultValue: const i0.CustomExpression('0'),
   );
+  static const i0.VerificationMeta _numeralValueMeta =
+      const i0.VerificationMeta('numeralValue');
+  late final i0.GeneratedColumn<int> numeralValue = i0.GeneratedColumn<int>(
+    'numeralValue',
+    aliasedName,
+    true,
+    type: i0.DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: '',
+  );
   static const i0.VerificationMeta _isTitleMeta = const i0.VerificationMeta(
     'isTitle',
   );
@@ -4580,6 +4611,7 @@ class WorkContents extends i0.Table
     boldBitMask,
     overlineBitMask,
     boxBitMask,
+    numeralValue,
     isTitle,
     auxExpansionNoMacrons,
     auxPlainBase,
@@ -4731,6 +4763,15 @@ class WorkContents extends i0.Table
       context.handle(
         _boxBitMaskMeta,
         boxBitMask.isAcceptableOrUnknown(data['boxBitMask']!, _boxBitMaskMeta),
+      );
+    }
+    if (data.containsKey('numeralValue')) {
+      context.handle(
+        _numeralValueMeta,
+        numeralValue.isAcceptableOrUnknown(
+          data['numeralValue']!,
+          _numeralValueMeta,
+        ),
       );
     }
     if (data.containsKey('isTitle')) {
@@ -4913,6 +4954,10 @@ class WorkContents extends i0.Table
         i0.DriftSqlType.int,
         data['${effectivePrefix}boxBitMask'],
       )!,
+      numeralValue: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.int,
+        data['${effectivePrefix}numeralValue'],
+      ),
       isTitle: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.bool,
         data['${effectivePrefix}isTitle'],
@@ -4989,6 +5034,7 @@ class WorkContents extends i0.Table
     'CHECK (expansion IS NULL OR enclitic IS NULL)',
     'CHECK (properNounState IS NULL OR tokenType <= 3)',
     'CHECK (expansion IS NULL OR tokenType <= 3)',
+    'CHECK ((numeralValue IS NOT NULL) = (tokenType = 3))',
     'CHECK (enclitic IS NULL OR (LENGTH(enclitic) > 0 AND LENGTH(enclitic) < LENGTH(word) AND LOWER(SUBSTR(word, LENGTH(word) - LENGTH(enclitic) + 1)) = LOWER(enclitic)))',
     'CHECK (enclitic IS NULL OR tokenType = 1)',
     'CHECK (expansion IS NULL OR macronizedWord = \'\' OR uncertaintyBitMask = 0)',
@@ -5034,6 +5080,7 @@ class WorkContent extends i0.DataClass
   final int boxBitMask;
 
   ///bit N: the Nth character of word in a box
+  final int? numeralValue;
   final bool isTitle;
 
   ///TRUE when part of a TITL sequence
@@ -5071,6 +5118,7 @@ class WorkContent extends i0.DataClass
     required this.boldBitMask,
     required this.overlineBitMask,
     required this.boxBitMask,
+    this.numeralValue,
     required this.isTitle,
     this.auxExpansionNoMacrons,
     this.auxPlainBase,
@@ -5118,6 +5166,9 @@ class WorkContent extends i0.DataClass
     map['boldBitMask'] = i0.Variable<int>(boldBitMask);
     map['overlineBitMask'] = i0.Variable<int>(overlineBitMask);
     map['boxBitMask'] = i0.Variable<int>(boxBitMask);
+    if (!nullToAbsent || numeralValue != null) {
+      map['numeralValue'] = i0.Variable<int>(numeralValue);
+    }
     map['isTitle'] = i0.Variable<bool>(isTitle);
     return map;
   }
@@ -5149,6 +5200,9 @@ class WorkContent extends i0.DataClass
       boldBitMask: i0.Value(boldBitMask),
       overlineBitMask: i0.Value(overlineBitMask),
       boxBitMask: i0.Value(boxBitMask),
+      numeralValue: numeralValue == null && nullToAbsent
+          ? const i0.Value.absent()
+          : i0.Value(numeralValue),
       isTitle: i0.Value(isTitle),
     );
   }
@@ -5178,6 +5232,7 @@ class WorkContent extends i0.DataClass
       boldBitMask: serializer.fromJson<int>(json['boldBitMask']),
       overlineBitMask: serializer.fromJson<int>(json['overlineBitMask']),
       boxBitMask: serializer.fromJson<int>(json['boxBitMask']),
+      numeralValue: serializer.fromJson<int?>(json['numeralValue']),
       isTitle: serializer.fromJson<bool>(json['isTitle']),
       auxExpansionNoMacrons: serializer.fromJson<String?>(
         json['aux_expansionNoMacrons'],
@@ -5223,6 +5278,7 @@ class WorkContent extends i0.DataClass
       'boldBitMask': serializer.toJson<int>(boldBitMask),
       'overlineBitMask': serializer.toJson<int>(overlineBitMask),
       'boxBitMask': serializer.toJson<int>(boxBitMask),
+      'numeralValue': serializer.toJson<int?>(numeralValue),
       'isTitle': serializer.toJson<bool>(isTitle),
       'aux_expansionNoMacrons': serializer.toJson<String?>(
         auxExpansionNoMacrons,
@@ -5258,6 +5314,7 @@ class WorkContent extends i0.DataClass
     int? boldBitMask,
     int? overlineBitMask,
     int? boxBitMask,
+    i0.Value<int?> numeralValue = const i0.Value.absent(),
     bool? isTitle,
     i0.Value<String?> auxExpansionNoMacrons = const i0.Value.absent(),
     i0.Value<String?> auxPlainBase = const i0.Value.absent(),
@@ -5290,6 +5347,7 @@ class WorkContent extends i0.DataClass
     boldBitMask: boldBitMask ?? this.boldBitMask,
     overlineBitMask: overlineBitMask ?? this.overlineBitMask,
     boxBitMask: boxBitMask ?? this.boxBitMask,
+    numeralValue: numeralValue.present ? numeralValue.value : this.numeralValue,
     isTitle: isTitle ?? this.isTitle,
     auxExpansionNoMacrons: auxExpansionNoMacrons.present
         ? auxExpansionNoMacrons.value
@@ -5337,6 +5395,7 @@ class WorkContent extends i0.DataClass
           ..write('boldBitMask: $boldBitMask, ')
           ..write('overlineBitMask: $overlineBitMask, ')
           ..write('boxBitMask: $boxBitMask, ')
+          ..write('numeralValue: $numeralValue, ')
           ..write('isTitle: $isTitle, ')
           ..write('auxExpansionNoMacrons: $auxExpansionNoMacrons, ')
           ..write('auxPlainBase: $auxPlainBase, ')
@@ -5372,6 +5431,7 @@ class WorkContent extends i0.DataClass
     boldBitMask,
     overlineBitMask,
     boxBitMask,
+    numeralValue,
     isTitle,
     auxExpansionNoMacrons,
     auxPlainBase,
@@ -5406,6 +5466,7 @@ class WorkContent extends i0.DataClass
           other.boldBitMask == this.boldBitMask &&
           other.overlineBitMask == this.overlineBitMask &&
           other.boxBitMask == this.boxBitMask &&
+          other.numeralValue == this.numeralValue &&
           other.isTitle == this.isTitle &&
           other.auxExpansionNoMacrons == this.auxExpansionNoMacrons &&
           other.auxPlainBase == this.auxPlainBase &&
@@ -5438,6 +5499,7 @@ class WorkContentsCompanion extends i0.UpdateCompanion<i1.WorkContent> {
   final i0.Value<int> boldBitMask;
   final i0.Value<int> overlineBitMask;
   final i0.Value<int> boxBitMask;
+  final i0.Value<int?> numeralValue;
   final i0.Value<bool> isTitle;
   const WorkContentsCompanion({
     this.workId = const i0.Value.absent(),
@@ -5457,6 +5519,7 @@ class WorkContentsCompanion extends i0.UpdateCompanion<i1.WorkContent> {
     this.boldBitMask = const i0.Value.absent(),
     this.overlineBitMask = const i0.Value.absent(),
     this.boxBitMask = const i0.Value.absent(),
+    this.numeralValue = const i0.Value.absent(),
     this.isTitle = const i0.Value.absent(),
   });
   WorkContentsCompanion.insert({
@@ -5477,6 +5540,7 @@ class WorkContentsCompanion extends i0.UpdateCompanion<i1.WorkContent> {
     this.boldBitMask = const i0.Value.absent(),
     this.overlineBitMask = const i0.Value.absent(),
     this.boxBitMask = const i0.Value.absent(),
+    this.numeralValue = const i0.Value.absent(),
     this.isTitle = const i0.Value.absent(),
   }) : workId = i0.Value(workId),
        idx = i0.Value(idx),
@@ -5504,6 +5568,7 @@ class WorkContentsCompanion extends i0.UpdateCompanion<i1.WorkContent> {
     i0.Expression<int>? boldBitMask,
     i0.Expression<int>? overlineBitMask,
     i0.Expression<int>? boxBitMask,
+    i0.Expression<int>? numeralValue,
     i0.Expression<bool>? isTitle,
   }) {
     return i0.RawValuesInsertable({
@@ -5524,6 +5589,7 @@ class WorkContentsCompanion extends i0.UpdateCompanion<i1.WorkContent> {
       if (boldBitMask != null) 'boldBitMask': boldBitMask,
       if (overlineBitMask != null) 'overlineBitMask': overlineBitMask,
       if (boxBitMask != null) 'boxBitMask': boxBitMask,
+      if (numeralValue != null) 'numeralValue': numeralValue,
       if (isTitle != null) 'isTitle': isTitle,
     });
   }
@@ -5546,6 +5612,7 @@ class WorkContentsCompanion extends i0.UpdateCompanion<i1.WorkContent> {
     i0.Value<int>? boldBitMask,
     i0.Value<int>? overlineBitMask,
     i0.Value<int>? boxBitMask,
+    i0.Value<int?>? numeralValue,
     i0.Value<bool>? isTitle,
   }) {
     return i1.WorkContentsCompanion(
@@ -5566,6 +5633,7 @@ class WorkContentsCompanion extends i0.UpdateCompanion<i1.WorkContent> {
       boldBitMask: boldBitMask ?? this.boldBitMask,
       overlineBitMask: overlineBitMask ?? this.overlineBitMask,
       boxBitMask: boxBitMask ?? this.boxBitMask,
+      numeralValue: numeralValue ?? this.numeralValue,
       isTitle: isTitle ?? this.isTitle,
     );
   }
@@ -5628,6 +5696,9 @@ class WorkContentsCompanion extends i0.UpdateCompanion<i1.WorkContent> {
     if (boxBitMask.present) {
       map['boxBitMask'] = i0.Variable<int>(boxBitMask.value);
     }
+    if (numeralValue.present) {
+      map['numeralValue'] = i0.Variable<int>(numeralValue.value);
+    }
     if (isTitle.present) {
       map['isTitle'] = i0.Variable<bool>(isTitle.value);
     }
@@ -5654,6 +5725,7 @@ class WorkContentsCompanion extends i0.UpdateCompanion<i1.WorkContent> {
           ..write('boldBitMask: $boldBitMask, ')
           ..write('overlineBitMask: $overlineBitMask, ')
           ..write('boxBitMask: $boxBitMask, ')
+          ..write('numeralValue: $numeralValue, ')
           ..write('isTitle: $isTitle')
           ..write(')'))
         .toString();
@@ -9415,6 +9487,7 @@ class LibraryWorkContent extends i0.DataClass {
   final i5.ProperNounState? properNounState;
   final String language;
   final bool isNumeral;
+  final int? numeralValue;
   final bool isAbbreviation;
   final bool isLatin;
   final bool isPrintedShort;
@@ -9440,6 +9513,7 @@ class LibraryWorkContent extends i0.DataClass {
     this.properNounState,
     required this.language,
     required this.isNumeral,
+    this.numeralValue,
     required this.isAbbreviation,
     required this.isLatin,
     required this.isPrintedShort,
@@ -9473,6 +9547,7 @@ class LibraryWorkContent extends i0.DataClass {
       ),
       language: serializer.fromJson<String>(json['language']),
       isNumeral: serializer.fromJson<bool>(json['isNumeral']),
+      numeralValue: serializer.fromJson<int?>(json['numeralValue']),
       isAbbreviation: serializer.fromJson<bool>(json['isAbbreviation']),
       isLatin: serializer.fromJson<bool>(json['isLatin']),
       isPrintedShort: serializer.fromJson<bool>(json['isPrintedShort']),
@@ -9505,6 +9580,7 @@ class LibraryWorkContent extends i0.DataClass {
       ),
       'language': serializer.toJson<String>(language),
       'isNumeral': serializer.toJson<bool>(isNumeral),
+      'numeralValue': serializer.toJson<int?>(numeralValue),
       'isAbbreviation': serializer.toJson<bool>(isAbbreviation),
       'isLatin': serializer.toJson<bool>(isLatin),
       'isPrintedShort': serializer.toJson<bool>(isPrintedShort),
@@ -9533,6 +9609,7 @@ class LibraryWorkContent extends i0.DataClass {
     i0.Value<i5.ProperNounState?> properNounState = const i0.Value.absent(),
     String? language,
     bool? isNumeral,
+    i0.Value<int?> numeralValue = const i0.Value.absent(),
     bool? isAbbreviation,
     bool? isLatin,
     bool? isPrintedShort,
@@ -9562,6 +9639,7 @@ class LibraryWorkContent extends i0.DataClass {
         : this.properNounState,
     language: language ?? this.language,
     isNumeral: isNumeral ?? this.isNumeral,
+    numeralValue: numeralValue.present ? numeralValue.value : this.numeralValue,
     isAbbreviation: isAbbreviation ?? this.isAbbreviation,
     isLatin: isLatin ?? this.isLatin,
     isPrintedShort: isPrintedShort ?? this.isPrintedShort,
@@ -9590,6 +9668,7 @@ class LibraryWorkContent extends i0.DataClass {
           ..write('properNounState: $properNounState, ')
           ..write('language: $language, ')
           ..write('isNumeral: $isNumeral, ')
+          ..write('numeralValue: $numeralValue, ')
           ..write('isAbbreviation: $isAbbreviation, ')
           ..write('isLatin: $isLatin, ')
           ..write('isPrintedShort: $isPrintedShort, ')
@@ -9620,6 +9699,7 @@ class LibraryWorkContent extends i0.DataClass {
     properNounState,
     language,
     isNumeral,
+    numeralValue,
     isAbbreviation,
     isLatin,
     isPrintedShort,
@@ -9649,6 +9729,7 @@ class LibraryWorkContent extends i0.DataClass {
           other.properNounState == this.properNounState &&
           other.language == this.language &&
           other.isNumeral == this.isNumeral &&
+          other.numeralValue == this.numeralValue &&
           other.isAbbreviation == this.isAbbreviation &&
           other.isLatin == this.isLatin &&
           other.isPrintedShort == this.isPrintedShort &&
@@ -9684,6 +9765,7 @@ class LibraryWorkContents
     properNounState,
     language,
     isNumeral,
+    numeralValue,
     isAbbreviation,
     isLatin,
     isPrintedShort,
@@ -9696,7 +9778,7 @@ class LibraryWorkContents
   String get entityName => 'library.WorkContents';
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
-    i0.SqlDialect.sqlite: 'CREATE VIEW "library.WorkContents" AS WITH ClosestSubdivision AS (SELECT WorkContents.workId, WorkContents.idx, WorkContents.word, WorkContents.macronizedWord, WorkContents.uncertaintyBitMask, WorkContents.ictusBitMask, WorkContents.sourceReference, WorkContents.lookupForm, WorkContents.macronLookupForm, WorkContents.baseNormForm, WorkContents.properNounState, COALESCE(Languages.val, \'la\') AS language, WorkContents.tokenType = 3 AS isNumeral, WorkContents.tokenType = 2 AS isAbbreviation, WorkContents.tokenType = 1 AND WorkContents.expansion IS NOT NULL AS isPrintedShort, Blockquotes.workId IS NOT NULL AS isUnderBlockquote, SubdivsHierarchy.node, SubdivsHierarchy.typ, SubdivsHierarchy.parent, SubdivsHierarchy.depth, SubdivsHierarchy.piece, SubdivsHierarchy.editionLabel, WorkContents.idx = SubdivsHierarchy.fromIndex AS startsNodeRow, ROW_NUMBER() OVER (PARTITION BY WorkContents.workId, WorkContents.idx ORDER BY SubdivsHierarchy.fromIndex DESC, SubdivsHierarchy.depth DESC, SubdivsHierarchy.toIndex ASC, SubdivsHierarchy.node) AS rn FROM WorkContents LEFT JOIN WorkContentSupplementary AS Languages ON WorkContents.workId = Languages.workId AND Languages.typ = \'LANG\' AND WorkContents.idx BETWEEN Languages.fromIndex AND Languages.toIndex LEFT JOIN WorkContentSupplementary AS Blockquotes ON WorkContents.workId = Blockquotes.workId AND Blockquotes.typ = \'REND\' AND Blockquotes.val = \'blockquote\' AND WorkContents.idx BETWEEN Blockquotes.fromIndex AND Blockquotes.toIndex INNER JOIN "library.WorkContentSubdivisionsHierarchy" AS SubdivsHierarchy ON WorkContents.workId = SubdivsHierarchy.workId AND WorkContents.idx BETWEEN SubdivsHierarchy.fromIndex AND SubdivsHierarchy.toIndex AND SubdivsHierarchy.typ <> \'TITL\') SELECT workId, parent, node, idx, word, macronizedWord, uncertaintyBitMask, ictusBitMask, typ, depth, piece, editionLabel, startsNodeRow, lookupForm, macronLookupForm, baseNormForm, properNounState, language, isNumeral, isAbbreviation, language = \'la\' AS isLatin, isPrintedShort, isUnderBlockquote, sourceReference FROM ClosestSubdivision WHERE rn = 1 ORDER BY idx',
+    i0.SqlDialect.sqlite: 'CREATE VIEW "library.WorkContents" AS WITH ClosestSubdivision AS (SELECT WorkContents.workId, WorkContents.idx, WorkContents.word, WorkContents.macronizedWord, WorkContents.uncertaintyBitMask, WorkContents.ictusBitMask, WorkContents.sourceReference, WorkContents.lookupForm, WorkContents.macronLookupForm, WorkContents.baseNormForm, WorkContents.properNounState, COALESCE(Languages.val, \'la\') AS language, WorkContents.tokenType = 3 AS isNumeral, WorkContents.numeralValue, WorkContents.tokenType = 2 AS isAbbreviation, WorkContents.tokenType = 1 AND WorkContents.expansion IS NOT NULL AS isPrintedShort, Blockquotes.workId IS NOT NULL AS isUnderBlockquote, SubdivsHierarchy.node, SubdivsHierarchy.typ, SubdivsHierarchy.parent, SubdivsHierarchy.depth, SubdivsHierarchy.piece, SubdivsHierarchy.editionLabel, WorkContents.idx = SubdivsHierarchy.fromIndex AS startsNodeRow, ROW_NUMBER() OVER (PARTITION BY WorkContents.workId, WorkContents.idx ORDER BY SubdivsHierarchy.fromIndex DESC, SubdivsHierarchy.depth DESC, SubdivsHierarchy.toIndex ASC, SubdivsHierarchy.node) AS rn FROM WorkContents LEFT JOIN WorkContentSupplementary AS Languages ON WorkContents.workId = Languages.workId AND Languages.typ = \'LANG\' AND WorkContents.idx BETWEEN Languages.fromIndex AND Languages.toIndex LEFT JOIN WorkContentSupplementary AS Blockquotes ON WorkContents.workId = Blockquotes.workId AND Blockquotes.typ = \'REND\' AND Blockquotes.val = \'blockquote\' AND WorkContents.idx BETWEEN Blockquotes.fromIndex AND Blockquotes.toIndex INNER JOIN "library.WorkContentSubdivisionsHierarchy" AS SubdivsHierarchy ON WorkContents.workId = SubdivsHierarchy.workId AND WorkContents.idx BETWEEN SubdivsHierarchy.fromIndex AND SubdivsHierarchy.toIndex AND SubdivsHierarchy.typ <> \'TITL\') SELECT workId, parent, node, idx, word, macronizedWord, uncertaintyBitMask, ictusBitMask, typ, depth, piece, editionLabel, startsNodeRow, lookupForm, macronLookupForm, baseNormForm, properNounState, language, isNumeral, numeralValue, isAbbreviation, language = \'la\' AS isLatin, isPrintedShort, isUnderBlockquote, sourceReference FROM ClosestSubdivision WHERE rn = 1 ORDER BY idx',
   };
   @override
   LibraryWorkContents get asDslTable => this;
@@ -9792,6 +9874,10 @@ class LibraryWorkContents
         i0.DriftSqlType.bool,
         data['${effectivePrefix}isNumeral'],
       )!,
+      numeralValue: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.int,
+        data['${effectivePrefix}numeralValue'],
+      ),
       isAbbreviation: attachedDatabase.typeMapping.read(
         i0.DriftSqlType.bool,
         data['${effectivePrefix}isAbbreviation'],
@@ -9950,6 +10036,12 @@ class LibraryWorkContents
     defaultConstraints: i0.GeneratedColumn.constraintIsAlways(
       'CHECK ("isNumeral" IN (0, 1))',
     ),
+  );
+  late final i0.GeneratedColumn<int> numeralValue = i0.GeneratedColumn<int>(
+    'numeralValue',
+    aliasedName,
+    true,
+    type: i0.DriftSqlType.int,
   );
   late final i0.GeneratedColumn<bool> isAbbreviation = i0.GeneratedColumn<bool>(
     'isAbbreviation',
@@ -10853,6 +10945,7 @@ class LibraryDrift extends i7.ModularAccessor {
         ),
         language: row.read<String>('language'),
         isNumeral: row.read<bool>('isNumeral'),
+        numeralValue: row.readNullable<int>('numeralValue'),
         isAbbreviation: row.read<bool>('isAbbreviation'),
         isLatin: row.read<bool>('isLatin'),
         isPrintedShort: row.read<bool>('isPrintedShort'),

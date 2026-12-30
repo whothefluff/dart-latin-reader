@@ -10,7 +10,7 @@ WorkContentsSegment _segment(
   String word, {
   String? macronized,
   int ictusBitMask = 0,
-  bool isNumeral = false,
+  int? numeralValue,
   bool isAbbreviation = false,
   String language = 'la',
   bool isPrintedShort = false,
@@ -39,7 +39,8 @@ WorkContentsSegment _segment(
   baseNormForm: word,
   properNounState: null,
   language: language,
-  isNumeral: isNumeral,
+  isNumeral: numeralValue != null,
+  numeralValue: numeralValue,
   isAbbreviation: isAbbreviation,
   isLatin: language == 'la',
   isPrintedShort: isPrintedShort,
@@ -79,7 +80,7 @@ PageSegments _page({
     (_segment(14, 'et'), before: '\n', after: ' '),
     (_segment(15, 'venerunt', macronized: 'vēnērunt'), before: '', after: ''),
     (_segment(16, '.'), before: '', after: ''),
-    (_segment(17, 'IV', isNumeral: true), before: '\n', after: ''),
+    (_segment(17, 'IV', numeralValue: 4), before: '\n', after: ''),
   ],
   showMacrons: showMacrons,
   showIctus: showIctus,
@@ -304,7 +305,7 @@ void main() {
     test('a hyphen goes right after the start of a divided word, and is spaced from a numeral', () {
       final ulti = _segment(1, 'ulti', isPrintedShort: true);
       expect(isSpacedFromNext(null, ulti, _segment(2, '-')), isFalse);
-      expect(isSpacedFromNext(null, _segment(1, 'V', isNumeral: true), _segment(2, '-')), isTrue);
+      expect(isSpacedFromNext(null, _segment(1, 'V', numeralValue: 5), _segment(2, '-')), isTrue);
     });
 
     test('a raised point goes right after a Greek word, and keeps its space after a Latin one', () {

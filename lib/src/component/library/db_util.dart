@@ -151,6 +151,7 @@ final operations = [
                   boldBitMask: Value(int.parse(row[12].toString())),
                   overlineBitMask: Value(int.parse(row[13].toString())),
                   boxBitMask: Value(int.parse(row[14].toString())),
+                  numeralValue: intValue(row[15].toString()),
                   macronizedWord: const Value(''), // easier error tracking
                   uncertaintyBitMask: const Value(-1), // fully uncertain until staging
                 ),

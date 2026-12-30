@@ -113,6 +113,9 @@ class const WorkContentsSegment({
   required final ProperNounState? properNounState,
   required final String language,
   required final bool isNumeral,
+
+  /// `null` when it isn't a numeral
+  required final int? numeralValue,
   required final bool isAbbreviation,
   required final bool isLatin,
   required final bool isPrintedShort,

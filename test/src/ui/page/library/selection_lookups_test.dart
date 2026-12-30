@@ -37,6 +37,7 @@ WorkContentsSegment _segment(
   properNounState: state,
   language: 'la',
   isNumeral: false,
+  numeralValue: null,
   isAbbreviation: false,
   isLatin: true,
   isPrintedShort: isPrintedShort,

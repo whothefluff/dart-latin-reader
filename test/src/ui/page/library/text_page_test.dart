@@ -160,15 +160,16 @@ Future<AppDb> _expansions() async {
   await db.customStatement(
     '''
     INSERT INTO WorkContents( workId, idx, word, sourceReference, properNounState, tokenType, sentenceIdx,
-                              wordIdx, expansion, macronizedWord, uncertaintyBitMask, isTitle )
-        VALUES ( unhex( ?, '-' ), 0, 'L', '1', 1, 2, 0, 0, 'Lūciō', 'L', 0, FALSE ),
-               ( unhex( ?, '-' ), 1, '.', '1', NULL, 4, 0, NULL, NULL, '.', 0, FALSE ),
-               ( unhex( ?, '-' ), 2, 'Pisone', '1', 1, 1, 0, 1, NULL, 'Pīsōne', 0, FALSE ),
-               ( unhex( ?, '-' ), 3, 'XXV', '1', 0, 3, 0, 2, 'vīgintī quīnque', 'XXV', 0, FALSE ),
-               ( unhex( ?, '-' ), 4, 'ulti', '1', 0, 1, 0, 3, 'ultimōsque', 'ulti', 0, FALSE ),
-               ( unhex( ?, '-' ), 5, '-', '1', NULL, 4, 0, NULL, NULL, '-', 0, FALSE ),
+                              wordIdx, expansion, macronizedWord, uncertaintyBitMask, isTitle,
+                              numeralValue )
+        VALUES ( unhex( ?, '-' ), 0, 'L', '1', 1, 2, 0, 0, 'Lūciō', 'L', 0, FALSE, NULL ),
+               ( unhex( ?, '-' ), 1, '.', '1', NULL, 4, 0, NULL, NULL, '.', 0, FALSE, NULL ),
+               ( unhex( ?, '-' ), 2, 'Pisone', '1', 1, 1, 0, 1, NULL, 'Pīsōne', 0, FALSE, NULL ),
+               ( unhex( ?, '-' ), 3, 'XXV', '1', 0, 3, 0, 2, 'vīgintī quīnque', 'XXV', 0, FALSE, 25 ),
+               ( unhex( ?, '-' ), 4, 'ulti', '1', 0, 1, 0, 3, 'ultimōsque', 'ulti', 0, FALSE, NULL ),
+               ( unhex( ?, '-' ), 5, '-', '1', NULL, 4, 0, NULL, NULL, '-', 0, FALSE, NULL ),
                ( unhex( ?, '-' ), 6, 'CCLXIII', '1', 0, 3, 0, 4, 'ducentōrum sexāgintā trium', 'CCLXIII', 0,
-                 FALSE )
+                 FALSE, 263 )
     ''',
     List.filled(7, fables),
   );
@@ -192,9 +193,10 @@ Future<AppDb> _numeralsWithReadings() async {
   await db.customStatement(
     '''
     INSERT INTO WorkContents( workId, idx, word, sourceReference, properNounState, tokenType, sentenceIdx,
-                              wordIdx, expansion, macronizedWord, uncertaintyBitMask, isTitle )
-        VALUES ( unhex( ?, '-' ), 7, 'CCXL', '1', 0, 3, 0, 5, 'ducenta quadrāgintā', 'CCXL', 0, FALSE ),
-               ( unhex( ?, '-' ), 8, 'XIII', '1', 0, 3, 0, 6, 'tertiae decimae', 'XIII', 0, FALSE )
+                              wordIdx, expansion, macronizedWord, uncertaintyBitMask, isTitle,
+                              numeralValue )
+        VALUES ( unhex( ?, '-' ), 7, 'CCXL', '1', 0, 3, 0, 5, 'ducenta quadrāgintā', 'CCXL', 0, FALSE, 240 ),
+               ( unhex( ?, '-' ), 8, 'XIII', '1', 0, 3, 0, 6, 'tertiae decimae', 'XIII', 0, FALSE, 13 )
     ''',
     List.filled(2, fables),
   );
