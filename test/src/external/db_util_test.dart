@@ -246,6 +246,15 @@ void main() {
     );
   });
 
+  test('imports the value of the one numeral of both works', () async {
+    expect(
+      await rows('SELECT word, numeralValue FROM WorkContents WHERE numeralValue IS NOT NULL'),
+      [
+        ['XXXX', 4000000],
+      ],
+    );
+  });
+
   test('imports the rows of a language and a date, the date character for character', () async {
     expect(
       await rows('''

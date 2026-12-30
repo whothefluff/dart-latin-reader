@@ -199,6 +199,36 @@ void main() {
       );
     });
 
+    test('a numeral has its value, and a word has none', () async {
+      final db = await smallLibrary();
+      await db.customStatement(
+        '''
+        INSERT INTO WorkContents( workId, idx, word, sourceReference, properNounState, tokenType,
+                                  sentenceIdx, wordIdx, expansion, macronizedWord,
+                                  uncertaintyBitMask, isTitle, numeralValue )
+            VALUES ( unhex( ?, '-' ), 0, 'CCXL', '1', 0, 3, 0, 0, 'ducenta quadrāgintā', 'CCXL', 0, FALSE, 240 ),
+                   ( unhex( ?, '-' ), 1, 'milia', '1', 0, 1, 0, 1, NULL, 'mīlia', 0, FALSE, NULL )
+        ''',
+        List.filled(2, duties),
+      );
+      await db.customStatement(
+        '''
+        INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex,
+                                             toIndex, editionLabel )
+            VALUES ( unhex( ?, '-' ), unhex( '$_firstPoem', '-' ), 'POEM', 0, '', NULL, 0, 1, '1' ),
+                   ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000c2', '-' ), 'VERS', 0, 'CCXL milia',
+                     unhex( '$_firstPoem', '-' ), 0, 1, '1' )
+        ''',
+        List.filled(2, duties),
+      );
+      final contents = await _contents(db, duties, 0, 1);
+
+      expect(
+        contents.map((segment) => (segment.word, segment.isNumeral, segment.numeralValue)),
+        [('CCXL', true, 240), ('milia', false, null)],
+      );
+    });
+
     test('an abbreviation is one, and the period after it is none', () async {
       final db = await smallLibrary();
       await db.customStatement(

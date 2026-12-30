@@ -86,6 +86,21 @@ void main() {
         );
       },
     );
+
+    test('a numeral has a value, and no other token has one', () async {
+      Future<void> addX({required int tokenType, required int? numeralValue}) => db.customStatement(
+        '''
+        INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx,
+                                  wordIdx, macronizedWord, uncertaintyBitMask, numeralValue )
+            VALUES ( unhex( ?, '-' ), 2, 'X', '8.18', ?, 2, 0, 'X', 0, ? )
+        ''',
+        [fables, tokenType, numeralValue],
+      );
+
+      await expectLater(addX(tokenType: 3, numeralValue: null), _checkFailure);
+      await expectLater(addX(tokenType: 2, numeralValue: 10), _checkFailure);
+      await expectLater(addX(tokenType: 3, numeralValue: 10), completes);
+    });
   });
 
   group('library.staging.ResolvedMacronizations', () {

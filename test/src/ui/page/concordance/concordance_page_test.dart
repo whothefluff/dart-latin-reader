@@ -164,6 +164,7 @@ WorkContentsSegment _segment(
   properNounState: null,
   language: 'la',
   isNumeral: false,
+  numeralValue: null,
   isAbbreviation: false,
   isLatin: true,
   isPrintedShort: false,

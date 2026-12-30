@@ -105,13 +105,13 @@ void main() {
       await db.customStatement(
         '''
         INSERT INTO WorkContents( workId, idx, word, sourceReference, tokenType, sentenceIdx,
-                                  wordIdx, macronizedWord, uncertaintyBitMask, isTitle )
-            VALUES ( unhex( ?, '-' ), 0, 'DE', '1', 1, 0, 0, 'DĒ', 0, TRUE ),
-                   ( unhex( ?, '-' ), 1, 'VI', '1', 1, 0, 1, 'VĪ', 0, TRUE ),
-                   ( unhex( ?, '-' ), 2, ':', '1', 4, 0, NULL, ':', 0, TRUE ),
-                   ( unhex( ?, '-' ), 3, 'LIBER', '1', 1, 0, 2, 'LIBER', 0, TRUE ),
-                   ( unhex( ?, '-' ), 4, 'VI', '1', 3, 0, 3, 'VI', 0, TRUE ),
-                   ( unhex( ?, '-' ), 5, 'Vis', '1.1', 1, 1, 0, 'Vīs', 0, FALSE )
+                                  wordIdx, macronizedWord, uncertaintyBitMask, isTitle, numeralValue )
+            VALUES ( unhex( ?, '-' ), 0, 'DE', '1', 1, 0, 0, 'DĒ', 0, TRUE, NULL ),
+                   ( unhex( ?, '-' ), 1, 'VI', '1', 1, 0, 1, 'VĪ', 0, TRUE, NULL ),
+                   ( unhex( ?, '-' ), 2, ':', '1', 4, 0, NULL, ':', 0, TRUE, NULL ),
+                   ( unhex( ?, '-' ), 3, 'LIBER', '1', 1, 0, 2, 'LIBER', 0, TRUE, NULL ),
+                   ( unhex( ?, '-' ), 4, 'VI', '1', 3, 0, 3, 'VI', 0, TRUE, 6 ),
+                   ( unhex( ?, '-' ), 5, 'Vis', '1.1', 1, 1, 0, 'Vīs', 0, FALSE, NULL )
         ''',
         List.filled(6, duties),
       );

@@ -418,8 +418,8 @@ void main() {
 
   group('rows of numerals', () {
     setUp(() async {
-      await corpus.addWord(fables, 'CCXL', expansion: 'ducenta quadrāgintā', isNumeral: true);
-      await corpus.addWord(fables, 'XX', expansion: 'vīgintī', isNumeral: true);
+      await corpus.addWord(fables, 'CCXL', expansion: 'ducenta quadrāgintā', numeralValue: 240);
+      await corpus.addWord(fables, 'XX', expansion: 'vīgintī', numeralValue: 20);
       await corpus.addAnalysis('ducenta quadraginta', 'ducenti', macronizedForm: 'ducenta');
       await corpus.addAnalysis('viginti', 'viginti', macronizedForm: 'vīgintī');
       await corpus.populate();

@@ -80,7 +80,7 @@ void main() {
   test('a host, its enclitic and an expansion all find their own token', () async {
     await token(db, 0, 'populusque', enclitic: 'que');
     await token(db, 1, 'M.', type: 2, proper: ProperNounState.proper, expansion: 'Mārcus');
-    await token(db, 2, 'XII', type: 3);
+    await token(db, 2, 'XII', type: 3, numeralValue: 12);
     expect(await starts([const FormCriterion('populus')]), [0]);
     expect(await starts([const FormCriterion('que')]), [0]);
     expect(await starts([const FormCriterion('populusque')]), [0]);
@@ -91,7 +91,7 @@ void main() {
   });
 
   test('a numeral of several words is found by all of them, in one form', () async {
-    await token(db, 0, 'CLXXX', type: 3, expansion: 'centum octōgintā');
+    await token(db, 0, 'CLXXX', type: 3, expansion: 'centum octōgintā', numeralValue: 180);
     await token(db, 1, 'centum');
     await token(db, 2, 'octoginta', macron: 'octōgintā');
     expect(await starts([const FormCriterion('centum octoginta')]), [0]);
