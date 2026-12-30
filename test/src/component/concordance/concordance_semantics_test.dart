@@ -100,6 +100,15 @@ void main() {
     expect(await starts(const [FormCriterion('centum'), FormCriterion('octoginta')]), [1]);
   });
 
+  test('a numeral is found by its number word, and not by another lemma of its spelling', () async {
+    await token(db, 0, 'X', type: 3, expansion: 'decimae', numeralValue: 10);
+    await token(db, 1, 'decimae');
+    await analysis(db, 'decimae', 'decimus', isNumberWord: true);
+    await analysis(db, 'decimae', 'decima', item: 1);
+    expect(await starts([_lemma('decimus')]), [0, 1]);
+    expect(await starts([_lemma('decima')]), [1]);
+  });
+
   test('with macrons on, a host is found by its own macrons', () async {
     await token(db, 0, 'rosaque', macron: 'rosāque', enclitic: 'que');
     expect(await starts([const FormCriterion('rosā')], macrons: true), [0]);

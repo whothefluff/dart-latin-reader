@@ -88,6 +88,7 @@ WITHOUT ROWID;
 
 -- Identical display forms can have different candidate sets, so group by lookup.
 -- Certain macrons can rule candidates out, so the lookup includes them.
+-- Only number words are candidates of a numeral, so the lookup tells it from a word.
 CREATE TABLE "ScopedLookupFreq"(
     "workId" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
     "lookupForm" TEXT NOT NULL,

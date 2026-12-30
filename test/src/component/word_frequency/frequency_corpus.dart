@@ -77,13 +77,14 @@ class FrequencyCorpus() {
     String dictionaryRef, {
     String sublemma = '',
     String? macronizedForm,
+    bool isNumberWord = false,
   }) async {
     await db.customStatement(
       '''
       INSERT INTO MorphologicalDetails( form, item, dictionaryRef, sublemma, isNumberWord )
-          SELECT ?, COUNT( * ), ?, ?, FALSE FROM MorphologicalDetails WHERE form = ?
+          SELECT ?, COUNT( * ), ?, ?, ? FROM MorphologicalDetails WHERE form = ?
       ''',
-      [form, dictionaryRef, sublemma, form],
+      [form, dictionaryRef, sublemma, isNumberWord, form],
     );
     if (macronizedForm != null) {
       await db.customStatement(
@@ -118,19 +119,22 @@ class FrequencyCorpus() {
     );
   }
 
-  Future<void> populate() => db.transaction(
-    () =>
-        [
-          morphology.operations.singleWhere(
-            (operation) => operation.id == 'CountableWordCandidateAnalyses',
-          ),
-          ...frequency.operations,
-        ].fold(
-          Future<void>.value(),
-          (previous, operation) => previous.then((_) => operation.insert(db)),
-        ),
-  );
+  Future<void> populate() => populateFrequencyTables(db);
 
   Future<void> close() => db.close();
   //
 }
+
+/// Fills the empty tables of the candidate analyses and of frequency with the production statements.
+Future<void> populateFrequencyTables(AppDb db) => db.transaction(
+  () =>
+      [
+        morphology.operations.singleWhere(
+          (operation) => operation.id == 'CountableWordCandidateAnalyses',
+        ),
+        ...frequency.operations,
+      ].fold(
+        Future<void>.value(),
+        (previous, operation) => previous.then((_) => operation.insert(db)),
+      ),
+);

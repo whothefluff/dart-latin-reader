@@ -276,30 +276,34 @@ void main() {
       );
     });
 
-    test('a numeral and a word with one spelling are looked up apart', () async {
-      await corpus.addWord(fables, 'IX', expansion: 'novem', numeralValue: 9);
-      await corpus.addWord(fables, 'novem');
-      await corpus.addWord(fables, 'X', expansion: 'decem', numeralValue: 10);
-      await corpus.addAnalysis('novem', 'novem');
-      await corpus.addAnalysis('decem', 'decem');
-      await corpus.populate();
+    test(
+      'a numeral counts as its number word alone, unlike a word with the same spelling',
+      () async {
+        await corpus.addWord(fables, 'IX', expansion: 'novem', numeralValue: 9);
+        await corpus.addWord(fables, 'novem');
+        await corpus.addWord(fables, 'novat', times: 2);
+        await corpus.addAnalysis('novem', 'novem', isNumberWord: true);
+        await corpus.addAnalysis('novem', 'novo');
+        await corpus.addAnalysis('novat', 'novo');
+        await corpus.populate();
 
-      final frequencies = await _readFrequencies(corpus.db, fables, FrequencyScope.work, [
-        'novem',
-        'decem',
-      ]);
-      final bands = frequencies.bandsFor(
-        commonPercent: 100,
-        uncommonPercent: 5,
-        markCommon: true,
-        markUncommon: false,
-      );
+        final frequencies = await _readFrequencies(corpus.db, fables, FrequencyScope.work, [
+          'novem',
+          'novat',
+        ]);
+        final bands = frequencies.bandsFor(
+          commonPercent: 50,
+          uncommonPercent: 25,
+          markCommon: true,
+          markUncommon: true,
+        );
 
-      expect(bands.bandOf(_numeral('novem')), FrequencyBand.common);
-      expect(bands.bandOf(_common('novem')), FrequencyBand.common);
-      expect(bands.bandOf(_numeral('decem')), FrequencyBand.common);
-      expect(bands.bandOf(_common('decem')), isNull);
-    });
+        // The number novem may occur 2 times
+        expect(bands.bandOf(_numeral('novem')), FrequencyBand.uncommon);
+        // The verb novo may occur 3 times
+        expect(bands.bandOf(_common('novem')), FrequencyBand.common);
+      },
+    );
 
     test('a word without candidate lemmas is in neither band', () async {
       await corpus.addWord(fables, 'amat', times: 2);

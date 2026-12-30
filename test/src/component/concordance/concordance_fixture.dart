@@ -83,6 +83,7 @@ Future<void> analysis(
   int item = 0,
   int count = 0,
   String? macronizedForm,
+  bool isNumberWord = false,
   String pos = 'noun',
   String? gender,
   String? number,
@@ -92,12 +93,13 @@ Future<void> analysis(
   String? person,
 }) async {
   await db.customStatement(
-    'INSERT OR IGNORE INTO MorphologicalDetails VALUES (?, ?, ?, ?, FALSE)',
+    'INSERT OR IGNORE INTO MorphologicalDetails VALUES (?, ?, ?, ?, ?)',
     [
       form,
       item,
       reference,
       sublemma,
+      isNumberWord,
     ],
   );
   await db.customStatement(
