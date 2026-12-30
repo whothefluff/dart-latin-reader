@@ -64,6 +64,8 @@ abstract class $AppDb extends i0.GeneratedDatabase {
   late final i3.MorphologyLookupFormCandidateInflections
   morphologyLookupFormCandidateInflections =
       i3.MorphologyLookupFormCandidateInflections(this);
+  late final i3.MorphologyNumberWordInflections
+  morphologyNumberWordInflections = i3.MorphologyNumberWordInflections(this);
   late final i3.MorphologyAnalyses morphologyAnalyses = i3.MorphologyAnalyses(
     this,
   );
@@ -185,6 +187,7 @@ abstract class $AppDb extends i0.GeneratedDatabase {
     searchableMorphDetInflections,
     morphologyPeek,
     morphologyLookupFormCandidateInflections,
+    morphologyNumberWordInflections,
     morphologyAnalyses,
     dictionaries,
     dictionaryEntries,

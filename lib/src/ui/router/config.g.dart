@@ -130,6 +130,11 @@ RouteBase get $mainRoute => StatefulShellRouteData.$route(
           hasOverriddenOnExit: false,
           factory: $MorphologicalDataRoute._fromState,
         ),
+        GoRouteData.$route(
+          path: '/morph-numeral/:expansion',
+          hasOverriddenOnExit: false,
+          factory: $NumeralReadingsRoute._fromState,
+        ),
       ],
     ),
     StatefulShellBranchData.$branch(
@@ -484,6 +489,37 @@ mixin $MorphologicalDataRoute on GoRouteData {
   @override
   String get location => GoRouteData.$location(
     '/morph-detail/${Uri.encodeComponent(_keysToJson(_self.keys))}',
+  );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $NumeralReadingsRoute on GoRouteData {
+  static NumeralReadingsRoute _fromState(GoRouterState state) =>
+      NumeralReadingsRoute(
+        state.pathParameters['expansion']!,
+        matchMacrons: _$boolConverter(
+          state.uri.queryParameters['match-macrons']!,
+        ),
+      );
+
+  NumeralReadingsRoute get _self => this as NumeralReadingsRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/morph-numeral/${Uri.encodeComponent(_self.expansion)}',
+    queryParams: {'match-macrons': _self.matchMacrons.toString()},
   );
 
   @override

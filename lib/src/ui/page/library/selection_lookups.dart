@@ -89,17 +89,6 @@ Future<void> lookUpThenOpen<T>(
   }
 }
 
-/// Whether [macronizedForm] matches [macronized], including macrons.
-/// Ignores case.
-///
-/// Restores any missing suffix, such as an enclitic, from [form] before comparing.
-bool isMacronizedAs(String macronized, {required String form, required String macronizedForm}) {
-  final restOfForm = form.length > macronizedForm.length
-      ? form.substring(macronizedForm.length)
-      : '';
-  return '$macronizedForm$restOfForm'.toLowerCase() == macronized.toLowerCase();
-}
-
 /// Returns [segment]'s macronized lookup form, or `null` when macrons are hidden or absent.
 String? macronizedFormToMatch(WorkContentsSegment segment, {required bool showMacrons}) =>
     showMacrons && segment.macronLookupForm != segment.lookupForm ? segment.macronLookupForm : null;

@@ -16,6 +16,7 @@ import '../page/library/work_details_page.dart';
 import '../page/library/works_page.dart';
 import '../page/morphology/morphological_data_page.dart';
 import '../page/morphology/morphological_search_page.dart';
+import '../page/morphology/numeral_readings_page.dart';
 import '../page/settings/settings_shell_page.dart';
 import '../page/word_frequency/word_frequency_page.dart';
 
@@ -128,6 +129,7 @@ class const SettingsRoute({
       routes: [
         TypedGoRoute<MorphologicalSearchRoute>(path: '/morph-search'),
         TypedGoRoute<MorphologicalDataRoute>(path: '/morph-detail/:keys'),
+        TypedGoRoute<NumeralReadingsRoute>(path: '/morph-numeral/:expansion'),
       ],
     ),
     TypedStatefulShellBranch<ConcordanceBranch>(
@@ -310,6 +312,17 @@ class const MorphologicalDataRoute(
   //
   @override
   Widget build(context, state) => MorphologicalDataPage(keys);
+  //
+}
+
+/// The readings of each word of a numeral of several words
+class const NumeralReadingsRoute(
+  final String expansion, {
+  required final bool matchMacrons,
+}) extends GoRouteData with $NumeralReadingsRoute {
+  //
+  @override
+  Widget build(context, state) => NumeralReadingsPage(expansion, matchMacrons: matchMacrons);
   //
 }
 

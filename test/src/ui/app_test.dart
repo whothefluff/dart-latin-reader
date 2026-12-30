@@ -149,6 +149,8 @@ const _speculo = 'speculo';
 /// A word of Carmina Altera, vel, typed with a u for its v.
 const _velWithoutV = 'uel';
 
+const _tertiumDecimumWithALongIInNoReading = 'tertīum decimum';
+
 /// The tokens of poem 10's two verses, in Carmina Altera.
 const TokenRange _versesOfPoem10 = (first: 2, last: 9);
 
@@ -948,6 +950,23 @@ void main() {
     expect(await tester.container().read(places.future), placesBefore);
   });
 
+  for (final matchMacrons in [true, false]) {
+    testWidgets("the URL of a numeral opens its words' readings (macrons: $matchMacrons)", (
+      tester,
+    ) async {
+      await _launch(tester);
+
+      NumeralReadingsRoute(
+        _tertiumDecimumWithALongIInNoReading,
+        matchMacrons: matchMacrons,
+      ).go(tester.element(find.byType(WorksPage)));
+      await _settle(tester);
+
+      expect(find.widgetWithText(AppBar, _tertiumDecimumWithALongIInNoReading), findsOneWidget);
+      expect(_entryButton, matchMacrons ? findsNothing : findsOneWidget);
+    });
+  }
+
   testWidgets('Tab shows the tooltip of the next control', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
@@ -1060,6 +1079,8 @@ Finder get _generalSettingsTab => find.descendant(
 );
 
 Finder get _browseEntryButton => find.byIcon(Icons.list);
+
+Finder get _entryButton => find.byType(ActionChip);
 
 Finder get _editSearchButton => find.byIcon(Icons.edit);
 
@@ -1260,7 +1281,7 @@ Future<void> _visitFromTheReaderMenu(WidgetTester tester, IconData icon, Type pa
 
 /// Opens the Lewis & Short entry of the morphology on screen.
 Future<void> _openTheEntry(WidgetTester tester) async {
-  await tester.tap(find.byType(ActionChip));
+  await tester.tap(_entryButton);
   await _settle(tester);
 }
 

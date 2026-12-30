@@ -220,6 +220,21 @@ getLookupFormCandidateAnalysisKeys WITH AnalysisKey.fromSql: SELECT form, item, 
                                                                        AND idx = ?
                                                                  ORDER BY form, item, cnt;
 
+CREATE VIEW "morphology.NumberWordInflections" AS
+    SELECT Infl.form,
+           Infl.item,
+           Infl.cnt
+        FROM MorphologicalDetails
+        INNER JOIN MorphologicalDetailInflections AS Infl
+            ON Infl.form = MorphologicalDetails.form
+               AND Infl.item = MorphologicalDetails.item
+        WHERE MorphologicalDetails.isNumberWord;
+
+getNumberWordAnalysisKeysOf WITH AnalysisKey.fromSql: SELECT form, item, cnt
+                                                          FROM "morphology.NumberWordInflections"
+                                                          WHERE form = ?
+                                                          ORDER BY form, item, cnt;
+
 CREATE VIEW "morphology.Analyses" WITH Analysis AS 
     SELECT Infl.form,
            Infl.item,
