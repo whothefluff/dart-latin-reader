@@ -444,7 +444,7 @@ void main() {
 
         final opened = _opened(tester);
         expect(opened.pathParameters['expansion'], form);
-        expect(opened.uri.queryParameters['match-macrons'], '$showMacrons');
+        expect(opened.uri.queryParameters, {'match-macrons': '$showMacrons'});
       });
     }
 

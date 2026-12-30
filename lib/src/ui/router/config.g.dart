@@ -512,6 +512,11 @@ mixin $NumeralReadingsRoute on GoRouteData {
         matchMacrons: _$boolConverter(
           state.uri.queryParameters['match-macrons']!,
         ),
+        printedNumeral: (state.uri.queryParameters['printed-numeral'] == null
+            ? null
+            : PrintedNumeral.fromJson(
+                state.uri.queryParameters['printed-numeral']!,
+              )),
       );
 
   NumeralReadingsRoute get _self => this as NumeralReadingsRoute;
@@ -519,7 +524,13 @@ mixin $NumeralReadingsRoute on GoRouteData {
   @override
   String get location => GoRouteData.$location(
     '/morph-numeral/${Uri.encodeComponent(_self.expansion)}',
-    queryParams: {'match-macrons': _self.matchMacrons.toString()},
+    queryParams: {
+      'match-macrons': _self.matchMacrons.toString(),
+      if (_self.printedNumeral != null)
+        'printed-numeral': _self.printedNumeral != null
+            ? _printedNumeralToJson(_self.printedNumeral!)
+            : null,
+    },
   );
 
   @override

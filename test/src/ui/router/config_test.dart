@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/component/concordance/concordance_query.dart';
+import 'package:latin_reader/src/component/library/printed_numeral.dart';
 import 'package:latin_reader/src/component/morph_analysis/morphological_details_api.dart';
 import 'package:latin_reader/src/ui/router/config.dart';
 
@@ -59,11 +60,17 @@ void main() {
     expect(AnalysisKeys.fromJson(details.pathSegments.last), keys);
   });
 
-  test("the URL of a numeral's readings keeps its words and the comparison of their macrons", () {
+  test("the URL of a numeral's readings keeps its words, their comparison and its value", () {
+    const ccxl = PrintedNumeral(letters: 'CCXL', value: 240);
     final readings = Uri.parse(
-      const NumeralReadingsRoute('ducenta quadrāgintā', matchMacrons: true).location,
+      const NumeralReadingsRoute(
+        'ducenta quadrāgintā',
+        matchMacrons: true,
+        printedNumeral: ccxl,
+      ).location,
     );
     expect(readings.pathSegments, ['morph-numeral', 'ducenta quadrāgintā']);
     expect(readings.queryParameters['match-macrons'], 'true');
+    expect(PrintedNumeral.fromJson(readings.queryParameters['printed-numeral']!), ccxl);
   });
 }

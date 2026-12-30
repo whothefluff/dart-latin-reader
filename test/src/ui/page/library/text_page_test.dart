@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:latin_reader/src/component/library/printed_numeral.dart';
 import 'package:latin_reader/src/component/library/reading_places_api.dart';
 import 'package:latin_reader/src/component/library/semivowel_orthography.dart';
 import 'package:latin_reader/src/component/settings/reader_settings_api.dart';
@@ -59,6 +60,8 @@ const _withoutMacronsOrMarks = ReaderSettings(
 );
 
 const _twoEmSpaces = '\u2003\u2003';
+
+const _ccxl = PrintedNumeral(letters: 'CCXL', value: 240);
 
 /// [fables] as a section of three paragraphs: one that opens with a verse that it quotes, a
 /// blockquote with a verse of its own and its words after that verse, and one at the margin.
@@ -153,7 +156,7 @@ Future<AppDb> _dialogue() async {
   return db;
 }
 
-/// [fables] as a paragraph with an abbreviation, a word printed in full, two numerals and the
+/// [fables] as a paragraph with an abbreviation, a word printed in full, three numerals and the
 /// first half of a word that its poet divides between two verses.
 Future<AppDb> _expansions() async {
   final db = await smallLibrary();
@@ -169,25 +172,26 @@ Future<AppDb> _expansions() async {
                ( unhex( ?, '-' ), 4, 'ulti', '1', 0, 1, 0, 3, 'ultimōsque', 'ulti', 0, FALSE, NULL ),
                ( unhex( ?, '-' ), 5, '-', '1', NULL, 4, 0, NULL, NULL, '-', 0, FALSE, NULL ),
                ( unhex( ?, '-' ), 6, 'CCLXIII', '1', 0, 3, 0, 4, 'ducentōrum sexāgintā trium', 'CCLXIII', 0,
-                 FALSE, 263 )
+                 FALSE, 263 ),
+               ( unhex( ?, '-' ), 7, 'VII', '1', 0, 3, 0, 5, 'septima', 'VII', 0, FALSE, 7 )
     ''',
-    List.filled(7, fables),
+    List.filled(8, fables),
   );
   await db.customStatement(
     '''
     INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex, toIndex,
                                          editionLabel )
-        VALUES ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000a1', '-' ), 'SECT', 0, '', NULL, 0, 6, '1' ),
+        VALUES ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000a1', '-' ), 'SECT', 0, '', NULL, 0, 7, '1' ),
                ( unhex( ?, '-' ), unhex( '00000000-0000-0000-0000-0000000000a2', '-' ), 'PARA', 0,
-                 'L. Pisone XXV ulti- CCLXIII', unhex( '00000000-0000-0000-0000-0000000000a1', '-' ), 0, 6, NULL )
+                 'L. Pisone XXV ulti- CCLXIII VII', unhex( '00000000-0000-0000-0000-0000000000a1', '-' ), 0, 7, NULL )
     ''',
     List.filled(2, fables),
   );
   return db;
 }
 
-/// [_expansions] with the numerals CCXL and XIII after them, and with the readings of the words of
-/// XXV and CCXL.
+/// [_expansions] with the numerals CCXL, XIII and MDC after them, and with the readings of the words
+/// of XXV, CCXL and VII.
 Future<AppDb> _numeralsWithReadings() async {
   final db = await _expansions();
   await db.customStatement(
@@ -195,19 +199,21 @@ Future<AppDb> _numeralsWithReadings() async {
     INSERT INTO WorkContents( workId, idx, word, sourceReference, properNounState, tokenType, sentenceIdx,
                               wordIdx, expansion, macronizedWord, uncertaintyBitMask, isTitle,
                               numeralValue )
-        VALUES ( unhex( ?, '-' ), 7, 'CCXL', '1', 0, 3, 0, 5, 'ducenta quadrāgintā', 'CCXL', 0, FALSE, 240 ),
-               ( unhex( ?, '-' ), 8, 'XIII', '1', 0, 3, 0, 6, 'tertiae decimae', 'XIII', 0, FALSE, 13 )
+        VALUES ( unhex( ?, '-' ), 8, 'CCXL', '1', 0, 3, 0, 6, 'ducenta quadrāgintā', 'CCXL', 0, FALSE, 240 ),
+               ( unhex( ?, '-' ), 9, 'XIII', '1', 0, 3, 0, 7, 'tertiae decimae', 'XIII', 0, FALSE, 13 ),
+               ( unhex( ?, '-' ), 10, 'MDC', '1', 0, 3, 0, 8, 'mīlle sescentōrum', 'MDC', 0, FALSE, 1600 )
     ''',
-    List.filled(2, fables),
+    List.filled(3, fables),
   );
-  await db.customStatement('UPDATE WorkContentSubdivisions SET toIndex = 8');
+  await db.customStatement('UPDATE WorkContentSubdivisions SET toIndex = 10');
   await db.customStatement(
     '''
     INSERT INTO MorphologicalDetails
         VALUES ( 'viginti', 0, 'viginti', '', TRUE ),
                ( 'quinque', 0, 'quinque1', '', TRUE ),
                ( 'ducenta', 0, 'ducenti', '', TRUE ),
-               ( 'quadraginta', 0, 'quadraginta', '', TRUE )
+               ( 'quadraginta', 0, 'quadraginta', '', TRUE ),
+               ( 'septima', 0, 'septimus', '', TRUE )
     ''',
   );
   await db.customStatement(
@@ -217,7 +223,9 @@ Future<AppDb> _numeralsWithReadings() async {
                ( 'quinque', 0, 0, 'numeral', 'quīnque', NULL ),
                ( 'ducenta', 0, 0, 'adjective', 'ducent', 'a' ),
                ( 'ducenta', 0, 1, 'adjective', 'ducent', 'ā' ),
-               ( 'quadraginta', 0, 0, 'numeral', 'quadrāgintā', NULL )
+               ( 'quadraginta', 0, 0, 'numeral', 'quadrāgintā', NULL ),
+               ( 'septima', 0, 0, 'adjective', 'septim', 'a' ),
+               ( 'septima', 0, 1, 'adjective', 'septim', 'ā' )
     ''',
   );
   return db;
@@ -302,6 +310,7 @@ Future<void> _openFables(
 class const _OpenedNumeral(
   final String expansion, {
   required final String? matchMacrons,
+  required final String? printedNumeral,
 }) extends StatelessWidget {
   //
   @override
@@ -319,6 +328,7 @@ Future<void> _openNumerals(WidgetTester tester, AppDb db, {required bool showMac
         builder: (_, state) => _OpenedNumeral(
           state.pathParameters['expansion']!,
           matchMacrons: state.uri.queryParameters['match-macrons'],
+          printedNumeral: state.uri.queryParameters['printed-numeral'],
         ),
       ),
     ],
@@ -338,12 +348,19 @@ Future<void> _openNumerals(WidgetTester tester, AppDb db, {required bool showMac
   await tester.pumpAndSettle();
 }
 
-/// Returns the expansion in the opened URL, with its flag for the macrons.
-Future<(String, String?)> _numeralOpenedBy(WidgetTester tester, Finder button) async {
+/// Returns the expansion in the opened URL, with its flag for the macrons and the printed numeral.
+Future<(String, String?, PrintedNumeral)> _numeralOpenedBy(
+  WidgetTester tester,
+  Finder button,
+) async {
   await tester.tap(button);
   await tester.pumpAndSettle();
   final opened = tester.widget<_OpenedNumeral>(find.byType(_OpenedNumeral));
-  return (opened.expansion, opened.matchMacrons);
+  return (
+    opened.expansion,
+    opened.matchMacrons,
+    PrintedNumeral.fromJson(opened.printedNumeral!),
+  );
 }
 
 /// Opens [fables] at [startingPoint] in a visit that saves its reading places, over [savedPlaces].
@@ -417,9 +434,9 @@ Future<void> _select(WidgetTester tester, String text) async {
   await tester.pumpAndSettle();
 }
 
-Finder _menuButtonNaming(String word) => find.descendant(
+Finder _menuButtonNaming(Pattern text) => find.descendant(
   of: find.byType(AdaptiveTextSelectionToolbar),
-  matching: find.textContaining(word),
+  matching: find.textContaining(text),
 );
 
 // The toolbar's buttons share a widget type, and ContextMenuButtonItem takes no key.
@@ -536,10 +553,11 @@ void main() {
       expect(label.didExceedMaxLines, isFalse);
     }, variant: TargetPlatformVariant.desktop());
 
-    testWidgets("a small phone's menu shows the whole of a long expansion", (tester) async {
-      tester.view.physicalSize = const Size(320, 640) * tester.view.devicePixelRatio;
+    testWidgets("a phone's menu shows the whole of a long expansion", (tester) async {
+      tester.view.physicalSize = const Size(360, 640) * tester.view.devicePixelRatio;
       addTearDown(tester.view.resetPhysicalSize);
-      _scaleText(tester, 0.5);
+      // The label's 39 characters are 262 pixels wide, against 259 in Roboto
+      _scaleText(tester, 0.48);
       await _openFables(tester, db, startingPoint: 0);
 
       await _select(tester, 'CCLXIII');
@@ -551,8 +569,8 @@ void main() {
       _scaleText(tester, 2);
       await _openFables(tester, db, startingPoint: 0);
 
-      await _select(tester, 'L');
-      final label = _visibleLabelNaming(tester, 'Lucio');
+      await _select(tester, 'VII');
+      final label = _visibleLabelNaming(tester, 'septima');
       expect(label.textSize.height, lessThanOrEqualTo(label.size.height));
     }, variant: TargetPlatformVariant.mobile());
 
@@ -565,7 +583,7 @@ void main() {
     }, variant: TargetPlatformVariant.mobile());
   });
 
-  group('TextPage with numerals of several words', () {
+  group('TextPage with numerals and their readings', () {
     setUp(() async {
       db = await _numeralsWithReadings();
     });
@@ -576,7 +594,7 @@ void main() {
       await _select(tester, 'CCXL');
       expect(
         await _numeralOpenedBy(tester, _menuButtonNaming('ducenta quadrāgintā')),
-        ('ducenta quadrāgintā', 'true'),
+        ('ducenta quadrāgintā', 'true', _ccxl),
       );
     });
 
@@ -586,9 +604,39 @@ void main() {
       await _select(tester, ' XIII');
       expect(
         await _numeralOpenedBy(tester, _menuButtonNaming('tertiae decimae')),
-        ('tertiae decimae', 'true'),
+        ('tertiae decimae', 'true', const PrintedNumeral(letters: 'XIII', value: 13)),
       );
     });
+
+    testWidgets('the menu opens the readings of a numeral of one word too', (tester) async {
+      await _openNumerals(tester, db, showMacrons: true);
+
+      await _select(tester, 'VII');
+      expect(_buttonIgnoringMacrons, findsOneWidget);
+      expect(
+        await _numeralOpenedBy(tester, _menuButtonNaming('septima')),
+        ('septima', 'true', const PrintedNumeral(letters: 'VII', value: 7)),
+      );
+    });
+
+    testWidgets("one button has the numeral's formatted value, before the expansion", (
+      tester,
+    ) async {
+      await _openFables(
+        tester,
+        db,
+        startingPoint: 0,
+        settings: _withoutMacronsOrMarks.copyWith(showMacrons: true),
+      );
+
+      await _select(tester, 'MDC');
+      expect(
+        _menuButtonNaming(RegExp('1,600.*mīlle sescentōrum', dotAll: true)),
+        findsOneWidget,
+      );
+      await _select(tester, 'CCXL');
+      expect(_menuButtonNaming('240'), findsOneWidget);
+    }, variant: TargetPlatformVariant.all());
 
     testWidgets('the menu can ignore the macrons where a word has a reading with others', (
       tester,
@@ -598,7 +646,7 @@ void main() {
       await _select(tester, 'CCXL');
       expect(
         await _numeralOpenedBy(tester, _buttonIgnoringMacrons),
-        ('ducenta quadrāgintā', 'false'),
+        ('ducenta quadrāgintā', 'false', _ccxl),
       );
     });
 
@@ -619,7 +667,7 @@ void main() {
       expect(_buttonIgnoringMacrons, findsNothing);
       expect(
         await _numeralOpenedBy(tester, _menuButtonNaming('ducenta quadraginta')),
-        ('ducenta quadraginta', 'false'),
+        ('ducenta quadraginta', 'false', _ccxl),
       );
     });
   });

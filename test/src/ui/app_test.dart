@@ -950,6 +950,26 @@ void main() {
     expect(await tester.container().read(places.future), placesBefore);
   });
 
+  testWidgets("a restored app shows a numeral's value and card again, over the reader", (
+    tester,
+  ) async {
+    await _launch(tester);
+    await _read(tester, 'Carmina Prima');
+    await _lookUpNumeral(tester, 'XXXX', expansion: 'quadragies');
+    final title = find.widgetWithText(AppBar, 'XXXX = 4,000,000');
+    final card = find.widgetWithText(Card, 'quadragies');
+    expect(title, findsOneWidget);
+    expect(card, findsOneWidget);
+
+    await tester.restartAndRestore();
+    await _settle(tester);
+
+    expect(title, findsOneWidget);
+    expect(card, findsOneWidget);
+    await _goBack(tester);
+    expect(find.byType(TextPage), findsOneWidget);
+  });
+
   for (final matchMacrons in [true, false]) {
     testWidgets("the URL of a numeral opens its words' readings (macrons: $matchMacrons)", (
       tester,
@@ -1199,11 +1219,27 @@ Future<void> _read(WidgetTester tester, String work) async {
 
 /// Opens the morphology of [word] from the reader's text menu.
 Future<void> _lookUp(WidgetTester tester, String word) async {
-  await tester.longPressAt(_centerOf(tester, word));
-  await tester.pumpAndSettle(kDoubleTapTimeout);
+  await _openTheTextMenu(tester, word);
   // The toolbar buttons share a widget type, and ContextMenuButtonItem takes no key.
   await tester.tap(find.text('Morph'));
   await _settle(tester);
+}
+
+/// Opens the morphology of [numeral] from the reader's text menu.
+Future<void> _lookUpNumeral(
+  WidgetTester tester,
+  String numeral, {
+  required String expansion,
+}) async {
+  await _openTheTextMenu(tester, numeral);
+  await tester.tap(find.textContaining(expansion));
+  await _settle(tester);
+}
+
+/// Selects [word] on the reader's page with a long press, for its text menu.
+Future<void> _openTheTextMenu(WidgetTester tester, String word) async {
+  await tester.longPressAt(_centerOf(tester, word));
+  await tester.pumpAndSettle(kDoubleTapTimeout);
 }
 
 /// Returns the center of the first [word] on the reader's page.

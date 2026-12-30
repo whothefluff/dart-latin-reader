@@ -14,8 +14,8 @@ class _EmptyDb() extends AppDb {
   //
 }
 
-/// The readings that Morpheus gives some words of numerals, ducentis under duco too, and octo
-/// without the text's long o.
+/// The readings that Morpheus gives some words of numerals, ducentis under duco and decima under
+/// the noun decima too, and octo without the text's long o.
 Future<AppDb> _wordsOfNumerals() async {
   final db = _EmptyDb();
   addTearDown(db.close);
@@ -27,7 +27,9 @@ Future<AppDb> _wordsOfNumerals() async {
                ( 'octo', 0, 'octo', '', TRUE ),
                ( 'ducentis', 0, 'ducenti', '', TRUE ),
                ( 'ducentis', 1, 'duco', '', FALSE ),
-               ( 'quinquaginta', 0, 'quinquaginta', '', TRUE )
+               ( 'quinquaginta', 0, 'quinquaginta', '', TRUE ),
+               ( 'decima', 0, 'decimus1', '', TRUE ),
+               ( 'decima', 1, 'decima', '', FALSE )
     ''',
   );
   await db.customStatement(
@@ -39,14 +41,17 @@ Future<AppDb> _wordsOfNumerals() async {
                ( 'octo', 0, 0, 'numeral', 'octo', NULL ),
                ( 'ducentis', 0, 0, 'adjective', 'ducent', 'īs' ),
                ( 'ducentis', 1, 0, 'adjective', 'dūcent', 'is' ),
-               ( 'quinquaginta', 0, 0, 'numeral', 'quīnquāgintā', NULL )
+               ( 'quinquaginta', 0, 0, 'numeral', 'quīnquāgintā', NULL ),
+               ( 'decima', 0, 0, 'adjective', 'decim', 'a' ),
+               ( 'decima', 0, 1, 'adjective', 'decim', 'ā' ),
+               ( 'decima', 1, 0, 'noun', 'decim', 'a' )
     ''',
   );
   await db.customStatement(
     '''
     INSERT INTO LnsRefResolutions
         VALUES ( 'trecenti', NULL ), ( 'sexaginta', NULL ), ( 'octo', NULL ), ( 'ducenti', NULL ),
-               ( 'duco', NULL ), ( 'quinquaginta', NULL )
+               ( 'duco', NULL ), ( 'quinquaginta', NULL ), ( 'decimus1', NULL ), ( 'decima', NULL )
     ''',
   );
   return db;
@@ -90,6 +95,13 @@ void main() {
         ('octō', 'octo'),
       ]);
       expect(readings.map((word) => word.hasOtherMacronsInMorpheus), [true, false, true]);
+    });
+
+    test('the macrons of a numeral of one word without any are compared too', () async {
+      final readings = await readingsOf('decima', matchMacrons: true);
+
+      expect(spellingsIn(readings), [('decima', 'decima')]);
+      expect(readings.single.hasOtherMacronsInMorpheus, isTrue);
     });
 
     test('a word has no reading that is no number word, whatever the macrons', () async {

@@ -6,10 +6,12 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts_lite.dart';
+import 'package:intl/intl.dart' show NumberFormat;
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../logger.dart';
+import '../../../component/library/printed_numeral.dart';
 import '../../../component/library/proper_noun_state.dart';
 import '../../../component/library/reading_places_api.dart';
 import '../../../component/library/semivowel_orthography.dart';
@@ -650,6 +652,7 @@ typedef _WordReadings = ({AnalysisKeys keys, EnrichedAnalyses analyses});
 typedef _WordLookups = ({
   Set<String> wiktionaryPages,
   bool hasExpansion,
+  String? shownNumeralValue,
   String shownLookupForm,
   Future<void> Function() openReadings,
   Future<void> Function() openReadingsIgnoringMacrons,
@@ -663,6 +666,7 @@ class _WordDetailsButton({
   required String word,
   String? expansion,
   bool expansionStartsALine = false,
+  String? numeralValue,
   required super.onPressed,
   required bool compact,
   bool ignoreMacrons = false,
@@ -673,6 +677,7 @@ class _WordDetailsButton({
           word,
           expansion: expansion,
           expansionStartsALine: expansionStartsALine,
+          numeralValue: numeralValue,
           compact: compact,
           ignoreMacrons: ignoreMacrons,
         ),
@@ -682,15 +687,18 @@ class _WordDetailsButton({
     String word, {
     String? expansion,
     bool expansionStartsALine = false,
+    String? numeralValue,
     required bool compact,
     required bool ignoreMacrons,
   }) {
     final gap = expansionStartsALine ? '\n' : ' ';
+    final value = numeralValue == null ? '' : ' ($numeralValue)';
+    // The value goes before the expansion, because iOS and macOS cut the end of a long line
     return switch ((compact, ignoreMacrons)) {
-      (true, false) when expansion != null => 'Morph:$gap$expansion',
+      (true, false) when expansion != null => 'Morph$value:$gap$expansion',
       (true, false) => 'Morph',
       (true, true) => 'Morph (plain)',
-      (false, false) when expansion != null => 'See details for$gap$expansion',
+      (false, false) when expansion != null => 'See details$value for$gap$expansion',
       (false, false) => 'See details for "$word"',
       (false, true) => 'See details ignoring macrons',
     };
@@ -730,6 +738,7 @@ class _WordDetailsButton({
     String expansion,
     BuildContext pageContext, {
     required bool matchMacrons,
+    required PrintedNumeral printedNumeral,
   }) async {
     ContextMenuController.removeAny();
     await lookUpThenOpen(
@@ -738,8 +747,11 @@ class _WordDetailsButton({
         pageContext,
         listen: false,
       ).readRetryingFailures(numeralReadingsProvider(expansion, matchMacrons: matchMacrons)),
-      open: (_) =>
-          NumeralReadingsRoute(expansion, matchMacrons: matchMacrons).push<void>(pageContext),
+      open: (_) => NumeralReadingsRoute(
+        expansion,
+        matchMacrons: matchMacrons,
+        printedNumeral: printedNumeral,
+      ).push<void>(pageContext),
     );
   }
 
@@ -996,7 +1008,7 @@ class _StyledWordListState() extends ConsumerState<_StyledWordList> {
   /// Preloads morphology results for [word].
   Future<void> _preloadLookups(PageSegments page, WorkContentsSegment word) async {
     final lookupForm = word.lookupForm;
-    if (lookupForm != null && isNumeralOfSeveralWords(lookupForm)) {
+    if (lookupForm != null && word.isNumeral) {
       await _providers.readRetryingFailures(_numeralReadingsOf(page, word, lookupForm));
     } else if (lookupForm != null && page.showMacrons) {
       await _lookUpCandidateReadings(word);
@@ -1069,19 +1081,17 @@ class _StyledWordListState() extends ConsumerState<_StyledWordList> {
     WidgetRef menuRef,
     PageSegments page,
     WorkContentsSegment segment,
-  ) {
-    final lookupForm = segment.lookupForm;
-    return switch (lookupForm) {
-      null => null,
-      final form when isNumeralOfSeveralWords(form) => _watchLookupsOfNumeral(
-        menuRef,
-        page,
-        segment,
-        form,
-      ),
-      final form => _watchLookupsOf(menuRef, page, segment, form),
-    };
-  }
+  ) => switch ((segment.lookupForm, segment.numeralValue)) {
+    (null, _) => null,
+    (final lookupForm?, null) => _watchLookupsOf(menuRef, page, segment, lookupForm),
+    (final lookupForm?, final value?) => _watchLookupsOfNumeral(
+      menuRef,
+      page,
+      segment,
+      lookupForm,
+      PrintedNumeral(letters: segment.word, value: value),
+    ),
+  };
 
   /// Lookups for [segment], based on [page]'s macron setting.
   ///
@@ -1106,7 +1116,8 @@ class _StyledWordListState() extends ConsumerState<_StyledWordList> {
     };
     return (
       wiktionaryPages: wiktionaryPagesOf(segment, widget.segments),
-      hasExpansion: segment.isNumeral || segment.isAbbreviation || segment.isPrintedShort,
+      hasExpansion: segment.isAbbreviation || segment.isPrintedShort,
+      shownNumeralValue: null,
       shownLookupForm: page.semivowelOrthography.respell(macronized ?? lookupForm),
       openReadings: () => _WordDetailsButton.openWord(lookUpReadings, context),
       openReadingsIgnoringMacrons: () =>
@@ -1128,13 +1139,21 @@ class _StyledWordListState() extends ConsumerState<_StyledWordList> {
     PageSegments page,
     WorkContentsSegment numeral,
     String lookupForm,
+    PrintedNumeral printedNumeral,
   ) {
     final expansion = _shownExpansion(page, numeral, lookupForm);
-    Future<void> open({required bool matchMacrons}) =>
-        _WordDetailsButton.openNumeral(expansion, context, matchMacrons: matchMacrons);
+    Future<void> open({required bool matchMacrons}) => _WordDetailsButton.openNumeral(
+      expansion,
+      context,
+      matchMacrons: matchMacrons,
+      printedNumeral: printedNumeral,
+    );
     return (
       wiktionaryPages: wiktionaryPagesOf(numeral, widget.segments),
       hasExpansion: true,
+      shownNumeralValue: NumberFormat.decimalPattern(
+        Localizations.localeOf(context).toString(),
+      ).format(printedNumeral.value),
       shownLookupForm: page.semivowelOrthography.respell(expansion),
       openReadings: () => open(matchMacrons: page.showMacrons),
       openReadingsIgnoringMacrons: () => open(matchMacrons: false),
@@ -1249,6 +1268,7 @@ class _StyledWordListState() extends ConsumerState<_StyledWordList> {
         _WordDetailsButton(
           word: selected,
           expansion: word.hasExpansion ? word.shownLookupForm : null,
+          numeralValue: word.shownNumeralValue,
           // Flutter's buttons wrap no label on iOS and macOS, and Android's bar has a fixed height
           expansionStartsALine: Theme.of(context).platform != TargetPlatform.android,
           onPressed: word.openReadings,

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:latin_reader/src/component/library/printed_numeral.dart';
 import 'package:latin_reader/src/component/morph_analysis/enriched_morph_details_api.dart';
 import 'package:latin_reader/src/component/morph_analysis/morphological_details_api.dart';
 import 'package:latin_reader/src/component/morph_analysis/numeral_readings_api.dart';
@@ -35,7 +36,11 @@ NumeralWordReadings _word(
   hasOtherMacronsInMorpheus: hasOtherMacronsInMorpheus,
 );
 
-Future<void> _pumpPage(WidgetTester tester, List<NumeralWordReadings> words) async {
+Future<void> _pumpPage(
+  WidgetTester tester,
+  List<NumeralWordReadings> words, {
+  PrintedNumeral? printedNumeral,
+}) async {
   final expansion = words.map((word) => word.word).join(' ');
   await tester.pumpWidget(
     ProviderScope(
@@ -45,7 +50,13 @@ Future<void> _pumpPage(WidgetTester tester, List<NumeralWordReadings> words) asy
           matchMacrons: true,
         ).overrideWith((_) => NumeralReadings(words)),
       ],
-      child: MaterialApp(home: NumeralReadingsPage(expansion, matchMacrons: true)),
+      child: MaterialApp(
+        home: NumeralReadingsPage(
+          expansion,
+          matchMacrons: true,
+          printedNumeral: printedNumeral,
+        ),
+      ),
     ),
   );
   await tester.pumpAndSettle();
@@ -59,6 +70,8 @@ Future<void> _turnToTheNextCard(WidgetTester tester) async {
 int _numberOfCards(WidgetTester tester) =>
     tester.widget<TabPageSelector>(find.byType(TabPageSelector)).controller!.length;
 
+Finder _inTheAppBar(String text) => find.widgetWithText(AppBar, text);
+
 Finder _inTheCard(String text) => find.descendant(of: find.byType(Card), matching: find.text(text));
 
 Finder get _dictionaryButton => find.byType(ActionChip);
@@ -67,6 +80,36 @@ Finder get _textOnMacrons => find.textContaining('macrons');
 
 void main() {
   group('NumeralReadingsPage', () {
+    testWidgets("has the numeral's value in its title, and the expansion under it", (tester) async {
+      await _pumpPage(
+        tester,
+        [
+          _word('mīlle', spellings: ['mīlle'], hasOtherMacronsInMorpheus: false),
+          _word('sescentōrum', spellings: [], hasOtherMacronsInMorpheus: true),
+        ],
+        printedNumeral: const PrintedNumeral(letters: 'MDC', value: 1600),
+      );
+
+      final title = _inTheAppBar('MDC = 1,600');
+      final expansion = find.text('mīlle sescentōrum');
+      expect(title, findsOneWidget);
+      expect(expansion, findsOneWidget);
+      expect(
+        tester.getTopLeft(expansion).dy,
+        inInclusiveRange(tester.getBottomLeft(title).dy, tester.getTopLeft(find.byType(Card)).dy),
+      );
+    });
+
+    testWidgets('has the expansion in its title alone without a printed numeral', (tester) async {
+      await _pumpPage(tester, [
+        _word('tertiae', spellings: ['tertiae'], hasOtherMacronsInMorpheus: false),
+        _word('decimae', spellings: ['decimae'], hasOtherMacronsInMorpheus: false),
+      ]);
+
+      expect(_inTheAppBar('tertiae decimae'), findsOneWidget);
+      expect(find.text('tertiae decimae'), findsOneWidget);
+    });
+
     testWidgets('has a card for each word, in the order of the words', (tester) async {
       await _pumpPage(tester, [
         _word('ducenta', spellings: ['ducenta'], hasOtherMacronsInMorpheus: true),
