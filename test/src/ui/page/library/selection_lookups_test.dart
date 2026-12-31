@@ -260,6 +260,19 @@ void main() {
       expect(wiktionaryPagesOf(line.last, line), {'buvile'});
     });
 
+    test('each word of a numeral has a page of its own, in the order of the words', () {
+      final ccclxviii = _segment(
+        1,
+        'CCCLXVIII',
+        baseNormForm: 'trecenta sexaginta octo',
+        state: ProperNounState.common,
+      );
+      expect(
+        wiktionaryPagesOf(ccclxviii, [ccclxviii]).toList(),
+        ['trecenta', 'sexaginta', 'octo'],
+      );
+    });
+
     test('j is looked up as i, as Wiktionary writes its Latin entries', () {
       final jam = _segment(1, 'Jam', baseNormForm: 'jam', state: ProperNounState.common);
       final juno = _segment(2, 'Juno', baseNormForm: 'Juno', state: ProperNounState.proper);

@@ -108,7 +108,10 @@ Set<String> wiktionaryPagesOf(
     if (_isCapitalizedByPosition(segment, segments)) baseNormForm,
   },
   (final baseNormForm?, final state) => spellingsToLookUp(baseNormForm, state),
-}.map(_withIForJ).toSet();
+}.expand(_onePagePerWord).map(_withIForJ).toSet();
+
+// Wiktionary rarely has a page for a whole numeral, such as ducenta quadraginta
+List<String> _onePagePerWord(String form) => form.split(' ');
 
 String _withIForJ(String page) => page.replaceAll('j', 'i').replaceAll('J', 'I');
 
