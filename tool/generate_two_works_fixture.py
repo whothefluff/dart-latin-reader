@@ -1,5 +1,5 @@
-"""Writes test/fixtures/two_works_by_one_author: the producer's aggregate of its two-work fixture, and the rows of
-assets/preprocessed_data that the works' words need, copied as they are.
+"""Writes test/fixtures/two_works_by_one_author: the producer's aggregate of its two-work fixture, each work's own
+files, and the rows of assets/preprocessed_data that the works' words need, copied without a change.
 
 Usage, with the producer's requirements installed:
     python3 tool/generate_two_works_fixture.py <producer checkout>
@@ -114,6 +114,10 @@ def readme(producer_commit: str, library_files: List[str], counts: Dict[str, int
         f'producer\'s own code for combining works over them, one at a time: first `{WORKS[0]}`, then `{WORKS[1]}` '
         'added to it.',
         '',
+        'Each work\'s own files, copied from the producer unchanged, are in '
+        f'{" and ".join(f"`{work}`" for work in WORKS)}.',
+        'In those the two works give their author different ids, and the combined files keep the first one.',
+        '',
         f'The other files come from this repository\'s `{ASSETS.as_posix()}`. The script copies only the rows that the '
         'two works need, without changing them:',
         '',
@@ -193,6 +197,9 @@ def generate(producer: Path) -> None:
                   'dictionaries.csv': len(dictionaries.rows)}
         (fixture / 'README.md').write_text(readme(producer_commit, library_files, counts),
                                            encoding='utf-8', newline='')
+
+        for work in WORKS:
+            shutil.copytree(producer / PRODUCER_FIXTURE / work, fixture / work)
 
         target = READER / FIXTURE
         shutil.rmtree(target, ignore_errors=True)
