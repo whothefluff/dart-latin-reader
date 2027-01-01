@@ -20,12 +20,13 @@ class const AuthorDetailsPage(
     return SafeBodyScaffold(
       appBar: AppBar(
         title: authorDetailsAsync.maybeWhen(
-          data: (authorDetails) => Text(authorDetails.name),
+          data: (authorDetails) => Text(authorDetails?.name ?? ''),
           orElse: () => const Text('My App'),
         ),
       ),
       body: authorDetailsAsync.when(
-        data: (authorDetails) => worksList(context, authorDetails),
+        data: (authorDetails) =>
+            authorDetails == null ? const _AuthorWithoutAWork() : worksList(context, authorDetails),
         loading: showLoading,
         error: showError(ref, authorDetailsProvider(authorId)),
       ),
@@ -95,6 +96,19 @@ class const AuthorDetailsPage(
           style: DefaultTextStyle.of(context).style,
         ),
       ),
+    ),
+  );
+  //
+}
+
+/// Stands in for an author whose last work has gone to another one.
+class const _AuthorWithoutAWork() extends StatelessWidget {
+  //
+  @override
+  Widget build(context) => const Center(
+    child: Padding(
+      padding: EdgeInsets.all(24),
+      child: Text('This author has no work in the library any more.', textAlign: .center),
     ),
   );
   //
