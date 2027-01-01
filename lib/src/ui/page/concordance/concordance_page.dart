@@ -192,6 +192,7 @@ class const _Page({
               ? const _LostPart()
               : _HitList(
                   query: query,
+                  provider: provider,
                   hits: hits,
                   pageSize: size,
                   locked: locked,
@@ -292,6 +293,7 @@ class const _QuerySummary({
 
 class const _HitList({
   required final ConcordanceQuery query,
+  required final ConcordanceHitsProvider provider,
   required final ConcordanceHits hits,
   required final int pageSize,
   required final bool locked,
@@ -403,11 +405,14 @@ class const _HitList({
         : '$first–$last of ${count.format(total)} hit${total == 1 ? '' : 's'}';
   }
 
-  /// Opens the reader where the hit can be seen, with its words marked
+  /// Opens the reader where the hit can be seen, with marks on its words.
+  ///
+  /// After a commit to the library since the search, only the list changes, to the new hits.
   Future<void> _openInReader(BuildContext context, ConcordanceHit hit) async {
     log.info(() => 'opening $hit in the reader');
-    final start = await _pageStart(ProviderScope.containerOf(context, listen: false), hit);
-    if (context.mounted) {
+    final providers = ProviderScope.containerOf(context, listen: false);
+    final start = await _pageStart(providers, hit);
+    if (start != null && context.mounted && _areHitsCurrent(providers)) {
       await ReaderRoute(
         hit.workId,
         startingPoint: start,
@@ -416,8 +421,14 @@ class const _HitList({
     }
   }
 
-  /// Returns the token that starts the reader's page for [hit], never between a word and its signs.
-  Future<int> _pageStart(ProviderContainer providers, ConcordanceHit hit) async {
+  bool _areHitsCurrent(ProviderContainer providers) {
+    final page = providers.read(provider);
+    return !page.isLoading && identical(page.value, hits);
+  }
+
+  /// Returns the token that starts the reader's page for [hit], never between a word and its signs,
+  /// or `null` for a hit no longer in the text.
+  Future<int?> _pageStart(ProviderContainer providers, ConcordanceHit hit) async {
     final readingStart = await providers.read(
       readingStartProvider(hit.workId, hit.firstIdx).future,
     );
@@ -425,11 +436,15 @@ class const _HitList({
       workContentsProvider(
         hit.workId,
         readingStart - PageUnits.segmentsReadBeforeAnIndex,
-        hit.firstIdx,
+        hit.lastIdx,
       ).future,
     );
+    final wordsOfTheText = segments.map((segment) => (segment.idx, segment.word)).toSet();
+    final tappedWords = hit.match.where(hit.isSlot).map((token) => (token.idx, token.word));
+    // The signal of a commit can come after the text of that commit
+    final isInTheText = wordsOfTheText.containsAll(tappedWords);
     final position = segments.indexWhere((segment) => segment.idx == readingStart);
-    return segments[PageUnits(segments).skipSplitUnit(position)].idx;
+    return isInTheText ? segments.asMap()[PageUnits(segments).skipSplitUnit(position)]?.idx : null;
   }
 
   //

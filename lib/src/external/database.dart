@@ -14,7 +14,9 @@ import '../../logger.dart';
 import 'data_version.drift.dart';
 import 'database.drift.dart';
 import 'db_util.dart' as util;
+import 'downloaded_files.dart';
 import 'library_writer.dart';
+import 'persistent_library.dart';
 
 part 'database.g.dart';
 
@@ -23,6 +25,12 @@ part 'database.g.dart';
 const _bundledDatabaseId = String.fromEnvironment('BUNDLED_DATABASE_ID');
 
 const _useBundledDatabase = _bundledDatabaseId != '';
+
+// The commits on main give the builds from it an order, and any other build has none
+// ignore: do_not_use_environment
+const _libraryRevision = int.fromEnvironment('LIBRARY_REVISION');
+
+const bool _isBuiltFromMain = _libraryRevision > 0;
 
 /// Provides the app's one db connection, again after each commit to the library.
 ///
@@ -40,7 +48,13 @@ class LibraryCommitsNotifier() extends _$LibraryCommitsNotifier {
   @override
   int build() => 0;
 
-  void add() => state++;
+  /// Counts one more, unless the app has ended before its last change.
+  void add() {
+    if (ref.mounted) {
+      state++;
+    }
+  }
+
   //
 }
 
@@ -49,6 +63,7 @@ class LibraryCommitsNotifier() extends _$LibraryCommitsNotifier {
 Future<AppDb> dbConnection(Ref ref) async {
   final file = await ref.watch(libraryFileProvider.future);
   final writer = await ref.watch(libraryWriterProvider.future);
+  final library = await ref.watch(persistentLibraryProvider.future);
   final database = AppDb(executor: _openInBackground(file));
   // Ensure the connection closes if the provider is ever destroyed
   ref.onDispose(() {
@@ -57,21 +72,46 @@ Future<AppDb> dbConnection(Ref ref) async {
   });
   // The first query opens the file, and fills the one of a local build
   await database.customSelect('SELECT 1').get();
-  if (_useBundledDatabase) {
+  if (_useBundledDatabase && !_isBuiltFromMain) {
     await _checkBundledDataVersion(database);
   }
-  // An open read can have left the last session's journal full
-  unawaited(writer.emptyJournal());
+  unawaited(_bringUpToDate(library, writer));
   return database;
 }
 
 /// The database file with the installed library
 @Riverpod(keepAlive: true)
-Future<File> libraryFile(Ref _) async {
-  final file = await _databaseFile();
-  log.info(() => 'Using database at ${file.path}');
+Future<File> libraryFile(Ref ref) async {
   sqlite3.tempDirectory = (await getTemporaryDirectory()).path;
+  final library = await ref.watch(persistentLibraryProvider.future);
+  final file = library != null ? await library.prepare() : await _databaseFile();
+  log.info(() => 'Using database at ${file.path}');
+  if (_useBundledDatabase) {
+    await deleteOldBundledDatabases(file);
+  }
   return file;
+}
+
+/// The library of the builds from `main`, or `null` in any other build
+@Riverpod(keepAlive: true)
+Future<PersistentLibrary?> persistentLibrary(Ref _) async => _isBuiltFromMain
+    ? PersistentLibrary(
+        directory: await getApplicationSupportDirectory(),
+        bundleRevision: _libraryRevision,
+        copyBundle: _copyBundledDatabase,
+        downloads: const NoDownloadedFiles(),
+      )
+    : null;
+
+/// Ends the last session's work, and takes the newer data of this version of the app.
+Future<void> _bringUpToDate(PersistentLibrary? library, LibraryWriter writer) async {
+  // An open read can have left the last session's journal full
+  await writer.emptyJournal();
+  try {
+    await library?.takeTheBundle(writer);
+  } on Object catch (error, stack) {
+    log.severe('The library stays without the newer data of this version', error, stack);
+  }
 }
 
 @DriftDatabase(
@@ -182,12 +222,9 @@ Future<void> _installBundledDatabase(File file) async {
   if (RegExp(r'^[a-zA-Z0-9_-]+$').hasMatch(_bundledDatabaseId)) {
     if (!file.existsSync()) {
       log.info(() => 'Installing bundled database');
-      final data = await rootBundle.load('${util.path}data.db');
-      await file.parent.create(recursive: true);
       final temporary = File('${file.path}.tmp');
-      await temporary.writeAsBytes(Uint8List.sublistView(data), flush: true);
+      await _copyBundledDatabase(temporary);
       await temporary.rename(file.path);
-      await _deleteOldBundledDatabases(file);
     }
   } else {
     throw StateError(
@@ -196,10 +233,17 @@ Future<void> _installBundledDatabase(File file) async {
   }
 }
 
-Future<void> _deleteOldBundledDatabases(File current) async {
+Future<void> _copyBundledDatabase(File copy) async {
+  final data = await rootBundle.load('${util.path}data.db');
+  await copy.parent.create(recursive: true);
+  await copy.writeAsBytes(Uint8List.sublistView(data), flush: true);
+}
+
+/// Deletes the copies of other bundled databases beside [current], with their journals.
+Future<void> deleteOldBundledDatabases(File current) async {
   await for (final file in current.parent.list(followLinks: false)) {
     if (file is File &&
-        file.path != current.path &&
+        !file.path.startsWith(current.path) && // its own journal has that path too
         p.basename(file.path).startsWith('bundled-data-')) {
       try {
         await file.delete();

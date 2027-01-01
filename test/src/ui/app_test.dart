@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:drift/drift.dart' show ApplyInterceptor, QueryExecutor, QueryInterceptor;
 import 'package:drift/native.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
@@ -56,6 +57,25 @@ class const _TwoWorksCsvFiles() implements util.CsvSource {
   @override
   Future<String> loadString(String fileName) =>
       File(p.join('test', 'fixtures', 'two_works_by_one_author', fileName)).readAsString();
+  //
+}
+
+/// Makes [_change] between the two reads of a tap on a hit.
+class _ChangeAfterTheReadingStart(final Future<void> Function() _change) extends QueryInterceptor {
+  //
+  @override
+  Future<List<Map<String, Object?>>> runSelect(
+    QueryExecutor executor,
+    String statement,
+    List<Object?> args,
+  ) async {
+    final rows = await super.runSelect(executor, statement, args);
+    if (statement.contains('"library.ReadingStarts"')) {
+      await _change();
+    }
+    return rows;
+  }
+
   //
 }
 
@@ -1037,6 +1057,53 @@ void main() {
     expect(_hits, findsOneWidget);
     expect(_canGoToTheNextPage(tester), isTrue);
   });
+
+  for (final isSignalLate in [false, true]) {
+    for (final (:change, :files, :edition, :hits) in [
+      (
+        change: 'other words in the same edition',
+        files: filesOfCarminaAlteraWithoutApriles,
+        edition: editionOfCarminaAltera,
+        hits: findsNothing,
+      ),
+      (
+        change: 'another edition',
+        files: filesOfCarminaAlteraInAnotherEdition,
+        edition: anotherEditionOfCarminaAltera,
+        hits: findsOneWidget,
+      ),
+    ]) {
+      testWidgets(
+        'a release with $change, during a tap on a hit, opens no reader (late signal: $isSignalLate)',
+        (tester) async {
+          final (:library, :release) = (await tester.runAsync(
+            () => _libraryAndARelease(files, edition),
+          ))!;
+          void tellOfTheCommit() => tester.container().read(libraryCommitsProvider.notifier).add();
+          final reads = library.executor.interceptWith(
+            _ChangeAfterTheReadingStart(() async {
+              await takeRelease(library, release);
+              if (!isSignalLate) {
+                tellOfTheCommit();
+              }
+            }),
+          );
+          await _launch(tester, library: AppDb(executor: reads, populateFromCsv: false));
+          await _openTab(tester, Icons.manage_search);
+          await _searchTheConcordance(tester, 'Apriles');
+
+          await _readTheFirstHit(tester);
+          if (isSignalLate) {
+            tellOfTheCommit();
+            await _settle(tester);
+          }
+
+          expect(find.byType(TextPage), findsNothing);
+          expect(_hits, hits);
+        },
+      );
+    }
+  }
 
   testWidgets("a restored app shows a numeral's value and card again, over the reader", (
     tester,

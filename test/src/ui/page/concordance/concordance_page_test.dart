@@ -107,13 +107,12 @@ Future<void> _pumpHitsPage(
     ..physicalSize = const Size(1200, 800)
     ..devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final query = ConcordanceQuery(slots: const [FormCriterion('a')]);
   final router = GoRouter(
     initialLocation: '/concordance/hits',
     routes: [
       GoRoute(
         path: '/concordance/hits',
-        builder: (_, _) => ConcordanceHitsPage(query: query, offset: 0, locked: false),
+        builder: (_, _) => ConcordanceHitsPage(query: _query, offset: 0, locked: false),
       ),
       GoRoute(
         path: '/library/reader/:workId',
@@ -129,7 +128,11 @@ Future<void> _pumpHitsPage(
         _emptyLibrary,
         concordanceSettingsProvider.overrideWithBuild((_, _) async => _pagesOf25),
         _endlesslyLoadingReaderSettings,
-        concordanceHitsProvider(query, 0, 25).overrideWith((_) async => hits),
+        concordanceHitsProvider(_query, 0, 25).overrideWith(
+          (_) async => hits == null
+              ? null
+              : ConcordanceHits(hits: hits.hits, total: hits.total, offset: hits.offset),
+        ),
         ...readerOverrides,
       ],
       child: MaterialApp.router(routerConfig: router),
@@ -137,6 +140,8 @@ Future<void> _pumpHitsPage(
   );
   await tester.pumpAndSettle();
 }
+
+final _query = ConcordanceQuery(slots: const [FormCriterion('a')]);
 
 Finder get _nextPageButton => find.byIcon(Icons.chevron_right);
 
@@ -293,6 +298,62 @@ void main() {
 
     expect(await _openedPageStart(tester, sentence, readingStart: 3), 4);
   });
+
+  testWidgets('a tap opens no reader after a reload of its hits', (tester) async {
+    final readingStart = Completer<int>();
+    await _pumpHits(
+      tester,
+      [
+        [_token(0, 'Gallia')],
+      ],
+      readerOverrides: [
+        readingStartProvider('fables', 0).overrideWith((_) => readingStart.future),
+        workContentsProvider(
+          'fables',
+          -2,
+          0,
+        ).overrideWith((_) async => WorkContentsSegments([_segment(0, 'Gallia')])),
+      ],
+    );
+    await tester.tap(find.text('Gallia'));
+    tester.container().invalidate(concordanceHitsProvider(_query, 0, 25));
+    await tester.pumpAndSettle();
+
+    readingStart.complete(0);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Gallia'), findsOneWidget);
+    expect(find.byType(_OpenedReader), findsNothing);
+  });
+
+  for (final (secondWord, reader) in [('est', findsOneWidget), ('sunt', findsNothing)]) {
+    testWidgets('a tap on "Gallia est" in a text with "Gallia $secondWord"', (tester) async {
+      final hit = ConcordanceHit(
+        workId: 'fables',
+        reference: '1',
+        slotIndices: const [0, 1],
+        context: [_token(0, 'Gallia'), _token(1, 'est')],
+      );
+      final text = [_segment(0, 'Gallia'), _segment(1, secondWord)];
+      await _pumpHitsPage(
+        tester,
+        ConcordanceHits(hits: [hit], total: 1, offset: 0),
+        readerOverrides: [
+          readingStartProvider('fables', 0).overrideWith((_) async => 0),
+          workContentsProvider(
+            'fables',
+            -2,
+            1,
+          ).overrideWith((_) async => WorkContentsSegments(text)),
+        ],
+      );
+
+      await tester.tap(find.text('Gallia est'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(_OpenedReader), reader);
+    });
+  }
 
   testWidgets('a search with a part to pick again is no search without hits', (tester) async {
     await _pumpHitsPage(tester, ConcordanceHits(hits: const [], total: 0, offset: 0));

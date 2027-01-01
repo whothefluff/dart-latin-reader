@@ -89,7 +89,7 @@ final class LibraryCommitsNotifierProvider
 }
 
 String _$libraryCommitsNotifierHash() =>
-    r'c5cb6fe5c45dde53db19e14ffa8e8a59657229ee';
+    r'e454c55c466c610756b131334484da05e67335a1';
 
 /// Counts the commits to the library since the launch.
 
@@ -147,7 +147,7 @@ final class DbConnectionProvider
   }
 }
 
-String _$dbConnectionHash() => r'fc6d088fadb9c59a562e23a3580b01908be0c9d4';
+String _$dbConnectionHash() => r'f651d87f8bcd150adb69ede48ae3aa3170b790ef';
 
 /// The database file with the installed library
 
@@ -185,4 +185,50 @@ final class LibraryFileProvider
   }
 }
 
-String _$libraryFileHash() => r'3fb4b5abfc2c060ca114ded0e5f3ab7865e33d34';
+String _$libraryFileHash() => r'd3f682e008d243aa7e6aa378717891596dc8fd5d';
+
+/// The library of the builds from `main`, or `null` in any other build
+
+@ProviderFor(persistentLibrary)
+final persistentLibraryProvider = PersistentLibraryProvider._();
+
+/// The library of the builds from `main`, or `null` in any other build
+
+final class PersistentLibraryProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<PersistentLibrary?>,
+          PersistentLibrary?,
+          FutureOr<PersistentLibrary?>
+        >
+    with
+        $FutureModifier<PersistentLibrary?>,
+        $FutureProvider<PersistentLibrary?> {
+  /// The library of the builds from `main`, or `null` in any other build
+  PersistentLibraryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'persistentLibraryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$persistentLibraryHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<PersistentLibrary?> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<PersistentLibrary?> create(Ref ref) {
+    return persistentLibrary(ref);
+  }
+}
+
+String _$persistentLibraryHash() => r'035e99fb4e6472e9146ff441f02676a4630cafba';

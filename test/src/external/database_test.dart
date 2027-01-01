@@ -104,6 +104,27 @@ void main() {
     );
   });
 
+  test('the cleanup leaves the copy of the present bundle and its journal', () async {
+    final directory = Directory.systemTemp.createTempSync('latin_reader_database_');
+    addTearDown(() => directory.deleteSync(recursive: true));
+    File fileNamed(String name) => File(p.join(directory.path, name));
+    const presentCopy = 'bundled-data-b2.db';
+    const presentFiles = {presentCopy, '$presentCopy-wal', '$presentCopy-shm', 'library.db'};
+    [
+      ...presentFiles,
+      'bundled-data-a1.db',
+      'bundled-data-a1.db-wal',
+      'bundled-data-a1.db-shm',
+    ].map(fileNamed).forEach((file) => file.createSync());
+
+    await deleteOldBundledDatabases(fileNamed(presentCopy));
+
+    expect(
+      directory.listSync().map((file) => p.basename(file.path)),
+      unorderedEquals(presentFiles),
+    );
+  });
+
   test('opens beside another client with the file in WAL mode', () async {
     final directory = Directory.systemTemp.createTempSync('latin_reader_database_');
     addTearDown(() => directory.deleteSync(recursive: true));
