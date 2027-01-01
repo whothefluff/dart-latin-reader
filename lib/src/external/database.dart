@@ -77,6 +77,7 @@ Future<File> libraryFile(Ref _) async {
 @DriftDatabase(
   include: {
     'data_version.drift',
+    'library_versions.drift',
     '../component/library/library.drift',
     '../component/dictionary/dictionary.drift',
     '../component/morph_analysis/morph_analysis.drift',
@@ -87,6 +88,7 @@ Future<File> libraryFile(Ref _) async {
 class AppDb({
   required QueryExecutor executor,
   bool? populateFromCsv,
+  final bool _startsEmpty = false,
   util.CsvSource? csvSource,
 }) extends $AppDb {
   this : super(executor);
@@ -97,7 +99,7 @@ class AppDb({
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) async {
-      if (_populateFromCsv) {
+      if (_populateFromCsv || _startsEmpty) {
         log.fine(() => 'DB events - creation migration started');
         await transaction(() async {
           await m.createAll();

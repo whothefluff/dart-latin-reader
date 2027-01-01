@@ -108,6 +108,7 @@ void main() {
         'ConcordanceCountableWordCandidateAnalyses': 35,
         'ConcordanceSpellingsWithSemivowels': 3,
         'DataVersion': 1,
+        'LibraryVersions': 0,
       },
     );
   });

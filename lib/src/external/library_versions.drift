@@ -1,0 +1,10 @@
+CREATE TABLE "LibraryVersions"(
+    "id" INTEGER NOT NULL CHECK( id = 1 ), -- a single row
+    "bundleRevision" INTEGER NOT NULL CHECK( bundleRevision >= 0 ), -- 0 before any bundled database
+    "referenceDataRevision" INTEGER NOT NULL CHECK( referenceDataRevision >= 0 ), -- 0 without the morphology and the dictionary
+    "importVersion" INTEGER NOT NULL,
+    "derivationVersion" INTEGER NOT NULL,
+    PRIMARY KEY( id )
+)
+STRICT,
+WITHOUT ROWID;

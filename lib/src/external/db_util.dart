@@ -75,17 +75,24 @@ Future<int> getDbDataVersion(AppDb db) async {
   return latest?.idx ?? 0;
 }
 
+/// The steps that take the texts, the morphology and the dictionary out of the files.
+final importOperations = <PopulationOperation>[
+  ...libr_util.operations,
+  ...morp_util.referenceOperations,
+  ...dict_util.operations,
+];
+
+/// The steps that derive every other row from the imported ones.
+final derivationOperations = <PopulationOperation>[
+  ...morp_util.workOperations,
+  ...freq_util.operations,
+  ...conc_util.operations,
+];
+
 Future<void> populateDatabaseFromCsv(AppDb db) async {
-  final operations = [
-    ...libr_util.operations,
-    ...morp_util.operations,
-    ...dict_util.operations,
-    ...freq_util.operations,
-    ...conc_util.operations,
-  ];
   final workIds = await libr_util.workIdsIn(db.csvSource);
   await db.transaction(() async {
-    await refill(db, operations, workIds);
+    await refill(db, [...importOperations, ...derivationOperations], workIds);
     // Better plans:
     await db.customStatement('ANALYZE;');
     // Rollback on invariant violation
