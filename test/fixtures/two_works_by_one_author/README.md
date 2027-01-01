@@ -8,6 +8,9 @@ These files come from the producer (python-latin-sources-processor), at commit `
 
 The producer has two small invented works in `tests/library/fixtures/two_works_by_one_author`. The script runs the producer's own code for combining works over them, one at a time: first `carmina_prima`, then `carmina_altera` added to it.
 
+Each work's own files, copied from the producer unchanged, are in `carmina_prima` and `carmina_altera`.
+In those the two works give their author different ids, and the combined files keep the first one.
+
 The other files come from this repository's `assets/preprocessed_data`. The script copies only the rows that the two works need, without changing them:
 
 - `morphological_details.csv` (30 rows): the analyses of the works' words, whatever their capital letters.
