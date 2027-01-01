@@ -147,4 +147,42 @@ final class DbConnectionProvider
   }
 }
 
-String _$dbConnectionHash() => r'9b0cec2aa4c3fb021b29c60faea9d1d690559b71';
+String _$dbConnectionHash() => r'fc6d088fadb9c59a562e23a3580b01908be0c9d4';
+
+/// The database file with the installed library
+
+@ProviderFor(libraryFile)
+final libraryFileProvider = LibraryFileProvider._();
+
+/// The database file with the installed library
+
+final class LibraryFileProvider
+    extends $FunctionalProvider<AsyncValue<File>, File, FutureOr<File>>
+    with $FutureModifier<File>, $FutureProvider<File> {
+  /// The database file with the installed library
+  LibraryFileProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'libraryFileProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$libraryFileHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<File> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<File> create(Ref ref) {
+    return libraryFile(ref);
+  }
+}
+
+String _$libraryFileHash() => r'3fb4b5abfc2c060ca114ded0e5f3ab7865e33d34';
