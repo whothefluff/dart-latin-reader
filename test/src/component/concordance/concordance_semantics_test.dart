@@ -471,7 +471,7 @@ void main() {
       100,
       _neither,
     ).invoke();
-    expect(page.hits.single.workId, otherWork);
+    expect(page!.hits.single.workId, otherWork);
     expect(page.hits.single.firstIdx, 4);
     expect(page.hits.single.reference, '1.1');
   });
@@ -493,7 +493,7 @@ void main() {
         100,
         search,
       ).invoke();
-      return page.hits.map((hit) => hit.firstIdx).toList();
+      return page!.hits.map((hit) => hit.firstIdx).toList();
     }
 
     expect(await found(const FormCriterion('iam'), _neither), [1]);
@@ -516,7 +516,7 @@ void main() {
         100,
         _uFindsV,
       ).invoke();
-      return page.hits.map((hit) => hit.firstIdx).toList();
+      return page!.hits.map((hit) => hit.firstIdx).toList();
     }
 
     expect(await found(const FormCriterion('voluit', exactCase: true)), [0, 1]);
@@ -538,7 +538,7 @@ void main() {
       _iFindsJ,
     ).invoke();
 
-    expect(page.hits.map((hit) => hit.firstIdx), [0]);
+    expect(page!.hits.map((hit) => hit.firstIdx), [0]);
   });
 
   test('an apostrophe is part of a word, and _ and % are no wildcards', () async {

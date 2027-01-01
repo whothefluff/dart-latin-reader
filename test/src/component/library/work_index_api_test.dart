@@ -13,10 +13,12 @@ WorkIndexEntry _entry(
   String editionLabel = '1',
   String? title,
   String? numeralWordIndexes,
+  String node = 'book',
+  String? parent,
 }) => WorkIndexEntry.fromSql(
   workId: 'fables',
-  node: 'book',
-  parent: null,
+  node: node,
+  parent: parent,
   depth: 0,
   typ: typ,
   cnt: cnt,
@@ -96,6 +98,66 @@ void main() {
     test('a letter or an oration is labelled with its TEI n', () {
       expect(_entry(SubdivisionType.letter, editionLabel: '11A').typeLabel, 'Letter 11A');
       expect(_entry(SubdivisionType.oration, editionLabel: '14').typeLabel, 'Oration 14');
+    });
+  });
+
+  group('WorkIndex.entryAt', () {
+    final firstPoem = _entry(SubdivisionType.poem, node: 'book 1, poem 1', parent: 'book 1');
+    final firstPoemOfBook2 = _entry(SubdivisionType.poem, node: 'book 2, poem 1', parent: 'book 2');
+    final firstLetter = _entry(SubdivisionType.letter, node: 'book 2, letter 1', parent: 'book 2');
+    final titledPoem = _entry(
+      SubdivisionType.poem,
+      node: 'book 2, poem 2',
+      parent: 'book 2',
+      editionLabel: '2',
+      title: 'Lupus et agnus.',
+    );
+    final index = WorkIndex([
+      _entry(SubdivisionType.book, node: 'book 1'),
+      firstPoem,
+      _entry(SubdivisionType.book, node: 'book 2', editionLabel: '2'),
+      firstPoemOfBook2,
+      firstLetter,
+      titledPoem,
+    ]);
+
+    test('a subdivision is found by the types, labels and titles from the root down', () {
+      final entries = [firstPoem, firstPoemOfBook2, firstLetter, titledPoem];
+
+      expect(entries.map((entry) => index.entryAt(index.citationOf(entry))), entries);
+    });
+
+    test('a subdivision with another title is another one', () {
+      final withAnotherPoem = WorkIndex([
+        _entry(SubdivisionType.book, node: 'book 2', editionLabel: '2'),
+        _entry(
+          SubdivisionType.poem,
+          node: 'book 2, poem 2',
+          parent: 'book 2',
+          editionLabel: '2',
+          title: 'Vulpes et uva.',
+        ),
+      ]);
+
+      expect(withAnotherPoem.entryAt(index.citationOf(titledPoem)), isNull);
+    });
+
+    test('a subdivision under another title is another one', () {
+      final withAnotherBook = WorkIndex([
+        _entry(SubdivisionType.book, node: 'book 2', editionLabel: '2', title: 'Fabulae novae'),
+        firstPoemOfBook2,
+      ]);
+
+      expect(withAnotherBook.entryAt(index.citationOf(firstPoemOfBook2)), isNull);
+    });
+
+    test('of two subdivisions with one citation, neither is the certain one', () {
+      final withTwoAlike = WorkIndex([
+        ...index.entries,
+        _entry(SubdivisionType.poem, node: 'another poem 1', parent: 'book 1'),
+      ]);
+
+      expect(withTwoAlike.entryAt(index.citationOf(firstPoem)), isNull);
     });
   });
 
