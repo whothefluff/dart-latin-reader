@@ -23,6 +23,16 @@ Step 2 is for local builds. Those apps already have a `data.db` from an earlier 
 
 Builds from GitHub don't need it: they get a new `data.db` whenever the data changes.
 
+A new work changes `tool/core_editions.txt` too, which has the CTS URN of each work's edition.
+The database build fails without it.
+No work can leave that list, and GitHub's database job checks it with `tool/core_works_test.dart`.
+Why: the app has no other source of that work for a user's library after a change of the import.
+Another edition of a work can take the place of the earlier one.
+The first pull request with one also has to put the earlier edition's id into the bundle's `EditionIds`,
+before the new edition's own.
+Why: the reading places of a work are under its first id there, and builds from before that table recorded no id.
+The check reads the whole history, so a work withdrawn within its pull request has to leave the branch's commits too.
+
 If the producer changed the columns of its CSV files, or how it combines several works, also update the test files in `test/fixtures/two_works_by_one_author/`. Its README explains how. New data alone, such as a new work, doesn't need it.
 
 ## Changing DB schema
@@ -35,7 +45,25 @@ Local builds refill data but never change the tables in an existing `data.db`. D
 - **macOS:** delete `~/Library/Containers/com.magnetys.latinReader/Data/Library/Caches/com.magnetys.latinReader/data.db`.
 
 Your settings and your reading places live elsewhere, so they survive the deletion.
-Builds from GitHub need nothing.
+Builds from GitHub need nothing:
+they compare their schema with the library's at each launch (see [Updating](#updating)).
+
+## Changing the population code
+
+The code that fills the tables is in the `db_util.dart` of each branch under `lib/src/component/`.
+When the same CSVs give other rows after your change, add 1 to a version in `lib/src/external/population_version.dart`:
+
+- **`importVersion`** for the rows of the texts, the morphology and the dictionary.
+- **`derivationVersion`** for all others, such as those of the frequency and concordance tables.
+
+Without it an installed library keeps its old rows, since its schema is still the same.
+
+`population_version_test.dart` has a digest for each of the two,
+and fails at each change of a statement, of a view behind it or of a value that goes into the tables.
+Raise the version if the rows change, and put the new digest into the test in any case.
+A comment or the layout changes nothing there.
+Its files have a value in every column of the CSVs, and a second test checks that.
+Give a new kind of row an example there too.
 
 ## Navigation golden tests
 
@@ -56,6 +84,15 @@ For an intentional change, run the same command with `--update-goldens`, and rev
 Run them on a desktop or a device: `flutter test integration_test -d linux` (or `windows`, `macos`, an emulator's id). They use the database your build uses, like the app: the local `data.db`, filled from the CSVs on its first launch (slow). They run with settings of their own, set in the test, so yours are neither read nor changed.
 
 GitHub runs them on Linux with the run's database, as **Integration tests**.
+Outside main it runs them twice more, like two builds from main in a row,
+since only those keep their library in `library.db` and update it.
+Each of the two has a made-up revision, `--dart-define=LIBRARY_REVISION=1` and then `2`.
+A revision brings one more test: it waits until the library has that revision,
+and then leaves it in the header of `library.db`, in its `application_id`.
+With `--dart-define=EARLIER_LIBRARY_REVISION=<n>` too, the test first looks there for the number of an earlier run,
+0 in a new library.
+So GitHub's second run finds the 1 of its first, and a new library in place of the first one's would have a 0 there.
+Without that define the test looks for no number, and passes again over the same library.
 
 ## Getting the app from GitHub
 
@@ -83,24 +120,49 @@ Each `data.db` is the exact file packaged inside that build, for opening in an S
 
 **Installing over the old build is enough.
 No uninstall needed**, not even when the data or the DB schema changed.
-Every build from GitHub carries its own `data.db`:
-on its first launch it copies it to `bundled-data-<SHA-256>.db` in the app's data folder
-and deletes the previous build's copy.
 Your settings and your reading places survive the update.
+
+A build from main keeps one library, `library.db`, in the app's data folder:
+
+- **At its first launch** the library is a copy of the build's own `data.db`.
+- **After an update** the app opens the same library, and takes the newer data of its `data.db` in the background.
+  What is older than the library's stays out, and so does a removed work.
+- **Only one running instance has the library**, and a second one shows an error until the end of the first.
+- **After a change of the DB schema, of `importVersion` or of `derivationVersion`**,
+  the first launch makes a new library beside the old one, and puts it in its place at the end.
+  It has the works of the build's `data.db`, and any other or later one out of the old library.
+  Only a change of the import makes the old library's rows useless there.
+  If the new library then can't have every work of the old one, the old one stays in its place,
+  and the app shows an error.
+
+Each build from main has a number for this, its library revision: the number of commits on main.
+A branch or a fork has none, so its build uses a copy of its own `data.db`, `bundled-data-<SHA-256>.db`,
+and never touches `library.db`.
+The next launch of another build deletes that copy.
+
 After a change in a work's text, its places can be some words off, or hundreds after a rework of the whole text.
+The same goes for another edition of the work.
+A place past the end of a shorter text opens at the last verse or sentence.
+A concordance search in a part of a work finds that part in the new text by its number in the edition and its title,
+and by those of the divisions over it.
+Without a certain match the app asks for another pick.
+Without any title there the search follows the numbers alone, after a renumbering too:
+a search in poem 10 then goes through the new poem 10, even with another poem behind that number.
 
 - **Android preview:** install the new APK over the old one.
 - **Windows and Linux:** delete the old `latin_reader` folder and extract the new one in its place. Extracting on top also works, but can leave behind files the new build no longer has.
 - **macOS:** replace `latin_reader.app` with the new one, and run the `xattr` command again.
 - **iOS:** sign and install the new IPA the same way; it installs over the old app.
 
-The installed copy, `bundled-data-<SHA-256>.db`, is in:
+`library.db` and `bundled-data-<SHA-256>.db` are in:
 
 - **Windows:** `%APPDATA%\com.magnetys\latin_reader\`
 - **Linux:** `~/.local/share/com.magnetys.latin_reader/`
 - **macOS:** `~/Library/Containers/com.magnetys.latinReader/Data/Library/Application Support/com.magnetys.latinReader/`
 
-Desktop builds from GitHub (preview or branch) share that folder, so launching a different one swaps in its own copy.
+Desktop builds from GitHub (preview or branch) share that folder.
+An older build from main works with the library of a newer one too, unless its import is another:
+then it shows an error, and the library stays as it is for the newer build.
 
 ### Contributors
 
