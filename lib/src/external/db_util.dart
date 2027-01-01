@@ -93,14 +93,15 @@ Future<void> populateDatabaseFromCsv(AppDb db) async {
     await db.customStatement('ANALYZE;');
     // Rollback on invariant violation
     log.info(() => 'Running integrity checks');
-    await _runOracles(db, workIds);
+    await checkIntegrity(db, workIds);
     log.info(() => 'Integrity checks passed');
   });
 }
 
 typedef _Result = ({DbOracle oracle, int violations, String sample});
 
-Future<void> _runOracles(AppDb db, List<String> workIds) async {
+/// Throws a [DbIntegrityError] when the rows of the works in [workIds] break an invariant.
+Future<void> checkIntegrity(AppDb db, List<String> workIds) async {
   const oracles = <DbOracle>[
     ...libr_util.oracles,
     ...dict_util.oracles,

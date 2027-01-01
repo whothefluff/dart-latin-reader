@@ -14,8 +14,13 @@ import 'semivowel_orthography.dart';
 import 'subdivision_type.dart';
 
 /// Returns the ids of the works in the files of [csvSource].
-Future<List<String>> workIdsIn(CsvSource csvSource) async {
-  final csvData = await csvSource.loadString('works.csv');
+Future<List<String>> workIdsIn(CsvSource csvSource) => _idsIn(csvSource, 'works.csv');
+
+/// Returns the ids of the authors in the files of [csvSource].
+Future<List<String>> authorIdsIn(CsvSource csvSource) => _idsIn(csvSource, 'authors.csv');
+
+Future<List<String>> _idsIn(CsvSource csvSource, String fileName) async {
+  final csvData = await csvSource.loadString(fileName);
   final rows = const CsvParser.withEveryCellAsText().convert(csvData);
   return rows.skip(1).map((row) => row[0].toString()).toList();
 }
@@ -375,5 +380,31 @@ final operations = [
     },
   ),
 ];
+
+/// Deletes the authors with an id in [authorIds], and leaves their works.
+Future<void> deleteAuthors(AppDb db, List<String> authorIds) async {
+  await (db.delete(
+    db.authorAbbreviations,
+  )..where((abbreviation) => abbreviation.authorId.isInValues(authorIds))).go();
+  await (db.delete(db.authors)..where((author) => author.id.isInValues(authorIds))).go();
+}
+
+/// Deletes the authors without an installed work.
+Future<void> deleteAuthorsWithoutAWork(AppDb db) async {
+  await db.customStatement('''
+    DELETE FROM AuthorAbbreviations
+        WHERE authorId NOT IN ( SELECT authorId FROM AuthorsAndWorks )
+  ''');
+  await db.customStatement('''
+    DELETE FROM Authors
+        WHERE id NOT IN ( SELECT authorId FROM AuthorsAndWorks )
+  ''');
+}
+
+/// Deletes the macronizations that `ResolveMacronizations` has read already.
+Future<void> emptyStagingTables(AppDb db) async {
+  await db.delete(db.unambiguousMacronizations).go();
+  await db.delete(db.workMacronizations).go();
+}
 
 const List<DbOracle> oracles = [];

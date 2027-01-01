@@ -25,6 +25,7 @@ final operations = [
                     ON Details.form = Candidate.form
                        AND Details.item = Candidate.item
                 WHERE Candidate.workId IN ( $populatedWorkIds )
+            ON CONFLICT DO NOTHING -- of a word that other works have too
       ''',
         [jsonEncode(workIds)],
       );
@@ -54,6 +55,10 @@ final operations = [
                 INNER JOIN MorphologicalDetailInflections AS Infl
                     ON Infl.form = Details.form
                        AND Infl.item = Details.item
+                WHERE NOT EXISTS ( SELECT 1 -- of a word that other works have too
+                                       FROM ConcordanceDetailInflections AS Present
+                                       WHERE Present.form = Details.form
+                                             AND Present.item = Details.item )
       ''');
     },
   ),
@@ -71,6 +76,7 @@ final operations = [
                    inflection
                 FROM "dictionary.ResolvedLnsRefs"
                 WHERE dictionaryRef IN ( SELECT dictionaryRef FROM ConcordanceDetails )
+            ON CONFLICT DO NOTHING -- of a word that other works have too
       ''');
     },
   ),
@@ -166,11 +172,40 @@ final operations = [
                    spelling
                 FROM Spellings
                 WHERE spelling GLOB '*[jvJV]*'
+            ON CONFLICT DO NOTHING -- of a word that other works have too
       ''',
         [jsonEncode(workIds)],
       );
     },
   ),
 ];
+
+/// Deletes the analyses, entries and spellings of words outside every work.
+Future<void> deleteRowsOfAbsentWords(AppDb db, {required List<String> installedWorkIds}) async {
+  await db.customStatement('''
+    DELETE FROM ConcordanceDetails
+        WHERE NOT EXISTS ( SELECT 1
+                               FROM ConcordanceCountableWordCandidateAnalyses AS Candidate
+                               WHERE Candidate.form = ConcordanceDetails.form
+                                     AND Candidate.item = ConcordanceDetails.item )
+  ''');
+  await db.customStatement('''
+    DELETE FROM ConcordanceDetailInflections
+        WHERE NOT EXISTS ( SELECT 1
+                               FROM ConcordanceDetails AS Details
+                               WHERE Details.form = ConcordanceDetailInflections.form
+                                     AND Details.item = ConcordanceDetailInflections.item )
+  ''');
+  await db.customStatement('''
+    DELETE FROM ConcordanceResolvedLnsRefs
+        WHERE dictionaryRef NOT IN ( SELECT dictionaryRef FROM ConcordanceDetails )
+  ''');
+  // No index leads from a macronized spelling to its tokens, so these are filled again whole
+  final spellings = operations.singleWhere(
+    (operation) => operation.id == 'ConcordanceSpellingsWithSemivowels',
+  );
+  await spellings.delete(db);
+  await spellings.insert(db, installedWorkIds);
+}
 
 const List<DbOracle> oracles = [];
