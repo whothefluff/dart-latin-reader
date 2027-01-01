@@ -9,6 +9,9 @@ on:
       data-version:
         required: true
         type: string
+      library-revision:
+        required: true
+        type: string
 
 jobs:
   build:
@@ -42,8 +45,10 @@ jobs:
         id: build
         env:
           DATABASE_SHA256: ${{ inputs.database-sha256 }}
+          LIBRARY_REVISION: ${{ inputs.library-revision }}
         run: |
-          flutter build macos --release --dart-define=BUNDLED_DATABASE_ID="$DATABASE_SHA256"
+          flutter build macos --release --dart-define=BUNDLED_DATABASE_ID="$DATABASE_SHA256" \
+            --dart-define=LIBRARY_REVISION="$LIBRARY_REVISION"
           printf 'built-at=%s\n' "$(date -u '+%Y-%m-%d %H:%M:%S UTC')" >> "$GITHUB_OUTPUT"
 
       - name: Verify packaged database and absence of CSVs

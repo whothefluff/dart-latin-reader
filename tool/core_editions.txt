@@ -1,0 +1,4 @@
+urn:cts:latinLit:phi0975.phi001.perseus-lat2
+urn:cts:latinLit:phi0472.phi001.perseus-lat2
+urn:cts:latinLit:phi0448.phi001.perseus-lat2
+urn:cts:latinLit:phi0119.phi001.perseus-lat2

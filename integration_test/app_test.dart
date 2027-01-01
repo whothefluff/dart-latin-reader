@@ -13,6 +13,7 @@ import 'package:latin_reader/src/component/settings/general_settings_api.dart';
 import 'package:latin_reader/src/component/settings/library_settings_api.dart';
 import 'package:latin_reader/src/component/settings/reader_settings_api.dart';
 import 'package:latin_reader/src/core/semivowel_search.dart';
+import 'package:latin_reader/src/external/database.dart';
 import 'package:latin_reader/src/external/provider_ext.dart';
 import 'package:latin_reader/src/external/provider_failure_logger.dart';
 import 'package:latin_reader/src/external/settings.dart';
@@ -101,6 +102,18 @@ const _byLemma = FrequencyFilterSettings(
 
 const _pagesOf25 = ConcordanceSettings(pageSize: 25);
 
+// Only the builds from main have one
+// ignore: do_not_use_environment
+const _libraryRevision = int.fromEnvironment('LIBRARY_REVISION');
+
+// 0 for a new library
+// ignore: do_not_use_environment
+const _revisionOfTheEarlierRun = int.fromEnvironment('EARLIER_LIBRARY_REVISION');
+
+// A run without an earlier revision takes a library with any mark
+// ignore: do_not_use_environment
+const _looksForTheEarlierRun = bool.hasEnvironment('EARLIER_LIBRARY_REVISION');
+
 /// The longest a page may take to load, long enough for a first launch that fills the database
 /// from the CSVs.
 const _loadTimeout = Duration(minutes: 10);
@@ -124,6 +137,27 @@ void main() {
       log.onRecord.where((record) => record.level >= Level.SEVERE).listen(_severeLogs.add).cancel,
     );
   });
+
+  // In the first place, since a second launch before its end would start the same update again
+  testWidgets('a build from main brings the library of the earlier one up to its own revision', (
+    tester,
+  ) async {
+    await _launch(tester);
+
+    final deadline = DateTime.now().add(_loadTimeout);
+    while (await _revisionOfTheLibrary(tester) < _libraryRevision &&
+        _severeLogs.isEmpty &&
+        DateTime.now().isBefore(deadline)) {
+      await tester.pump(_frameInterval);
+    }
+
+    expect(_severeLogs.map(_describe), isEmpty, reason: 'Severe log records during the update');
+    expect(await _revisionOfTheLibrary(tester), _libraryRevision);
+    if (_looksForTheEarlierRun) {
+      expect(await _markOfTheLibrary(tester), _revisionOfTheEarlierRun);
+    }
+    await _markTheLibrary(tester, _libraryRevision);
+  }, skip: _libraryRevision == 0);
 
   testWidgets('the first work opens at its first page', (tester) async {
     await _launch(tester);
@@ -184,6 +218,24 @@ void main() {
     await _openTab(tester, Icons.manage_search);
     await _load(tester, ConcordancePage);
   });
+}
+
+Future<int> _revisionOfTheLibrary(WidgetTester tester) async {
+  final db = await tester.container().read(dbProvider.future);
+  final versions = await db.select(db.libraryVersions).getSingle();
+  return versions.bundleRevision;
+}
+
+/// Returns the number in the header of the library's file, 0 in a new one.
+Future<int> _markOfTheLibrary(WidgetTester tester) async {
+  final db = await tester.container().read(dbProvider.future);
+  final header = await db.customSelect('PRAGMA application_id').getSingle();
+  return header.read<int>('application_id');
+}
+
+Future<void> _markTheLibrary(WidgetTester tester, int mark) async {
+  final db = await tester.container().read(dbProvider.future);
+  await db.customStatement('PRAGMA application_id = $mark');
 }
 
 /// Launches the app as `main` does, with the settings above.

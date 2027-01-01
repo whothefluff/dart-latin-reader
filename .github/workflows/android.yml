@@ -9,6 +9,9 @@ on:
       data-version:
         required: true
         type: string
+      library-revision:
+        required: true
+        type: string
     secrets:
       ANDROID_TEST_KEYSTORE_BASE64:
         required: false
@@ -71,10 +74,12 @@ jobs:
         env:
           ANDROID_TEST_KEYSTORE_PASSWORD: ${{ github.event_name != 'pull_request' && secrets.ANDROID_TEST_KEYSTORE_PASSWORD || '' }}
           DATABASE_SHA256: ${{ inputs.database-sha256 }}
+          LIBRARY_REVISION: ${{ inputs.library-revision }}
         run: |
           flutter build apk --release \
             --build-number="$GITHUB_RUN_NUMBER" \
-            --dart-define=BUNDLED_DATABASE_ID="$DATABASE_SHA256"
+            --dart-define=BUNDLED_DATABASE_ID="$DATABASE_SHA256" \
+            --dart-define=LIBRARY_REVISION="$LIBRARY_REVISION"
           printf 'built-at=%s\n' "$(date -u '+%Y-%m-%d %H:%M:%S UTC')" >> "$GITHUB_OUTPUT"
 
       - name: Verify packaged database and absence of CSVs

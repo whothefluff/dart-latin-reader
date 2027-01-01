@@ -68,10 +68,25 @@ jobs:
     outputs:
       sha256: ${{ steps.describe.outputs.sha256 }}
       data-version: ${{ steps.describe.outputs.data-version }}
+      library-revision: ${{ steps.revision.outputs.library-revision }}
 
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # For the library's revision and for the works of every earlier bundle
+
+      # Only the commits on main have an order, and a fork's main has another one.
+      # A tag on one of them has its commit's revision.
+      - name: Count the commits of the library's revision
+        id: revision
+        run: |
+          main="$(git rev-parse --verify origin/main)"
+          revision=0
+          if [ "$GITHUB_REPOSITORY" = 'whothefluff/dart-latin-reader' ] && git merge-base --is-ancestor HEAD "$main"; then
+            revision="$(git rev-list --count HEAD)"
+          fi
+          printf 'library-revision=%s\n' "$revision" | tee -a "$GITHUB_OUTPUT"
 
       - name: Set up Flutter
         uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
@@ -84,8 +99,15 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Check that no work has left the bundle
+        run: flutter test tool/core_works_test.dart --reporter expanded
+
       - name: Generate and validate database
-        run: flutter test tool/build_database_test.dart --reporter expanded --timeout none
+        env:
+          LIBRARY_REVISION: ${{ steps.revision.outputs.library-revision }}
+        run: |
+          flutter test tool/build_database_test.dart --reporter expanded --timeout none \
+            --dart-define=LIBRARY_REVISION="$LIBRARY_REVISION"
 
       - name: Check the concordance on the database
         run: flutter test tool/concordance_corpus_test.dart --reporter expanded --timeout none
@@ -183,10 +205,31 @@ jobs:
       - name: Run integration tests
         env:
           DATABASE_SHA256: ${{ needs.database.outputs.sha256 }}
+          LIBRARY_REVISION: ${{ needs.database.outputs.library-revision }}
         run: |
           xvfb-run --auto-servernum --server-args="-screen 0 1280x1024x24" \
             flutter test integration_test -d linux \
-            --dart-define=BUNDLED_DATABASE_ID="$DATABASE_SHA256"
+            --dart-define=BUNDLED_DATABASE_ID="$DATABASE_SHA256" \
+            --dart-define=LIBRARY_REVISION="$LIBRARY_REVISION"
+
+      # A build outside main has no revision, so without this one the builds from main
+      # would have their first launch, and their first update of a library, after the merge
+      - name: Run integration tests like two builds from main
+        if: needs.database.outputs.library-revision == '0'
+        run: |
+          for revision in 1 2; do
+            git restore assets/preprocessed_data
+            flutter test tool/build_database_test.dart --reporter expanded --timeout none \
+              --dart-define=LIBRARY_REVISION="$revision"
+            cp build/generated_database/data.db assets/preprocessed_data/data.db
+            rm assets/preprocessed_data/*.csv
+            sha256="$(sha256sum assets/preprocessed_data/data.db | cut -d ' ' -f 1)"
+            xvfb-run --auto-servernum --server-args="-screen 0 1280x1024x24" \
+              flutter test integration_test -d linux \
+              --dart-define=BUNDLED_DATABASE_ID="$sha256" \
+              --dart-define=LIBRARY_REVISION="$revision" \
+              --dart-define=EARLIER_LIBRARY_REVISION="$((revision - 1))"
+          done
 
   # Each platform needs the checks too, because its publish job must wait for them,
   # and the generated code, which usually ends before them, so that stale generated files waste no build minutes
@@ -199,6 +242,7 @@ jobs:
     with:
       database-sha256: ${{ needs.database.outputs.sha256 }}
       data-version: ${{ needs.database.outputs.data-version }}
+      library-revision: ${{ needs.database.outputs.library-revision }}
     secrets:
       ANDROID_TEST_KEYSTORE_BASE64: ${{ secrets.ANDROID_TEST_KEYSTORE_BASE64 }}
       ANDROID_TEST_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_TEST_KEYSTORE_PASSWORD }}
@@ -212,6 +256,7 @@ jobs:
     with:
       database-sha256: ${{ needs.database.outputs.sha256 }}
       data-version: ${{ needs.database.outputs.data-version }}
+      library-revision: ${{ needs.database.outputs.library-revision }}
 
   linux:
     name: Linux
@@ -222,6 +267,7 @@ jobs:
     with:
       database-sha256: ${{ needs.database.outputs.sha256 }}
       data-version: ${{ needs.database.outputs.data-version }}
+      library-revision: ${{ needs.database.outputs.library-revision }}
 
   macos:
     name: macOS
@@ -232,6 +278,7 @@ jobs:
     with:
       database-sha256: ${{ needs.database.outputs.sha256 }}
       data-version: ${{ needs.database.outputs.data-version }}
+      library-revision: ${{ needs.database.outputs.library-revision }}
 
   ios:
     name: iOS
@@ -242,3 +289,4 @@ jobs:
     with:
       database-sha256: ${{ needs.database.outputs.sha256 }}
       data-version: ${{ needs.database.outputs.data-version }}
+      library-revision: ${{ needs.database.outputs.library-revision }}
