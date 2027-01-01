@@ -21,17 +21,25 @@ typedef _TableInfo = TableInfo<Table, Object?>;
 /// Takes what is new in the database file [release] into the library, in one transaction.
 ///
 /// A work that the user removed stays away.
-Future<void> takeRelease(AppDb db, File release) async {
+Future<void> takeRelease(AppDb db, File release) =>
+    // One revision of the catalogue can have a text for this format and another for an earlier one
+    _take(db, release, otherTextsFrom: '>=');
+
+/// Takes what [earlierLibrary] alone has, or has in a later revision, like [takeRelease].
+Future<void> takeTheRestOf(AppDb db, File earlierLibrary) =>
+    _take(db, earlierLibrary, otherTextsFrom: '>');
+
+/// Takes what is later in [file], and other texts of a revision [otherTextsFrom] the library's.
+Future<void> _take(AppDb db, File file, {required String otherTextsFrom}) async {
   // With them on, each replaced analysis would go through the tokens of the whole library
   await db.customStatement('PRAGMA foreign_keys = OFF;');
-  await db.customStatement('ATTACH ? AS incoming;', [release.path]);
+  await db.customStatement('ATTACH ? AS incoming;', [file.path]);
   try {
     await db.transaction(() async {
       final laterWorkIds = await _incomingWorkIds(db, revision: '>');
-      // One revision of the catalogue can have a text for this format and another for an earlier one
       final workIdsWithAnotherText = await _workIdsWithAnotherText(
         db,
-        await _incomingWorkIds(db, revision: '>='),
+        await _incomingWorkIds(db, revision: otherTextsFrom),
       );
       final takenWorkIds = {...laterWorkIds, ...workIdsWithAnotherText}.toList();
       await _replaceTexts(db, workIdsWithAnotherText);
@@ -170,6 +178,14 @@ Future<({bool hasOtherRows, List<String> workIdsWithOtherAnalyses})> _replaceRef
   }
   return (hasOtherRows: hasOtherRows, workIdsWithOtherAnalyses: workIds);
 }
+
+/// Returns the tables whose rows a library can take from another one with the same import.
+List<TableInfo<Table, Object?>> importedTablesOf(AppDb db) => [
+  db.authors,
+  db.authorAbbreviations,
+  ...libr_util.textTablesOf(db),
+  ..._referenceTablesOf(db),
+];
 
 /// Returns the tables of the morphology and the dictionary, each before the ones that point at it.
 List<_TableInfo> _referenceTablesOf(AppDb db) => [

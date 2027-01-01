@@ -41,7 +41,7 @@ void main() {
   });
 
   test('a release from files brings the rows of a full build from them', () async {
-    await writeRelease(release, referenceData: _referenceData, works: [_prima, _altera]);
+    await writeRelease(release, (referenceData: _referenceData, works: [_prima, _altera]));
 
     await takeRelease(earlierLibrary, release);
 
@@ -52,8 +52,20 @@ void main() {
     expect((versions.bundleRevision, versions.referenceDataRevision), (1, _revision));
   });
 
+  test('a release from files of two revisions has the later rows of their author', () async {
+    final WorkFiles laterPrima = (
+      edition: editionOfCarminaPrima.inRevision(5),
+      files: const FilesWithALaterFictor(filesOfCarminaPrima),
+    );
+    await writeRelease(release, (referenceData: null, works: [laterPrima, _altera]));
+
+    await takeRelease(earlierLibrary, release);
+
+    await expectALaterFictor(earlierLibrary);
+  });
+
   test('a release without reference data leaves the one of the library', () async {
-    await writeRelease(release, referenceData: null, works: [_altera]);
+    await writeRelease(release, (referenceData: null, works: [_altera]));
 
     await takeRelease(earlierLibrary, release);
 

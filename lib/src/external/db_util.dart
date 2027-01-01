@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:flutter/services.dart' show rootBundle;
@@ -54,6 +55,13 @@ void setUpLibraryConnection(Database db) {
   db
     ..execute('PRAGMA journal_mode = WAL;')
     ..execute('PRAGMA synchronous = FULL;'); // a commit survives a loss of power
+}
+
+/// Opens the library in [file] for reads alone.
+Database openToRead(File file) {
+  final db = sqlite3.open(file.path, mode: OpenMode.readOnly);
+  waitForOtherConnections(db);
+  return db;
 }
 
 /// Lets each later statement of [db] wait for the lock of another connection, up to five seconds.

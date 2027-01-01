@@ -88,6 +88,22 @@ void main() {
     expect(database.select('PRAGMA busy_timeout').single.values.single, 5000);
   });
 
+  test('waits for another connection before a read alone too', () {
+    final directory = Directory.systemTemp.createTempSync('latin_reader_database_');
+    addTearDown(() => directory.deleteSync(recursive: true));
+    final file = File(p.join(directory.path, 'data.db'));
+    _openUntilTheEnd(file.path).execute('CREATE TABLE WorkContents( idx INTEGER )');
+
+    final database = util.openToRead(file);
+    addTearDown(database.close);
+
+    expect(database.select('PRAGMA busy_timeout').single.values.single, 5000);
+    expect(
+      () => database.execute('INSERT INTO WorkContents VALUES ( 0 )'),
+      throwsA(isA<SqliteException>()),
+    );
+  });
+
   test('opens beside another client with the file in WAL mode', () async {
     final directory = Directory.systemTemp.createTempSync('latin_reader_database_');
     addTearDown(() => directory.deleteSync(recursive: true));

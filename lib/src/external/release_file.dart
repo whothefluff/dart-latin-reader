@@ -16,12 +16,12 @@ typedef ReferenceData = ({int revision, CsvSource files});
 /// The files of a work, with the canonical ids of its authors.
 typedef WorkFiles = ({WorkEdition edition, CsvSource files});
 
-/// Writes a release with [referenceData], if any, and the texts of [works] into the new [file].
-Future<void> writeRelease(
-  File file, {
-  required ReferenceData? referenceData,
-  required List<WorkFiles> works,
-}) async {
+/// The files of a release, which can come without reference data.
+typedef ReleaseFiles = ({ReferenceData? referenceData, List<WorkFiles> works});
+
+/// Writes a release from [files] into the new [file].
+Future<void> writeRelease(File file, ReleaseFiles files) async {
+  final (:referenceData, :works) = files;
   await _write(file, referenceData?.files, (release) async {
     if (referenceData != null) {
       await fill(release, [...morp_util.referenceOperations, ...dict_util.operations], const []);
