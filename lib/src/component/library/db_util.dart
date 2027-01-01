@@ -445,6 +445,17 @@ Future<void> recordRemoval(AppDb db, String workId) => db.customStatement(
   [workId],
 );
 
+/// Returns the tables with the texts of the works, each before the ones that point at it.
+List<TableInfo<Table, Object?>> textTablesOf(AppDb db) => [
+  db.works,
+  db.workAbbreviations,
+  db.workContents,
+  db.workContentSubdivisions,
+  db.workContentSupplementary,
+  db.workContentRomanDays,
+  db.authorsAndWorks,
+];
+
 /// Deletes the macronizations that `ResolveMacronizations` has read already.
 Future<void> emptyStagingTables(AppDb db) async {
   await db.delete(db.unambiguousMacronizations).go();

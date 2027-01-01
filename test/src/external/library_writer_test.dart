@@ -9,8 +9,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/app_config.dart';
 import 'package:latin_reader/src/component/library/authors_api.dart';
 import 'package:latin_reader/src/component/library/catalog_api.dart';
+import 'package:latin_reader/src/component/morph_analysis/morphological_details_api.dart';
 import 'package:latin_reader/src/external/database.dart';
 import 'package:latin_reader/src/external/db_util.dart' as util;
+import 'package:latin_reader/src/external/library_changes.dart';
 import 'package:latin_reader/src/external/library_writer.dart';
 import 'package:latin_reader/src/external/provider_ext.dart';
 import 'package:path/path.dart' as p;
@@ -31,6 +33,12 @@ ProviderContainer _launchOver(File file) => ProviderContainer.test(
 Future<List<String>> _shownWorks(ProviderContainer container) async {
   final catalog = await container.read(libraryCatalogProvider.future);
   return catalog.authors.expand((author) => author.works).map((work) => work.name).toList();
+}
+
+Future<List<String>> _shownPartsOfSpeech(ProviderContainer container, String form) async {
+  final keys = await container.read(morphologicalAnalysisKeysProvider(form).future);
+  final analyses = await container.read(morphologicalAnalysesProvider(keys).future);
+  return analyses.map((analysis) => analysis.partOfSpeech).toList();
 }
 
 /// Fails each checkpoint like a disk without room, and tells [_checkpoints] about it.
@@ -84,7 +92,13 @@ void main() {
     final directory = Directory.systemTemp.createTempSync('latin_reader_library_');
     addTearDown(() => directory.deleteSync(recursive: true));
     library = File(p.join(directory.path, 'data.db'));
-    final db = await openPopulated(ReferenceFilesAnd(filesOfCarminaPrima), file: library);
+    final db = await openPopulated(EarlierReferenceFilesAnd(filesOfCarminaPrima), file: library);
+    await recordRevisions(
+      db,
+      bundleRevision: 1,
+      referenceDataRevision: 1,
+      editions: [editionOfCarminaPrima],
+    );
     await db.close();
   });
 
@@ -116,6 +130,38 @@ void main() {
     expect(_journalOf(library).lengthSync(), 0);
     expect(container.read(libraryCommitsProvider), 1);
     expect(await _shownWorks(container), ['Carmina Altera', 'Carmina Prima']);
+  });
+
+  test('shows the new work and the other analysis of a release from the commit on, while an open '
+      'read holds up the checkpoint', () async {
+    final release = File(p.join(library.parent.path, 'release.db'));
+    final db = await openPopulated(const TwoWorksCsvFiles(), file: release);
+    await recordRevisions(
+      db,
+      bundleRevision: 2,
+      referenceDataRevision: 2,
+      editions: [editionOfCarminaPrima, editionOfCarminaAltera],
+    );
+    await db.close();
+    final container = _launchOver(library);
+    expect(await _shownWorks(container), ['Carmina Prima']);
+    expect(await _shownPartsOfSpeech(container, 'et'), ['adverb']);
+    final reader = _beginRead(library);
+    final writer = await container.read(libraryWriterProvider.future);
+    final commit = Completer<void>();
+    container.listen(libraryCommitsProvider, (_, _) => commit.complete());
+
+    final change = writer.takeRelease(release);
+    await commit.future;
+
+    expect(await _shownWorks(container), ['Carmina Altera', 'Carmina Prima']);
+    expect(await _shownPartsOfSpeech(container, 'et'), ['conjunction']);
+
+    await change;
+
+    expect(_journalOf(library).lengthSync(), greaterThan(0));
+
+    _endRead(reader);
   });
 
   test("gives two works' author one id", () async {

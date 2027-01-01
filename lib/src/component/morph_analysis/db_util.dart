@@ -247,6 +247,14 @@ final workOperations = [
   ),
 ];
 
+/// Selects the works with a word whose candidate analyses can be those of a form in `ChangedForms`.
+const worksWithAChangedForm = '''
+  SELECT DISTINCT workId
+      FROM WorkContents
+      WHERE LOWER( lookupForm ) IN ( SELECT LOWER( form ) FROM ChangedForms ) -- a name or a common word
+            OR '-' || enclitic IN ( SELECT form FROM ChangedForms )
+''';
+
 Expression<T> replace<T extends Object>(Expression<T> val, Expression<T> sub, Expression<T> wit) =>
     FunctionCallExpression<T>('REPLACE', [val, sub, wit]);
 

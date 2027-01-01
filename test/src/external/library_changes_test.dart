@@ -5,30 +5,6 @@ import 'package:latin_reader/src/external/library_changes.dart';
 
 import 'two_works_fixture.dart';
 
-/// Returns each table's rows in an order of their own.
-///
-/// The macronizations of an import have no use after it, `DataVersion` has a date,
-/// and a full build has no editions.
-Future<Map<String, List<String>>> _rowsByTable(AppDb db) async {
-  final tables = db.allTables.map((table) => table.actualTableName).toSet().difference({
-    'UnambiguousMacronizations',
-    'WorkMacronizations',
-    'DataVersion',
-    'InstalledEditions',
-    'RemovedWorks',
-    'EditionIds',
-    'LibraryVersions',
-  });
-  return Map.fromEntries(
-    await Future.wait(
-      tables.map((table) async {
-        final rows = await db.customSelect('SELECT * FROM "$table"').get();
-        return MapEntry(table, rows.map((row) => '${row.data}').toList()..sort());
-      }),
-    ),
-  );
-}
-
 extension on Map<String, List<String>> {
   //
   /// The tables that a removal takes the work's rows from.
@@ -64,7 +40,7 @@ void main() {
   Future<Map<String, List<String>>> rowsOfAFullBuildFrom(util.CsvSource csvSource) async {
     final fullBuild = await openPopulated(csvSource);
     addTearDown(fullBuild.close);
-    return await _rowsByTable(fullBuild);
+    return await rowsByTable(fullBuild);
   }
 
   group('installWorks', () {
@@ -72,14 +48,14 @@ void main() {
       await installCarminaPrima();
       await installCarminaAltera();
 
-      expect(await _rowsByTable(db), await rowsOfAFullBuildFrom(const TwoWorksCsvFiles()));
+      expect(await rowsByTable(db), await rowsOfAFullBuildFrom(const TwoWorksCsvFiles()));
     });
 
     test('gives the rows of the full build, in the opposite order', () async {
       await installCarminaAltera();
       await installCarminaPrima();
 
-      expect(await _rowsByTable(db), await rowsOfAFullBuildFrom(const TwoWorksCsvFiles()));
+      expect(await rowsByTable(db), await rowsOfAFullBuildFrom(const TwoWorksCsvFiles()));
     });
 
     test('records the edition of each work', () async {
@@ -110,20 +86,20 @@ void main() {
 
     test('leaves the library whole after a failure', () async {
       await installCarminaPrima();
-      final before = await _rowsByTable(db);
+      final before = await rowsByTable(db);
 
       await expectLater(installCarminaPrima(), throwsException);
 
-      expect(await _rowsByTable(db), before);
+      expect(await rowsByTable(db), before);
     });
 
     test('takes no files of another work', () async {
-      final before = await _rowsByTable(db);
+      final before = await rowsByTable(db);
       files.work = filesOfCarminaAlteraByFictor;
 
       await expectLater(installWorks(db, [editionOfCarminaPrima]), throwsStateError);
 
-      expect(await _rowsByTable(db), before);
+      expect(await rowsByTable(db), before);
     });
   });
 
@@ -137,14 +113,14 @@ void main() {
       await removeWork(db, carminaPrima);
 
       final fullBuild = await rowsOfAFullBuildFrom(ReferenceFilesAnd(filesOfCarminaAlteraByFictor));
-      expect((await _rowsByTable(db)).withoutLemmaCounts, fullBuild.withoutLemmaCounts);
+      expect((await rowsByTable(db)).withoutLemmaCounts, fullBuild.withoutLemmaCounts);
     });
 
     test('leaves the rows of a full build without the second work', () async {
       await removeWork(db, carminaAltera);
 
       final fullBuild = await rowsOfAFullBuildFrom(ReferenceFilesAnd(filesOfCarminaPrima));
-      expect((await _rowsByTable(db)).withoutLemmaCounts, fullBuild.withoutLemmaCounts);
+      expect((await rowsByTable(db)).withoutLemmaCounts, fullBuild.withoutLemmaCounts);
     });
 
     test('leaves the rows of a library without works after the last one', () async {
@@ -152,7 +128,7 @@ void main() {
       await removeWork(db, carminaAltera);
 
       final fullBuild = await rowsOfAFullBuildFrom(ReferenceFilesAnd(null));
-      expect((await _rowsByTable(db)).withoutLemmaCounts, fullBuild.withoutLemmaCounts);
+      expect((await rowsByTable(db)).withoutLemmaCounts, fullBuild.withoutLemmaCounts);
     });
 
     test('records the work, until its next install', () async {
@@ -168,11 +144,11 @@ void main() {
     });
 
     test('leaves the lemma counts of every work', () async {
-      final before = await _rowsByTable(db);
+      final before = await rowsByTable(db);
 
       await removeWork(db, carminaPrima);
 
-      expect((await _rowsByTable(db))['ScopedLemmaFreq'], before['ScopedLemmaFreq']);
+      expect((await rowsByTable(db))['ScopedLemmaFreq'], before['ScopedLemmaFreq']);
     });
 
     test('makes room for new lemma counts of the same work', () async {
@@ -184,14 +160,14 @@ void main() {
 
       await installCarminaPrima();
 
-      expect(await _rowsByTable(db), await rowsOfAFullBuildFrom(const TwoWorksCsvFiles()));
+      expect(await rowsByTable(db), await rowsOfAFullBuildFrom(const TwoWorksCsvFiles()));
     });
 
     test('makes room for the same work again', () async {
       await removeWork(db, carminaPrima);
       await installCarminaPrima();
 
-      expect(await _rowsByTable(db), await rowsOfAFullBuildFrom(const TwoWorksCsvFiles()));
+      expect(await rowsByTable(db), await rowsOfAFullBuildFrom(const TwoWorksCsvFiles()));
     });
   });
 
@@ -199,18 +175,18 @@ void main() {
     final filesOfTheFullBuild = ReferenceFilesAnd(const TwoWorksCsvFiles());
     final fullBuild = await openPopulated(filesOfTheFullBuild);
     addTearDown(fullBuild.close);
-    final before = await _rowsByTable(fullBuild);
+    final before = await rowsByTable(fullBuild);
 
     await removeWork(fullBuild, carminaPrima);
 
     final withoutTheWork = await rowsOfAFullBuildFrom(
       ReferenceFilesAnd(filesOfCarminaAlteraByFictor),
     );
-    expect((await _rowsByTable(fullBuild)).withoutLemmaCounts, withoutTheWork.withoutLemmaCounts);
+    expect((await rowsByTable(fullBuild)).withoutLemmaCounts, withoutTheWork.withoutLemmaCounts);
 
     filesOfTheFullBuild.work = filesOfCarminaPrima;
     await installWorks(fullBuild, [editionOfCarminaPrima]);
 
-    expect(await _rowsByTable(fullBuild), before);
+    expect(await rowsByTable(fullBuild), before);
   });
 }

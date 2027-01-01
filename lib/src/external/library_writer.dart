@@ -11,6 +11,7 @@ import '../component/library/work_edition.dart';
 import 'database.dart';
 import 'db_util.dart';
 import 'library_changes.dart';
+import 'library_release.dart' as library_release;
 
 part 'library_writer.g.dart';
 
@@ -43,6 +44,10 @@ class LibraryWriter(
     (db) => installWorks(db, editions),
     _FilesWithCanonicalAuthorIds(files, canonicalAuthorIds),
   );
+
+  /// Takes what is newer in the database file [release].
+  Future<void> takeRelease(File release) =>
+      _commit((db) => library_release.takeRelease(db, release), const _NoFiles());
 
   Future<void> remove(String workId) => _commit((db) => removeWork(db, workId), const _NoFiles());
 
