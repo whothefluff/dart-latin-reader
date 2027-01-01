@@ -14,6 +14,7 @@ import '../../../../logger.dart';
 import '../../../component/library/printed_numeral.dart';
 import '../../../component/library/proper_noun_state.dart';
 import '../../../component/library/reading_places_api.dart';
+import '../../../component/library/reading_start_api.dart';
 import '../../../component/library/semivowel_orthography.dart';
 import '../../../component/library/subdivision_type.dart';
 import '../../../component/library/work_contents_api.dart';
@@ -121,7 +122,7 @@ class TextPageState() extends ConsumerState<TextPage> with RestorationMixin {
           skipLoadingOnReload: true, // keep the page and its selection
           data: (work) {
             _lastIndex = work.lastIndex;
-            return _contents(work.editionSemivowelOrthography);
+            return _fromIndex > work.lastIndex ? _contentsFromTheLastVerse(work) : _contents(work);
           },
           loading: showLoading,
           error: showError(ref, workDetailsProvider(widget.workId)),
@@ -130,11 +131,26 @@ class TextPageState() extends ConsumerState<TextPage> with RestorationMixin {
     );
   }
 
-  Widget _contents(SemivowelOrthography editionSemivowelOrthography) {
+  /// Moves a page that a cut of the edition has left past the end of the text.
+  Widget _contentsFromTheLastVerse(WorkDetails work) {
+    final lastVerseStart = readingStartProvider(widget.workId, work.lastIndex);
+    return ref
+        .watch(lastVerseStart)
+        .when(
+          data: (start) {
+            _restartAt(start);
+            return _contents(work);
+          },
+          loading: showLoading,
+          error: showError(ref, lastVerseStart),
+        );
+  }
+
+  Widget _contents(WorkDetails work) {
     final segmentsProvider = ref.watch(workContentsProvider(widget.workId, _fromIndex, _toIndex));
     return segmentsProvider.when(
       skipLoadingOnReload: true, // keep the page and its selection
-      data: (segments) => _withFrequencies(segments, editionSemivowelOrthography),
+      data: (segments) => _withFrequencies(segments, work.editionSemivowelOrthography),
       loading: showLoading,
       error: showError(ref, workContentsProvider(widget.workId, _fromIndex, _toIndex)),
     );
