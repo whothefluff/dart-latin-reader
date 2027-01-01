@@ -11,6 +11,7 @@ import 'package:latin_reader/src/component/library/catalog_api.dart';
 import 'package:latin_reader/src/component/library/subdivision_type.dart';
 import 'package:latin_reader/src/component/library/work_index_api.dart';
 import 'package:latin_reader/src/component/settings/concordance_settings_api.dart';
+import 'package:latin_reader/src/component/word_frequency/library_selection_api.dart';
 import 'package:latin_reader/src/core/value_list.dart';
 import 'package:latin_reader/src/external/provider_ext.dart';
 import 'package:latin_reader/src/ui/page/concordance/common.dart' show partLabel;
@@ -75,6 +76,7 @@ Future<void> _pumpEditor(
   ConcordanceQuery? initial,
   ValueChanged<ConcordanceQuery> onSearch, {
   List<CatalogWork> works = const [],
+  Map<String, String> installedIdsByEarlierId = const {},
   Future<WorkIndex> Function() readIndexOfCarmina = _readIndexOfCarmina,
 }) async {
   await tester.pumpWidget(
@@ -85,6 +87,7 @@ Future<void> _pumpEditor(
           (_) async => LibraryCatalog(
             authors: UnmodifiableListView([]),
             anonymousWorks: UnmodifiableListView(works),
+            installedIdsByEarlierId: installedIdsByEarlierId,
           ),
         ),
         workIndexProvider(_carmina.id).overrideWith((_) => readIndexOfCarmina()),
@@ -133,6 +136,11 @@ Finder get _numberDropdown => find.byKey(const ValueKey(GrammarFeature.number));
 Finder get _choiceOfAny => find.byKey(const ValueKey<String?>(null));
 
 Finder get _choiceOfAnyDistance => find.byKey(const ValueKey<int?>(null));
+
+Finder get _worksButton => find.byIcon(Icons.filter_alt_outlined);
+
+Finder get _doneButtonOfTheDialog =>
+    find.descendant(of: find.byType(Dialog), matching: find.byType(FilledButton));
 
 Finder get _partButton => find.byIcon(workIndexIcon);
 
@@ -342,6 +350,43 @@ void main() {
 
     expect(find.text(partLabel(poem)), findsOneWidget);
     expect(_canSearch(tester), isTrue);
+  });
+
+  testWidgets('a picked work and its part are still picked in another edition', (tester) async {
+    ConcordanceQuery? searched;
+    const earlierId = 'an earlier edition of Carmina';
+    final poem = _indexOfCarmina.entries.last;
+    final query = ConcordanceQuery(
+      slots: const [FormCriterion('bona')],
+      selection: LibrarySelection(const {
+        null: {earlierId},
+      }),
+      part: WorkPart(
+        workId: earlierId,
+        citation: _indexOfCarmina.citationOf(poem),
+        labelWhenPicked: 'the label of the pick',
+      ),
+    );
+    await _pumpEditor(
+      tester,
+      query,
+      (edited) => searched = edited,
+      works: const [
+        _carmina,
+        CatalogWork(id: 'fabulae', name: 'Fabulae'),
+      ],
+      installedIdsByEarlierId: {earlierId: _carmina.id},
+    );
+    expect(find.text(partLabel(poem)), findsOneWidget);
+
+    await tester.tap(_worksButton);
+    await tester.pumpAndSettle();
+    await tester.tap(_doneButtonOfTheDialog);
+    await tester.pumpAndSettle();
+    await _tapSearch(tester);
+
+    expect(searched?.selection.allWorkIds, {_carmina.id});
+    expect(searched?.part, query.part);
   });
 
   testWidgets('a search waits for the lookup of its part, by Enter too', (tester) async {

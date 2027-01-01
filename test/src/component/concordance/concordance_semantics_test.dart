@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/component/concordance/concordance_api.dart';
 import 'package:latin_reader/src/component/concordance/concordance_parameters.dart';
@@ -474,6 +475,40 @@ void main() {
     expect(page!.hits.single.workId, otherWork);
     expect(page.hits.single.firstIdx, 4);
     expect(page.hits.single.reference, '1.1');
+  });
+
+  test('a selection from before a change of the library searches its own works alone', () async {
+    const earlierId = '00000000-0000-0000-0000-000000000009';
+    await token(db, 0, 'rosa');
+    await token(db, 4, 'rosa', workId: otherWork);
+    await populateConcordanceTables(db);
+    final library = catalog.LibraryCatalog(
+      authors: UnmodifiableListView(const []),
+      anonymousWorks: UnmodifiableListView(const [
+        catalog.CatalogWork(id: work, name: work),
+        catalog.CatalogWork(id: otherWork, name: otherWork),
+      ]),
+      installedIdsByEarlierId: const {earlierId: otherWork},
+    );
+    Future<Iterable<String>> worksFoundIn(String selectedWork) async {
+      final page = await GetConcordanceHitsUseCase(
+        repository,
+        ConcordanceQuery(
+          slots: const [FormCriterion('rosa')],
+          selection: LibrarySelection({
+            null: {selectedWork},
+          }),
+        ),
+        library,
+        0,
+        100,
+        _neither,
+      ).invoke();
+      return page!.hits.map((hit) => hit.workId);
+    }
+
+    expect(await worksFoundIn(earlierId), [otherWork]);
+    expect(await worksFoundIn('a work outside the library'), isEmpty);
   });
 
   test('a typed i also finds j as the settings say, and a typed j only finds j', () async {

@@ -37,6 +37,7 @@ const chipSizedButtonStyle = ButtonStyle(
 class const ReadingPlaceButtons({
   super.key,
   required final String workId,
+  required final String permanentWorkId,
   required final int lastIndex,
   required final ReadingPlaces places,
 }) extends ConsumerWidget {
@@ -83,6 +84,7 @@ class const ReadingPlaceButtons({
 
   _PlaceButton _onlyButton(int start) => _PlaceButton(
     workId: workId,
+    permanentWorkId: permanentWorkId,
     place: .onlyPlace,
     start: start,
     isMain: true,
@@ -91,6 +93,7 @@ class const ReadingPlaceButtons({
 
   _PlaceButton _lastVisitButton(int start, {required bool isMain}) => _PlaceButton(
     workId: workId,
+    permanentWorkId: permanentWorkId,
     place: .lastVisit,
     start: start,
     isMain: isMain,
@@ -99,6 +102,7 @@ class const ReadingPlaceButtons({
 
   _PlaceButton _progressButton(int start, {required bool isMain}) => _PlaceButton(
     workId: workId,
+    permanentWorkId: permanentWorkId,
     place: .progress,
     start: start,
     isMain: isMain,
@@ -175,6 +179,7 @@ class const PlaceButtonsWithLabelsToFit({
 
 class const _PlaceButton({
   required final String workId,
+  required final String permanentWorkId,
   required final _Place place,
   required final int start,
   required final bool isMain,
@@ -208,7 +213,7 @@ class const _PlaceButton({
   }
 
   Future<void> _forgetOnceConfirmed(BuildContext context, WidgetRef ref) async {
-    final notifier = ref.read(readingPlacesProvider(workId).notifier);
+    final notifier = ref.read(readingPlacesProvider(permanentWorkId).notifier);
     final isConfirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(

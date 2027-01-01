@@ -22,5 +22,14 @@ void main() {
       expect(works.singleWhere((work) => work.id == fables).abbreviations, isEmpty);
       expect(works.singleWhere((work) => work.id == anonymous).abbreviations, isEmpty);
     });
+
+    test('the id of an earlier edition leads to the installed one', () async {
+      final db = await smallLibrary();
+      await recordTheEditionsOfFables(db);
+
+      final catalog = await _catalog(db);
+
+      expect([earlierFables, fables, duties].map(catalog.toInstalledId), [fables, fables, duties]);
+    });
   });
 }

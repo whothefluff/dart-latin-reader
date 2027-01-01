@@ -55,19 +55,22 @@ _Division _orationOfOneSection(String editionLabel, String title) => _Division(
   ],
 );
 
-/// Returns a library whose [work] is a book of [poems].
-Future<AppDb> _bookOf(List<_Division> poems) => _workOf([
-  _Division('BOOK', editionLabel: '1', divisions: poems),
-]);
+/// Returns a library whose [workId] is a book of [poems].
+Future<AppDb> _bookOf(List<_Division> poems, {String workId = work}) => _workOf(
+  [
+    _Division('BOOK', editionLabel: '1', divisions: poems),
+  ],
+  workId: workId,
+);
 
-/// Returns a library whose [work] has [divisions].
-Future<AppDb> _workOf(List<_Division> divisions) async {
+/// Returns a library whose [workId] has [divisions].
+Future<AppDb> _workOf(List<_Division> divisions, {String workId = work}) async {
   final db = FixtureDb();
   addTearDown(db.close);
   await seedCatalog(db);
   final words = divisions.expand((division) => division.words);
-  await Future.wait(words.mapIndexed((idx, word) => token(db, idx, word)));
-  await _addDivisions(db, divisions);
+  await Future.wait(words.mapIndexed((idx, word) => token(db, idx, word, workId: workId)));
+  await _addDivisions(db, workId, divisions);
   await populateConcordanceTables(db);
   return db;
 }
@@ -77,6 +80,7 @@ Future<AppDb> _workOf(List<_Division> divisions) async {
 /// A node comes from its place in the work, whatever is there, like the producer's.
 Future<void> _addDivisions(
   AppDb db,
+  String workId,
   List<_Division> divisions, {
   String placeOfTheParent = '',
   int start = 0,
@@ -90,7 +94,7 @@ Future<void> _addDivisions(
           VALUES ( unhex( ?, '-' ), ?, ?, ?, '', ?, ?, ?, ? )
       ''',
       [
-        work,
+        workId,
         _nodeAt(place),
         division.typ,
         position,
@@ -106,15 +110,41 @@ Future<void> _addDivisions(
         INSERT INTO WorkContentSubdivisions( workId, node, typ, cnt, name, parent, fromIndex, toIndex, editionLabel )
             VALUES ( unhex( ?1, '-' ), randomblob( 16 ), 'TITL', 0, ?2, ?3, ?4, ?4, NULL )
         ''',
-        [work, division.title, _nodeAt(place), fromIndex],
+        [workId, division.title, _nodeAt(place), fromIndex],
       );
     }
-    await _addDivisions(db, division.divisions, placeOfTheParent: place, start: fromIndex);
+    await _addDivisions(
+      db,
+      workId,
+      division.divisions,
+      placeOfTheParent: place,
+      start: fromIndex,
+    );
   }),
 );
 
 Uint8List _nodeAt(String place) =>
     const UuidConverter().toSql('00000000-0000-0000-0000-${place.padLeft(12, '0')}');
+
+/// Makes [otherWork] in [db] a later edition of [work].
+Future<void> _replaceTheEdition(AppDb db) async {
+  await db.customStatement("DELETE FROM Works WHERE id = unhex( ?, '-' )", [work]);
+  await db.customStatement(
+    '''
+    INSERT INTO InstalledEditions( workId, workUrn, editionUrn, revision )
+        VALUES ( unhex( ?, '-' ), 'urn:cts:latinLit:phi0000.phi001', 'urn:cts:latinLit:phi0000.phi001.perseus-lat2', 2 )
+    ''',
+    [otherWork],
+  );
+  await db.customStatement(
+    '''
+    INSERT INTO EditionIds( id, workUrn )
+        VALUES ( unhex( ?, '-' ), 'urn:cts:latinLit:phi0000.phi001' ),
+               ( unhex( ?, '-' ), 'urn:cts:latinLit:phi0000.phi001' )
+    ''',
+    [work, otherWork],
+  );
+}
 
 ProviderContainer _appOver(AppDb db) => ProviderContainer.test(
   overrides: [
@@ -155,6 +185,18 @@ void main() {
       final after = await _bookOf(const [_poem10WithoutItsLastVerse, _poem10a]);
 
       expect(await _found(before, await _searchForRoma(before, editionLabel: '10')), [3]);
+      expect(await _found(after, await _searchForRoma(before, editionLabel: '10')), [3]);
+      expect(await _found(after, await _searchForRoma(before, editionLabel: '10a')), [4]);
+    });
+
+    test('finds that part alone in another edition with a shorter poem', () async {
+      final before = await _bookOf(const [_poem10, _poem10a]);
+      final after = await _bookOf(
+        const [_poem10WithoutItsLastVerse, _poem10a],
+        workId: otherWork,
+      );
+      await _replaceTheEdition(after);
+
       expect(await _found(after, await _searchForRoma(before, editionLabel: '10')), [3]);
       expect(await _found(after, await _searchForRoma(before, editionLabel: '10a')), [4]);
     });
@@ -203,6 +245,20 @@ void main() {
       ]);
 
       expect(await _found(before, await _searchForRoma(before, editionLabel: '1')), [0]);
+      expect(await _found(after, await _searchForRoma(before, editionLabel: '1')), isNull);
+    });
+
+    test('waits for another pick after such a renumbering in another edition', () async {
+      final before = await _workOf([_orationOfOneSection('1', 'Philippica')]);
+      final after = await _workOf(
+        [
+          _orationOfOneSection('1', 'Pro Caelio'),
+          _orationOfOneSection('2', 'Philippica'),
+        ],
+        workId: otherWork,
+      );
+      await _replaceTheEdition(after);
+
       expect(await _found(after, await _searchForRoma(before, editionLabel: '1')), isNull);
     });
 

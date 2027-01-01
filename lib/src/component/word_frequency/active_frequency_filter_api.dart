@@ -23,8 +23,9 @@ Future<FrequencyFilter> activeFrequencyFilter(Ref ref) async {
   final offset = ref.watch(frequencyOffsetProvider);
   final catalog = await ref.watch(libraryCatalogProvider.future);
   final settings = await ref.watch(frequencyFilterSettingsProvider.future);
+  final selectedWorkIds = selection.reconciledWith(catalog).allWorkIds;
   // Sort and deduplicate work IDs so selection order does not affect filter equality
-  final workIds = (selection.isEmpty ? catalog.allWorkIds : selection.allWorkIds).toSet().toList()
+  final workIds = (selection.isEmpty ? catalog.allWorkIds : selectedWorkIds).toSet().toList()
     ..sort();
   return FrequencyFilter(
     workIds: WorkIds(workIds),

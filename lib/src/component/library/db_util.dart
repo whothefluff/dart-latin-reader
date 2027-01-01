@@ -403,26 +403,36 @@ Future<void> deleteAuthorsWithoutAWork(AppDb db) async {
 }
 
 /// Records [editions] beside their works, and none of those works as removed any more.
-Future<void> recordEditions(AppDb db, List<WorkEdition> editions) => db.batch(
-  (b) => b
-    ..insertAll(
-      db.installedEditions,
-      editions.map(
-        (edition) => InstalledEditionsCompanion(
-          workId: Value(edition.workId),
-          workUrn: Value(edition.workUrn),
-          editionUrn: Value(edition.urn),
-          zipSha256: Value(edition.zipSha256),
-          revision: Value(edition.revision),
+Future<void> recordEditions(AppDb db, List<WorkEdition> editions) async {
+  await db.batch(
+    (b) => b
+      ..insertAll(
+        db.installedEditions,
+        editions.map(
+          (edition) => InstalledEditionsCompanion(
+            workId: Value(edition.workId),
+            workUrn: Value(edition.workUrn),
+            editionUrn: Value(edition.urn),
+            zipSha256: Value(edition.zipSha256),
+            revision: Value(edition.revision),
+          ),
         ),
+        mode: InsertMode.insertOrRollback,
+      )
+      ..deleteWhere(
+        db.removedWorks,
+        (removed) => removed.workUrn.isIn(editions.map((edition) => edition.workUrn)),
       ),
-      mode: InsertMode.insertOrRollback,
-    )
-    ..deleteWhere(
-      db.removedWorks,
-      (removed) => removed.workUrn.isIn(editions.map((edition) => edition.workUrn)),
-    ),
-);
+  );
+  await recordEditionIds(db);
+}
+
+/// Records the ids of the installed editions, each after the earlier ones of its work.
+Future<void> recordEditionIds(AppDb db) => db.customStatement('''
+    INSERT OR IGNORE INTO main.EditionIds( id, workUrn )
+        SELECT workId, workUrn
+            FROM main.InstalledEditions
+  ''');
 
 /// Records that the user removed the work with the id [workId].
 Future<void> recordRemoval(AppDb db, String workId) => db.customStatement(

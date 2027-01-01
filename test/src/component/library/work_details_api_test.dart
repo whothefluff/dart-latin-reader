@@ -34,5 +34,11 @@ void main() {
         ),
       );
     });
+
+    test('a work without the URN of its edition has one id', () async {
+      final work = await _details(await poems84To88(), fables);
+
+      expect((work.id, work.permanentId), (fables, fables));
+    });
   });
 }

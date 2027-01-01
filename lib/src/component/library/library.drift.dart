@@ -3217,6 +3217,174 @@ typedef $RemovedWorksProcessedTableManager =
       i1.RemovedWork,
       i0.PrefetchHooks Function()
     >;
+typedef $EditionIdsCreateCompanionBuilder = i1.EditionIdsCompanion Function({
+  i0.Value<int> ordinal,
+  required String id,
+  required String workUrn,
+});
+typedef $EditionIdsUpdateCompanionBuilder = i1.EditionIdsCompanion Function({
+  i0.Value<int> ordinal,
+  i0.Value<String> id,
+  i0.Value<String> workUrn,
+});
+
+class $EditionIdsFilterComposer
+    extends i0.Composer<i0.GeneratedDatabase, i1.EditionIds> {
+  $EditionIdsFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  i0.ColumnFilters<int> get ordinal => $composableBuilder(
+    column: $table.ordinal,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List> get id =>
+      $composableBuilder(
+        column: $table.id,
+        builder: (column) => i0.ColumnWithTypeConverterFilters(column),
+      );
+
+  i0.ColumnFilters<String> get workUrn => $composableBuilder(
+    column: $table.workUrn,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+}
+
+class $EditionIdsOrderingComposer
+    extends i0.Composer<i0.GeneratedDatabase, i1.EditionIds> {
+  $EditionIdsOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  i0.ColumnOrderings<int> get ordinal => $composableBuilder(
+    column: $table.ordinal,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<i2.Uint8List> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<String> get workUrn => $composableBuilder(
+    column: $table.workUrn,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+}
+
+class $EditionIdsAnnotationComposer
+    extends i0.Composer<i0.GeneratedDatabase, i1.EditionIds> {
+  $EditionIdsAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  i0.GeneratedColumn<int> get ordinal =>
+      $composableBuilder(column: $table.ordinal, builder: (column) => column);
+
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  i0.GeneratedColumn<String> get workUrn =>
+      $composableBuilder(column: $table.workUrn, builder: (column) => column);
+}
+
+class $EditionIdsTableManager
+    extends
+        i0.RootTableManager<
+          i0.GeneratedDatabase,
+          i1.EditionIds,
+          i1.EditionId,
+          i1.$EditionIdsFilterComposer,
+          i1.$EditionIdsOrderingComposer,
+          i1.$EditionIdsAnnotationComposer,
+          $EditionIdsCreateCompanionBuilder,
+          $EditionIdsUpdateCompanionBuilder,
+          (
+            i1.EditionId,
+            i0.BaseReferences<
+              i0.GeneratedDatabase,
+              i1.EditionIds,
+              i1.EditionId
+            >,
+          ),
+          i1.EditionId,
+          i0.PrefetchHooks Function()
+        > {
+  $EditionIdsTableManager(i0.GeneratedDatabase db, i1.EditionIds table)
+    : super(
+        i0.TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              i1.$EditionIdsFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              i1.$EditionIdsOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              i1.$EditionIdsAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                i0.Value<int> ordinal = const i0.Value.absent(),
+                i0.Value<String> id = const i0.Value.absent(),
+                i0.Value<String> workUrn = const i0.Value.absent(),
+              }) => i1.EditionIdsCompanion(
+                ordinal: ordinal,
+                id: id,
+                workUrn: workUrn,
+              ),
+          createCompanionCallback:
+              ({
+                i0.Value<int> ordinal = const i0.Value.absent(),
+                required String id,
+                required String workUrn,
+              }) => i1.EditionIdsCompanion.insert(
+                ordinal: ordinal,
+                id: id,
+                workUrn: workUrn,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<i1.EditionIds, i1.EditionId>(table),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.EditionIds,
+                    i1.EditionId
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $EditionIdsProcessedTableManager =
+    i0.ProcessedTableManager<
+      i0.GeneratedDatabase,
+      i1.EditionIds,
+      i1.EditionId,
+      i1.$EditionIdsFilterComposer,
+      i1.$EditionIdsOrderingComposer,
+      i1.$EditionIdsAnnotationComposer,
+      $EditionIdsCreateCompanionBuilder,
+      $EditionIdsUpdateCompanionBuilder,
+      (
+        i1.EditionId,
+        i0.BaseReferences<i0.GeneratedDatabase, i1.EditionIds, i1.EditionId>,
+      ),
+      i1.EditionId,
+      i0.PrefetchHooks Function()
+    >;
 
 class Authors extends i0.Table with i0.TableInfo<Authors, i1.Author> {
   @override
@@ -9092,6 +9260,270 @@ class RemovedWorksCompanion extends i0.UpdateCompanion<i1.RemovedWork> {
   }
 }
 
+class EditionIds extends i0.Table with i0.TableInfo<EditionIds, i1.EditionId> {
+  @override
+  final i0.GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  EditionIds(this.attachedDatabase, [this._alias]);
+  static const i0.VerificationMeta _ordinalMeta = const i0.VerificationMeta(
+    'ordinal',
+  );
+  late final i0.GeneratedColumn<int> ordinal = i0.GeneratedColumn<int>(
+    'ordinal',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL PRIMARY KEY',
+  );
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> id =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'id',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL',
+      ).withConverter<String>(i1.EditionIds.$converterid);
+  static const i0.VerificationMeta _workUrnMeta = const i0.VerificationMeta(
+    'workUrn',
+  );
+  late final i0.GeneratedColumn<String> workUrn = i0.GeneratedColumn<String>(
+    'workUrn',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL',
+  );
+  @override
+  List<i0.GeneratedColumn> get $columns => [ordinal, id, workUrn];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'EditionIds';
+  @override
+  i0.VerificationContext validateIntegrity(
+    i0.Insertable<i1.EditionId> instance, {
+    bool isInserting = false,
+  }) {
+    final context = i0.VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('ordinal')) {
+      context.handle(
+        _ordinalMeta,
+        ordinal.isAcceptableOrUnknown(data['ordinal']!, _ordinalMeta),
+      );
+    }
+    if (data.containsKey('workUrn')) {
+      context.handle(
+        _workUrnMeta,
+        workUrn.isAcceptableOrUnknown(data['workUrn']!, _workUrnMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_workUrnMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<i0.GeneratedColumn> get $primaryKey => {ordinal};
+  @override
+  List<Set<i0.GeneratedColumn>> get uniqueKeys => [
+    {id},
+  ];
+  @override
+  i1.EditionId map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return i1.EditionId(
+      ordinal: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.int,
+        data['${effectivePrefix}ordinal'],
+      )!,
+      id: i1.EditionIds.$converterid.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}id'],
+        )!,
+      ),
+      workUrn: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.string,
+        data['${effectivePrefix}workUrn'],
+      )!,
+    );
+  }
+
+  @override
+  EditionIds createAlias(String alias) {
+    return EditionIds(attachedDatabase, alias);
+  }
+
+  static i0.TypeConverter<String, i2.Uint8List> $converterid =
+      const i3.UuidConverter();
+  @override
+  bool get isStrict => true;
+  @override
+  List<String> get customConstraints => const ['UNIQUE (id)'];
+  @override
+  bool get dontWriteConstraints => true;
+}
+
+class EditionId extends i0.DataClass implements i0.Insertable<i1.EditionId> {
+  final int ordinal;
+
+  ///in the order of the installs
+  final String id;
+  final String workUrn;
+  const EditionId({
+    required this.ordinal,
+    required this.id,
+    required this.workUrn,
+  });
+  @override
+  Map<String, i0.Expression> toColumns(bool nullToAbsent) {
+    final map = <String, i0.Expression>{};
+    map['ordinal'] = i0.Variable<int>(ordinal);
+    {
+      map['id'] = i0.Variable<i2.Uint8List>(
+        i1.EditionIds.$converterid.toSql(id),
+      );
+    }
+    map['workUrn'] = i0.Variable<String>(workUrn);
+    return map;
+  }
+
+  i1.EditionIdsCompanion toCompanion(bool nullToAbsent) {
+    return i1.EditionIdsCompanion(
+      ordinal: i0.Value(ordinal),
+      id: i0.Value(id),
+      workUrn: i0.Value(workUrn),
+    );
+  }
+
+  factory EditionId.fromJson(
+    Map<String, dynamic> json, {
+    i0.ValueSerializer? serializer,
+  }) {
+    serializer ??= i0.driftRuntimeOptions.defaultSerializer;
+    return EditionId(
+      ordinal: serializer.fromJson<int>(json['ordinal']),
+      id: serializer.fromJson<String>(json['id']),
+      workUrn: serializer.fromJson<String>(json['workUrn']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({i0.ValueSerializer? serializer}) {
+    serializer ??= i0.driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'ordinal': serializer.toJson<int>(ordinal),
+      'id': serializer.toJson<String>(id),
+      'workUrn': serializer.toJson<String>(workUrn),
+    };
+  }
+
+  i1.EditionId copyWith({int? ordinal, String? id, String? workUrn}) =>
+      i1.EditionId(
+        ordinal: ordinal ?? this.ordinal,
+        id: id ?? this.id,
+        workUrn: workUrn ?? this.workUrn,
+      );
+  EditionId copyWithCompanion(i1.EditionIdsCompanion data) {
+    return EditionId(
+      ordinal: data.ordinal.present ? data.ordinal.value : this.ordinal,
+      id: data.id.present ? data.id.value : this.id,
+      workUrn: data.workUrn.present ? data.workUrn.value : this.workUrn,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EditionId(')
+          ..write('ordinal: $ordinal, ')
+          ..write('id: $id, ')
+          ..write('workUrn: $workUrn')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(ordinal, id, workUrn);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is i1.EditionId &&
+          other.ordinal == this.ordinal &&
+          other.id == this.id &&
+          other.workUrn == this.workUrn);
+}
+
+class EditionIdsCompanion extends i0.UpdateCompanion<i1.EditionId> {
+  final i0.Value<int> ordinal;
+  final i0.Value<String> id;
+  final i0.Value<String> workUrn;
+  const EditionIdsCompanion({
+    this.ordinal = const i0.Value.absent(),
+    this.id = const i0.Value.absent(),
+    this.workUrn = const i0.Value.absent(),
+  });
+  EditionIdsCompanion.insert({
+    this.ordinal = const i0.Value.absent(),
+    required String id,
+    required String workUrn,
+  }) : id = i0.Value(id),
+       workUrn = i0.Value(workUrn);
+  static i0.Insertable<i1.EditionId> custom({
+    i0.Expression<int>? ordinal,
+    i0.Expression<i2.Uint8List>? id,
+    i0.Expression<String>? workUrn,
+  }) {
+    return i0.RawValuesInsertable({
+      if (ordinal != null) 'ordinal': ordinal,
+      if (id != null) 'id': id,
+      if (workUrn != null) 'workUrn': workUrn,
+    });
+  }
+
+  i1.EditionIdsCompanion copyWith({
+    i0.Value<int>? ordinal,
+    i0.Value<String>? id,
+    i0.Value<String>? workUrn,
+  }) {
+    return i1.EditionIdsCompanion(
+      ordinal: ordinal ?? this.ordinal,
+      id: id ?? this.id,
+      workUrn: workUrn ?? this.workUrn,
+    );
+  }
+
+  @override
+  Map<String, i0.Expression> toColumns(bool nullToAbsent) {
+    final map = <String, i0.Expression>{};
+    if (ordinal.present) {
+      map['ordinal'] = i0.Variable<int>(ordinal.value);
+    }
+    if (id.present) {
+      map['id'] = i0.Variable<i2.Uint8List>(
+        i1.EditionIds.$converterid.toSql(id.value),
+      );
+    }
+    if (workUrn.present) {
+      map['workUrn'] = i0.Variable<String>(workUrn.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EditionIdsCompanion(')
+          ..write('ordinal: $ordinal, ')
+          ..write('id: $id, ')
+          ..write('workUrn: $workUrn')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class LibraryStagingResolvedMacronization extends i0.DataClass {
   final String workId;
   final int idx;
@@ -10021,6 +10453,153 @@ class LibraryAuthorDetails
   };
 }
 
+class LibraryInstalledEditionsByAnyIdData extends i0.DataClass {
+  final String id;
+  final String installedId;
+  final String permanentId;
+  const LibraryInstalledEditionsByAnyIdData({
+    required this.id,
+    required this.installedId,
+    required this.permanentId,
+  });
+  factory LibraryInstalledEditionsByAnyIdData.fromJson(
+    Map<String, dynamic> json, {
+    i0.ValueSerializer? serializer,
+  }) {
+    serializer ??= i0.driftRuntimeOptions.defaultSerializer;
+    return LibraryInstalledEditionsByAnyIdData(
+      id: serializer.fromJson<String>(json['id']),
+      installedId: serializer.fromJson<String>(json['installedId']),
+      permanentId: serializer.fromJson<String>(json['permanentId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({i0.ValueSerializer? serializer}) {
+    serializer ??= i0.driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'installedId': serializer.toJson<String>(installedId),
+      'permanentId': serializer.toJson<String>(permanentId),
+    };
+  }
+
+  i1.LibraryInstalledEditionsByAnyIdData copyWith({
+    String? id,
+    String? installedId,
+    String? permanentId,
+  }) => i1.LibraryInstalledEditionsByAnyIdData(
+    id: id ?? this.id,
+    installedId: installedId ?? this.installedId,
+    permanentId: permanentId ?? this.permanentId,
+  );
+  @override
+  String toString() {
+    return (StringBuffer('LibraryInstalledEditionsByAnyIdData(')
+          ..write('id: $id, ')
+          ..write('installedId: $installedId, ')
+          ..write('permanentId: $permanentId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, installedId, permanentId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is i1.LibraryInstalledEditionsByAnyIdData &&
+          other.id == this.id &&
+          other.installedId == this.installedId &&
+          other.permanentId == this.permanentId);
+}
+
+class LibraryInstalledEditionsByAnyId
+    extends
+        i0.ViewInfo<
+          i1.LibraryInstalledEditionsByAnyId,
+          i1.LibraryInstalledEditionsByAnyIdData
+        >
+    implements i0.HasResultSet {
+  final String? _alias;
+  @override
+  final i0.GeneratedDatabase attachedDatabase;
+  LibraryInstalledEditionsByAnyId(this.attachedDatabase, [this._alias]);
+  @override
+  List<i0.GeneratedColumn> get $columns => [id, installedId, permanentId];
+  @override
+  String get aliasedName => _alias ?? entityName;
+  @override
+  String get entityName => 'library.InstalledEditionsByAnyId';
+  @override
+  Map<i0.SqlDialect, String> get createViewStatements => {
+    i0.SqlDialect.sqlite: 'CREATE VIEW "library.InstalledEditionsByAnyId" AS SELECT EditionIds.id, InstalledEditions.workId AS installedId, FirstEditions.id AS permanentId FROM EditionIds INNER JOIN InstalledEditions ON EditionIds.workUrn = InstalledEditions.workUrn INNER JOIN EditionIds AS FirstEditions ON FirstEditions.ordinal = (SELECT MIN(Aux.ordinal) FROM EditionIds AS Aux WHERE Aux.workUrn = InstalledEditions.workUrn) UNION ALL SELECT id, id AS installedId, id AS permanentId FROM Works WHERE id NOT IN (SELECT workId FROM InstalledEditions)',
+  };
+  @override
+  LibraryInstalledEditionsByAnyId get asDslTable => this;
+  @override
+  i1.LibraryInstalledEditionsByAnyIdData map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return i1.LibraryInstalledEditionsByAnyIdData(
+      id: i1.EditionIds.$converterid.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}id'],
+        )!,
+      ),
+      installedId: i1.InstalledEditions.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}installedId'],
+        )!,
+      ),
+      permanentId: i1.EditionIds.$converterid.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}permanentId'],
+        )!,
+      ),
+    );
+  }
+
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> id =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'id',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+      ).withConverter<String>(i1.EditionIds.$converterid);
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List>
+  installedId = i0.GeneratedColumn<i2.Uint8List>(
+    'installedId',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.blob,
+  ).withConverter<String>(i1.InstalledEditions.$converterworkId);
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List>
+  permanentId = i0.GeneratedColumn<i2.Uint8List>(
+    'permanentId',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.blob,
+  ).withConverter<String>(i1.EditionIds.$converterid);
+  @override
+  LibraryInstalledEditionsByAnyId createAlias(String alias) {
+    return LibraryInstalledEditionsByAnyId(attachedDatabase, alias);
+  }
+
+  @override
+  i0.Query? get query => null;
+  @override
+  Set<String> get readTables => const {
+    'EditionIds',
+    'InstalledEditions',
+    'Works',
+  };
+}
+
 class LibraryWorkDetail extends i0.DataClass {
   final String id;
   final String name;
@@ -10029,6 +10608,7 @@ class LibraryWorkDetail extends i0.DataClass {
   final i4.SemivowelForm uvCapitals;
   final i4.SemivowelForm ijLowercase;
   final i4.SemivowelForm ijCapitals;
+  final String permanentId;
   final int numberOfWords;
   final int lastIndex;
   final String? authorId;
@@ -10041,6 +10621,7 @@ class LibraryWorkDetail extends i0.DataClass {
     required this.uvCapitals,
     required this.ijLowercase,
     required this.ijCapitals,
+    required this.permanentId,
     required this.numberOfWords,
     required this.lastIndex,
     this.authorId,
@@ -10059,6 +10640,7 @@ class LibraryWorkDetail extends i0.DataClass {
       uvCapitals: serializer.fromJson<i4.SemivowelForm>(json['uvCapitals']),
       ijLowercase: serializer.fromJson<i4.SemivowelForm>(json['ijLowercase']),
       ijCapitals: serializer.fromJson<i4.SemivowelForm>(json['ijCapitals']),
+      permanentId: serializer.fromJson<String>(json['permanentId']),
       numberOfWords: serializer.fromJson<int>(json['numberOfWords']),
       lastIndex: serializer.fromJson<int>(json['lastIndex']),
       authorId: serializer.fromJson<String?>(json['authorId']),
@@ -10076,6 +10658,7 @@ class LibraryWorkDetail extends i0.DataClass {
       'uvCapitals': serializer.toJson<i4.SemivowelForm>(uvCapitals),
       'ijLowercase': serializer.toJson<i4.SemivowelForm>(ijLowercase),
       'ijCapitals': serializer.toJson<i4.SemivowelForm>(ijCapitals),
+      'permanentId': serializer.toJson<String>(permanentId),
       'numberOfWords': serializer.toJson<int>(numberOfWords),
       'lastIndex': serializer.toJson<int>(lastIndex),
       'authorId': serializer.toJson<String?>(authorId),
@@ -10091,6 +10674,7 @@ class LibraryWorkDetail extends i0.DataClass {
     i4.SemivowelForm? uvCapitals,
     i4.SemivowelForm? ijLowercase,
     i4.SemivowelForm? ijCapitals,
+    String? permanentId,
     int? numberOfWords,
     int? lastIndex,
     i0.Value<String?> authorId = const i0.Value.absent(),
@@ -10103,6 +10687,7 @@ class LibraryWorkDetail extends i0.DataClass {
     uvCapitals: uvCapitals ?? this.uvCapitals,
     ijLowercase: ijLowercase ?? this.ijLowercase,
     ijCapitals: ijCapitals ?? this.ijCapitals,
+    permanentId: permanentId ?? this.permanentId,
     numberOfWords: numberOfWords ?? this.numberOfWords,
     lastIndex: lastIndex ?? this.lastIndex,
     authorId: authorId.present ? authorId.value : this.authorId,
@@ -10118,6 +10703,7 @@ class LibraryWorkDetail extends i0.DataClass {
           ..write('uvCapitals: $uvCapitals, ')
           ..write('ijLowercase: $ijLowercase, ')
           ..write('ijCapitals: $ijCapitals, ')
+          ..write('permanentId: $permanentId, ')
           ..write('numberOfWords: $numberOfWords, ')
           ..write('lastIndex: $lastIndex, ')
           ..write('authorId: $authorId, ')
@@ -10135,6 +10721,7 @@ class LibraryWorkDetail extends i0.DataClass {
     uvCapitals,
     ijLowercase,
     ijCapitals,
+    permanentId,
     numberOfWords,
     lastIndex,
     authorId,
@@ -10151,6 +10738,7 @@ class LibraryWorkDetail extends i0.DataClass {
           other.uvCapitals == this.uvCapitals &&
           other.ijLowercase == this.ijLowercase &&
           other.ijCapitals == this.ijCapitals &&
+          other.permanentId == this.permanentId &&
           other.numberOfWords == this.numberOfWords &&
           other.lastIndex == this.lastIndex &&
           other.authorId == this.authorId &&
@@ -10173,6 +10761,7 @@ class LibraryWorkDetails
     uvCapitals,
     ijLowercase,
     ijCapitals,
+    permanentId,
     numberOfWords,
     lastIndex,
     authorId,
@@ -10184,7 +10773,7 @@ class LibraryWorkDetails
   String get entityName => 'library.WorkDetails';
   @override
   Map<i0.SqlDialect, String> get createViewStatements => {
-    i0.SqlDialect.sqlite: 'CREATE VIEW "library.WorkDetails" AS WITH Aux AS (SELECT id, name, about, uvLowercase, uvCapitals, ijLowercase, ijCapitals FROM Works), WorksContents AS (SELECT WorkContents.workId, COUNT(*) FILTER (WHERE WorkContents.tokenType <= 3) AS numberOfWords, COALESCE(MAX(WorkContents.idx), -1) AS lastIndex FROM Aux INNER JOIN WorkContents ON Aux.id = WorkContents.workId GROUP BY WorkContents.workId) SELECT Aux.*, WorksContents.numberOfWords, WorksContents.lastIndex, AuthorsAndWorks.authorId, Authors.name AS authorName FROM Aux INNER JOIN WorksContents ON Aux.id = WorksContents.workId LEFT OUTER JOIN AuthorsAndWorks ON Aux.id = AuthorsAndWorks.workId LEFT OUTER JOIN Authors ON AuthorsAndWorks.authorId = Authors.id',
+    i0.SqlDialect.sqlite: 'CREATE VIEW "library.WorkDetails" AS SELECT Works.id, Works.name, Works.about, Works.uvLowercase, Works.uvCapitals, Works.ijLowercase, Works.ijCapitals, Editions.permanentId, COALESCE((SELECT COUNT(*) FROM WorkContents WHERE WorkContents.workId = Works.id AND WorkContents.tokenType <= 3), 0) AS numberOfWords, COALESCE((SELECT MAX(WorkContents.idx) FROM WorkContents WHERE WorkContents.workId = Works.id), -1) AS lastIndex, AuthorsAndWorks.authorId, Authors.name AS authorName FROM Works INNER JOIN "library.InstalledEditionsByAnyId" AS Editions ON Works.id = Editions.id LEFT OUTER JOIN AuthorsAndWorks ON Works.id = AuthorsAndWorks.workId LEFT OUTER JOIN Authors ON AuthorsAndWorks.authorId = Authors.id',
   };
   @override
   LibraryWorkDetails get asDslTable => this;
@@ -10228,6 +10817,12 @@ class LibraryWorkDetails
         attachedDatabase.typeMapping.read(
           i0.DriftSqlType.string,
           data['${effectivePrefix}ijCapitals'],
+        )!,
+      ),
+      permanentId: i1.EditionIds.$converterid.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}permanentId'],
         )!,
       ),
       numberOfWords: attachedDatabase.typeMapping.read(
@@ -10299,6 +10894,13 @@ class LibraryWorkDetails
     false,
     type: i0.DriftSqlType.string,
   ).withConverter<i4.SemivowelForm>(i1.Works.$converterijCapitals);
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List>
+  permanentId = i0.GeneratedColumn<i2.Uint8List>(
+    'permanentId',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.blob,
+  ).withConverter<String>(i1.EditionIds.$converterid);
   late final i0.GeneratedColumn<int> numberOfWords = i0.GeneratedColumn<int>(
     'numberOfWords',
     aliasedName,
@@ -10337,9 +10939,11 @@ class LibraryWorkDetails
   @override
   Set<String> get readTables => const {
     'Works',
-    'WorkContents',
     'AuthorsAndWorks',
     'Authors',
+    'WorkContents',
+    'EditionIds',
+    'InstalledEditions',
   };
 }
 
@@ -11729,19 +12333,46 @@ class LibraryDrift extends i7.ModularAccessor {
     ).asyncMap(this.libraryAuthorDetails.mapFromRow);
   }
 
-  i0.Selectable<i9.WorkDetails> getLibraryWorkDetails(String var1) {
+  i0.Selectable<GetLibraryIdsOfEarlierEditionsResult>
+  getLibraryIdsOfEarlierEditions() {
     return customSelect(
-      'SELECT * FROM "library.WorkDetails" WHERE id = ?1',
-      variables: [i0.Variable<i2.Uint8List>(i1.Works.$converterid.toSql(var1))],
+      'SELECT id, installedId FROM "library.InstalledEditionsByAnyId" WHERE id <> installedId',
+      variables: [],
+      readsFrom: {this.editionIds, this.installedEditions, this.works},
+    ).map(
+      (i0.QueryRow row) => GetLibraryIdsOfEarlierEditionsResult(
+        id: i1.EditionIds.$converterid.fromSql(row.read<i2.Uint8List>('id')),
+        installedId: i1.InstalledEditions.$converterworkId.fromSql(
+          row.read<i2.Uint8List>('installedId'),
+        ),
+      ),
+    );
+  }
+
+  i0.Selectable<i9.WorkDetails> getLibraryWorkDetails({
+    required String idOfAnyEdition,
+  }) {
+    return customSelect(
+      'SELECT * FROM "library.WorkDetails" WHERE id = (SELECT installedId FROM "library.InstalledEditionsByAnyId" WHERE id = ?1)',
+      variables: [
+        i0.Variable<i2.Uint8List>(
+          i1.EditionIds.$converterid.toSql(idOfAnyEdition),
+        ),
+      ],
       readsFrom: {
         this.works,
-        this.workContents,
         this.authorsAndWorks,
         this.authors,
+        this.workContents,
+        this.editionIds,
+        this.installedEditions,
       },
     ).map(
       (i0.QueryRow row) => i9.WorkDetails(
         id: i1.Works.$converterid.fromSql(row.read<i2.Uint8List>('id')),
+        permanentId: i1.EditionIds.$converterid.fromSql(
+          row.read<i2.Uint8List>('permanentId'),
+        ),
         name: row.read<String>('name'),
         about: row.read<String>('about'),
         lastIndex: row.read<int>('lastIndex'),
@@ -11919,6 +12550,17 @@ class LibraryDrift extends i7.ModularAccessor {
   i1.WorkContents get workContents =>
       i7.ReadDatabaseContainer(attachedDatabase)
           .resultSet<i1.WorkContents>('WorkContents');
+  i1.LibraryInstalledEditionsByAnyId get libraryInstalledEditionsByAnyId =>
+      i7.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.LibraryInstalledEditionsByAnyId>(
+            'library.InstalledEditionsByAnyId',
+          );
+  i1.EditionIds get editionIds =>
+      i7.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.EditionIds>('EditionIds');
+  i1.InstalledEditions get installedEditions =>
+      i7.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.InstalledEditions>('InstalledEditions');
   i1.LibraryWorkDetails get libraryWorkDetails =>
       i7.ReadDatabaseContainer(attachedDatabase)
           .resultSet<i1.LibraryWorkDetails>('library.WorkDetails');
@@ -11940,4 +12582,13 @@ class LibraryDrift extends i7.ModularAccessor {
   i1.WorkAbbreviations get workAbbreviations =>
       i7.ReadDatabaseContainer(attachedDatabase)
           .resultSet<i1.WorkAbbreviations>('WorkAbbreviations');
+}
+
+class GetLibraryIdsOfEarlierEditionsResult {
+  final String id;
+  final String installedId;
+  GetLibraryIdsOfEarlierEditionsResult({
+    required this.id,
+    required this.installedId,
+  });
 }

@@ -12,6 +12,9 @@ const fables = '00000000-0000-0000-0000-0000000000b1';
 const duties = '00000000-0000-0000-0000-0000000000b2';
 const anonymous = '00000000-0000-0000-0000-0000000000b3';
 
+/// The id of an edition of [fables] that is no longer in the library.
+const earlierFables = '00000000-0000-0000-0000-0000000000b4';
+
 class _EmptyDb({
   super.csvSource,
 }) extends AppDb {
@@ -64,6 +67,25 @@ Future<AppDb> smallLibrary({util.CsvSource? csvSource}) async {
     [phaedrus, fables, cicero, duties, phaedrus, duties],
   );
   return db;
+}
+
+/// Records [fables] as the edition after [earlierFables].
+Future<void> recordTheEditionsOfFables(AppDb db) async {
+  await db.customStatement(
+    '''
+    INSERT INTO InstalledEditions( workId, workUrn, editionUrn, revision )
+        VALUES ( unhex( ?, '-' ), 'urn:cts:latinLit:phi0975.phi001', 'urn:cts:latinLit:phi0975.phi001.perseus-lat2', 2 )
+    ''',
+    [fables],
+  );
+  await db.customStatement(
+    '''
+    INSERT INTO EditionIds( id, workUrn )
+        VALUES ( unhex( ?, '-' ), 'urn:cts:latinLit:phi0975.phi001' ),
+               ( unhex( ?, '-' ), 'urn:cts:latinLit:phi0975.phi001' )
+    ''',
+    [earlierFables, fables],
+  );
 }
 
 /// The verses of Catullus's poems 84 to 88, by their references.

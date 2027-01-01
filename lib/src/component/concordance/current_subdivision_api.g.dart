@@ -69,7 +69,7 @@ final class CurrentSubdivisionProvider
 }
 
 String _$currentSubdivisionHash() =>
-    r'f7de29cbe1c5e3a55e2485d37821df7fe39ff3a7';
+    r'9fddc9057acca3a2beccd5b731906c07415ea62c';
 
 /// The subdivision of the work's current text that is certainly [part], or `null` without one.
 

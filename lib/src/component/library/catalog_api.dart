@@ -41,9 +41,13 @@ class LibraryRepository(
         )
         .sortedBy((a) => a.name);
     final anonymous = rows.where((r) => r.authorId == null).map(_workOf);
+    final earlierEditions = await _db.getLibraryIdsOfEarlierEditions().get();
     return LibraryCatalog(
       authors: UnmodifiableListView(authors),
       anonymousWorks: UnmodifiableListView(anonymous),
+      installedIdsByEarlierId: Map.fromEntries(
+        earlierEditions.map((edition) => MapEntry(edition.id, edition.installedId)),
+      ),
     );
   }
 
@@ -130,6 +134,7 @@ class const CatalogAuthor({
 class const LibraryCatalog({
   required final UnmodifiableListView<CatalogAuthor> authors,
   required final UnmodifiableListView<CatalogWork> anonymousWorks,
+  final Map<String, String> _installedIdsByEarlierId = const {},
 }) {
   //
   Iterable<String> get allWorkIds =>
@@ -142,6 +147,10 @@ class const LibraryCatalog({
     ),
     null: anonymousWorks.map((work) => work.id).toSet(),
   };
+
+  /// Returns the id of the installed edition of a work, by the id of any edition.
+  String toInstalledId(String idOfAnyEdition) =>
+      _installedIdsByEarlierId[idOfAnyEdition] ?? idOfAnyEdition;
 
   @override
   String toString() =>

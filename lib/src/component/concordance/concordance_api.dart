@@ -182,13 +182,13 @@ class GetConcordanceHitsUseCase(
 
   /// The works to search, by author and then by name (the catalog's order)
   List<String> _searchedWorks() {
-    final selection = _query.selection;
-    final selected = selection.allWorkIds;
+    final selected = _query.selection.reconciledWith(_catalog).allWorkIds;
     // a work written by several authors is listed once for each
     final catalogOrder = _catalog.allWorkIds.toSet();
     return switch (_currentSubdivisionOfThePart) {
       final subdivision? => [subdivision.workId],
-      null => catalogOrder.where((id) => selection.isEmpty || selected.contains(id)).toList(),
+      null =>
+        catalogOrder.where((id) => _query.selection.isEmpty || selected.contains(id)).toList(),
     };
   }
 
