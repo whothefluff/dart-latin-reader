@@ -190,6 +190,20 @@ void main() {
       expect(_cell(_row('in'), '100.0%'), findsOneWidget);
     });
 
+    testWidgets('a change of the library with a later page open shows the first one', (
+      tester,
+    ) async {
+      await _pumpPage(tester, corpus.db, _byForm.copyWith(pageSize: 1), view: _anyCandidateView);
+      await tester.tap(find.byIcon(Icons.chevron_right));
+      await tester.pumpAndSettle();
+      expect(find.text('et'), findsNothing);
+
+      tester.container().read(libraryCommitsProvider.notifier).add();
+      await tester.pumpAndSettle();
+
+      expect(find.text('et'), findsOneWidget);
+    });
+
     testWidgets('reversing the order leaves each row its coverage', (tester) async {
       await _pumpPage(
         tester,
