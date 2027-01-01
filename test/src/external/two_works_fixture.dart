@@ -39,6 +39,11 @@ const filesOfCarminaAltera = _WorkCsvFiles('carmina_altera');
 
 final String _fixture = p.join('test', 'fixtures', 'two_works_by_one_author');
 
+/// The names of the population's files
+final Iterable<String> csvFileNames = Directory(
+  _fixture,
+).listSync().whereType<File>().map((file) => p.basename(file.path));
+
 /// The producer's aggregate of two works by one author.
 class const TwoWorksCsvFiles() implements util.CsvSource {
   //

@@ -3,11 +3,11 @@ import 'package:flutter/foundation.dart' show setEquals;
 import '../component/concordance/db_util.dart' as conc_util;
 import '../component/library/db_util.dart' as libr_util;
 import '../component/library/work_edition.dart';
-import '../component/morph_analysis/db_util.dart' as morp_util;
-import '../component/word_frequency/db_util.dart' as freq_util;
 import 'database.dart';
 import 'db_util.dart';
+import 'library_versions.drift.dart';
 import 'population_operation.dart';
+import 'population_version.dart';
 
 /// Installs [editions], the works in the files of [db]'s CSV source, in one transaction.
 ///
@@ -21,12 +21,7 @@ Future<void> installWorks(AppDb db, List<WorkEdition> editions) async {
       await libr_util.deleteAuthors(db, authorIds);
       // One work's macronizations are wrong in another, so an earlier import can leave none
       await libr_util.emptyStagingTables(db);
-      await fill(db, [
-        ...libr_util.operations,
-        ...morp_util.workOperations,
-        ...freq_util.operations,
-        ...conc_util.operations,
-      ], workIds);
+      await fill(db, [...libr_util.operations, ...derivationOperations], workIds);
       await libr_util.recordEditions(db, editions);
       await _analyzeASample(db);
       await checkIntegrity(db, workIds);
@@ -66,6 +61,27 @@ Future<void> removeWork(AppDb db, String workId) => db.transaction(() async {
   );
   await _analyzeASample(db);
 });
+
+/// Records the revisions of [db]'s works and reference data, and of the newest bundle in it.
+Future<void> recordRevisions(
+  AppDb db, {
+  required int bundleRevision,
+  required int referenceDataRevision,
+  required List<WorkEdition> editions,
+}) async {
+  await db
+      .into(db.libraryVersions)
+      .insert(
+        LibraryVersionsCompanion.insert(
+          id: 1,
+          bundleRevision: bundleRevision,
+          referenceDataRevision: referenceDataRevision,
+          importVersion: importVersion,
+          derivationVersion: derivationVersion,
+        ),
+      );
+  await libr_util.recordEditions(db, editions);
+}
 
 /// Lets a table be emptied before the ones that point at it, until the end of the transaction.
 Future<void> _checkForeignKeysAtTheCommit(AppDb db) =>

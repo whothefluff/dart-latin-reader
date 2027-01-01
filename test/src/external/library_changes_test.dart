@@ -17,6 +17,7 @@ Future<Map<String, List<String>>> _rowsByTable(AppDb db) async {
     'InstalledEditions',
     'RemovedWorks',
     'EditionIds',
+    'LibraryVersions',
   });
   return Map.fromEntries(
     await Future.wait(

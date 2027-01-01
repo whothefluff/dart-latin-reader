@@ -10,9 +10,10 @@ import 'package:latin_reader/src/component/morph_analysis/morph_analysis.drift.d
 import 'package:latin_reader/src/component/dictionary/dictionary.drift.dart'
     as i4;
 import 'package:latin_reader/src/component/library/library.drift.dart' as i5;
-import 'package:latin_reader/src/external/data_version.drift.dart' as i6;
-import 'package:drift/internal/modular.dart' as i7;
-import 'package:sqlite3/common.dart' as i8;
+import 'package:latin_reader/src/external/library_versions.drift.dart' as i6;
+import 'package:latin_reader/src/external/data_version.drift.dart' as i7;
+import 'package:drift/internal/modular.dart' as i8;
+import 'package:sqlite3/common.dart' as i9;
 
 abstract class $AppDb extends i0.GeneratedDatabase {
   $AppDb(i0.QueryExecutor e) : super(e);
@@ -140,24 +141,25 @@ abstract class $AppDb extends i0.GeneratedDatabase {
     this,
   );
   late final i5.LibraryCatalog libraryCatalog = i5.LibraryCatalog(this);
-  late final i6.DataVersion dataVersion = i6.DataVersion(this);
-  late final i6.LatestDataVersion latestDataVersion = i6.LatestDataVersion(
+  late final i6.LibraryVersions libraryVersions = i6.LibraryVersions(this);
+  late final i7.DataVersion dataVersion = i7.DataVersion(this);
+  late final i7.LatestDataVersion latestDataVersion = i7.LatestDataVersion(
     this,
   );
   i5.LibraryDrift get libraryDrift =>
-      i7.ReadDatabaseContainer(this)
+      i8.ReadDatabaseContainer(this)
           .accessor<i5.LibraryDrift>(i5.LibraryDrift.new);
   i4.DictionaryDrift get dictionaryDrift =>
-      i7.ReadDatabaseContainer(this)
+      i8.ReadDatabaseContainer(this)
           .accessor<i4.DictionaryDrift>(i4.DictionaryDrift.new);
   i3.MorphAnalysisDrift get morphAnalysisDrift =>
-      i7.ReadDatabaseContainer(this)
+      i8.ReadDatabaseContainer(this)
           .accessor<i3.MorphAnalysisDrift>(i3.MorphAnalysisDrift.new);
   i2.WordFrequencyDrift get wordFrequencyDrift =>
-      i7.ReadDatabaseContainer(this)
+      i8.ReadDatabaseContainer(this)
           .accessor<i2.WordFrequencyDrift>(i2.WordFrequencyDrift.new);
   i1.ConcordanceDrift get concordanceDrift =>
-      i7.ReadDatabaseContainer(this)
+      i8.ReadDatabaseContainer(this)
           .accessor<i1.ConcordanceDrift>(i1.ConcordanceDrift.new);
   @override
   Iterable<i0.TableInfo<i0.Table, Object?>> get allTables =>
@@ -233,6 +235,7 @@ abstract class $AppDb extends i0.GeneratedDatabase {
     libraryReadingStarts,
     libraryWorkIndexes,
     libraryCatalog,
+    libraryVersions,
     dataVersion,
     latestDataVersion,
   ];
@@ -352,15 +355,17 @@ class $AppDbManager {
       i5.$RemovedWorksTableManager(_db, _db.removedWorks);
   i5.$EditionIdsTableManager get editionIds =>
       i5.$EditionIdsTableManager(_db, _db.editionIds);
-  i6.$DataVersionTableManager get dataVersion =>
-      i6.$DataVersionTableManager(_db, _db.dataVersion);
+  i6.$LibraryVersionsTableManager get libraryVersions =>
+      i6.$LibraryVersionsTableManager(_db, _db.libraryVersions);
+  i7.$DataVersionTableManager get dataVersion =>
+      i7.$DataVersionTableManager(_db, _db.dataVersion);
 }
 
-extension DefineFunctions on i8.CommonDatabase {
+extension DefineFunctions on i9.CommonDatabase {
   void defineFunctions({required int Function(String, String) regexp}) {
     createFunction(
       functionName: 'regexp',
-      argumentCount: const i8.AllowedArgumentCount(2),
+      argumentCount: const i9.AllowedArgumentCount(2),
       function: (args) {
         final arg0 = args[0] as String;
         final arg1 = args[1] as String;
