@@ -57,12 +57,15 @@ class ReferenceFilesAnd(var util.CsvSource? work) extends TwoWorksCsvFiles {
 /// The app's database over [csvSource], with every population step behind it.
 Future<AppDb> openPopulated(
   util.CsvSource csvSource, {
+  File? file,
   QueryInterceptor? interceptor,
 }) async {
   TestWidgetsFlutterBinding.ensureInitialized();
-  final memory = NativeDatabase.memory(setup: util.setupRegExp);
+  final executor = file == null
+      ? NativeDatabase.memory(setup: util.setupRegExp)
+      : NativeDatabase(file, setup: util.setUpLibraryConnection);
   final db = AppDb(
-    executor: interceptor == null ? memory : memory.interceptWith(interceptor),
+    executor: interceptor == null ? executor : executor.interceptWith(interceptor),
     populateFromCsv: true,
     csvSource: csvSource,
   );

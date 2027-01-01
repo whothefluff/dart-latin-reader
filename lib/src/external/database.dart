@@ -14,6 +14,7 @@ import '../../logger.dart';
 import 'data_version.drift.dart';
 import 'database.drift.dart';
 import 'db_util.dart' as util;
+import 'library_writer.dart';
 
 part 'database.g.dart';
 
@@ -46,13 +47,31 @@ class LibraryCommitsNotifier() extends _$LibraryCommitsNotifier {
 /// Keeps one db connection open for the lifetime of the app
 @Riverpod(keepAlive: true)
 Future<AppDb> dbConnection(Ref ref) async {
-  final database = AppDb();
+  final file = await ref.watch(libraryFileProvider.future);
+  final writer = await ref.watch(libraryWriterProvider.future);
+  final database = AppDb(executor: _openInBackground(file));
   // Ensure the connection closes if the provider is ever destroyed
   ref.onDispose(() {
     log.info(() => 'Closing DB connection');
     unawaited(database.close());
   });
+  // The first query opens the file, and fills the one of a local build
+  await database.customSelect('SELECT 1').get();
+  if (_useBundledDatabase) {
+    await _checkBundledDataVersion(database);
+  }
+  // An open read can have left the last session's journal full
+  unawaited(writer.emptyJournal());
   return database;
+}
+
+/// The database file with the installed library
+@Riverpod(keepAlive: true)
+Future<File> libraryFile(Ref _) async {
+  final file = await _databaseFile();
+  log.info(() => 'Using database at ${file.path}');
+  sqlite3.tempDirectory = (await getTemporaryDirectory()).path;
+  return file;
 }
 
 @DriftDatabase(
@@ -66,11 +85,11 @@ Future<AppDb> dbConnection(Ref ref) async {
   },
 )
 class AppDb({
-  QueryExecutor? executor,
+  required QueryExecutor executor,
   bool? populateFromCsv,
   util.CsvSource? csvSource,
 }) extends $AppDb {
-  this : super(executor ?? _openConnection());
+  this : super(executor);
 
   final bool _populateFromCsv = populateFromCsv ?? !_useBundledDatabase;
   final util.CsvSource csvSource = csvSource ?? const util.BundledCsvSource();
@@ -98,8 +117,6 @@ class AppDb({
       await customStatement('PRAGMA foreign_keys = ON;');
       if (_populateFromCsv) {
         await _populateDatabaseIfNeeded();
-      } else {
-        await _checkBundledDataVersion();
       }
       log.fine(() => 'Setting pragmas for normal DB operation');
       await customStatement('PRAGMA temp_store = MEMORY;');
@@ -120,16 +137,6 @@ class AppDb({
     }
   }
 
-  Future<void> _checkBundledDataVersion() async {
-    final expected = await util.getDataVersion();
-    final actual = await util.getDbDataVersion(this);
-    if (actual <= 0 || actual != expected) {
-      throw StateError(
-        'The bundled database has an invalid data version: $actual; expected $expected.',
-      );
-    }
-  }
-
   Future<LatestDataVersionData?> getLatestDataVersion() =>
       select(latestDataVersion).getSingleOrNull();
 
@@ -138,16 +145,21 @@ class AppDb({
   //
 }
 
-LazyDatabase _openConnection() => LazyDatabase(() async {
-  final file = await _databaseFile();
-  log.info(() => 'Using database at ${file.path}');
-  sqlite3.tempDirectory = (await getTemporaryDirectory()).path;
-  return NativeDatabase.createInBackground(
-    file,
-    logStatements: AppConfig.instance.logDbStatements,
-    setup: util.setUpLibraryConnection,
-  );
-});
+QueryExecutor _openInBackground(File file) => NativeDatabase.createInBackground(
+  file,
+  logStatements: AppConfig.instance.logDbStatements,
+  setup: util.setUpLibraryConnection,
+);
+
+Future<void> _checkBundledDataVersion(AppDb db) async {
+  final expected = await util.getDataVersion();
+  final actual = await util.getDbDataVersion(db);
+  if (actual <= 0 || actual != expected) {
+    throw StateError(
+      'The bundled database has an invalid data version: $actual; expected $expected.',
+    );
+  }
+}
 
 Future<File> _databaseFile() async {
   final directory = _useBundledDatabase
