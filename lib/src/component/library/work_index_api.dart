@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../logger.dart';
+import '../../core/value_list.dart';
 import '../../external/database.dart';
 import '../../external/provider_ext.dart';
 import 'library.drift.dart';
@@ -196,6 +197,11 @@ extension type const LabelWordIndexes._(UnmodifiableSetView<int> unm)
       );
 }
 
+/// A subdivision by the edition's own labels and titles from the root down, such as those of book 1,
+/// poem 10a.
+typedef SubdivisionCitation =
+    ValueList<({SubdivisionType typ, String editionLabel, String? title})>;
+
 /// The tree of a work's books, poems, prologues, epilogues, chapters, acts, scenes, letters and
 /// orations, and of its sections outside a chapter or a letter
 @immutable
@@ -226,6 +232,26 @@ class WorkIndex._(
     final parent? => [...ancestorsOf(parent), parent],
     null => const [],
   };
+
+  SubdivisionCitation citationOf(WorkIndexEntry entry) => ValueList(
+    [
+      ...ancestorsOf(entry),
+      entry,
+    ].map(
+      (cited) => (
+        typ: cited.typ,
+        editionLabel: cited.editionLabel,
+        // After a renumbering another subdivision has the label, under a title of its own
+        title: cited.title,
+      ),
+    ),
+  );
+
+  /// Returns the only entry with [citation], or `null`.
+  ///
+  /// A citation without titles leads to its labels' entry of today, after a renumbering too.
+  WorkIndexEntry? entryAt(SubdivisionCitation citation) =>
+      entries.singleWhereOrNull((entry) => citationOf(entry) == citation);
 
   /// The deepest subdivision containing [tokenIndex], or `null` if none contains it
   WorkIndexEntry? currentAt(int tokenIndex) => entries.lastWhereOrNull(

@@ -1,5 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/component/concordance/concordance_query.dart';
+import 'package:latin_reader/src/component/library/subdivision_type.dart';
+import 'package:latin_reader/src/component/library/work_index_api.dart';
+import 'package:latin_reader/src/core/value_list.dart';
 import 'package:latin_reader/src/ui/page/concordance/common.dart';
 import 'package:latin_reader/src/ui/widget/lemma_text.dart';
 
@@ -61,6 +64,35 @@ void main() {
 
     expect(lemmaDetails(ofCicero('')), allOf(contains('noun'), contains('ōnis, m.')));
     expect(lemmaDetails(ofCicero('Ciceronianus')), isEmpty);
+  });
+
+  test('a part has the citations of the current text, and those of its pick without one', () {
+    final query = ConcordanceQuery(
+      slots: const [FormCriterion('bona')],
+      part: WorkPart(
+        workId: 'carmina',
+        citation: ValueList(const []),
+        labelWhenPicked: 'Poem 10 (10.1 – 10.13)',
+      ),
+    );
+    final shorterPoem = WorkIndexEntry.fromSql(
+      workId: 'carmina',
+      node: 'poem 10',
+      parent: null,
+      depth: 0,
+      typ: SubdivisionType.poem,
+      cnt: 9,
+      fromIndex: 0,
+      toIndex: 9,
+      editionLabel: '10',
+      title: null,
+      numeralWordIndexes: null,
+      startReference: '10.1',
+      endReference: '10.12',
+    );
+
+    expect(describeScope(query, shorterPoem), 'Poem 10 (10.1 – 10.12)');
+    expect(describeScope(query, null), 'Poem 10 (10.1 – 10.13)');
   });
 
   test('declensions are listed in order, with 1st & 2nd after 1st', () {

@@ -8,26 +8,26 @@ part of 'concordance_api.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The hits of [query].
+/// The hits of [query], or `null` while its part has to be picked again.
 ///
 /// [limit] entries starting from [offset].
 
 @ProviderFor(concordanceHits)
 final concordanceHitsProvider = ConcordanceHitsFamily._();
 
-/// The hits of [query].
+/// The hits of [query], or `null` while its part has to be picked again.
 ///
 /// [limit] entries starting from [offset].
 
 final class ConcordanceHitsProvider
     extends
         $FunctionalProvider<
-          AsyncValue<ConcordanceHits>,
-          ConcordanceHits,
-          FutureOr<ConcordanceHits>
+          AsyncValue<ConcordanceHits?>,
+          ConcordanceHits?,
+          FutureOr<ConcordanceHits?>
         >
-    with $FutureModifier<ConcordanceHits>, $FutureProvider<ConcordanceHits> {
-  /// The hits of [query].
+    with $FutureModifier<ConcordanceHits?>, $FutureProvider<ConcordanceHits?> {
+  /// The hits of [query], or `null` while its part has to be picked again.
   ///
   /// [limit] entries starting from [offset].
   ConcordanceHitsProvider._({
@@ -53,12 +53,12 @@ final class ConcordanceHitsProvider
 
   @$internal
   @override
-  $FutureProviderElement<ConcordanceHits> $createElement(
+  $FutureProviderElement<ConcordanceHits?> $createElement(
     $ProviderPointer pointer,
   ) => $FutureProviderElement(pointer);
 
   @override
-  FutureOr<ConcordanceHits> create(Ref ref) {
+  FutureOr<ConcordanceHits?> create(Ref ref) {
     final argument = this.argument as (ConcordanceQuery, int, int);
     return concordanceHits(ref, argument.$1, argument.$2, argument.$3);
   }
@@ -74,16 +74,16 @@ final class ConcordanceHitsProvider
   }
 }
 
-String _$concordanceHitsHash() => r'b2283c02dd9dd1d8692015dda509c564b7b048dc';
+String _$concordanceHitsHash() => r'f9ee2a57a8d058e9991956652c617c7805b08ed0';
 
-/// The hits of [query].
+/// The hits of [query], or `null` while its part has to be picked again.
 ///
 /// [limit] entries starting from [offset].
 
 final class ConcordanceHitsFamily extends $Family
     with
         $FunctionalFamilyOverride<
-          FutureOr<ConcordanceHits>,
+          FutureOr<ConcordanceHits?>,
           (ConcordanceQuery, int, int)
         > {
   ConcordanceHitsFamily._()
@@ -95,7 +95,7 @@ final class ConcordanceHitsFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// The hits of [query].
+  /// The hits of [query], or `null` while its part has to be picked again.
   ///
   /// [limit] entries starting from [offset].
 

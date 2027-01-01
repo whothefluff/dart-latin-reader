@@ -7,20 +7,22 @@ import '../../core/semivowel_search.dart';
 import '../../external/database.dart';
 import '../../external/provider_ext.dart';
 import '../library/catalog_api.dart';
+import '../library/work_index_api.dart' show WorkIndexEntry;
 import '../settings/general_settings_api.dart';
 import 'concordance.drift.dart';
 import 'concordance_parameters.dart';
 import 'concordance_query.dart';
+import 'current_subdivision_api.dart';
 
 part 'concordance_api.g.dart';
 
 //infrastructure
 
-/// The hits of [query].
+/// The hits of [query], or `null` while its part has to be picked again.
 ///
 /// [limit] entries starting from [offset].
 @riverpod
-Future<ConcordanceHits> concordanceHits(
+Future<ConcordanceHits?> concordanceHits(
   Ref ref,
   ConcordanceQuery query,
   int offset,
@@ -29,6 +31,10 @@ Future<ConcordanceHits> concordanceHits(
   ref.cacheFor(const Duration(minutes: 5));
   final catalog = await ref.watch(libraryCatalogProvider.future);
   final settings = await ref.watch(generalSettingsProvider.future);
+  final part = query.part;
+  final subdivision = part == null
+      ? null
+      : await ref.watch(currentSubdivisionProvider(part).future);
   final db = await ref.watch(dbProvider.future);
   final repo = ConcordanceRepository(db.concordanceDrift);
   final semivowelSearchRules = settings.semivowelSearchRules;
@@ -39,6 +45,7 @@ Future<ConcordanceHits> concordanceHits(
     offset,
     limit,
     semivowelSearchRules,
+    currentSubdivisionOfThePart: subdivision,
   ).invoke();
 }
 
@@ -52,11 +59,13 @@ class ConcordanceRepository(
     workIds,
     offset,
     limit,
-    spellingsWithSemivowels,
-  ) async {
+    spellingsWithSemivowels, {
+    subdivision,
+  }) async {
     final parameters = ConcordanceParameters.of(
       query,
       workIds,
+      subdivision: subdivision,
       spellingsWithSemivowels: spellingsWithSemivowels,
     );
     final stopwatch = Stopwatch()..start();
@@ -122,13 +131,15 @@ abstract interface class IConcordanceRepository() {
   //
   /// [workIds] in the order hits are sorted by.
   /// Never empty.
+  /// The tokens of the query's part are those of [subdivision].
   Future<ConcordanceHits> getHits(
     ConcordanceQuery query,
     List<String> workIds,
     int offset,
     int limit,
-    SpellingsWithSemivowels spellingsWithSemivowels,
-  );
+    SpellingsWithSemivowels spellingsWithSemivowels, {
+    WorkIndexEntry? subdivision,
+  });
 
   Future<Set<String>> getSpellingsWithSemivowelsOf(Set<String> spellingsInVowelLetters);
   //
@@ -140,13 +151,17 @@ class GetConcordanceHitsUseCase(
   final LibraryCatalog _catalog,
   final int _offset,
   final int _limit,
-  final SemivowelSearchRules _semivowelSearchRules,
-) implements IGetConcordanceHitsUseCase {
+  final SemivowelSearchRules _semivowelSearchRules, {
+  final WorkIndexEntry? _currentSubdivisionOfThePart,
+}) implements IGetConcordanceHitsUseCase {
   //
   @override
-  Future<ConcordanceHits> invoke() async {
+  Future<ConcordanceHits?> invoke() async {
+    final hasToPickThePartAgain = _query.part != null && _currentSubdivisionOfThePart == null;
     final workIds = _searchedWorks();
-    return workIds.isEmpty || !_query.isComplete
+    return hasToPickThePartAgain
+        ? null
+        : workIds.isEmpty || !_query.isComplete
         ? ConcordanceHits(hits: const [], total: 0, offset: _offset)
         : await _repository.getHits(
             _query,
@@ -154,6 +169,7 @@ class GetConcordanceHitsUseCase(
             _offset,
             _limit,
             await _spellingsWithSemivowels(),
+            subdivision: _currentSubdivisionOfThePart,
           );
   }
 
@@ -170,8 +186,8 @@ class GetConcordanceHitsUseCase(
     final selected = selection.allWorkIds;
     // a work written by several authors is listed once for each
     final catalogOrder = _catalog.allWorkIds.toSet();
-    return switch (_query.part) {
-      final part? => [part.workId],
+    return switch (_currentSubdivisionOfThePart) {
+      final subdivision? => [subdivision.workId],
       null => catalogOrder.where((id) => selection.isEmpty || selected.contains(id)).toList(),
     };
   }
@@ -183,7 +199,7 @@ class GetConcordanceHitsUseCase(
 
 abstract interface class IGetConcordanceHitsUseCase() {
   //
-  Future<ConcordanceHits> invoke();
+  Future<ConcordanceHits?> invoke();
   //
 }
 

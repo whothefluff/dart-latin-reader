@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../logger.dart';
 import '../../../component/concordance/concordance_api.dart';
 import '../../../component/concordance/concordance_query.dart';
+import '../../../component/concordance/current_subdivision_api.dart';
 import '../../../component/library/catalog_api.dart';
 import '../../../component/library/punctuation.dart';
 import '../../../component/library/reading_start_api.dart';
@@ -187,16 +188,36 @@ class const _Page({
     return ref
         .watch(provider)
         .when(
-          data: (hits) => _HitList(
-            query: query,
-            hits: hits,
-            pageSize: size,
-            locked: locked,
-          ),
+          data: (hits) => hits == null
+              ? const _LostPart()
+              : _HitList(
+                  query: query,
+                  hits: hits,
+                  pageSize: size,
+                  locked: locked,
+                ),
           loading: showLoading,
           error: showError(ref, provider),
         );
   }
+
+  //
+}
+
+/// Stands in for the hits of a part without a certain match in the work's current text
+class const _LostPart() extends StatelessWidget {
+  //
+  @override
+  Widget build(context) => const Center(
+    child: Padding(
+      padding: EdgeInsets.all(24),
+      child: Text(
+        "The work's current text has no part that is certainly this one. "
+        'Edit the search to pick it again.',
+        textAlign: .center,
+      ),
+    ),
+  );
 
   //
 }
@@ -206,12 +227,14 @@ class const _Page({
 class const _QuerySummary({
   required final ConcordanceQuery query,
   required final bool locked,
-}) extends StatelessWidget {
+}) extends ConsumerWidget {
   //
   @override
-  Widget build(context) {
+  Widget build(context, ref) {
     final theme = Theme.of(context);
     final margin = _margin(context);
+    final part = query.part;
+    final subdivision = part == null ? null : ref.watch(currentSubdivisionProvider(part)).value;
     return InkWell(
       onTap: () => _open(context),
       child: Padding(
@@ -226,7 +249,7 @@ class const _QuerySummary({
                 children: [
                   Text(describePhrase(query), maxLines: 2, overflow: TextOverflow.ellipsis),
                   Text(
-                    describeScope(query),
+                    describeScope(query, subdivision),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.bodySmall?.copyWith(

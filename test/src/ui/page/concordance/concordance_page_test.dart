@@ -81,13 +81,9 @@ Future<void> _pumpHits(
   WidgetTester tester,
   List<List<ConcordanceToken>> tokensByHit, {
   List<Override> readerOverrides = const [],
-}) async {
-  tester.view
-    ..physicalSize = const Size(1200, 800)
-    ..devicePixelRatio = 1;
-  addTearDown(tester.view.reset);
-  final query = ConcordanceQuery(slots: const [FormCriterion('a')]);
-  final hits = ConcordanceHits(
+}) => _pumpHitsPage(
+  tester,
+  ConcordanceHits(
     hits: tokensByHit.map(
       (tokens) => ConcordanceHit(
         workId: 'fables',
@@ -98,7 +94,20 @@ Future<void> _pumpHits(
     ),
     total: tokensByHit.length,
     offset: 0,
-  );
+  ),
+  readerOverrides: readerOverrides,
+);
+
+Future<void> _pumpHitsPage(
+  WidgetTester tester,
+  ConcordanceHits? hits, {
+  List<Override> readerOverrides = const [],
+}) async {
+  tester.view
+    ..physicalSize = const Size(1200, 800)
+    ..devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  final query = ConcordanceQuery(slots: const [FormCriterion('a')]);
   final router = GoRouter(
     initialLocation: '/concordance/hits',
     routes: [
@@ -128,6 +137,8 @@ Future<void> _pumpHits(
   );
   await tester.pumpAndSettle();
 }
+
+Finder get _nextPageButton => find.byIcon(Icons.chevron_right);
 
 /// Stands in for the reader that a hit opens
 class const _OpenedReader(
@@ -281,6 +292,16 @@ void main() {
     ];
 
     expect(await _openedPageStart(tester, sentence, readingStart: 3), 4);
+  });
+
+  testWidgets('a search with a part to pick again is no search without hits', (tester) async {
+    await _pumpHitsPage(tester, ConcordanceHits(hits: const [], total: 0, offset: 0));
+    expect(_nextPageButton, findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+
+    await _pumpHitsPage(tester, null);
+
+    expect(_nextPageButton, findsNothing);
   });
 
   testWidgets('a hit right after a heading opens its page at the first word of the text', (

@@ -4,10 +4,11 @@ import 'package:intl/intl.dart' show NumberFormat;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../component/concordance/concordance_query.dart';
+import '../../../component/concordance/current_subdivision_api.dart';
 import '../../../component/concordance/grammar_values_api.dart';
 import '../../../component/concordance/lemma_choices_api.dart';
 import '../../../component/library/catalog_api.dart';
-import '../../../component/library/semivowel_orthography.dart';
+import '../../../component/library/work_index_api.dart';
 import '../../../component/settings/concordance_settings_api.dart';
 import '../../../component/word_frequency/library_selection_api.dart';
 import '../../widget/choice_menu.dart';
@@ -151,7 +152,14 @@ class _QueryEditorState() extends ConsumerState<QueryEditor> {
         ref.watch(concordanceSettingsProvider).value ?? const ConcordanceSettings.defaults();
     final pageSize = _pageSize ?? settings.pageSize;
     final count = NumberFormat.decimalPattern(Localizations.localeOf(context).toString());
-    final query = _query;
+    final part = _part;
+    final currentPart = part == null
+        ? null
+        : ref.watch(currentSubdivisionProvider(part)).unwrapPrevious();
+    final currentSubdivision = currentPart?.value;
+    final hasToPickThePartAgain =
+        currentPart != null && !currentPart.isLoading && currentSubdivision == null;
+    final query = part == null || currentSubdivision != null ? _query : null;
     final enabled = widget.onSearch != null;
     final singleWork = catalog == null ? null : _onlyWork(catalog);
     return Column(
@@ -193,9 +201,14 @@ class _QueryEditorState() extends ConsumerState<QueryEditor> {
           _FieldButton(
             label: 'Part',
             icon: workIndexIcon,
-            value: _part?.label ?? 'The whole work',
-            onTap: enabled ? () => _pickPart(singleWork) : null,
-            onClear: enabled && _part != null ? () => setState(() => _part = null) : null,
+            value: currentSubdivision == null
+                ? part?.labelWhenPicked ?? 'The whole work'
+                : partLabel(currentSubdivision),
+            errorText: hasToPickThePartAgain
+                ? 'Not certain in the current text. Pick it again, or clear it.'
+                : null,
+            onTap: enabled ? () => _pickPart(singleWork, currentSubdivision) : null,
+            onClear: enabled && part != null ? () => setState(() => _part = null) : null,
           ),
         ],
         const SizedBox(height: 8),
@@ -330,25 +343,25 @@ class _QueryEditorState() extends ConsumerState<QueryEditor> {
     }
   }
 
-  Future<void> _pickPart(CatalogWork work) async {
+  Future<void> _pickPart(CatalogWork work, WorkIndexEntry? current) async {
     final entry = await showWorkIndex(
       context: context,
       workId: work.id,
       workName: work.name,
       semivowelOrthography: .allVocalicConsonantal,
-      currentIndex: _part?.fromIndex ?? -1,
+      currentIndex: current?.fromIndex ?? -1,
     );
     if (entry != null && mounted) {
-      setState(
-        () => _part = WorkPart(
-          workId: entry.workId,
-          fromIndex: entry.fromIndex,
-          toIndex: entry.toIndex,
-          label:
-              '${entry.labelSpelledWith(SemivowelOrthography.allVocalicConsonantal)} '
-              '(${entry.referenceLabel})',
-        ),
-      );
+      final index = await ref.read(workIndexProvider(entry.workId).future);
+      if (mounted) {
+        setState(
+          () => _part = WorkPart(
+            workId: entry.workId,
+            citation: index.citationOf(entry),
+            labelWhenPicked: partLabel(entry),
+          ),
+        );
+      }
     }
   }
 
@@ -941,6 +954,7 @@ class const _FieldButton({
 
   /// Null when there's nothing to clear
   final VoidCallback? onClear,
+  final String? errorText,
 }) extends StatelessWidget {
   //
   @override
@@ -952,6 +966,7 @@ class const _FieldButton({
       child: InputDecorator(
         decoration: InputDecoration(
           labelText: label,
+          errorText: errorText,
           enabled: onTap != null,
           isDense: true,
           border: const OutlineInputBorder(),

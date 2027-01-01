@@ -4,6 +4,8 @@ import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../core/value_list.dart';
+import '../library/subdivision_type.dart';
+import '../library/work_index_api.dart' show SubdivisionCitation;
 import '../word_frequency/library_selection_api.dart' show LibrarySelection;
 
 //domain
@@ -386,46 +388,55 @@ class GrammarFilter {
   //
 }
 
-/// A titled subdivision of a work (a book, a poem...)
+/// A subdivision of a work (a book, a poem...), wherever its tokens are in the current text
 @immutable
 class const WorkPart({
   required final String workId,
-
-  /// First token. Inclusive
-  required final int fromIndex,
-
-  /// Last token. Inclusive
-  required final int toIndex,
-  required final String label,
+  required final SubdivisionCitation citation,
+  required final String labelWhenPicked,
 }) {
   new fromJsonMap(
     Map<String, Object?> map,
   ) : this(
         workId: map['work']! as String,
-        fromIndex: map['from']! as int,
-        toIndex: map['to']! as int,
-        label: map['label']! as String,
+        // A search from an earlier version of the app has token numbers in its place
+        citation: _citationFromJson(map['citation'] as List? ?? const []),
+        labelWhenPicked: map['label']! as String,
       );
+
+  static SubdivisionCitation _citationFromJson(List<Object?> json) => ValueList(
+    json.cast<Map<String, Object?>>().map(
+      (cited) => (
+        typ: SubdivisionType.values.byName(cited['type']! as String),
+        editionLabel: cited['label']! as String,
+        title: cited['title'] as String?,
+      ),
+    ),
+  );
 
   Map<String, Object?> toJsonMap() => {
     'work': workId,
-    'from': fromIndex,
-    'to': toIndex,
-    'label': label,
+    'citation': citation
+        .map(
+          (cited) => {
+            'type': cited.typ.name,
+            'label': cited.editionLabel,
+            'title': cited.title,
+          },
+        )
+        .toList(),
+    'label': labelWhenPicked,
   };
 
   @override
-  String toString() => 'WorkPart{label: $label, $fromIndex–$toIndex}';
+  String toString() => 'WorkPart{label: $labelWhenPicked}';
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is WorkPart &&
-          other.workId == workId &&
-          other.fromIndex == fromIndex &&
-          other.toIndex == toIndex);
+      (other is WorkPart && other.workId == workId && other.citation == citation);
 
   @override
-  int get hashCode => Object.hash(workId, fromIndex, toIndex);
+  int get hashCode => Object.hash(workId, citation);
   //
 }

@@ -2,6 +2,8 @@ import 'package:collection/collection.dart';
 
 import '../../../component/concordance/concordance_query.dart';
 import '../../../component/library/catalog_api.dart';
+import '../../../component/library/semivowel_orthography.dart';
+import '../../../component/library/work_index_api.dart' show WorkIndexEntry;
 import '../../../component/word_frequency/library_selection_api.dart';
 import '../../widget/lemma_text.dart';
 
@@ -121,9 +123,19 @@ String describePhrase(ConcordanceQuery query) => query.slots
     })
     .join(' + ');
 
+/// The label and the citations of [subdivision], e.g. Poem 10 (10.1 – 10.13)
+String partLabel(WorkIndexEntry subdivision) =>
+    '${subdivision.labelSpelledWith(SemivowelOrthography.allVocalicConsonantal)} '
+    '(${subdivision.referenceLabel})';
+
 /// Where and how [query] searches, e.g. All authors & works · macrons · following word
-String describeScope(ConcordanceQuery query) => [
-  query.part?.label ?? selectionSummary(query.selection),
+///
+/// A part without a [currentSubdivisionOfThePart] keeps the label of its pick.
+String describeScope(ConcordanceQuery query, WorkIndexEntry? currentSubdivisionOfThePart) => [
+  if (currentSubdivisionOfThePart != null)
+    partLabel(currentSubdivisionOfThePart)
+  else
+    query.part?.labelWhenPicked ?? selectionSummary(query.selection),
   if (query.matchMacrons) 'macrons',
   ?_titlesNote(query.titles),
   if (query.sort != ConcordanceSort.textOrder) 'by ${sortLabel(query.sort).toLowerCase()}',

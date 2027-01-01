@@ -4,6 +4,7 @@ import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../core/semivowel_search.dart';
+import '../library/work_index_api.dart' show WorkIndexEntry;
 import 'concordance_query.dart';
 
 //infrastructure
@@ -33,11 +34,12 @@ class const ConcordanceParameters._({
   factory of(
     ConcordanceQuery query,
     List<String> workIds, {
+    required WorkIndexEntry? subdivision,
     required SpellingsWithSemivowels spellingsWithSemivowels,
   }) {
     assert(workIds.isNotEmpty, 'Nothing to search in');
+    assert((query.part == null) == (subdivision == null), 'No tokens for ${query.part}');
     assert(query.isComplete, 'Incomplete query $query');
-    final part = query.part;
     final phrase = query.slots.mapIndexed(
       (i, criterion) => _word(
         criterion,
@@ -49,8 +51,8 @@ class const ConcordanceParameters._({
     return ConcordanceParameters._(
       works: jsonEncode(workIds),
       phrase: jsonEncode(phrase.toList()),
-      fromIdx: part?.fromIndex ?? 0,
-      toIdx: part?.toIndex ?? _pastAnyToken,
+      fromIdx: subdivision?.fromIndex ?? 0,
+      toIdx: subdivision?.toIndex ?? _pastAnyToken,
       isTitleValues: switch (query.titles) {
         ConcordanceTitles.included => const [true, false],
         ConcordanceTitles.excluded => const [false],
