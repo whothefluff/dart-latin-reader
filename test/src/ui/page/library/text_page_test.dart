@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:latin_reader/src/component/library/printed_numeral.dart';
 import 'package:latin_reader/src/component/library/reading_places_api.dart';
 import 'package:latin_reader/src/component/library/semivowel_orthography.dart';
+import 'package:latin_reader/src/component/library/work_details_api.dart';
 import 'package:latin_reader/src/component/settings/reader_settings_api.dart';
 import 'package:latin_reader/src/external/database.dart';
 import 'package:latin_reader/src/external/settings.dart';
@@ -16,6 +17,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../component/library/library_fixture.dart';
 import '../../../component/word_frequency/frequency_corpus.dart' show populateFrequencyTables;
+import '../../../external/two_works_fixture.dart';
 
 /// Storage kept in memory, so the tests never change the device's settings.
 class _InMemorySettings() implements SettingsRepository {
@@ -474,6 +476,23 @@ Future<void> _select(WidgetTester tester, String text) async {
   await tester.pumpAndSettle();
 }
 
+/// The text of the selection on the page.
+String _selected(WidgetTester tester) {
+  final page = tester.state<EditableTextState>(find.byType(EditableText)).textEditingValue;
+  return page.selection.textInside(page.text);
+}
+
+/// The database of the next reads, for a test that holds them open.
+class _DatabaseOfNextReads(final AppDb _db) extends Notifier<Future<AppDb>> {
+  //
+  @override
+  Future<AppDb> build() => Future.syncValue(_db);
+
+  // ignore: use_setters_to_change_properties because a notifier's state changes by a method
+  void change(Future<AppDb> db) => state = db;
+  //
+}
+
 Finder _menuButtonNaming(Pattern text) => find.descendant(
   of: find.byType(AdaptiveTextSelectionToolbar),
   matching: find.textContaining(text),
@@ -493,6 +512,48 @@ void _scaleText(WidgetTester tester, double scale) {
 
 void main() {
   late AppDb db;
+
+  group('TextPage during a reload of its data', () {
+    late AppDb twoWorks;
+
+    setUpAll(() async => twoWorks = await openTwoWorks());
+    tearDownAll(() async => await twoWorks.close());
+
+    testWidgets('keeps the page, its selection and the marks of the frequencies', (tester) async {
+      final databaseOfNextReads = NotifierProvider<_DatabaseOfNextReads, Future<AppDb>>(
+        () => _DatabaseOfNextReads(twoWorks),
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            dbProvider.overrideWith((ref) => ref.watch(databaseOfNextReads)),
+            readerSettingsProvider.overrideWithBuild(
+              (_, _) async => _withoutMacronsOrMarks.copyWith(
+                markCommonWords: true,
+                markUncommonWords: true,
+              ),
+            ),
+          ],
+          child: const MaterialApp(home: TextPage(carminaPrima)),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await _select(tester, 'Roma');
+      final heldOpen = Completer<AppDb>();
+
+      tester.container().read(databaseOfNextReads.notifier).change(heldOpen.future);
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(tester.container().read(workDetailsProvider(carminaPrima)).isReloading, isTrue);
+      expect(_selected(tester), 'Roma');
+
+      heldOpen.complete(twoWorks);
+      await tester.pumpAndSettle();
+
+      expect(tester.container().read(workDetailsProvider(carminaPrima)).isLoading, isFalse);
+      expect(_selected(tester), 'Roma');
+    });
+  });
 
   group('TextPage', () {
     setUp(() async {
