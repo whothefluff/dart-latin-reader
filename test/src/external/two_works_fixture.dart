@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:drift/drift.dart' show ApplyInterceptor, QueryInterceptor;
@@ -33,6 +34,13 @@ const anotherEditionOfCarminaAltera = WorkEdition(
   zipSha256: null,
   revision: 1,
 );
+
+extension InRevision on WorkEdition {
+  //
+  WorkEdition inRevision(int revision) =>
+      WorkEdition(workId: workId, urn: urn, zipSha256: zipSha256, revision: revision);
+  //
+}
 
 const filesOfCarminaPrima = _WorkCsvFiles('carmina_prima');
 const filesOfCarminaAltera = _WorkCsvFiles('carmina_altera');
@@ -108,6 +116,38 @@ class ReferenceFilesAnd(var util.CsvSource? work) extends TwoWorksCsvFiles {
   //
 }
 
+/// The morphology and the dictionary before their corrections, and the text of [work], if any.
+///
+/// `et` is an adverb under its later key, `pridie` has no analysis, and `ad` has one too many.
+class EarlierReferenceFilesAnd(super.work) extends ReferenceFilesAnd {
+  //
+  @override
+  Future<String> loadString(String fileName) async {
+    final csvData = await super.loadString(fileName);
+    return switch (fileName) {
+      'morphological_details.csv' => '${csvData.withoutLinesWith('pridie,')}\nad,1,aurum,,False',
+      'morphological_detail_inflections.csv' =>
+        csvData.withoutLinesWith('pridie,').replaceAll('et,0,0,conjunction', 'et,0,0,adverb'),
+      // Without `sum1` the two entries after it have the index of the one before
+      'dictionary_entries.csv' =>
+        csvData
+            .withoutLinesWith(',sum1,')
+            .replaceAll('sum2,,,46580', 'sum2,,,46579')
+            .replaceAll('sum3,,,46581', 'sum3,,,46580'),
+      _ => csvData,
+    };
+  }
+
+  //
+}
+
+extension on String {
+  //
+  String withoutLinesWith(String text) =>
+      const LineSplitter().convert(this).where((line) => !line.contains(text)).join('\n');
+  //
+}
+
 /// The app's database over [csvSource], with every population step behind it.
 Future<AppDb> openPopulated(
   util.CsvSource csvSource, {
@@ -126,4 +166,25 @@ Future<AppDb> openPopulated(
   // The first query opens the database
   await db.customSelect('SELECT 1').get();
   return db;
+}
+
+/// Returns the sorted rows of each table that is the same in two equal libraries.
+Future<Map<String, List<String>>> rowsByTable(AppDb db) async {
+  final tables = db.allTables.map((table) => table.actualTableName).toSet().difference({
+    'UnambiguousMacronizations', // of no use after an import
+    'WorkMacronizations', // of no use after an import
+    'DataVersion', // has a date
+    'InstalledEditions', // empty in a full build
+    'RemovedWorks', // empty in a full build
+    'EditionIds', // empty in a full build
+    'LibraryVersions', // empty in a full build
+  });
+  return Map.fromEntries(
+    await Future.wait(
+      tables.map((table) async {
+        final rows = await db.customSelect('SELECT * FROM "$table"').get();
+        return MapEntry(table, rows.map((row) => '${row.data}').toList()..sort());
+      }),
+    ),
+  );
 }

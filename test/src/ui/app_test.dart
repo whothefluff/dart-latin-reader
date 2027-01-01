@@ -18,6 +18,8 @@ import 'package:latin_reader/src/component/settings/reader_settings_api.dart';
 import 'package:latin_reader/src/core/semivowel_search.dart';
 import 'package:latin_reader/src/external/database.dart';
 import 'package:latin_reader/src/external/db_util.dart' as util;
+import 'package:latin_reader/src/external/library_changes.dart';
+import 'package:latin_reader/src/external/library_release.dart';
 import 'package:latin_reader/src/external/provider_ext.dart';
 import 'package:latin_reader/src/external/provider_failure_logger.dart';
 import 'package:latin_reader/src/external/settings.dart';
@@ -26,6 +28,7 @@ import 'package:latin_reader/src/ui/page/concordance/concordance_page.dart';
 import 'package:latin_reader/src/ui/page/dictionary/dictionaries_page.dart';
 import 'package:latin_reader/src/ui/page/dictionary/dictionary_entries_page.dart';
 import 'package:latin_reader/src/ui/page/dictionary/dictionary_entry_page.dart';
+import 'package:latin_reader/src/ui/page/library/reading_place_buttons.dart';
 import 'package:latin_reader/src/ui/page/library/text_page.dart';
 import 'package:latin_reader/src/ui/page/library/work_details_page.dart';
 import 'package:latin_reader/src/ui/page/library/work_index_sheet.dart';
@@ -43,6 +46,7 @@ import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 
+import '../external/two_works_fixture.dart';
 import 'widget/adaptive_navigation_fixture.dart' show destinationFor;
 
 /// The CSV files of the two-work fixture.
@@ -950,6 +954,57 @@ void main() {
     expect(await tester.container().read(places.future), placesBefore);
   });
 
+  testWidgets('a release with another edition of the open work leaves its reader in place', (
+    tester,
+  ) async {
+    final (:library, :release) = (await tester.runAsync(_libraryAndAReleaseWithAnotherEdition))!;
+    await _launch(tester, library: library);
+    await _read(tester, 'Carmina Altera');
+    await _showTwoVerses(tester);
+    await _turnThePage(tester);
+    final openPage = _pageText(tester);
+
+    await tester.runAsync(() => takeRelease(library, release));
+    tester.container().read(libraryCommitsProvider.notifier).add();
+    await _settle(tester);
+
+    expect(_pageText(tester), openPage);
+
+    await _turnThePage(tester);
+    final nextPage = _pageText(tester);
+    expect(nextPage, isNot(openPage));
+    await tester.restartAndRestore();
+    await _settle(tester);
+
+    expect(_pageText(tester), nextPage);
+
+    await _goBack(tester);
+    await _goBack(tester);
+    await tester.tap(find.text('Carmina Altera'));
+    await _settle(tester);
+    await tester.ensureVisible(_mainPlaceButton);
+    await _settle(tester);
+    await tester.tap(_mainPlaceButton);
+    await _settle(tester);
+
+    expect(_pageText(tester), nextPage);
+  });
+
+  testWidgets('the contents of an open work lead into the edition of a release', (tester) async {
+    final (:library, :release) = (await tester.runAsync(_libraryAndAReleaseWithAnotherEdition))!;
+    await _launch(tester, library: library);
+    await _read(tester, 'Carmina Altera');
+    await tester.runAsync(() => takeRelease(library, release));
+    tester.container().read(libraryCommitsProvider.notifier).add();
+    await _settle(tester);
+    final firstPage = _pageText(tester);
+
+    await _jumpTo(tester, 'Poem 10a');
+
+    expect(firstPage.trim(), endsWith(_pageText(tester).trim()));
+    expect(_pageText(tester).length, lessThan(firstPage.length));
+  });
+
   testWidgets("a restored app shows a numeral's value and card again, over the reader", (
     tester,
   ) async {
@@ -1039,10 +1094,38 @@ void main() {
   });
 }
 
-/// Launches the app on the two works, as `main` does, with the settings above and
+/// Returns a library of Carmina Altera, and a release that brings another edition of it.
+Future<({AppDb library, File release})> _libraryAndAReleaseWithAnotherEdition() async {
+  final directory = Directory.systemTemp.createTempSync('latin_reader_app_');
+  addTearDown(() => directory.deleteSync(recursive: true));
+  final library = await openPopulated(ReferenceFilesAnd(filesOfCarminaAlteraByFictor));
+  addTearDown(library.close);
+  await recordRevisions(
+    library,
+    bundleRevision: 1,
+    referenceDataRevision: 1,
+    editions: [editionOfCarminaAltera],
+  );
+  final release = File(p.join(directory.path, 'release.db'));
+  final releasedLibrary = await openPopulated(
+    ReferenceFilesAnd(filesOfCarminaAlteraInAnotherEdition),
+    file: release,
+  );
+  await recordRevisions(
+    releasedLibrary,
+    bundleRevision: 2,
+    referenceDataRevision: 2,
+    editions: [anotherEditionOfCarminaAltera.inRevision(2)],
+  );
+  await releasedLibrary.close();
+  return (library: library, release: release);
+}
+
+/// Launches the app on [library], or on the two works, as `main` does, with the settings above and
 /// [frequencyView].
 Future<void> _launch(
   WidgetTester tester, {
+  AppDb? library,
   FrequencySettings frequencyView = _openingTheDictionary,
 }) async {
   tester.view
@@ -1062,7 +1145,7 @@ Future<void> _launch(
         frequencyViewSettingsProvider.overrideWithBuild((_, _) async => frequencyView),
         frequencyFilterSettingsProvider.overrideWithBuild((_, _) async => _byForm),
         concordanceSettingsProvider.overrideWithBuild((_, _) async => _pagesOf25),
-        dbProvider.overrideWith((_) => _twoWorks),
+        dbConnectionProvider.overrideWith((_) => library ?? _twoWorks),
       ],
       observers: const [ProviderFailureLogger()],
       child: const App(),
@@ -1101,6 +1184,11 @@ Finder get _generalSettingsTab => find.descendant(
 Finder get _browseEntryButton => find.byIcon(Icons.list);
 
 Finder get _entryButton => find.byType(ActionChip);
+
+Finder get _mainPlaceButton => find.descendant(
+  of: find.byType(ReadingPlaceButtons),
+  matching: find.byType(Text),
+);
 
 Finder get _editSearchButton => find.byIcon(Icons.edit);
 
