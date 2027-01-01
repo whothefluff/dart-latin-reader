@@ -7,6 +7,7 @@ import '../component/morph_analysis/db_util.dart' as morp_util;
 import '../component/word_frequency/db_util.dart' as freq_util;
 import 'database.dart';
 import 'db_util.dart';
+import 'population_operation.dart';
 
 /// Installs [editions], the works in the files of [db]'s CSV source, in one transaction.
 ///
@@ -20,15 +21,12 @@ Future<void> installWorks(AppDb db, List<WorkEdition> editions) async {
       await libr_util.deleteAuthors(db, authorIds);
       // One work's macronizations are wrong in another, so an earlier import can leave none
       await libr_util.emptyStagingTables(db);
-      await [
+      await fill(db, [
         ...libr_util.operations,
         ...morp_util.workOperations,
         ...freq_util.operations,
         ...conc_util.operations,
-      ].fold(
-        Future<void>.value(),
-        (previous, operation) => previous.then((_) => operation.insert(db, workIds)),
-      );
+      ], workIds);
       await libr_util.recordEditions(db, editions);
       await _analyzeASample(db);
       await checkIntegrity(db, workIds);
