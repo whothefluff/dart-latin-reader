@@ -23,27 +23,28 @@ final referenceOperations = [
     },
     insert: (AppDb db, List<String> _) async {
       final csvData = await db.csvSource.loadString('morphological_details.csv');
-      final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
-      await db.batch((b) {
-        //ignore these entries, which won't have inflections anyway
-        bool dictRefIsSet(List<dynamic> x) => x[2].toString().isNotEmpty;
-        return b.insertAll(
-          db.morphologicalDetails,
-          rows
-              .skip(1)
-              .where(dictRefIsSet)
-              .map(
-                (row) => MorphologicalDetailsCompanion(
-                  form: Value(row[0].toString()),
-                  item: Value(row[1] as int),
-                  dictionaryRef: Value(row[2].toString()),
-                  sublemma: Value(row[3].toString()),
-                  isNumberWord: Value(bool.parse(row[4].toString(), caseSensitive: false)),
+      final slices = const CsvParser.withNumbersAndBooleansTyped().slicesUnderTheHeader(csvData);
+      await for (final rows in slices) {
+        await db.batch((b) {
+          //ignore these entries, which won't have inflections anyway
+          bool dictRefIsSet(List<dynamic> x) => x[2].toString().isNotEmpty;
+          return b.insertAll(
+            db.morphologicalDetails,
+            rows
+                .where(dictRefIsSet)
+                .map(
+                  (row) => MorphologicalDetailsCompanion(
+                    form: Value(row[0].toString()),
+                    item: Value(row[1] as int),
+                    dictionaryRef: Value(row[2].toString()),
+                    sublemma: Value(row[3].toString()),
+                    isNumberWord: Value(bool.parse(row[4].toString(), caseSensitive: false)),
+                  ),
                 ),
-              ),
-          mode: InsertMode.insertOrRollback,
-        );
-      });
+            mode: InsertMode.insertOrRollback,
+          );
+        });
+      }
     },
   ),
   (
@@ -53,34 +54,34 @@ final referenceOperations = [
     },
     insert: (AppDb db, List<String> _) async {
       final csvData = await db.csvSource.loadString('morphological_detail_inflections.csv');
-      final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
-      await db.batch(
-        (b) => b.insertAll(
-          db.morphologicalDetailInflections,
-          rows
-              .skip(1)
-              .map(
-                (row) => MorphologicalDetailInflectionsCompanion(
-                  form: Value(row[0].toString()),
-                  item: Value(row[1] as int),
-                  cnt: Value(row[2] as int),
-                  partOfSpeech: Value(row[3].toString()),
-                  stem: Value(row[4].toString()),
-                  suffix: stringValue(row[5].toString()),
-                  segmentsInfo: stringValue(row[6].toString()),
-                  gender: stringValue(row[7].toString()),
-                  number: stringValue(row[8].toString()),
-                  declension: stringValue(row[9].toString()),
-                  gramCase: stringValue(row[10].toString()),
-                  verbForm: stringValue(row[11].toString()),
-                  tense: stringValue(row[12].toString()),
-                  voice: stringValue(row[13].toString()),
-                  person: stringValue(row[14].toString()),
-                ),
+      final slices = const CsvParser.withNumbersAndBooleansTyped().slicesUnderTheHeader(csvData);
+      await for (final rows in slices) {
+        await db.batch(
+          (b) => b.insertAll(
+            db.morphologicalDetailInflections,
+            rows.map(
+              (row) => MorphologicalDetailInflectionsCompanion(
+                form: Value(row[0].toString()),
+                item: Value(row[1] as int),
+                cnt: Value(row[2] as int),
+                partOfSpeech: Value(row[3].toString()),
+                stem: Value(row[4].toString()),
+                suffix: stringValue(row[5].toString()),
+                segmentsInfo: stringValue(row[6].toString()),
+                gender: stringValue(row[7].toString()),
+                number: stringValue(row[8].toString()),
+                declension: stringValue(row[9].toString()),
+                gramCase: stringValue(row[10].toString()),
+                verbForm: stringValue(row[11].toString()),
+                tense: stringValue(row[12].toString()),
+                voice: stringValue(row[13].toString()),
+                person: stringValue(row[14].toString()),
               ),
-          mode: InsertMode.insertOrRollback,
-        ),
-      );
+            ),
+            mode: InsertMode.insertOrRollback,
+          ),
+        );
+      }
     },
   ),
   (
