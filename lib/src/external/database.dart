@@ -91,9 +91,6 @@ class AppDb({
 
   Future<void> _populateDatabaseIfNeeded() async {
     if (await util.shouldPopulate(this)) {
-      log.fine(() => 'Setting pragmas for DB population');
-      await customStatement('PRAGMA journal_mode = MEMORY;');
-      await customStatement('PRAGMA synchronous = OFF;');
       log.info(() => 'Populating or updating database from CSVs');
       await util.populateDatabaseFromCsv(this);
       await util.updateDatabaseVersion(this);
@@ -128,7 +125,7 @@ LazyDatabase _openConnection() => LazyDatabase(() async {
   return NativeDatabase.createInBackground(
     file,
     logStatements: AppConfig.instance.logDbStatements,
-    setup: util.setupRegExp,
+    setup: util.setUpLibraryConnection,
   );
 });
 

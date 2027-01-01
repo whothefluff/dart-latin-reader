@@ -46,6 +46,18 @@ void setupRegExp(Database db) {
   );
 }
 
+/// Sets up a connection to the library whose reads go on during a change by another one.
+void setUpLibraryConnection(Database db) {
+  setupRegExp(db);
+  waitForOtherConnections(db);
+  db
+    ..execute('PRAGMA journal_mode = WAL;')
+    ..execute('PRAGMA synchronous = FULL;'); // a commit survives a loss of power
+}
+
+/// Lets each later statement of [db] wait for the lock of another connection, up to five seconds.
+void waitForOtherConnections(Database db) => db.execute('PRAGMA busy_timeout = 5000;');
+
 Future<int> getDataVersion() async {
   final data = await rootBundle.loadString('${path}data_version.txt');
   return int.parse(data.trim());

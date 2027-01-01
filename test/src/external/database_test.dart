@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/external/database.dart';
 import 'package:latin_reader/src/external/db_util.dart' as util;
 import 'package:path/path.dart' as p;
-import 'package:sqlite3/sqlite3.dart' show Database, sqlite3;
+import 'package:sqlite3/sqlite3.dart' show Database, SqliteException, sqlite3;
 
 class const _TwoWorksCsvFiles() implements util.CsvSource {
   //
@@ -49,6 +49,43 @@ void main() {
 
       expect(_countTokens(database), 43);
     });
+  });
+
+  test('goes on with an open read during a commit by another connection', () {
+    final directory = Directory.systemTemp.createTempSync('latin_reader_database_');
+    addTearDown(() => directory.deleteSync(recursive: true));
+    final path = p.join(directory.path, 'data.db');
+    final writer = _openUntilTheEnd(path);
+    util.setUpLibraryConnection(writer);
+    final reader = _openUntilTheEnd(path);
+    util.setUpLibraryConnection(reader);
+    writer
+      ..execute('CREATE TABLE WorkContents( idx INTEGER )')
+      ..execute('INSERT INTO WorkContents VALUES ( 0 )');
+    reader.execute('BEGIN');
+    expect(_countTokens(reader), 1);
+
+    writer.execute('INSERT INTO WorkContents VALUES ( 1 )');
+
+    expect(_countTokens(reader), 1);
+
+    reader.execute('COMMIT');
+
+    expect(_countTokens(reader), 2);
+  });
+
+  test('waits for another connection from its first lock on', () {
+    final directory = Directory.systemTemp.createTempSync('latin_reader_database_');
+    addTearDown(() => directory.deleteSync(recursive: true));
+    final path = p.join(directory.path, 'data.db');
+    _openUntilTheEnd(path)
+      ..execute('CREATE TABLE WorkContents( idx INTEGER )')
+      ..execute('BEGIN EXCLUSIVE');
+    final database = _openUntilTheEnd(path);
+
+    expect(() => util.setUpLibraryConnection(database), throwsA(isA<SqliteException>()));
+
+    expect(database.select('PRAGMA busy_timeout').single.values.single, 5000);
   });
 
   test('opens beside another client with the file in WAL mode', () async {
