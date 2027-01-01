@@ -29,7 +29,9 @@ class LibraryRepository(
   @override
   Future<WorkContentsSegments> getWorkContents(String id, int fromIndex, int toIndex) async {
     log.fine('reading contents ($fromIndex - $toIndex) of work "$id" from db');
-    final dbData = await _db.getLibraryWorkContentsPartial(id, fromIndex, toIndex).get();
+    final dbData = await _db
+        .getLibraryWorkContentsPartial(workId: id, fromIndex: fromIndex, toIndex: toIndex)
+        .get();
     return WorkContentsSegments(dbData);
   }
 
