@@ -140,39 +140,39 @@ final operations = [
     },
     insert: (AppDb db, List<String> _) async {
       final csvData = await db.csvSource.loadString('work_contents.csv');
-      final rows = const CsvParser.withEveryCellAsText().convert(csvData);
-      await db.batch(
-        (b) => b.insertAll(
-          db.workContents,
-          rows
-              .skip(1)
-              .map(
-                (row) => WorkContentsCompanion(
-                  workId: Value(row[0].toString()),
-                  idx: Value(int.parse(row[1].toString())),
-                  word: Value(row[2].toString()),
-                  sourceReference: Value(row[3].toString()),
-                  properNounState: row[4].toString().isEmpty
-                      ? const Value.absent()
-                      : Value(ProperNounState.fromCode(int.parse(row[4].toString()))),
-                  tokenType: Value(int.parse(row[5].toString())),
-                  sentenceIdx: Value(int.parse(row[6].toString())),
-                  wordIdx: intValue(row[7].toString()),
-                  enclitic: stringValue(row[8].toString()),
-                  expansion: stringValue(row[9].toString()),
-                  ictusBitMask: Value(int.parse(row[10].toString())),
-                  italicBitMask: Value(int.parse(row[11].toString())),
-                  boldBitMask: Value(int.parse(row[12].toString())),
-                  overlineBitMask: Value(int.parse(row[13].toString())),
-                  boxBitMask: Value(int.parse(row[14].toString())),
-                  numeralValue: intValue(row[15].toString()),
-                  macronizedWord: const Value(''), // easier error tracking
-                  uncertaintyBitMask: const Value(-1), // fully uncertain until staging
-                ),
+      final slices = const CsvParser.withEveryCellAsText().slicesUnderTheHeader(csvData);
+      await for (final rows in slices) {
+        await db.batch(
+          (b) => b.insertAll(
+            db.workContents,
+            rows.map(
+              (row) => WorkContentsCompanion(
+                workId: Value(row[0].toString()),
+                idx: Value(int.parse(row[1].toString())),
+                word: Value(row[2].toString()),
+                sourceReference: Value(row[3].toString()),
+                properNounState: row[4].toString().isEmpty
+                    ? const Value.absent()
+                    : Value(ProperNounState.fromCode(int.parse(row[4].toString()))),
+                tokenType: Value(int.parse(row[5].toString())),
+                sentenceIdx: Value(int.parse(row[6].toString())),
+                wordIdx: intValue(row[7].toString()),
+                enclitic: stringValue(row[8].toString()),
+                expansion: stringValue(row[9].toString()),
+                ictusBitMask: Value(int.parse(row[10].toString())),
+                italicBitMask: Value(int.parse(row[11].toString())),
+                boldBitMask: Value(int.parse(row[12].toString())),
+                overlineBitMask: Value(int.parse(row[13].toString())),
+                boxBitMask: Value(int.parse(row[14].toString())),
+                numeralValue: intValue(row[15].toString()),
+                macronizedWord: const Value(''), // easier error tracking
+                uncertaintyBitMask: const Value(-1), // fully uncertain until staging
               ),
-          mode: InsertMode.insertOrRollback,
-        ),
-      );
+            ),
+            mode: InsertMode.insertOrRollback,
+          ),
+        );
+      }
     },
   ),
   (
@@ -182,28 +182,28 @@ final operations = [
     },
     insert: (AppDb db, List<String> _) async {
       final csvData = await db.csvSource.loadString('work_content_subdivisions.csv');
-      final rows = const CsvParser.withEveryCellAsText().convert(csvData);
-      await db.batch(
-        (b) => b.insertAll(
-          db.workContentSubdivisions,
-          rows
-              .skip(1)
-              .map(
-                (row) => WorkContentSubdivisionsCompanion(
-                  workId: Value(row[0].toString()),
-                  node: Value(row[1].toString()),
-                  typ: Value(SubdivisionType.fromCode(row[2].toString())),
-                  cnt: Value(int.parse(row[3].toString())),
-                  name: Value(row[4].toString()),
-                  parent: stringValue(row[5].toString()),
-                  fromIndex: Value(int.parse(row[6].toString())),
-                  toIndex: Value(int.parse(row[7].toString())),
-                  editionLabel: stringValue(row[8].toString()),
-                ),
+      final slices = const CsvParser.withEveryCellAsText().slicesUnderTheHeader(csvData);
+      await for (final rows in slices) {
+        await db.batch(
+          (b) => b.insertAll(
+            db.workContentSubdivisions,
+            rows.map(
+              (row) => WorkContentSubdivisionsCompanion(
+                workId: Value(row[0].toString()),
+                node: Value(row[1].toString()),
+                typ: Value(SubdivisionType.fromCode(row[2].toString())),
+                cnt: Value(int.parse(row[3].toString())),
+                name: Value(row[4].toString()),
+                parent: stringValue(row[5].toString()),
+                fromIndex: Value(int.parse(row[6].toString())),
+                toIndex: Value(int.parse(row[7].toString())),
+                editionLabel: stringValue(row[8].toString()),
               ),
-          mode: InsertMode.insertOrRollback,
-        ),
-      );
+            ),
+            mode: InsertMode.insertOrRollback,
+          ),
+        );
+      }
     },
   ),
   (
@@ -317,23 +317,23 @@ final operations = [
     },
     insert: (AppDb db, List<String> _) async {
       final csvData = await db.csvSource.loadString('work_macronizations.csv');
-      final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
-      await db.batch(
-        (b) => b.insertAll(
-          db.workMacronizations,
-          rows
-              .skip(1)
-              .map(
-                (row) => WorkMacronizationsCompanion(
-                  workId: Value(row[0].toString()),
-                  idx: Value(row[1] as int),
-                  macronizedWord: Value(row[2].toString()),
-                  uncertaintyBitMask: Value(row[3] as int),
-                ),
+      final slices = const CsvParser.withNumbersAndBooleansTyped().slicesUnderTheHeader(csvData);
+      await for (final rows in slices) {
+        await db.batch(
+          (b) => b.insertAll(
+            db.workMacronizations,
+            rows.map(
+              (row) => WorkMacronizationsCompanion(
+                workId: Value(row[0].toString()),
+                idx: Value(row[1] as int),
+                macronizedWord: Value(row[2].toString()),
+                uncertaintyBitMask: Value(row[3] as int),
               ),
-          mode: InsertMode.insertOrRollback,
-        ),
-      );
+            ),
+            mode: InsertMode.insertOrRollback,
+          ),
+        );
+      }
     },
   ),
   (
