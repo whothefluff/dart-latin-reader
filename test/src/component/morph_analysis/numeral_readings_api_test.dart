@@ -36,7 +36,6 @@ Future<AppDb> _wordsOfNumerals() async {
     '''
     INSERT INTO MorphologicalDetailInflections( form, item, cnt, partOfSpeech, stem, suffix )
         VALUES ( 'trecenta', 0, 0, 'adjective', 'trecent', 'a' ),
-               ( 'trecenta', 0, 1, 'adjective', 'trecent', 'ā' ),
                ( 'sexaginta', 0, 0, 'numeral', 'sexāgintā', NULL ),
                ( 'octo', 0, 0, 'numeral', 'octo', NULL ),
                ( 'ducentis', 0, 0, 'adjective', 'ducent', 'īs' ),
@@ -83,18 +82,20 @@ void main() {
         ('sexāgintā', 'sexāgintā'),
         ('octō', ''),
       ]);
-      expect(readings.map((word) => word.hasOtherMacronsInMorpheus), [true, false, true]);
+      expect(readings.map((word) => word.hasOtherMacronsInMorpheus), [false, false, true]);
     });
 
     test('each word has all its readings without a comparison of the macrons', () async {
-      final readings = await readingsOf('trecenta sexāgintā octō', matchMacrons: false);
+      final ccclxviii = await readingsOf('trecenta sexāgintā octō', matchMacrons: false);
+      final x = await readingsOf('decima', matchMacrons: false);
 
-      expect(spellingsIn(readings), [
-        ('trecenta', 'trecenta, trecentā'),
+      expect(spellingsIn(ccclxviii), [
+        ('trecenta', 'trecenta'),
         ('sexāgintā', 'sexāgintā'),
         ('octō', 'octo'),
       ]);
-      expect(readings.map((word) => word.hasOtherMacronsInMorpheus), [true, false, true]);
+      expect(ccclxviii.map((word) => word.hasOtherMacronsInMorpheus), [false, false, true]);
+      expect(spellingsIn(x), [('decima', 'decima, decimā')]);
     });
 
     test('the macrons of a numeral of one word without any are compared too', () async {

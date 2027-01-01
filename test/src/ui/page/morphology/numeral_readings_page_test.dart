@@ -112,7 +112,7 @@ void main() {
 
     testWidgets('has a card for each word, in the order of the words', (tester) async {
       await _pumpPage(tester, [
-        _word('ducenta', spellings: ['ducenta'], hasOtherMacronsInMorpheus: true),
+        _word('ducenta', spellings: ['ducenta'], hasOtherMacronsInMorpheus: false),
         _word('quadrāgintā', spellings: ['quadrāgintā'], hasOtherMacronsInMorpheus: false),
       ]);
 
@@ -127,12 +127,12 @@ void main() {
 
     testWidgets('has one card for the readings of a word with several spellings', (tester) async {
       await _pumpPage(tester, [
-        _word('ducenta', spellings: ['ducenta', 'ducentā'], hasOtherMacronsInMorpheus: true),
+        _word('decima', spellings: ['decima', 'decimā'], hasOtherMacronsInMorpheus: true),
       ]);
 
-      expect(_inTheCard('ducenta'), findsOneWidget);
-      expect(_inTheCard('stem of ducenta'), findsOneWidget);
-      expect(_inTheCard('stem of ducentā'), findsOneWidget);
+      expect(_inTheCard('decima'), findsOneWidget);
+      expect(_inTheCard('stem of decima'), findsOneWidget);
+      expect(_inTheCard('stem of decimā'), findsOneWidget);
     });
 
     testWidgets('has a card for a word whose readings all have other macrons', (tester) async {

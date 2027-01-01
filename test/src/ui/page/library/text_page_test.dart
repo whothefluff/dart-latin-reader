@@ -194,7 +194,7 @@ Future<AppDb> _expansions() async {
 }
 
 /// [_expansions] with the numerals CCXL, XIII and MDC after them, and with the readings of the words
-/// of XXV, CCXL and VII.
+/// of XXV, CCXL, MDC and VII.
 Future<AppDb> _numeralsWithReadings() async {
   final db = await _expansions();
   await db.customStatement(
@@ -216,6 +216,8 @@ Future<AppDb> _numeralsWithReadings() async {
                ( 'quinque', 0, 'quinque1', '', TRUE ),
                ( 'ducenta', 0, 'ducenti', '', TRUE ),
                ( 'quadraginta', 0, 'quadraginta', '', TRUE ),
+               ( 'mille', 0, 'mille', '', TRUE ),
+               ( 'sescentorum', 0, 'sescenti', '', TRUE ),
                ( 'septima', 0, 'septimus', '', TRUE )
     ''',
   );
@@ -225,8 +227,9 @@ Future<AppDb> _numeralsWithReadings() async {
         VALUES ( 'viginti', 0, 0, 'numeral', 'vīgintī', NULL ),
                ( 'quinque', 0, 0, 'numeral', 'quīnque', NULL ),
                ( 'ducenta', 0, 0, 'adjective', 'ducent', 'a' ),
-               ( 'ducenta', 0, 1, 'adjective', 'ducent', 'ā' ),
                ( 'quadraginta', 0, 0, 'numeral', 'quadrāgintā', NULL ),
+               ( 'mille', 0, 0, 'numeral', 'mīlle', NULL ),
+               ( 'sescentorum', 0, 0, 'adjective', 'sēscent', 'ōrum' ),
                ( 'septima', 0, 0, 'adjective', 'septim', 'a' ),
                ( 'septima', 0, 1, 'adjective', 'septim', 'ā' )
     ''',
@@ -759,10 +762,10 @@ void main() {
     ) async {
       await _openNumerals(tester, db, showMacrons: true);
 
-      await _select(tester, 'CCXL');
+      await _select(tester, 'MDC');
       expect(
         await _numeralOpenedBy(tester, _buttonIgnoringMacrons),
-        ('ducenta quadrāgintā', 'false', _ccxl),
+        ('mīlle sescentōrum', 'false', const PrintedNumeral(letters: 'MDC', value: 1600)),
       );
     });
 
