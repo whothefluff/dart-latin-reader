@@ -3,10 +3,15 @@ import 'dart:convert';
 import '../../external/database.dart';
 import '../../external/db_oracle.dart';
 import '../../external/populated_works.dart';
+import '../../external/population_operation.dart';
 
 // Type not important
 // ignore: specify_nonobvious_property_types
-final operations = [
+final operations = [..._sharedAnalysisOperations, ...workOperations, ..._sharedSpellingOperations];
+
+// Type not important
+// ignore: specify_nonobvious_property_types
+final _sharedAnalysisOperations = [
   (
     id: 'ConcordanceDetails',
     delete: (AppDb db) async {
@@ -80,6 +85,11 @@ final operations = [
       ''');
     },
   ),
+];
+
+// Type not important
+// ignore: specify_nonobvious_property_types
+final workOperations = [
   (
     id: 'ConcordanceWorkContents',
     delete: (AppDb db) async {
@@ -135,6 +145,11 @@ final operations = [
       );
     },
   ),
+];
+
+// Type not important
+// ignore: specify_nonobvious_property_types
+final _sharedSpellingOperations = [
   (
     id: 'ConcordanceSpellingsWithSemivowels',
     delete: (AppDb db) async {
@@ -201,11 +216,11 @@ Future<void> deleteRowsOfAbsentWords(AppDb db, {required List<String> installedW
         WHERE dictionaryRef NOT IN ( SELECT dictionaryRef FROM ConcordanceDetails )
   ''');
   // No index leads from a macronized spelling to its tokens, so these are filled again whole
-  final spellings = operations.singleWhere(
-    (operation) => operation.id == 'ConcordanceSpellingsWithSemivowels',
-  );
-  await spellings.delete(db);
-  await spellings.insert(db, installedWorkIds);
+  await refill(db, _sharedSpellingOperations, installedWorkIds);
 }
+
+/// Fills the tables that the works share again, whole.
+Future<void> refillSharedTables(AppDb db, {required List<String> installedWorkIds}) =>
+    refill(db, [..._sharedAnalysisOperations, ..._sharedSpellingOperations], installedWorkIds);
 
 const List<DbOracle> oracles = [];

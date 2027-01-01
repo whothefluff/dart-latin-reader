@@ -13,6 +13,7 @@ import '../component/word_frequency/db_util.dart' as freq_util;
 import 'data_version.drift.dart';
 import 'database.dart';
 import 'db_oracle.dart';
+import 'population_operation.dart';
 
 const path = 'assets/preprocessed_data/';
 
@@ -84,23 +85,7 @@ Future<void> populateDatabaseFromCsv(AppDb db) async {
   ];
   final workIds = await libr_util.workIdsIn(db.csvSource);
   await db.transaction(() async {
-    // Two passes, one transaction.
-    // Foreign keys are enforced immediately so every dependent table has to be
-    // emptied before the table it points at
-    await operations.reversed.fold(
-      Future<void>.value(),
-      (previousFuture, op) => previousFuture.then((_) async {
-        log.fine(() => 'deleting ${op.id}');
-        await op.delete(db);
-      }),
-    );
-    await operations.fold(
-      Future<void>.value(),
-      (previousFuture, op) => previousFuture.then((_) async {
-        log.fine(() => 'inserting ${op.id}');
-        await op.insert(db, workIds);
-      }),
-    );
+    await refill(db, operations, workIds);
     // Better plans:
     await db.customStatement('ANALYZE;');
     // Rollback on invariant violation
