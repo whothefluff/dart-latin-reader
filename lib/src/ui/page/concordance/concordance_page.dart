@@ -233,6 +233,7 @@ class const _QuerySummary({
   Widget build(context, ref) {
     final theme = Theme.of(context);
     final margin = _margin(context);
+    final catalog = ref.watch(libraryCatalogProvider).value;
     final part = query.part;
     final subdivision = part == null ? null : ref.watch(currentSubdivisionProvider(part)).value;
     return InkWell(
@@ -249,7 +250,7 @@ class const _QuerySummary({
                 children: [
                   Text(describePhrase(query), maxLines: 2, overflow: TextOverflow.ellipsis),
                   Text(
-                    describeScope(query, subdivision),
+                    describeScope(query, catalog, subdivision),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.bodySmall?.copyWith(

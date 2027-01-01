@@ -127,7 +127,7 @@ class const _FilterSummaryBar({
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                _filterSummary(selection, settings, count),
+                _filterSummary(selection, catalog, settings, count),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -181,20 +181,22 @@ class const _FilterSummaryBar({
 /// "All authors & works · by form, macrons · 100 per page · descending"
 String _filterSummary(
   LibrarySelection selection,
+  LibraryCatalog? catalog,
   FrequencyFilterSettings settings,
   NumberFormat count,
 ) {
   final grouping = settings.groupByLemma ? 'by lemma' : 'by form';
   final macrons = settings.showMacrons && !settings.groupByLemma ? ', macrons' : '';
   final order = settings.ascending ? 'ascending' : 'descending';
-  return '${_selectionSummary(selection, count)} · $grouping$macrons · '
+  return '${_selectionSummary(selection, catalog, count)} · $grouping$macrons · '
       '${count.format(settings.pageSize)} per page · $order';
 }
 
-/// "All authors & works", or "2 sources, 7 works"
-String _selectionSummary(LibrarySelection selection, NumberFormat count) {
-  final sources = selection.sourceCount;
-  final works = selection.allWorkIds.length;
+/// "All authors & works", or "2 sources, 7 works" by the current [catalog], if it's there already
+String _selectionSummary(LibrarySelection selection, LibraryCatalog? catalog, NumberFormat count) {
+  final current = catalog == null ? selection : selection.reconciledWith(catalog);
+  final sources = current.sourceCount;
+  final works = current.allWorkIds.length;
   return selection.isEmpty
       ? 'All authors & works'
       : '${count.format(sources)} source${sources == 1 ? '' : 's'}, '
@@ -234,7 +236,7 @@ class _FilterSheetState() extends State<_FilterSheet> {
         mainAxisSize: .min,
         children: [
           _LibraryFilterField(
-            summary: _selectionSummary(_selection, count),
+            summary: _selectionSummary(_selection, widget.catalog, count),
             onTap: _pickWorks,
           ),
           const SizedBox(height: 8),

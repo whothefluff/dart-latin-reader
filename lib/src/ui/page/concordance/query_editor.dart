@@ -193,7 +193,7 @@ class _QueryEditorState() extends ConsumerState<QueryEditor> {
         _FieldButton(
           label: 'Works',
           icon: Icons.filter_alt_outlined,
-          value: selectionSummary(_selection),
+          value: selectionSummary(_selection, catalog),
           onTap: enabled && catalog != null ? () => _pickWorks(catalog) : null,
         ),
         if (singleWork != null) ...[
@@ -290,10 +290,11 @@ class _QueryEditorState() extends ConsumerState<QueryEditor> {
   /// The one work that can be searched, if there's only one, so that a part of
   /// it can be picked
   CatalogWork? _onlyWork(LibraryCatalog catalog) {
+    final selectedWorkIds = _selection.reconciledWith(catalog).allWorkIds;
     final works = catalog.authors
         .expand((author) => author.works)
         .followedBy(catalog.anonymousWorks)
-        .where((work) => _selection.isEmpty || _selection.allWorkIds.contains(work.id))
+        .where((work) => _selection.isEmpty || selectedWorkIds.contains(work.id))
         .toSet();
     return works.length == 1 ? works.single : null;
   }

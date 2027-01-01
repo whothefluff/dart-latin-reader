@@ -1,7 +1,10 @@
+import 'package:collection/collection.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/component/concordance/concordance_query.dart';
+import 'package:latin_reader/src/component/library/catalog_api.dart';
 import 'package:latin_reader/src/component/library/subdivision_type.dart';
 import 'package:latin_reader/src/component/library/work_index_api.dart';
+import 'package:latin_reader/src/component/word_frequency/library_selection_api.dart';
 import 'package:latin_reader/src/core/value_list.dart';
 import 'package:latin_reader/src/ui/page/concordance/common.dart';
 import 'package:latin_reader/src/ui/widget/lemma_text.dart';
@@ -91,8 +94,30 @@ void main() {
       endReference: '10.12',
     );
 
-    expect(describeScope(query, shorterPoem), 'Poem 10 (10.1 – 10.12)');
-    expect(describeScope(query, null), 'Poem 10 (10.1 – 10.13)');
+    expect(describeScope(query, null, shorterPoem), 'Poem 10 (10.1 – 10.12)');
+    expect(describeScope(query, null, null), 'Poem 10 (10.1 – 10.13)');
+  });
+
+  test('a selection counts the current authors of its works', () {
+    const moretum = CatalogWork(id: 'moretum', name: 'Moretum');
+    const eclogues = CatalogWork(id: 'eclogues', name: 'Eclogae');
+    final selection = LibrarySelection({
+      null: {moretum.id},
+      'vergil': {eclogues.id},
+    });
+    final catalog = LibraryCatalog(
+      authors: UnmodifiableListView([
+        CatalogAuthor(
+          id: 'vergil',
+          name: 'Vergil',
+          works: UnmodifiableListView(const [moretum, eclogues]),
+        ),
+      ]),
+      anonymousWorks: UnmodifiableListView(const []),
+    );
+
+    expect(selectionSummary(selection, null), '2 sources, 2 works');
+    expect(selectionSummary(selection, catalog), '1 source, 2 works');
   });
 
   test('declensions are listed in order, with 1st & 2nd after 1st', () {
