@@ -10,19 +10,19 @@ part of 'frequency_offset_api.dart';
 // ignore_for_file: type=lint, type=warning
 /// Tracks the pagination cursor for the word frequency report. Session state only.
 ///
-/// Resets to zero when the frequency settings or library selection change.
+/// Resets to zero when the frequency settings, the library selection or the library change.
 
 @ProviderFor(FrequencyOffsetNotifier)
 final frequencyOffsetProvider = FrequencyOffsetNotifierProvider._();
 
 /// Tracks the pagination cursor for the word frequency report. Session state only.
 ///
-/// Resets to zero when the frequency settings or library selection change.
+/// Resets to zero when the frequency settings, the library selection or the library change.
 final class FrequencyOffsetNotifierProvider
     extends $NotifierProvider<FrequencyOffsetNotifier, int> {
   /// Tracks the pagination cursor for the word frequency report. Session state only.
   ///
-  /// Resets to zero when the frequency settings or library selection change.
+  /// Resets to zero when the frequency settings, the library selection or the library change.
   FrequencyOffsetNotifierProvider._()
     : super(
         from: null,
@@ -51,11 +51,11 @@ final class FrequencyOffsetNotifierProvider
 }
 
 String _$frequencyOffsetNotifierHash() =>
-    r'3f4724b83460595122305973c588930196172efc';
+    r'67aa2126c877f4dc4e9b184ec226b01a2e6b64fd';
 
 /// Tracks the pagination cursor for the word frequency report. Session state only.
 ///
-/// Resets to zero when the frequency settings or library selection change.
+/// Resets to zero when the frequency settings, the library selection or the library change.
 
 abstract class _$FrequencyOffsetNotifier extends $Notifier<int> {
   int build();

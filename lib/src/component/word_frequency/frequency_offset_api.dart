@@ -1,5 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../external/database.dart' show libraryCommitsProvider;
 import '../settings/frequency_filter_settings_api.dart';
 import 'library_selection_api.dart';
 
@@ -9,7 +10,7 @@ part 'frequency_offset_api.g.dart';
 
 /// Tracks the pagination cursor for the word frequency report. Session state only.
 ///
-/// Resets to zero when the frequency settings or library selection change.
+/// Resets to zero when the frequency settings, the library selection or the library change.
 @riverpod
 class FrequencyOffsetNotifier() extends _$FrequencyOffsetNotifier {
   //
@@ -17,7 +18,8 @@ class FrequencyOffsetNotifier() extends _$FrequencyOffsetNotifier {
   int build() {
     ref
       ..watch(frequencyFilterSettingsProvider)
-      ..watch(librarySelectionProvider);
+      ..watch(librarySelectionProvider)
+      ..watch(libraryCommitsProvider);
     return 0;
   }
 
