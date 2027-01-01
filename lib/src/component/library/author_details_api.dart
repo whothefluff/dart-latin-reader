@@ -12,8 +12,9 @@ part 'author_details_api.g.dart';
 
 //infrastructure
 
+/// The details of [author], or `null` without a work of his in the library.
 @riverpod
-Future<AuthorDetails> authorDetails(Ref ref, String author) async {
+Future<AuthorDetails?> authorDetails(Ref ref, String author) async {
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = LibraryRepository(db.libraryDrift);
@@ -25,25 +26,27 @@ class LibraryRepository(
 ) implements ILibraryRepository {
   //
   @override
-  Future<AuthorDetails> getAuthorDetailsOf(String author) async {
+  Future<AuthorDetails?> getAuthorDetailsOf(String author) async {
     log.fine(() => 'reading details of author "$author" from db');
     final dbData = await _db.getLibraryAuthorDetails(author).get();
-    final firstLine = dbData.first;
-    return AuthorDetails(
-      id: firstLine.id,
-      name: firstLine.name,
-      about: firstLine.about,
-      image: firstLine.image,
-      works: UnmodifiableListView(
-        dbData.map(
-          (e) => (
-            id: e.workId,
-            name: e.workName,
-            numberOfWords: e.numberOfWords,
+    return switch (dbData) {
+      [] => null,
+      [final firstLine, ...] => AuthorDetails(
+        id: firstLine.id,
+        name: firstLine.name,
+        about: firstLine.about,
+        image: firstLine.image,
+        works: UnmodifiableListView(
+          dbData.map(
+            (e) => (
+              id: e.workId,
+              name: e.workName,
+              numberOfWords: e.numberOfWords,
+            ),
           ),
         ),
       ),
-    );
+    };
   }
 
   //
@@ -53,7 +56,7 @@ class LibraryRepository(
 
 abstract interface class ILibraryRepository() {
   //
-  Future<AuthorDetails> getAuthorDetailsOf(String author);
+  Future<AuthorDetails?> getAuthorDetailsOf(String author);
   //
 }
 
@@ -63,7 +66,7 @@ class GetAuthorDetailsUseCase(
 ) implements IGetAuthorDetailsUseCase {
   //
   @override
-  Future<AuthorDetails> invoke() async => await _repository.getAuthorDetailsOf(_author);
+  Future<AuthorDetails?> invoke() async => await _repository.getAuthorDetailsOf(_author);
   //
 }
 
@@ -71,7 +74,7 @@ class GetAuthorDetailsUseCase(
 
 abstract interface class IGetAuthorDetailsUseCase() {
   //
-  Future<AuthorDetails> invoke();
+  Future<AuthorDetails?> invoke();
   //
 }
 

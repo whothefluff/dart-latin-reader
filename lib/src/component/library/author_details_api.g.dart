@@ -8,18 +8,22 @@ part of 'author_details_api.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// The details of [author], or `null` without a work of his in the library.
 
 @ProviderFor(authorDetails)
 final authorDetailsProvider = AuthorDetailsFamily._();
 
+/// The details of [author], or `null` without a work of his in the library.
+
 final class AuthorDetailsProvider
     extends
         $FunctionalProvider<
-          AsyncValue<AuthorDetails>,
-          AuthorDetails,
-          FutureOr<AuthorDetails>
+          AsyncValue<AuthorDetails?>,
+          AuthorDetails?,
+          FutureOr<AuthorDetails?>
         >
-    with $FutureModifier<AuthorDetails>, $FutureProvider<AuthorDetails> {
+    with $FutureModifier<AuthorDetails?>, $FutureProvider<AuthorDetails?> {
+  /// The details of [author], or `null` without a work of his in the library.
   AuthorDetailsProvider._({
     required AuthorDetailsFamily super.from,
     required String super.argument,
@@ -43,12 +47,12 @@ final class AuthorDetailsProvider
 
   @$internal
   @override
-  $FutureProviderElement<AuthorDetails> $createElement(
+  $FutureProviderElement<AuthorDetails?> $createElement(
     $ProviderPointer pointer,
   ) => $FutureProviderElement(pointer);
 
   @override
-  FutureOr<AuthorDetails> create(Ref ref) {
+  FutureOr<AuthorDetails?> create(Ref ref) {
     final argument = this.argument as String;
     return authorDetails(ref, argument);
   }
@@ -64,10 +68,12 @@ final class AuthorDetailsProvider
   }
 }
 
-String _$authorDetailsHash() => r'4c47d118170b91b5b03614dd914599f59572f00f';
+String _$authorDetailsHash() => r'abbb386addf1ca2f3db6e3ccff3725715bba4192';
+
+/// The details of [author], or `null` without a work of his in the library.
 
 final class AuthorDetailsFamily extends $Family
-    with $FunctionalFamilyOverride<FutureOr<AuthorDetails>, String> {
+    with $FunctionalFamilyOverride<FutureOr<AuthorDetails?>, String> {
   AuthorDetailsFamily._()
     : super(
         retry: null,
@@ -76,6 +82,8 @@ final class AuthorDetailsFamily extends $Family
         $allTransitiveDependencies: null,
         isAutoDispose: true,
       );
+
+  /// The details of [author], or `null` without a work of his in the library.
 
   AuthorDetailsProvider call(String author) =>
       AuthorDetailsProvider._(argument: author, from: this);
