@@ -1,7 +1,10 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:latin_reader/app_config.dart';
 import 'package:latin_reader/src/component/library/work_edition.dart';
 import 'package:latin_reader/src/external/database.dart';
 import 'package:latin_reader/src/external/db_oracle.dart';
@@ -10,6 +13,7 @@ import 'package:latin_reader/src/external/downloaded_files.dart';
 import 'package:latin_reader/src/external/library_changes.dart';
 import 'package:latin_reader/src/external/library_writer.dart';
 import 'package:latin_reader/src/external/persistent_library.dart';
+import 'package:latin_reader/src/external/provider_ext.dart';
 import 'package:latin_reader/src/external/release_file.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart' show Database, sqlite3;
@@ -258,6 +262,27 @@ void main() {
         await rowsOfAFullBuildFrom(const TwoWorksCsvFiles()),
       );
       expect(filesInTheDirectory(), ['library.db']);
+    });
+
+    test('takes the newer data after its launch, and its open providers read again', () async {
+      await AppConfig.instance.load();
+      final app = appOf(5, await bundle(5));
+      final container = ProviderContainer.test(
+        retry: neverRetry,
+        overrides: [
+          libraryFileProvider.overrideWith((_) => app.prepare()),
+          persistentLibraryProvider.overrideWith((_) async => app),
+        ],
+      );
+      final update = Completer<void>();
+      container.listen(libraryCommitsProvider, (_, _) => update.complete());
+
+      await container.read(dbProvider.future);
+      await update.future;
+
+      final db = await container.read(dbProvider.future);
+      final versions = await db.select(db.libraryVersions).getSingle();
+      expect(versions.bundleRevision, 5);
     });
 
     test('takes a bundle once', () async {

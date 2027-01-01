@@ -33,4 +33,12 @@ void main() {
     expect(after.anonymousWorks.map((work) => work.name), ['Carmina', 'Eunuchus']);
     expect(openings, 1);
   });
+
+  test('a commit after the end of the app has no effect', () {
+    final container = ProviderContainer();
+    final commits = container.read(libraryCommitsProvider.notifier);
+    container.dispose();
+
+    expect(commits.add, returnsNormally);
+  });
 }
