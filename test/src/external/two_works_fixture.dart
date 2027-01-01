@@ -10,23 +10,61 @@ import 'package:path/path.dart' as p;
 const carminaPrima = '00000000-0000-4000-8000-000000000010';
 const carminaAltera = '00000000-0000-4000-8000-000000000020';
 
+const fictorInCarminaPrimaAndTheAggregate = '00000000-0000-4000-8000-000000000011';
+const fictorInCarminaAltera = '00000000-0000-4000-8000-000000000021';
+
+const filesOfCarminaPrima = _WorkCsvFiles('carmina_prima');
+const filesOfCarminaAltera = _WorkCsvFiles('carmina_altera');
+
+final String _fixture = p.join('test', 'fixtures', 'two_works_by_one_author');
+
 /// The producer's aggregate of two works by one author.
 class const TwoWorksCsvFiles() implements util.CsvSource {
   //
   @override
-  Future<String> loadString(String fileName) =>
-      File(p.join('test', 'fixtures', 'two_works_by_one_author', fileName)).readAsString();
+  Future<String> loadString(String fileName) => File(p.join(_fixture, fileName)).readAsString();
   //
 }
 
-/// The app's database over [TwoWorksCsvFiles], with every population step behind it.
-Future<AppDb> openTwoWorks({QueryInterceptor? interceptor}) async {
+/// A work's own files from the producer.
+class const _WorkCsvFiles(final String _directory) implements util.CsvSource {
+  //
+  @override
+  Future<String> loadString(String fileName) =>
+      File(p.join(_fixture, _directory, fileName)).readAsString();
+  //
+}
+
+/// The morphology and the dictionary of the two works, and the text of [work], if any.
+class ReferenceFilesAnd(var util.CsvSource? work) extends TwoWorksCsvFiles {
+  //
+  static const _referenceFileNames = {
+    'morphological_details.csv',
+    'morphological_detail_inflections.csv',
+    'dictionaries.csv',
+    'dictionary_entries.csv',
+    'dict_entry_senses.csv',
+    'dict_entry_sense_quotes.csv',
+  };
+
+  @override
+  Future<String> loadString(String fileName) async => _referenceFileNames.contains(fileName)
+      ? await super.loadString(fileName)
+      : await work?.loadString(fileName) ?? '';
+  //
+}
+
+/// The app's database over [csvSource], with every population step behind it.
+Future<AppDb> openPopulated(
+  util.CsvSource csvSource, {
+  QueryInterceptor? interceptor,
+}) async {
   TestWidgetsFlutterBinding.ensureInitialized();
   final memory = NativeDatabase.memory(setup: util.setupRegExp);
   final db = AppDb(
     executor: interceptor == null ? memory : memory.interceptWith(interceptor),
     populateFromCsv: true,
-    csvSource: const TwoWorksCsvFiles(),
+    csvSource: csvSource,
   );
   // The first query opens the database
   await db.customSelect('SELECT 1').get();

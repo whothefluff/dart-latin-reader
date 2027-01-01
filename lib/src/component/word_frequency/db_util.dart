@@ -172,6 +172,11 @@ final operations = [
       await db.delete(db.scopedLemmaFreq).go();
     },
     insert: (AppDb db, List<String> workIds) async {
+      // A work that isn't in the library can have its counts here already
+      await db.customStatement(
+        'DELETE FROM ScopedLemmaFreq WHERE workId IN ( $populatedWorkIds )',
+        [jsonEncode(workIds)],
+      );
       // Add each lemma's counts across its forms within a work.
       // Each counted unit has one form and one macronized form, so it contributes
       // at most once to a given lemma's total.

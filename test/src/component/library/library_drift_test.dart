@@ -411,7 +411,7 @@ void main() {
   group('getLibraryWorkContentsPartial', () {
     test('has the rows of "library.WorkContents" for every page of two works', () async {
       final last = _LastRows();
-      final twoWorks = await openTwoWorks(interceptor: last);
+      final twoWorks = await openPopulated(const TwoWorksCsvFiles(), interceptor: last);
       addTearDown(twoWorks.close);
       final works = await twoWorks
           .customSelect('SELECT workId, MAX( idx ) AS lastIndex FROM WorkContents GROUP BY workId')

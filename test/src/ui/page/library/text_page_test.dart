@@ -528,7 +528,7 @@ void main() {
   group('TextPage during a reload of its data', () {
     late AppDb twoWorks;
 
-    setUpAll(() async => twoWorks = await openTwoWorks());
+    setUpAll(() async => twoWorks = await openPopulated(const TwoWorksCsvFiles()));
     tearDownAll(() async => await twoWorks.close());
 
     testWidgets('keeps the page, its selection and the marks of the frequencies', (tester) async {

@@ -11,7 +11,11 @@ import 'morph_analysis.drift.dart';
 
 // Type not important
 // ignore: specify_nonobvious_property_types
-final operations = [
+final operations = [...referenceOperations, ...workOperations];
+
+// Type not important
+// ignore: specify_nonobvious_property_types
+final referenceOperations = [
   (
     id: 'MorphologicalDetails',
     delete: (AppDb db) async {
@@ -93,6 +97,11 @@ final operations = [
         ''');
     },
   ),
+];
+
+// Type not important
+// ignore: specify_nonobvious_property_types
+final workOperations = [
   (
     id: 'CountableWordCandidateAnalyses',
     delete: (AppDb db) async {
