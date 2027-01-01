@@ -9,6 +9,9 @@ on:
       data-version:
         required: true
         type: string
+      library-revision:
+        required: true
+        type: string
 
 jobs:
   build:
@@ -42,8 +45,9 @@ jobs:
         id: build
         env:
           DATABASE_SHA256: ${{ inputs.database-sha256 }}
+          LIBRARY_REVISION: ${{ inputs.library-revision }}
         run: |
-          flutter build windows --release "--dart-define=BUNDLED_DATABASE_ID=$env:DATABASE_SHA256"
+          flutter build windows --release "--dart-define=BUNDLED_DATABASE_ID=$env:DATABASE_SHA256" "--dart-define=LIBRARY_REVISION=$env:LIBRARY_REVISION"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $builtAt = [DateTime]::UtcNow.ToString('yyyy-MM-dd HH:mm:ss', [Globalization.CultureInfo]::InvariantCulture)
           "built-at=$builtAt UTC" >> $env:GITHUB_OUTPUT
