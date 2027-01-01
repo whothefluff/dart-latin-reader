@@ -428,6 +428,18 @@ Future<void> _visitFables(
   await tester.pumpAndSettle();
 }
 
+/// Ends the text of [fables] with [lastVerse], and reads it again.
+Future<void> _cutAfter(WidgetTester tester, AppDb db, String lastVerse) async {
+  final lastIndex = lastTokenOf(lastVerse);
+  await db.customStatement(
+    'DELETE FROM WorkContentSubdivisions WHERE toIndex > ?',
+    [lastIndex],
+  );
+  await db.customStatement('DELETE FROM WorkContents WHERE idx > ?', [lastIndex]);
+  tester.container().invalidate(dbProvider);
+  await tester.pumpAndSettle();
+}
+
 ReadingPlaces _placesInFables(WidgetTester tester) =>
     tester.container().read(readingPlacesProvider(fables)).requireValue!;
 
@@ -905,6 +917,56 @@ void main() {
         _placesInFables(tester),
         ReadingPlaces(lastVisitedPageStart: largerPage.first, progress: largerPage),
       );
+    });
+
+    testWidgets('a page past the end of a shortened text moves to its last verse', (tester) async {
+      await _showVerses(tester, 7);
+      await _visitFables(
+        tester,
+        db,
+        startingPoint: firstTokenOf('88.1'),
+        savedPlaces: ReadingPlaces(lastVisitedPageStart: 0, progress: page('84.1', '84.7')),
+      );
+
+      await _cutAfter(tester, db, '86.6');
+
+      expect(_shownText(tester).trim(), 'verbum verbum');
+      expect(
+        _placesInFables(tester),
+        ReadingPlaces(
+          lastVisitedPageStart: firstTokenOf('86.6'),
+          progress: page('84.1', '84.7'),
+        ),
+      );
+      await _turnBack(tester);
+      expect(_placesInFables(tester).lastVisitedPageStart, firstTokenOf('85.1'));
+    });
+
+    testWidgets('a page before the end of a shortened text stays in its place', (tester) async {
+      await _showVerses(tester, 7);
+      await _visitFables(
+        tester,
+        db,
+        startingPoint: firstTokenOf('86.6'),
+        savedPlaces: null,
+      );
+
+      await _cutAfter(tester, db, '87.4');
+
+      expect(_placesInFables(tester).lastVisitedPageStart, firstTokenOf('86.6'));
+    });
+
+    testWidgets('a work opened past its end shows its last verse', (tester) async {
+      await _showVerses(tester, 7);
+
+      await _visitFables(
+        tester,
+        db,
+        startingPoint: lastTokenOf('88.8') + 100,
+        savedPlaces: null,
+      );
+
+      expect(_placesInFables(tester).lastVisitedPageStart, firstTokenOf('88.8'));
     });
 
     testWidgets('a page back moves the last visit alone', (tester) async {
