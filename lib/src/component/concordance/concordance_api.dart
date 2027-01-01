@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../logger.dart';
+import '../../core/last_page_start.dart';
 import '../../core/semivowel_search.dart';
 import '../../external/database.dart';
 import '../../external/provider_ext.dart';
@@ -20,7 +21,7 @@ part 'concordance_api.g.dart';
 
 /// The hits of [query], or `null` while its part has to be picked again.
 ///
-/// [limit] entries starting from [offset].
+/// [limit] entries starting from [offset], or the last page if the library has none left there.
 @riverpod
 Future<ConcordanceHits?> concordanceHits(
   Ref ref,
@@ -162,15 +163,33 @@ class GetConcordanceHitsUseCase(
     return hasToPickThePartAgain
         ? null
         : workIds.isEmpty || !_query.isComplete
-        ? ConcordanceHits(hits: const [], total: 0, offset: _offset)
-        : await _repository.getHits(
-            _query,
-            workIds,
-            _offset,
-            _limit,
-            await _spellingsWithSemivowels(),
-            subdivision: _currentSubdivisionOfThePart,
-          );
+        ? ConcordanceHits(hits: const [], total: 0, offset: 0)
+        : await _pageOrTheLastOne(workIds, await _spellingsWithSemivowels());
+  }
+
+  /// Returns the page at the offset, or the last one if the library has no hits left there.
+  Future<ConcordanceHits> _pageOrTheLastOne(
+    List<String> workIds,
+    SpellingsWithSemivowels spellingsWithSemivowels,
+  ) async {
+    Future<ConcordanceHits> pageAt(int offset) => _repository.getHits(
+      _query,
+      workIds,
+      offset,
+      _limit,
+      spellingsWithSemivowels,
+      subdivision: _currentSubdivisionOfThePart,
+    );
+    final page = await pageAt(_offset);
+    return page.hits.isEmpty && _offset > 0 ? await _lastPage(pageAt) : page;
+  }
+
+  Future<ConcordanceHits> _lastPage(Future<ConcordanceHits> Function(int offset) pageAt) async {
+    // A page without hits has no total
+    final firstPage = await pageAt(0);
+    return firstPage.hasNextPage
+        ? await pageAt(lastPageStart(total: firstPage.total, pageSize: _limit))
+        : firstPage;
   }
 
   Future<SpellingsWithSemivowels> _spellingsWithSemivowels() async => SpellingsWithSemivowels(

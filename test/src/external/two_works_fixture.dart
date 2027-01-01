@@ -129,6 +129,22 @@ class const _FilesOfCarminaAlteraInAnotherEdition() implements util.CsvSource {
 
 const filesOfCarminaAlteraInAnotherEdition = _FilesOfCarminaAlteraInAnotherEdition();
 
+/// Carmina altera with et in the place of its last est, and Kalendas in that of its one Apriles.
+class const _FilesOfCarminaAlteraWithoutApriles() implements util.CsvSource {
+  //
+  @override
+  Future<String> loadString(String fileName) async {
+    final csvData = await filesOfCarminaAlteraByFictor.loadString(fileName);
+    return csvData
+        .replaceAll(',est,1.10a.4,', ',et,1.10a.4,')
+        .replaceAll(',Apriles,1.10a.4,', ',Kalendas,1.10a.4,');
+  }
+
+  //
+}
+
+const filesOfCarminaAlteraWithoutApriles = _FilesOfCarminaAlteraWithoutApriles();
+
 /// The morphology and the dictionary of the two works, and the text of [work], if any.
 class ReferenceFilesAnd(var util.CsvSource? work) extends TwoWorksCsvFiles {
   //
