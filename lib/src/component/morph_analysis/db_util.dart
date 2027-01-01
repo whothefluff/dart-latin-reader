@@ -1,8 +1,11 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 
 import '../../external/database.dart';
 import '../../external/db_oracle.dart';
 import '../../external/file_util.dart';
+import '../../external/populated_works.dart';
 import '../../external/value_util.dart';
 import 'morph_analysis.drift.dart';
 
@@ -14,7 +17,7 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.morphologicalDetails).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> _) async {
       final csvData = await db.csvSource.loadString('morphological_details.csv');
       final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
       await db.batch((b) {
@@ -44,7 +47,7 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.morphologicalDetailInflections).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> _) async {
       final csvData = await db.csvSource.loadString('morphological_detail_inflections.csv');
       final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
       await db.batch(
@@ -82,7 +85,7 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.searchableMorphDetInflections).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> _) async {
       await db.morphAnalysisDrift.fillSearchableMorphDetInflections();
       await db.customInsert('''
         INSERT INTO SearchableMorphDetInflections( SearchableMorphDetInflections )
@@ -95,10 +98,11 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.countableWordCandidateAnalyses).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> workIds) async {
       // A lemma stops being a candidate where the text has a vowel certainly short and every
       // spelling of the lemma's analyses has it long
-      await db.customStatement('''
+      await db.customStatement(
+        '''
         INSERT INTO CountableWordCandidateAnalyses( workId, idx, componentOrdinal, form, item )
             WITH TokenComponents( ordinal ) AS ( VALUES (0), (1) ),
                  CountableWords AS (
@@ -124,10 +128,11 @@ final operations = [
                             END AS uncertaintyBitMask
                          FROM WorkContents
                          CROSS JOIN TokenComponents
-                         WHERE ( TokenComponents.ordinal = 0
-                                 AND WorkContents.lookupForm IS NOT NULL )
-                               OR ( TokenComponents.ordinal = 1
-                                    AND WorkContents.enclitic IS NOT NULL ) -- only ever on tokenType 1
+                         WHERE WorkContents.workId IN ( $populatedWorkIds )
+                               AND ( ( TokenComponents.ordinal = 0
+                                       AND WorkContents.lookupForm IS NOT NULL )
+                                     OR ( TokenComponents.ordinal = 1
+                                          AND WorkContents.enclitic IS NOT NULL ) ) -- only ever on tokenType 1
                  ),
                  WordAnalyses AS (
                      SELECT Word.workId,
@@ -226,7 +231,9 @@ final operations = [
                                           WHERE w.workId = a.workId
                                                 AND w.idx = a.idx
                                                 AND w.componentOrdinal = a.componentOrdinal )
-      ''');
+      ''',
+        [jsonEncode(workIds)],
+      );
     },
   ),
 ];

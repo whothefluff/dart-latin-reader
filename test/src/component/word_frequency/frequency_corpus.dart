@@ -23,15 +23,19 @@ class FrequencyCorpus() {
   this : db = _EmptyDb();
 
   final AppDb db;
+  final Set<String> _works = {};
   final Map<String, int> _nextIdx = {};
 
-  Future<void> addWork(String id, {String name = 'A work'}) => db.customStatement(
-    '''
-    INSERT INTO Works( id, name, about, uvLowercase, uvCapitals, ijLowercase, ijCapitals )
-        VALUES ( unhex( ?, '-' ), ?, '', 'uv', 'UV', 'i', 'I' )
-    ''',
-    [id, name],
-  );
+  Future<void> addWork(String id, {String name = 'A work'}) {
+    _works.add(id);
+    return db.customStatement(
+      '''
+      INSERT INTO Works( id, name, about, uvLowercase, uvCapitals, ijLowercase, ijCapitals )
+          VALUES ( unhex( ?, '-' ), ?, '', 'uv', 'UV', 'i', 'I' )
+      ''',
+      [id, name],
+    );
+  }
 
   Future<void> addWord(
     String workId,
@@ -119,14 +123,15 @@ class FrequencyCorpus() {
     );
   }
 
-  Future<void> populate() => populateFrequencyTables(db);
+  Future<void> populate() => populateFrequencyTables(db, _works.toList());
 
   Future<void> close() => db.close();
   //
 }
 
-/// Fills the empty tables of the candidate analyses and of frequency with the production statements.
-Future<void> populateFrequencyTables(AppDb db) => db.transaction(
+/// Fills the tables of the candidate analyses and of frequency for the works in [workIds], with the
+/// production statements.
+Future<void> populateFrequencyTables(AppDb db, List<String> workIds) => db.transaction(
   () =>
       [
         morphology.operations.singleWhere(
@@ -135,6 +140,6 @@ Future<void> populateFrequencyTables(AppDb db) => db.transaction(
         ...frequency.operations,
       ].fold(
         Future<void>.value(),
-        (previous, operation) => previous.then((_) => operation.insert(db)),
+        (previous, operation) => previous.then((_) => operation.insert(db, workIds)),
       ),
 );

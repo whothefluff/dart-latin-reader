@@ -16,7 +16,8 @@ enum DbOracleSeverity(
 /// A population-time invariant exclusively used to enforce data ingegrity
 ///
 /// `sql` must be a single SELECT that returns only violations and usable as a
-/// subquery: i.e. no trailing semicolon
+/// subquery: i.e. no trailing semicolon.
+/// It checks the works of `populatedWorkIds` alone.
 typedef DbOracle = ({String id, String sql, DbOracleSeverity severity});
 
 /// Thrown when at least one [DbOracleSeverity.error] oracle returns

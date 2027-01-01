@@ -14,7 +14,7 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.dictionaries).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> _) async {
       final csvData = await db.csvSource.loadString('dictionaries.csv');
       final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
       await db.batch(
@@ -41,7 +41,7 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.dictionaryEntries).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> _) async {
       final csvData = await db.csvSource.loadString('dictionary_entries.csv');
       final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
       await db.batch(
@@ -69,7 +69,7 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.dictEntrySenses).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> _) async {
       final csvData = await db.csvSource.loadString('dict_entry_senses.csv');
       final rows = const CsvParser.withEveryCellAsText().convert(csvData);
       await db.batch(
@@ -96,7 +96,7 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.dictEntrySenseQuotes).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> _) async {
       final csvData = await db.csvSource.loadString('dict_entry_sense_quotes.csv');
       final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
       await db.batch(
@@ -124,7 +124,7 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.dictionaryAlphabets).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> _) async {
       await db.dictionaryDrift.fillDictionaryAlphabets();
     },
   ),
@@ -133,7 +133,7 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.searchableDictionaryEntries).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> _) async {
       await db.dictionaryDrift.fillSearchableDictionaryEntries();
       await db.customInsert('''
         INSERT INTO SearchableDictionaryEntries( SearchableDictionaryEntries )
@@ -146,7 +146,7 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.lnsRefResolutions).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> _) async {
       await db.customStatement('''
         INSERT INTO LnsRefResolutions( dictionaryRef, lnsEntryKey )
             WITH LnsDictId AS ( SELECT id 

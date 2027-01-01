@@ -45,7 +45,7 @@ Future<AppDb> _roses() async {
   );
   await morp_util.operations
       .singleWhere((operation) => operation.id == 'SearchableMorphDetInflections')
-      .insert(db);
+      .insert(db, const []);
   return db;
 }
 
@@ -66,7 +66,7 @@ Future<AppDb> _numeralAndIrregular() async {
   );
   await morp_util.operations
       .singleWhere((operation) => operation.id == 'SearchableMorphDetInflections')
-      .insert(db);
+      .insert(db, const []);
   return db;
 }
 
@@ -89,7 +89,7 @@ Future<AppDb> _servusJusAndIam() async {
   );
   await morp_util.operations
       .singleWhere((operation) => operation.id == 'SearchableMorphDetInflections')
-      .insert(db);
+      .insert(db, const []);
   return db;
 }
 
