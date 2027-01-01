@@ -1,5 +1,8 @@
+import 'dart:convert';
+
 import '../../external/database.dart';
 import '../../external/db_oracle.dart';
+import '../../external/populated_works.dart';
 
 /// CTEs for every frequency population statement.
 /// Here as raw SQL (and not as a declared view) to keep behavior and DDL
@@ -22,7 +25,8 @@ import '../../external/db_oracle.dart';
 ///
 /// The body is indented for the use site, not for this declaration(we make it
 /// so that `WITH` lands at column 12 and CTE names align at col 17
-const _countUnits = '''WITH TokenComponents( ordinal ) AS ( VALUES (0), (1) ),
+const _countUnits =
+    '''WITH TokenComponents( ordinal ) AS ( VALUES (0), (1) ),
                  CountUnits AS (
                      SELECT WorkContents.workId,
                             WorkContents.idx AS sourceIdx,
@@ -54,10 +58,11 @@ const _countUnits = '''WITH TokenComponents( ordinal ) AS ( VALUES (0), (1) ),
                             END AS uncertaintyBitMask
                          FROM WorkContents
                          CROSS JOIN TokenComponents
-                         WHERE ( TokenComponents.ordinal = 0
-                                 AND WorkContents.lookupForm IS NOT NULL )
-                               OR ( TokenComponents.ordinal = 1
-                                    AND WorkContents.enclitic IS NOT NULL ) -- only ever on tokenType 1
+                         WHERE WorkContents.workId IN ( $populatedWorkIds )
+                               AND ( ( TokenComponents.ordinal = 0
+                                       AND WorkContents.lookupForm IS NOT NULL )
+                                     OR ( TokenComponents.ordinal = 1
+                                          AND WorkContents.enclitic IS NOT NULL ) ) -- only ever on tokenType 1
                  ),
                  CandidateAnalyses AS (
                      SELECT Unit.*,
@@ -83,8 +88,9 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.scopedFormFreq).go();
     },
-    insert: (AppDb db) async {
-      await db.customStatement('''
+    insert: (AppDb db, List<String> workIds) async {
+      await db.customStatement(
+        '''
         INSERT INTO ScopedFormFreq( workId, form, macronForm, occurrences )
             $_countUnits
                 SELECT workId,
@@ -93,7 +99,9 @@ final operations = [
                        COUNT( * )
                     FROM CountUnits
                     GROUP BY workId, form, macronForm
-      ''');
+      ''',
+        [jsonEncode(workIds)],
+      );
     },
   ),
   (
@@ -101,8 +109,9 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.resolvedFreqMorphForms).go();
     },
-    insert: (AppDb db) async {
-      await db.customStatement('''
+    insert: (AppDb db, List<String> workIds) async {
+      await db.customStatement(
+        '''
         INSERT INTO ResolvedFreqMorphForms( workId, form, macronForm, morphForm, morphItem, dictionaryRef, sublemma )
             $_countUnits
                 SELECT DISTINCT workId,
@@ -113,7 +122,9 @@ final operations = [
                                 dictionaryRef,
                                 sublemma
                     FROM CandidateAnalyses
-      ''');
+      ''',
+        [jsonEncode(workIds)],
+      );
     },
   ),
   (
@@ -121,11 +132,12 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.scopedFormLemmaFreq).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> workIds) async {
       // UnitLemmas keeps one row per counted unit and candidate lemma.
       // Several analyses pointing to the same lemma therefore count once.
       // candidateCount = 1 means the stored analyses offer only one candidate lemma.
-      await db.customStatement('''
+      await db.customStatement(
+        '''
         INSERT INTO ScopedFormLemmaFreq( workId, form, macronForm, dictionaryRef, sublemma,
                                          possibleOccurrences, singleCandidateOccurrences )
             $_countUnits,
@@ -149,7 +161,9 @@ final operations = [
                        SUM( CASE WHEN candidateCount = 1 THEN 1 ELSE 0 END )
                     FROM Counted
                     GROUP BY workId, form, macronForm, dictionaryRef, sublemma
-      ''');
+      ''',
+        [jsonEncode(workIds)],
+      );
     },
   ),
   (
@@ -157,11 +171,12 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.scopedLemmaFreq).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> workIds) async {
       // Add each lemma's counts across its forms within a work.
       // Each counted unit has one form and one macronized form, so it contributes
       // at most once to a given lemma's total.
-      await db.customStatement('''
+      await db.customStatement(
+        '''
         INSERT INTO ScopedLemmaFreq( workId, dictionaryRef, sublemma, possibleOccurrences, singleCandidateOccurrences )
             SELECT workId,
                    dictionaryRef,
@@ -169,8 +184,11 @@ final operations = [
                    SUM( possibleOccurrences ),
                    SUM( singleCandidateOccurrences )
                 FROM ScopedFormLemmaFreq
+                WHERE workId IN ( $populatedWorkIds )
                 GROUP BY workId, dictionaryRef, sublemma
-      ''');
+      ''',
+        [jsonEncode(workIds)],
+      );
     },
   ),
   (
@@ -178,14 +196,15 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.scopedFreqTotals).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> workIds) async {
       // Sum singleCandidateOccurrences to count units with exactly one candidate.
       // Each of those units contributes to only one lemma.
       // Subtract units with zero or one candidate from totalTokens to get
       // multipleCandidateTokens.
       // Macrons never rule out all of a unit's candidates, so a unit without any has no analyses,
       // or, for a numeral, none of a number word.
-      await db.customStatement('''
+      await db.customStatement(
+        '''
         INSERT INTO ScopedFreqTotals( workId, totalForms, totalMacronForms, totalLemmas, totalTokens,
                                       noCandidateTokens, singleCandidateTokens, multipleCandidateTokens )
             $_countUnits,
@@ -203,11 +222,13 @@ final operations = [
                                      COUNT( DISTINCT macronForm ) AS totalMacronForms,
                                      SUM( occurrences ) AS totalTokens
                                   FROM ScopedFormFreq
+                                  WHERE workId IN ( $populatedWorkIds )
                                   GROUP BY workId ),
                  LemmaTotals AS ( SELECT workId,
                                          COUNT( * ) AS totalLemmas,
                                          SUM( singleCandidateOccurrences ) AS singleCandidateTokens
                                       FROM ScopedLemmaFreq
+                                      WHERE workId IN ( $populatedWorkIds )
                                       GROUP BY workId )
                 SELECT p.workId,
                        p.totalForms,
@@ -222,7 +243,9 @@ final operations = [
                         ON m.workId = p.workId
                     LEFT JOIN LemmaTotals AS l
                         ON l.workId = p.workId
-      ''');
+      ''',
+        [jsonEncode(workIds)],
+      );
     },
   ),
   (
@@ -230,9 +253,10 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.scopedLookupFreq).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> workIds) async {
       //`IS 2` maps an unknown proper-noun state to false
-      await db.customStatement('''
+      await db.customStatement(
+        '''
         INSERT INTO ScopedLookupFreq( workId, lookupForm, alsoLowercase, isNumeral, macronLookupForm,
                                       uncertaintyBitMask, occurrences )
             $_countUnits
@@ -250,7 +274,9 @@ final operations = [
                              isNumeral,
                              macronLookupForm,
                              uncertaintyBitMask
-      ''');
+      ''',
+        [jsonEncode(workIds)],
+      );
     },
   ),
   (
@@ -258,9 +284,10 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.scopedLookupLemmas).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> workIds) async {
       // several analyses can point to the same lemma
-      await db.customStatement('''
+      await db.customStatement(
+        '''
         INSERT INTO ScopedLookupLemmas( workId, lookupForm, alsoLowercase, isNumeral, macronLookupForm,
                                         uncertaintyBitMask, dictionaryRef, sublemma )
             $_countUnits
@@ -273,7 +300,9 @@ final operations = [
                                 dictionaryRef,
                                 sublemma
                     FROM CandidateAnalyses
-      ''');
+      ''',
+        [jsonEncode(workIds)],
+      );
     },
   ),
 ];
@@ -281,7 +310,8 @@ final operations = [
 const List<DbOracle> oracles = [
   (
     id: 'ScopedLookupFreq_MatchesTotals',
-    sql: '''
+    sql:
+        '''
       SELECT t.workId,
              t.totalTokens,
              k.totalTokens AS lookupTotalTokens,
@@ -303,6 +333,7 @@ const List<DbOracle> oracles = [
                                              uncertaintyBitMask,
                                              COUNT( * ) AS candidates
                                           FROM ScopedLookupLemmas
+                                          WHERE workId IN ( $populatedWorkIds )
                                           GROUP BY workId,
                                                    lookupForm,
                                                    alsoLowercase,
@@ -315,11 +346,13 @@ const List<DbOracle> oracles = [
                                  AND c.isNumeral = l.isNumeral
                                  AND c.macronLookupForm = l.macronLookupForm
                                  AND c.uncertaintyBitMask = l.uncertaintyBitMask
+                          WHERE l.workId IN ( $populatedWorkIds )
                           GROUP BY l.workId ) AS k
               ON k.workId = t.workId
-          WHERE k.totalTokens IS NOT t.totalTokens
-                OR k.noCandidateTokens IS NOT t.noCandidateTokens
-                OR k.singleCandidateTokens IS NOT t.singleCandidateTokens''',
+          WHERE t.workId IN ( $populatedWorkIds )
+                AND ( k.totalTokens IS NOT t.totalTokens
+                      OR k.noCandidateTokens IS NOT t.noCandidateTokens
+                      OR k.singleCandidateTokens IS NOT t.singleCandidateTokens )''',
     severity: DbOracleSeverity.error,
   ),
 ];

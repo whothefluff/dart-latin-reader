@@ -77,7 +77,7 @@ Future<AppDb> _dictionariesWith(
   );
   await dict_util.operations
       .singleWhere((operation) => operation.id == 'SearchableDictionaryEntries')
-      .insert(db);
+      .insert(db, const []);
   return db;
 }
 

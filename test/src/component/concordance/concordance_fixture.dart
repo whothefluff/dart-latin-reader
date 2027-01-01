@@ -148,5 +148,8 @@ Future<void> populateConcordanceTables(AppDb db) async {
     Future<void>.value(),
     (previous, step) => previous.then((_) => step.delete(db)),
   );
-  await steps.fold(Future<void>.value(), (previous, step) => previous.then((_) => step.insert(db)));
+  await steps.fold(
+    Future<void>.value(),
+    (previous, step) => previous.then((_) => step.insert(db, const [work, otherWork])),
+  );
 }

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:sqlite3/sqlite3.dart';
@@ -68,6 +70,7 @@ Future<void> populateDatabaseFromCsv(AppDb db) async {
     ...freq_util.operations,
     ...conc_util.operations,
   ];
+  final workIds = await libr_util.workIdsIn(db.csvSource);
   await db.transaction(() async {
     // Two passes, one transaction.
     // Foreign keys are enforced immediately so every dependent table has to be
@@ -83,21 +86,21 @@ Future<void> populateDatabaseFromCsv(AppDb db) async {
       Future<void>.value(),
       (previousFuture, op) => previousFuture.then((_) async {
         log.fine(() => 'inserting ${op.id}');
-        await op.insert(db);
+        await op.insert(db, workIds);
       }),
     );
     // Better plans:
     await db.customStatement('ANALYZE;');
     // Rollback on invariant violation
     log.info(() => 'Running integrity checks');
-    await _runOracles(db);
+    await _runOracles(db, workIds);
     log.info(() => 'Integrity checks passed');
   });
 }
 
 typedef _Result = ({DbOracle oracle, int violations, String sample});
 
-Future<void> _runOracles(AppDb db) async {
+Future<void> _runOracles(AppDb db, List<String> workIds) async {
   const oracles = <DbOracle>[
     ...libr_util.oracles,
     ...dict_util.oracles,
@@ -107,7 +110,7 @@ Future<void> _runOracles(AppDb db) async {
   ];
   final checks = await oracles.fold(
     Future<List<_Result>>.syncValue(const []),
-    (previous, oracle) async => [...await previous, await _check(db, oracle)],
+    (previous, oracle) async => [...await previous, await _check(db, oracle, workIds)],
   );
   final violated = checks.where((check) => check.violations > 0).toList()..forEach(_report);
   final errors = violated
@@ -119,7 +122,7 @@ Future<void> _runOracles(AppDb db) async {
   }
 }
 
-Future<_Result> _check(AppDb db, DbOracle oracle) async {
+Future<_Result> _check(AppDb db, DbOracle oracle, List<String> workIds) async {
   const sampleSize = 5;
   assert(
     !oracle.sql.trimRight().endsWith(';') && !oracle.sql.contains(oracleViolationsColumn),
@@ -130,6 +133,7 @@ Future<_Result> _check(AppDb db, DbOracle oracle) async {
         'SELECT COUNT( * ) OVER ( ) AS $oracleViolationsColumn, * '
         'FROM ( ${oracle.sql} ) '
         'LIMIT $sampleSize',
+        variables: [Variable(jsonEncode(workIds))],
       )
       .get();
   final sample = rows.map((row) => Map.of(row.data)..remove(oracleViolationsColumn)).join('\n');

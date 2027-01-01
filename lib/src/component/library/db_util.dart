@@ -4,12 +4,21 @@ import 'package:drift/drift.dart';
 
 import '../../external/database.dart';
 import '../../external/db_oracle.dart';
+import '../../external/db_util.dart' show CsvSource;
 import '../../external/file_util.dart';
+import '../../external/populated_works.dart';
 import '../../external/value_util.dart';
 import 'library.drift.dart';
 import 'proper_noun_state.dart';
 import 'semivowel_orthography.dart';
 import 'subdivision_type.dart';
+
+/// Returns the ids of the works in the files of [csvSource].
+Future<List<String>> workIdsIn(CsvSource csvSource) async {
+  final csvData = await csvSource.loadString('works.csv');
+  final rows = const CsvParser.withEveryCellAsText().convert(csvData);
+  return rows.skip(1).map((row) => row[0].toString()).toList();
+}
 
 // Type not important
 // ignore: specify_nonobvious_property_types
@@ -19,7 +28,7 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.authors).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> _) async {
       final csvData = await db.csvSource.loadString('authors.csv');
       final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
       await db.batch(
@@ -45,7 +54,7 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.authorAbbreviations).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> _) async {
       final csvData = await db.csvSource.loadString('author_abbreviations.csv');
       final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
       await db.batch(
@@ -70,7 +79,7 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.works).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> _) async {
       final csvData = await db.csvSource.loadString('works.csv');
       final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
       await db.batch(
@@ -99,7 +108,7 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.workAbbreviations).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> _) async {
       final csvData = await db.csvSource.loadString('work_abbreviations.csv');
       final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
       await db.batch(
@@ -124,7 +133,7 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.workContents).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> _) async {
       final csvData = await db.csvSource.loadString('work_contents.csv');
       final rows = const CsvParser.withEveryCellAsText().convert(csvData);
       await db.batch(
@@ -166,7 +175,7 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.workContentSubdivisions).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> _) async {
       final csvData = await db.csvSource.loadString('work_content_subdivisions.csv');
       final rows = const CsvParser.withEveryCellAsText().convert(csvData);
       await db.batch(
@@ -195,16 +204,20 @@ final operations = [
   (
     id: 'ResolveTitles',
     delete: (_) async {},
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> workIds) async {
       // TITL subdivisions are leaves that hold nothing but their title's tokens
-      await db.customStatement('''
+      await db.customStatement(
+        '''
       UPDATE WorkContents
         SET isTitle = TRUE
         FROM WorkContentSubdivisions AS Titles
-        WHERE Titles.typ = 'TITL'
+        WHERE Titles.workId IN ( $populatedWorkIds )
+              AND Titles.typ = 'TITL'
               AND WorkContents.workId = Titles.workId
               AND WorkContents.idx BETWEEN Titles.fromIndex AND Titles.toIndex
-    ''');
+    ''',
+        [jsonEncode(workIds)],
+      );
     },
   ),
   (
@@ -212,7 +225,7 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.workContentSupplementary).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> _) async {
       final csvData = await db.csvSource.loadString('work_content_supplementary.csv');
       final rows = const CsvParser.withEveryCellAsText().convert(csvData);
       await db.batch(
@@ -240,7 +253,7 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.workContentRomanDays).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> _) async {
       final csvData = await db.csvSource.loadString('work_content_roman_days.csv');
       final rows = const CsvParser.withEveryCellAsText().convert(csvData);
       await db.batch(
@@ -273,7 +286,7 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.unambiguousMacronizations).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> _) async {
       final csvData = await db.csvSource.loadString('unambiguous_macronizations.csv');
       final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
       await db.batch(
@@ -297,7 +310,7 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.workMacronizations).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> _) async {
       final csvData = await db.csvSource.loadString('work_macronizations.csv');
       final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
       await db.batch(
@@ -321,16 +334,20 @@ final operations = [
   (
     id: 'ResolveMacronizations',
     delete: (_) async {},
-    insert: (AppDb db) async {
-      await db.customStatement('''
+    insert: (AppDb db, List<String> workIds) async {
+      await db.customStatement(
+        '''
       -- permanent regression tripwire: rows where table and oracle disagree
       UPDATE WorkContents
         SET macronizedWord = r_m.finalMacronizedWord,
             uncertaintyBitMask = r_m.uncertaintyBitMask
         FROM "library.staging.ResolvedMacronizations" r_m
-        WHERE WorkContents.workId = r_m.workId
+        WHERE r_m.workId IN ( $populatedWorkIds )
+              AND WorkContents.workId = r_m.workId
               AND WorkContents.idx = r_m.idx
-    ''');
+    ''',
+        [jsonEncode(workIds)],
+      );
     },
   ),
   (
@@ -338,7 +355,7 @@ final operations = [
     delete: (AppDb db) async {
       await db.delete(db.authorsAndWorks).go();
     },
-    insert: (AppDb db) async {
+    insert: (AppDb db, List<String> _) async {
       final csvData = await db.csvSource.loadString('authors_and_works.csv');
       final rows = const CsvParser.withNumbersAndBooleansTyped().convert(csvData);
       await db.batch(

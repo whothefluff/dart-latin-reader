@@ -269,7 +269,7 @@ Future<AppDb> _numeralAndItsWord() async {
                ( 'novat', 0, 'novo', '', FALSE )
     ''',
   );
-  await populateFrequencyTables(db);
+  await populateFrequencyTables(db, [fables]);
   return db;
 }
 

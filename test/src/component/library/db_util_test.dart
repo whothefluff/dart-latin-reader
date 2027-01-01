@@ -27,7 +27,7 @@ void main() {
 
     await libr_util.operations
         .singleWhere((operation) => operation.id == 'WorkContentRomanDays')
-        .insert(db);
+        .insert(db, const [fables]);
 
     final rows = await db
         .customSelect('SELECT isApproximate, isAnAlternative FROM WorkContentRomanDays')

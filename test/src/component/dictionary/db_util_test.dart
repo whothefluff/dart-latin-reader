@@ -39,7 +39,8 @@ class _EmptyDb(
 Future<void> _import(AppDb db, List<String> operationIds) => operationIds.fold(
   Future<void>.value(),
   (imported, id) => imported.then(
-    (_) => dictionary.operations.singleWhere((operation) => operation.id == id).insert(db),
+    (_) =>
+        dictionary.operations.singleWhere((operation) => operation.id == id).insert(db, const []),
   ),
 );
 

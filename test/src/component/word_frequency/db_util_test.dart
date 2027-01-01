@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:drift/drift.dart' show Variable;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/component/word_frequency/db_util.dart' as frequency;
 import 'package:latin_reader/src/external/database.dart';
@@ -7,7 +10,12 @@ import 'frequency_corpus.dart';
 
 Future<int> _violationCount(AppDb db, DbOracle oracle) async {
   final row = await db
-      .customSelect('SELECT COUNT( * ) AS violations FROM ( ${oracle.sql} )')
+      .customSelect(
+        'SELECT COUNT( * ) AS violations FROM ( ${oracle.sql} )',
+        variables: [
+          Variable(jsonEncode([fables, letters])),
+        ],
+      )
       .getSingle();
   return row.read<int>('violations');
 }

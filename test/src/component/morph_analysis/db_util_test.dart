@@ -60,7 +60,7 @@ void main() {
 
     await morphology.operations
         .singleWhere((operation) => operation.id == 'MorphologicalDetails')
-        .insert(db);
+        .insert(db, const []);
 
     final rows = await db.customSelect('''
       SELECT form, item, dictionaryRef, sublemma
