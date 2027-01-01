@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:drift/drift.dart' show ApplyInterceptor, QueryInterceptor;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:latin_reader/src/component/library/work_edition.dart';
 import 'package:latin_reader/src/external/database.dart';
 import 'package:latin_reader/src/external/db_util.dart' as util;
 import 'package:path/path.dart' as p;
@@ -12,6 +13,19 @@ const carminaAltera = '00000000-0000-4000-8000-000000000020';
 
 const fictorInCarminaPrimaAndTheAggregate = '00000000-0000-4000-8000-000000000011';
 const fictorInCarminaAltera = '00000000-0000-4000-8000-000000000021';
+
+const editionOfCarminaPrima = WorkEdition(
+  workId: carminaPrima,
+  urn: 'urn:cts:latinLit:fict0001.fict001.invented-lat1',
+  zipSha256: null,
+  revision: 1,
+);
+const editionOfCarminaAltera = WorkEdition(
+  workId: carminaAltera,
+  urn: 'urn:cts:latinLit:fict0001.fict002.invented-lat1',
+  zipSha256: null,
+  revision: 1,
+);
 
 const filesOfCarminaPrima = _WorkCsvFiles('carmina_prima');
 const filesOfCarminaAltera = _WorkCsvFiles('carmina_altera');

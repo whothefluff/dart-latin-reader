@@ -280,6 +280,27 @@ CREATE TABLE "AuthorsAndWorks"(
 STRICT, 
 WITHOUT ROWID;
 
+CREATE TABLE "InstalledEditions"(
+    "workId" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
+    "workUrn" TEXT NOT NULL,
+    "editionUrn" TEXT NOT NULL CHECK( editionUrn LIKE workUrn || '.%' ),
+    "zipSha256" TEXT CHECK( LENGTH( zipSha256 ) = 64 ), --NULL = unknown
+    "revision" INTEGER NOT NULL CHECK( revision > 0 ), --commits on main behind the catalogue
+    PRIMARY KEY( workId ),
+    FOREIGN KEY( workId ) REFERENCES Works( id ),
+    UNIQUE( workUrn )
+)
+STRICT,
+WITHOUT ROWID;
+
+-- By URN, because another edition of the work has another id
+CREATE TABLE "RemovedWorks"(
+    "workUrn" TEXT NOT NULL,
+    PRIMARY KEY( workUrn )
+)
+STRICT,
+WITHOUT ROWID;
+
 CREATE VIEW "library.staging.ResolvedMacronizations" AS
     WITH RawResolution AS ( SELECT WorkContents.workId,
                                    WorkContents.idx,

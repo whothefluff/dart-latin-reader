@@ -113,6 +113,10 @@ abstract class $AppDb extends i0.GeneratedDatabase {
     this,
   );
   late final i5.AuthorsAndWorks authorsAndWorks = i5.AuthorsAndWorks(this);
+  late final i5.InstalledEditions installedEditions = i5.InstalledEditions(
+    this,
+  );
+  late final i5.RemovedWorks removedWorks = i5.RemovedWorks(this);
   late final i5.LibraryStagingResolvedMacronizations
   libraryStagingResolvedMacronizations =
       i5.LibraryStagingResolvedMacronizations(this);
@@ -213,6 +217,8 @@ abstract class $AppDb extends i0.GeneratedDatabase {
     unambiguousMacronizations,
     workMacronizations,
     authorsAndWorks,
+    installedEditions,
+    removedWorks,
     libraryStagingResolvedMacronizations,
     libraryWorkContentSubdivisionsHierarchy,
     libraryAuthors,
@@ -335,6 +341,10 @@ class $AppDbManager {
       i5.$WorkMacronizationsTableManager(_db, _db.workMacronizations);
   i5.$AuthorsAndWorksTableManager get authorsAndWorks =>
       i5.$AuthorsAndWorksTableManager(_db, _db.authorsAndWorks);
+  i5.$InstalledEditionsTableManager get installedEditions =>
+      i5.$InstalledEditionsTableManager(_db, _db.installedEditions);
+  i5.$RemovedWorksTableManager get removedWorks =>
+      i5.$RemovedWorksTableManager(_db, _db.removedWorks);
   i6.$DataVersionTableManager get dataVersion =>
       i6.$DataVersionTableManager(_db, _db.dataVersion);
 }

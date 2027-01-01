@@ -2877,6 +2877,346 @@ typedef $AuthorsAndWorksProcessedTableManager =
       i1.AuthorsAndWork,
       i0.PrefetchHooks Function()
     >;
+typedef $InstalledEditionsCreateCompanionBuilder =
+    i1.InstalledEditionsCompanion Function({
+      required String workId,
+      required String workUrn,
+      required String editionUrn,
+      i0.Value<String?> zipSha256,
+      required int revision,
+    });
+typedef $InstalledEditionsUpdateCompanionBuilder =
+    i1.InstalledEditionsCompanion Function({
+      i0.Value<String> workId,
+      i0.Value<String> workUrn,
+      i0.Value<String> editionUrn,
+      i0.Value<String?> zipSha256,
+      i0.Value<int> revision,
+    });
+
+class $InstalledEditionsFilterComposer
+    extends i0.Composer<i0.GeneratedDatabase, i1.InstalledEditions> {
+  $InstalledEditionsFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  i0.ColumnWithTypeConverterFilters<String, String, i2.Uint8List> get workId =>
+      $composableBuilder(
+        column: $table.workId,
+        builder: (column) => i0.ColumnWithTypeConverterFilters(column),
+      );
+
+  i0.ColumnFilters<String> get workUrn => $composableBuilder(
+    column: $table.workUrn,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<String> get editionUrn => $composableBuilder(
+    column: $table.editionUrn,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<String> get zipSha256 => $composableBuilder(
+    column: $table.zipSha256,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+
+  i0.ColumnFilters<int> get revision => $composableBuilder(
+    column: $table.revision,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+}
+
+class $InstalledEditionsOrderingComposer
+    extends i0.Composer<i0.GeneratedDatabase, i1.InstalledEditions> {
+  $InstalledEditionsOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  i0.ColumnOrderings<i2.Uint8List> get workId => $composableBuilder(
+    column: $table.workId,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<String> get workUrn => $composableBuilder(
+    column: $table.workUrn,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<String> get editionUrn => $composableBuilder(
+    column: $table.editionUrn,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<String> get zipSha256 => $composableBuilder(
+    column: $table.zipSha256,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+
+  i0.ColumnOrderings<int> get revision => $composableBuilder(
+    column: $table.revision,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+}
+
+class $InstalledEditionsAnnotationComposer
+    extends i0.Composer<i0.GeneratedDatabase, i1.InstalledEditions> {
+  $InstalledEditionsAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> get workId =>
+      $composableBuilder(column: $table.workId, builder: (column) => column);
+
+  i0.GeneratedColumn<String> get workUrn =>
+      $composableBuilder(column: $table.workUrn, builder: (column) => column);
+
+  i0.GeneratedColumn<String> get editionUrn => $composableBuilder(
+    column: $table.editionUrn,
+    builder: (column) => column,
+  );
+
+  i0.GeneratedColumn<String> get zipSha256 =>
+      $composableBuilder(column: $table.zipSha256, builder: (column) => column);
+
+  i0.GeneratedColumn<int> get revision =>
+      $composableBuilder(column: $table.revision, builder: (column) => column);
+}
+
+class $InstalledEditionsTableManager
+    extends
+        i0.RootTableManager<
+          i0.GeneratedDatabase,
+          i1.InstalledEditions,
+          i1.InstalledEdition,
+          i1.$InstalledEditionsFilterComposer,
+          i1.$InstalledEditionsOrderingComposer,
+          i1.$InstalledEditionsAnnotationComposer,
+          $InstalledEditionsCreateCompanionBuilder,
+          $InstalledEditionsUpdateCompanionBuilder,
+          (
+            i1.InstalledEdition,
+            i0.BaseReferences<
+              i0.GeneratedDatabase,
+              i1.InstalledEditions,
+              i1.InstalledEdition
+            >,
+          ),
+          i1.InstalledEdition,
+          i0.PrefetchHooks Function()
+        > {
+  $InstalledEditionsTableManager(
+    i0.GeneratedDatabase db,
+    i1.InstalledEditions table,
+  ) : super(
+        i0.TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              i1.$InstalledEditionsFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              i1.$InstalledEditionsOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              i1.$InstalledEditionsAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                i0.Value<String> workId = const i0.Value.absent(),
+                i0.Value<String> workUrn = const i0.Value.absent(),
+                i0.Value<String> editionUrn = const i0.Value.absent(),
+                i0.Value<String?> zipSha256 = const i0.Value.absent(),
+                i0.Value<int> revision = const i0.Value.absent(),
+              }) => i1.InstalledEditionsCompanion(
+                workId: workId,
+                workUrn: workUrn,
+                editionUrn: editionUrn,
+                zipSha256: zipSha256,
+                revision: revision,
+              ),
+          createCompanionCallback:
+              ({
+                required String workId,
+                required String workUrn,
+                required String editionUrn,
+                i0.Value<String?> zipSha256 = const i0.Value.absent(),
+                required int revision,
+              }) => i1.InstalledEditionsCompanion.insert(
+                workId: workId,
+                workUrn: workUrn,
+                editionUrn: editionUrn,
+                zipSha256: zipSha256,
+                revision: revision,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<i1.InstalledEditions, i1.InstalledEdition>(table),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.InstalledEditions,
+                    i1.InstalledEdition
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $InstalledEditionsProcessedTableManager =
+    i0.ProcessedTableManager<
+      i0.GeneratedDatabase,
+      i1.InstalledEditions,
+      i1.InstalledEdition,
+      i1.$InstalledEditionsFilterComposer,
+      i1.$InstalledEditionsOrderingComposer,
+      i1.$InstalledEditionsAnnotationComposer,
+      $InstalledEditionsCreateCompanionBuilder,
+      $InstalledEditionsUpdateCompanionBuilder,
+      (
+        i1.InstalledEdition,
+        i0.BaseReferences<
+          i0.GeneratedDatabase,
+          i1.InstalledEditions,
+          i1.InstalledEdition
+        >,
+      ),
+      i1.InstalledEdition,
+      i0.PrefetchHooks Function()
+    >;
+typedef $RemovedWorksCreateCompanionBuilder =
+    i1.RemovedWorksCompanion Function({required String workUrn});
+typedef $RemovedWorksUpdateCompanionBuilder =
+    i1.RemovedWorksCompanion Function({i0.Value<String> workUrn});
+
+class $RemovedWorksFilterComposer
+    extends i0.Composer<i0.GeneratedDatabase, i1.RemovedWorks> {
+  $RemovedWorksFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  i0.ColumnFilters<String> get workUrn => $composableBuilder(
+    column: $table.workUrn,
+    builder: (column) => i0.ColumnFilters(column),
+  );
+}
+
+class $RemovedWorksOrderingComposer
+    extends i0.Composer<i0.GeneratedDatabase, i1.RemovedWorks> {
+  $RemovedWorksOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  i0.ColumnOrderings<String> get workUrn => $composableBuilder(
+    column: $table.workUrn,
+    builder: (column) => i0.ColumnOrderings(column),
+  );
+}
+
+class $RemovedWorksAnnotationComposer
+    extends i0.Composer<i0.GeneratedDatabase, i1.RemovedWorks> {
+  $RemovedWorksAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  i0.GeneratedColumn<String> get workUrn =>
+      $composableBuilder(column: $table.workUrn, builder: (column) => column);
+}
+
+class $RemovedWorksTableManager
+    extends
+        i0.RootTableManager<
+          i0.GeneratedDatabase,
+          i1.RemovedWorks,
+          i1.RemovedWork,
+          i1.$RemovedWorksFilterComposer,
+          i1.$RemovedWorksOrderingComposer,
+          i1.$RemovedWorksAnnotationComposer,
+          $RemovedWorksCreateCompanionBuilder,
+          $RemovedWorksUpdateCompanionBuilder,
+          (
+            i1.RemovedWork,
+            i0.BaseReferences<
+              i0.GeneratedDatabase,
+              i1.RemovedWorks,
+              i1.RemovedWork
+            >,
+          ),
+          i1.RemovedWork,
+          i0.PrefetchHooks Function()
+        > {
+  $RemovedWorksTableManager(i0.GeneratedDatabase db, i1.RemovedWorks table)
+    : super(
+        i0.TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              i1.$RemovedWorksFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              i1.$RemovedWorksOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              i1.$RemovedWorksAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            i0.Value<String> workUrn = const i0.Value.absent(),
+          }) => i1.RemovedWorksCompanion(workUrn: workUrn),
+          createCompanionCallback: ({required String workUrn}) =>
+              i1.RemovedWorksCompanion.insert(workUrn: workUrn),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<i1.RemovedWorks, i1.RemovedWork>(table),
+                  i0.BaseReferences<
+                    i0.GeneratedDatabase,
+                    i1.RemovedWorks,
+                    i1.RemovedWork
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $RemovedWorksProcessedTableManager =
+    i0.ProcessedTableManager<
+      i0.GeneratedDatabase,
+      i1.RemovedWorks,
+      i1.RemovedWork,
+      i1.$RemovedWorksFilterComposer,
+      i1.$RemovedWorksOrderingComposer,
+      i1.$RemovedWorksAnnotationComposer,
+      $RemovedWorksCreateCompanionBuilder,
+      $RemovedWorksUpdateCompanionBuilder,
+      (
+        i1.RemovedWork,
+        i0.BaseReferences<
+          i0.GeneratedDatabase,
+          i1.RemovedWorks,
+          i1.RemovedWork
+        >,
+      ),
+      i1.RemovedWork,
+      i0.PrefetchHooks Function()
+    >;
 
 class Authors extends i0.Table with i0.TableInfo<Authors, i1.Author> {
   @override
@@ -8211,6 +8551,542 @@ class AuthorsAndWorksCompanion extends i0.UpdateCompanion<i1.AuthorsAndWork> {
     return (StringBuffer('AuthorsAndWorksCompanion(')
           ..write('authorId: $authorId, ')
           ..write('workId: $workId')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class InstalledEditions extends i0.Table
+    with i0.TableInfo<InstalledEditions, i1.InstalledEdition> {
+  @override
+  final i0.GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  InstalledEditions(this.attachedDatabase, [this._alias]);
+  late final i0.GeneratedColumnWithTypeConverter<String, i2.Uint8List> workId =
+      i0.GeneratedColumn<i2.Uint8List>(
+        'workId',
+        aliasedName,
+        false,
+        type: i0.DriftSqlType.blob,
+        requiredDuringInsert: true,
+        $customConstraints: 'NOT NULL',
+      ).withConverter<String>(i1.InstalledEditions.$converterworkId);
+  static const i0.VerificationMeta _workUrnMeta = const i0.VerificationMeta(
+    'workUrn',
+  );
+  late final i0.GeneratedColumn<String> workUrn = i0.GeneratedColumn<String>(
+    'workUrn',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL',
+  );
+  static const i0.VerificationMeta _editionUrnMeta = const i0.VerificationMeta(
+    'editionUrn',
+  );
+  late final i0.GeneratedColumn<String> editionUrn = i0.GeneratedColumn<String>(
+    'editionUrn',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL CHECK (editionUrn LIKE workUrn || \'.%\')',
+  );
+  static const i0.VerificationMeta _zipSha256Meta = const i0.VerificationMeta(
+    'zipSha256',
+  );
+  late final i0.GeneratedColumn<String> zipSha256 = i0.GeneratedColumn<String>(
+    'zipSha256',
+    aliasedName,
+    true,
+    type: i0.DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: 'CHECK (LENGTH(zipSha256) = 64)',
+  );
+  static const i0.VerificationMeta _revisionMeta = const i0.VerificationMeta(
+    'revision',
+  );
+  late final i0.GeneratedColumn<int> revision = i0.GeneratedColumn<int>(
+    'revision',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.int,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL CHECK (revision > 0)',
+  );
+  @override
+  List<i0.GeneratedColumn> get $columns => [
+    workId,
+    workUrn,
+    editionUrn,
+    zipSha256,
+    revision,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'InstalledEditions';
+  @override
+  i0.VerificationContext validateIntegrity(
+    i0.Insertable<i1.InstalledEdition> instance, {
+    bool isInserting = false,
+  }) {
+    final context = i0.VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('workUrn')) {
+      context.handle(
+        _workUrnMeta,
+        workUrn.isAcceptableOrUnknown(data['workUrn']!, _workUrnMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_workUrnMeta);
+    }
+    if (data.containsKey('editionUrn')) {
+      context.handle(
+        _editionUrnMeta,
+        editionUrn.isAcceptableOrUnknown(data['editionUrn']!, _editionUrnMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_editionUrnMeta);
+    }
+    if (data.containsKey('zipSha256')) {
+      context.handle(
+        _zipSha256Meta,
+        zipSha256.isAcceptableOrUnknown(data['zipSha256']!, _zipSha256Meta),
+      );
+    }
+    if (data.containsKey('revision')) {
+      context.handle(
+        _revisionMeta,
+        revision.isAcceptableOrUnknown(data['revision']!, _revisionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_revisionMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<i0.GeneratedColumn> get $primaryKey => {workId};
+  @override
+  List<Set<i0.GeneratedColumn>> get uniqueKeys => [
+    {workUrn},
+  ];
+  @override
+  i1.InstalledEdition map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return i1.InstalledEdition(
+      workId: i1.InstalledEditions.$converterworkId.fromSql(
+        attachedDatabase.typeMapping.read(
+          i0.DriftSqlType.blob,
+          data['${effectivePrefix}workId'],
+        )!,
+      ),
+      workUrn: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.string,
+        data['${effectivePrefix}workUrn'],
+      )!,
+      editionUrn: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.string,
+        data['${effectivePrefix}editionUrn'],
+      )!,
+      zipSha256: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.string,
+        data['${effectivePrefix}zipSha256'],
+      ),
+      revision: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.int,
+        data['${effectivePrefix}revision'],
+      )!,
+    );
+  }
+
+  @override
+  InstalledEditions createAlias(String alias) {
+    return InstalledEditions(attachedDatabase, alias);
+  }
+
+  static i0.TypeConverter<String, i2.Uint8List> $converterworkId =
+      const i3.UuidConverter();
+  @override
+  bool get withoutRowId => true;
+  @override
+  bool get isStrict => true;
+  @override
+  List<String> get customConstraints => const [
+    'PRIMARY KEY (workId)',
+    'FOREIGN KEY (workId) REFERENCES Works(id)',
+    'UNIQUE (workUrn)',
+  ];
+  @override
+  bool get dontWriteConstraints => true;
+}
+
+class InstalledEdition extends i0.DataClass
+    implements i0.Insertable<i1.InstalledEdition> {
+  final String workId;
+  final String workUrn;
+  final String editionUrn;
+  final String? zipSha256;
+
+  ///NULL = unknown
+  final int revision;
+  const InstalledEdition({
+    required this.workId,
+    required this.workUrn,
+    required this.editionUrn,
+    this.zipSha256,
+    required this.revision,
+  });
+  @override
+  Map<String, i0.Expression> toColumns(bool nullToAbsent) {
+    final map = <String, i0.Expression>{};
+    {
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.InstalledEditions.$converterworkId.toSql(workId),
+      );
+    }
+    map['workUrn'] = i0.Variable<String>(workUrn);
+    map['editionUrn'] = i0.Variable<String>(editionUrn);
+    if (!nullToAbsent || zipSha256 != null) {
+      map['zipSha256'] = i0.Variable<String>(zipSha256);
+    }
+    map['revision'] = i0.Variable<int>(revision);
+    return map;
+  }
+
+  i1.InstalledEditionsCompanion toCompanion(bool nullToAbsent) {
+    return i1.InstalledEditionsCompanion(
+      workId: i0.Value(workId),
+      workUrn: i0.Value(workUrn),
+      editionUrn: i0.Value(editionUrn),
+      zipSha256: zipSha256 == null && nullToAbsent
+          ? const i0.Value.absent()
+          : i0.Value(zipSha256),
+      revision: i0.Value(revision),
+    );
+  }
+
+  factory InstalledEdition.fromJson(
+    Map<String, dynamic> json, {
+    i0.ValueSerializer? serializer,
+  }) {
+    serializer ??= i0.driftRuntimeOptions.defaultSerializer;
+    return InstalledEdition(
+      workId: serializer.fromJson<String>(json['workId']),
+      workUrn: serializer.fromJson<String>(json['workUrn']),
+      editionUrn: serializer.fromJson<String>(json['editionUrn']),
+      zipSha256: serializer.fromJson<String?>(json['zipSha256']),
+      revision: serializer.fromJson<int>(json['revision']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({i0.ValueSerializer? serializer}) {
+    serializer ??= i0.driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'workId': serializer.toJson<String>(workId),
+      'workUrn': serializer.toJson<String>(workUrn),
+      'editionUrn': serializer.toJson<String>(editionUrn),
+      'zipSha256': serializer.toJson<String?>(zipSha256),
+      'revision': serializer.toJson<int>(revision),
+    };
+  }
+
+  i1.InstalledEdition copyWith({
+    String? workId,
+    String? workUrn,
+    String? editionUrn,
+    i0.Value<String?> zipSha256 = const i0.Value.absent(),
+    int? revision,
+  }) => i1.InstalledEdition(
+    workId: workId ?? this.workId,
+    workUrn: workUrn ?? this.workUrn,
+    editionUrn: editionUrn ?? this.editionUrn,
+    zipSha256: zipSha256.present ? zipSha256.value : this.zipSha256,
+    revision: revision ?? this.revision,
+  );
+  InstalledEdition copyWithCompanion(i1.InstalledEditionsCompanion data) {
+    return InstalledEdition(
+      workId: data.workId.present ? data.workId.value : this.workId,
+      workUrn: data.workUrn.present ? data.workUrn.value : this.workUrn,
+      editionUrn: data.editionUrn.present
+          ? data.editionUrn.value
+          : this.editionUrn,
+      zipSha256: data.zipSha256.present ? data.zipSha256.value : this.zipSha256,
+      revision: data.revision.present ? data.revision.value : this.revision,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('InstalledEdition(')
+          ..write('workId: $workId, ')
+          ..write('workUrn: $workUrn, ')
+          ..write('editionUrn: $editionUrn, ')
+          ..write('zipSha256: $zipSha256, ')
+          ..write('revision: $revision')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(workId, workUrn, editionUrn, zipSha256, revision);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is i1.InstalledEdition &&
+          other.workId == this.workId &&
+          other.workUrn == this.workUrn &&
+          other.editionUrn == this.editionUrn &&
+          other.zipSha256 == this.zipSha256 &&
+          other.revision == this.revision);
+}
+
+class InstalledEditionsCompanion
+    extends i0.UpdateCompanion<i1.InstalledEdition> {
+  final i0.Value<String> workId;
+  final i0.Value<String> workUrn;
+  final i0.Value<String> editionUrn;
+  final i0.Value<String?> zipSha256;
+  final i0.Value<int> revision;
+  const InstalledEditionsCompanion({
+    this.workId = const i0.Value.absent(),
+    this.workUrn = const i0.Value.absent(),
+    this.editionUrn = const i0.Value.absent(),
+    this.zipSha256 = const i0.Value.absent(),
+    this.revision = const i0.Value.absent(),
+  });
+  InstalledEditionsCompanion.insert({
+    required String workId,
+    required String workUrn,
+    required String editionUrn,
+    this.zipSha256 = const i0.Value.absent(),
+    required int revision,
+  }) : workId = i0.Value(workId),
+       workUrn = i0.Value(workUrn),
+       editionUrn = i0.Value(editionUrn),
+       revision = i0.Value(revision);
+  static i0.Insertable<i1.InstalledEdition> custom({
+    i0.Expression<i2.Uint8List>? workId,
+    i0.Expression<String>? workUrn,
+    i0.Expression<String>? editionUrn,
+    i0.Expression<String>? zipSha256,
+    i0.Expression<int>? revision,
+  }) {
+    return i0.RawValuesInsertable({
+      if (workId != null) 'workId': workId,
+      if (workUrn != null) 'workUrn': workUrn,
+      if (editionUrn != null) 'editionUrn': editionUrn,
+      if (zipSha256 != null) 'zipSha256': zipSha256,
+      if (revision != null) 'revision': revision,
+    });
+  }
+
+  i1.InstalledEditionsCompanion copyWith({
+    i0.Value<String>? workId,
+    i0.Value<String>? workUrn,
+    i0.Value<String>? editionUrn,
+    i0.Value<String?>? zipSha256,
+    i0.Value<int>? revision,
+  }) {
+    return i1.InstalledEditionsCompanion(
+      workId: workId ?? this.workId,
+      workUrn: workUrn ?? this.workUrn,
+      editionUrn: editionUrn ?? this.editionUrn,
+      zipSha256: zipSha256 ?? this.zipSha256,
+      revision: revision ?? this.revision,
+    );
+  }
+
+  @override
+  Map<String, i0.Expression> toColumns(bool nullToAbsent) {
+    final map = <String, i0.Expression>{};
+    if (workId.present) {
+      map['workId'] = i0.Variable<i2.Uint8List>(
+        i1.InstalledEditions.$converterworkId.toSql(workId.value),
+      );
+    }
+    if (workUrn.present) {
+      map['workUrn'] = i0.Variable<String>(workUrn.value);
+    }
+    if (editionUrn.present) {
+      map['editionUrn'] = i0.Variable<String>(editionUrn.value);
+    }
+    if (zipSha256.present) {
+      map['zipSha256'] = i0.Variable<String>(zipSha256.value);
+    }
+    if (revision.present) {
+      map['revision'] = i0.Variable<int>(revision.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('InstalledEditionsCompanion(')
+          ..write('workId: $workId, ')
+          ..write('workUrn: $workUrn, ')
+          ..write('editionUrn: $editionUrn, ')
+          ..write('zipSha256: $zipSha256, ')
+          ..write('revision: $revision')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class RemovedWorks extends i0.Table
+    with i0.TableInfo<RemovedWorks, i1.RemovedWork> {
+  @override
+  final i0.GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  RemovedWorks(this.attachedDatabase, [this._alias]);
+  static const i0.VerificationMeta _workUrnMeta = const i0.VerificationMeta(
+    'workUrn',
+  );
+  late final i0.GeneratedColumn<String> workUrn = i0.GeneratedColumn<String>(
+    'workUrn',
+    aliasedName,
+    false,
+    type: i0.DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL',
+  );
+  @override
+  List<i0.GeneratedColumn> get $columns => [workUrn];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'RemovedWorks';
+  @override
+  i0.VerificationContext validateIntegrity(
+    i0.Insertable<i1.RemovedWork> instance, {
+    bool isInserting = false,
+  }) {
+    final context = i0.VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('workUrn')) {
+      context.handle(
+        _workUrnMeta,
+        workUrn.isAcceptableOrUnknown(data['workUrn']!, _workUrnMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_workUrnMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<i0.GeneratedColumn> get $primaryKey => {workUrn};
+  @override
+  i1.RemovedWork map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return i1.RemovedWork(
+      workUrn: attachedDatabase.typeMapping.read(
+        i0.DriftSqlType.string,
+        data['${effectivePrefix}workUrn'],
+      )!,
+    );
+  }
+
+  @override
+  RemovedWorks createAlias(String alias) {
+    return RemovedWorks(attachedDatabase, alias);
+  }
+
+  @override
+  bool get withoutRowId => true;
+  @override
+  bool get isStrict => true;
+  @override
+  List<String> get customConstraints => const ['PRIMARY KEY (workUrn)'];
+  @override
+  bool get dontWriteConstraints => true;
+}
+
+class RemovedWork extends i0.DataClass
+    implements i0.Insertable<i1.RemovedWork> {
+  final String workUrn;
+  const RemovedWork({required this.workUrn});
+  @override
+  Map<String, i0.Expression> toColumns(bool nullToAbsent) {
+    final map = <String, i0.Expression>{};
+    map['workUrn'] = i0.Variable<String>(workUrn);
+    return map;
+  }
+
+  i1.RemovedWorksCompanion toCompanion(bool nullToAbsent) {
+    return i1.RemovedWorksCompanion(workUrn: i0.Value(workUrn));
+  }
+
+  factory RemovedWork.fromJson(
+    Map<String, dynamic> json, {
+    i0.ValueSerializer? serializer,
+  }) {
+    serializer ??= i0.driftRuntimeOptions.defaultSerializer;
+    return RemovedWork(workUrn: serializer.fromJson<String>(json['workUrn']));
+  }
+  @override
+  Map<String, dynamic> toJson({i0.ValueSerializer? serializer}) {
+    serializer ??= i0.driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{'workUrn': serializer.toJson<String>(workUrn)};
+  }
+
+  i1.RemovedWork copyWith({String? workUrn}) =>
+      i1.RemovedWork(workUrn: workUrn ?? this.workUrn);
+  RemovedWork copyWithCompanion(i1.RemovedWorksCompanion data) {
+    return RemovedWork(
+      workUrn: data.workUrn.present ? data.workUrn.value : this.workUrn,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RemovedWork(')
+          ..write('workUrn: $workUrn')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => workUrn.hashCode;
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is i1.RemovedWork && other.workUrn == this.workUrn);
+}
+
+class RemovedWorksCompanion extends i0.UpdateCompanion<i1.RemovedWork> {
+  final i0.Value<String> workUrn;
+  const RemovedWorksCompanion({this.workUrn = const i0.Value.absent()});
+  RemovedWorksCompanion.insert({required String workUrn})
+    : workUrn = i0.Value(workUrn);
+  static i0.Insertable<i1.RemovedWork> custom({
+    i0.Expression<String>? workUrn,
+  }) {
+    return i0.RawValuesInsertable({if (workUrn != null) 'workUrn': workUrn});
+  }
+
+  i1.RemovedWorksCompanion copyWith({i0.Value<String>? workUrn}) {
+    return i1.RemovedWorksCompanion(workUrn: workUrn ?? this.workUrn);
+  }
+
+  @override
+  Map<String, i0.Expression> toColumns(bool nullToAbsent) {
+    final map = <String, i0.Expression>{};
+    if (workUrn.present) {
+      map['workUrn'] = i0.Variable<String>(workUrn.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RemovedWorksCompanion(')
+          ..write('workUrn: $workUrn')
           ..write(')'))
         .toString();
   }
