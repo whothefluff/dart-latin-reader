@@ -99,17 +99,21 @@ class LibrarySelection {
     return LibrarySelection(next);
   }
 
-  /// Returns the selected works that [catalog] has, each under an author of its own there.
+  /// Returns the selected works that [catalog] has, in their installed editions, each under an
+  /// author of its own there.
   LibrarySelection reconciledWith(LibraryCatalog catalog) {
     final current = catalog.workIdsByAuthorId;
-    final worksUnderAnotherAuthor = _byAuthor.entries.expand(
+    final selected = _byAuthor.map(
+      (authorId, works) => MapEntry(authorId, works.map(catalog.toInstalledId).toSet()),
+    );
+    final worksUnderAnotherAuthor = selected.entries.expand(
       (bucket) => bucket.value.difference(current[bucket.key] ?? const {}),
     );
     return LibrarySelection(
       current.map(
         (authorId, works) => MapEntry(
           authorId,
-          works.intersection({...worksOf(authorId), ...worksUnderAnotherAuthor}),
+          works.intersection({...?selected[authorId], ...worksUnderAnotherAuthor}),
         ),
       ),
     );

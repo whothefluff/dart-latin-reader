@@ -64,7 +64,7 @@ final class WorkDetailsProvider
   }
 }
 
-String _$workDetailsHash() => r'b30324bbb90283dd61c09da65f740b0ae32062d0';
+String _$workDetailsHash() => r'ed6838062653f1e20c5a2f2d3c572d203fe10d73';
 
 final class WorkDetailsFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<WorkDetails>, String> {
@@ -77,8 +77,8 @@ final class WorkDetailsFamily extends $Family
         isAutoDispose: true,
       );
 
-  WorkDetailsProvider call(String work) =>
-      WorkDetailsProvider._(argument: work, from: this);
+  WorkDetailsProvider call(String idOfAnyEdition) =>
+      WorkDetailsProvider._(argument: idOfAnyEdition, from: this);
 
   @override
   String toString() => r'workDetailsProvider';

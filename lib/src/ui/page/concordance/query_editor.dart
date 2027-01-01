@@ -339,7 +339,9 @@ class _QueryEditorState() extends ConsumerState<QueryEditor> {
         _selection = picked;
         // A part only makes sense while its work is the only one searched
         final part = _part;
-        _part = part != null && _onlyWork(catalog)?.id == part.workId ? part : null;
+        _part = part != null && _onlyWork(catalog)?.id == catalog.toInstalledId(part.workId)
+            ? part
+            : null;
       });
     }
   }

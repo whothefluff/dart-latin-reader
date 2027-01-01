@@ -27,6 +27,13 @@ const editionOfCarminaAltera = WorkEdition(
   revision: 1,
 );
 
+const anotherEditionOfCarminaAltera = WorkEdition(
+  workId: '00000000-0000-4000-8000-000000000030',
+  urn: 'urn:cts:latinLit:fict0001.fict002.invented-lat2',
+  zipSha256: null,
+  revision: 1,
+);
+
 const filesOfCarminaPrima = _WorkCsvFiles('carmina_prima');
 const filesOfCarminaAltera = _WorkCsvFiles('carmina_altera');
 
@@ -48,6 +55,34 @@ class const _WorkCsvFiles(final String _directory) implements util.CsvSource {
       File(p.join(_fixture, _directory, fileName)).readAsString();
   //
 }
+
+/// Carmina altera's own files, under the author's id of the aggregate.
+class const _FilesOfCarminaAlteraByFictor() implements util.CsvSource {
+  //
+  @override
+  Future<String> loadString(String fileName) async {
+    final csvData = await filesOfCarminaAltera.loadString(fileName);
+    return csvData.replaceAll(fictorInCarminaAltera, fictorInCarminaPrimaAndTheAggregate);
+  }
+
+  //
+}
+
+const filesOfCarminaAlteraByFictor = _FilesOfCarminaAlteraByFictor();
+
+/// Carmina altera under the id of another edition.
+class const _FilesOfCarminaAlteraInAnotherEdition() implements util.CsvSource {
+  //
+  @override
+  Future<String> loadString(String fileName) async {
+    final csvData = await filesOfCarminaAlteraByFictor.loadString(fileName);
+    return csvData.replaceAll(carminaAltera, anotherEditionOfCarminaAltera.workId);
+  }
+
+  //
+}
+
+const filesOfCarminaAlteraInAnotherEdition = _FilesOfCarminaAlteraInAnotherEdition();
 
 /// The morphology and the dictionary of the two works, and the text of [work], if any.
 class ReferenceFilesAnd(var util.CsvSource? work) extends TwoWorksCsvFiles {

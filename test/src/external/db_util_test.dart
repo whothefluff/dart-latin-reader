@@ -82,6 +82,7 @@ void main() {
         'AuthorsAndWorks': 2,
         'InstalledEditions': 0,
         'RemovedWorks': 0,
+        'EditionIds': 0,
         'MorphologicalDetails': 26,
         'MorphologicalDetailInflections': 88,
         'SearchableMorphDetInflections': 88,

@@ -5,20 +5,6 @@ import 'package:latin_reader/src/external/library_changes.dart';
 
 import 'two_works_fixture.dart';
 
-/// Carmina altera's own files, under the author's id of the aggregate.
-class const _FilesOfCarminaAlteraWithTheCanonicalAuthorId() implements util.CsvSource {
-  //
-  @override
-  Future<String> loadString(String fileName) async {
-    final csvData = await filesOfCarminaAltera.loadString(fileName);
-    return csvData.replaceAll(fictorInCarminaAltera, fictorInCarminaPrimaAndTheAggregate);
-  }
-
-  //
-}
-
-const _filesOfCarminaAltera = _FilesOfCarminaAlteraWithTheCanonicalAuthorId();
-
 /// Returns each table's rows in an order of their own.
 ///
 /// The macronizations of an import have no use after it, `DataVersion` has a date,
@@ -30,6 +16,7 @@ Future<Map<String, List<String>>> _rowsByTable(AppDb db) async {
     'DataVersion',
     'InstalledEditions',
     'RemovedWorks',
+    'EditionIds',
   });
   return Map.fromEntries(
     await Future.wait(
@@ -64,7 +51,7 @@ void main() {
   }
 
   Future<void> installCarminaAltera() async {
-    files.work = _filesOfCarminaAltera;
+    files.work = filesOfCarminaAlteraByFictor;
     await installWorks(db, [editionOfCarminaAltera]);
   }
 
@@ -105,6 +92,21 @@ void main() {
       ]);
     });
 
+    test('keeps a work under the id of every edition', () async {
+      await installCarminaAltera();
+      await removeWork(db, carminaAltera);
+      files.work = filesOfCarminaAlteraInAnotherEdition;
+      await installWorks(db, [anotherEditionOfCarminaAltera]);
+
+      final works = await Future.wait(
+        [carminaAltera, anotherEditionOfCarminaAltera.workId].map(
+          (id) => db.libraryDrift.getLibraryWorkDetails(idOfAnyEdition: id).getSingle(),
+        ),
+      );
+      expect(works.map((work) => work.id).toSet(), {anotherEditionOfCarminaAltera.workId});
+      expect(works.map((work) => work.permanentId).toSet(), {carminaAltera});
+    });
+
     test('leaves the library whole after a failure', () async {
       await installCarminaPrima();
       final before = await _rowsByTable(db);
@@ -116,7 +118,7 @@ void main() {
 
     test('takes no files of another work', () async {
       final before = await _rowsByTable(db);
-      files.work = _filesOfCarminaAltera;
+      files.work = filesOfCarminaAlteraByFictor;
 
       await expectLater(installWorks(db, [editionOfCarminaPrima]), throwsStateError);
 
@@ -133,7 +135,7 @@ void main() {
     test('leaves the rows of a full build without the first work', () async {
       await removeWork(db, carminaPrima);
 
-      final fullBuild = await rowsOfAFullBuildFrom(ReferenceFilesAnd(_filesOfCarminaAltera));
+      final fullBuild = await rowsOfAFullBuildFrom(ReferenceFilesAnd(filesOfCarminaAlteraByFictor));
       expect((await _rowsByTable(db)).withoutLemmaCounts, fullBuild.withoutLemmaCounts);
     });
 
@@ -200,7 +202,9 @@ void main() {
 
     await removeWork(fullBuild, carminaPrima);
 
-    final withoutTheWork = await rowsOfAFullBuildFrom(ReferenceFilesAnd(_filesOfCarminaAltera));
+    final withoutTheWork = await rowsOfAFullBuildFrom(
+      ReferenceFilesAnd(filesOfCarminaAlteraByFictor),
+    );
     expect((await _rowsByTable(fullBuild)).withoutLemmaCounts, withoutTheWork.withoutLemmaCounts);
 
     filesOfTheFullBuild.work = filesOfCarminaPrima;

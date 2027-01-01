@@ -53,6 +53,7 @@ enum _PageFlow() {
 }
 
 class const TextPage(
+  /// The id of any edition of the work
   final String workId, {
   super.key,
 
@@ -76,7 +77,7 @@ class TextPageState() extends ConsumerState<TextPage> with RestorationMixin {
   //
   /// Fetch buffer for pagination. Grows when necessary to be reused by later pages
   static const _initialBufferSize = 250;
-  late int _lastIndex; // Highest token index, punctuation included
+  late WorkDetails _work;
   int _bufferSize = _initialBufferSize;
   var _currentFirstVisibleIndex = 0;
   var _currentLastVisibleIndex = 0;
@@ -92,6 +93,8 @@ class TextPageState() extends ConsumerState<TextPage> with RestorationMixin {
   var _cameByTurnForwardOrJump = false;
 
   final _restorablePageStart = RestorableIntN(null);
+
+  int get _lastIndex => _work.lastIndex;
 
   @override
   String get restorationId => 'reader';
@@ -121,7 +124,7 @@ class TextPageState() extends ConsumerState<TextPage> with RestorationMixin {
         child: workProvider.when(
           skipLoadingOnReload: true, // keep the page and its selection
           data: (work) {
-            _lastIndex = work.lastIndex;
+            _work = work;
             return _fromIndex > work.lastIndex ? _contentsFromTheLastVerse(work) : _contents(work);
           },
           loading: showLoading,
@@ -133,7 +136,7 @@ class TextPageState() extends ConsumerState<TextPage> with RestorationMixin {
 
   /// Moves a page that a cut of the edition has left past the end of the text.
   Widget _contentsFromTheLastVerse(WorkDetails work) {
-    final lastVerseStart = readingStartProvider(widget.workId, work.lastIndex);
+    final lastVerseStart = readingStartProvider(work.id, work.lastIndex);
     return ref
         .watch(lastVerseStart)
         .when(
@@ -147,20 +150,17 @@ class TextPageState() extends ConsumerState<TextPage> with RestorationMixin {
   }
 
   Widget _contents(WorkDetails work) {
-    final segmentsProvider = ref.watch(workContentsProvider(widget.workId, _fromIndex, _toIndex));
+    final segmentsProvider = ref.watch(workContentsProvider(work.id, _fromIndex, _toIndex));
     return segmentsProvider.when(
       skipLoadingOnReload: true, // keep the page and its selection
-      data: (segments) => _withFrequencies(segments, work.editionSemivowelOrthography),
+      data: (segments) => _withFrequencies(segments, work),
       loading: showLoading,
-      error: showError(ref, workContentsProvider(widget.workId, _fromIndex, _toIndex)),
+      error: showError(ref, workContentsProvider(work.id, _fromIndex, _toIndex)),
     );
   }
 
   /// Waits for the frequencies only while common or uncommon words are marked
-  Widget _withFrequencies(
-    WorkContentsSegments segments,
-    SemivowelOrthography editionSemivowelOrthography,
-  ) {
+  Widget _withFrequencies(WorkContentsSegments segments, WorkDetails work) {
     final (:marks, :scope) = ref.watch(
       readerSettingsProvider.select(
         (settings) => (
@@ -170,7 +170,7 @@ class TextPageState() extends ConsumerState<TextPage> with RestorationMixin {
       ),
     );
     final provider = lookupFrequenciesProvider(
-      widget.workId,
+      work.id,
       scope,
       LookupForms(segments.map((segment) => segment.lookupForm).nonNulls),
     );
@@ -179,27 +179,26 @@ class TextPageState() extends ConsumerState<TextPage> with RestorationMixin {
               .watch(provider)
               .when(
                 skipLoadingOnReload: true, // keep the page and its selection
-                data: (frequencies) =>
-                    _buildResponsiveContent(segments, frequencies, editionSemivowelOrthography),
+                data: (frequencies) => _buildResponsiveContent(segments, frequencies, work),
                 loading: showLoading,
                 error: showError(ref, provider),
               )
-        : _buildResponsiveContent(segments, null, editionSemivowelOrthography);
+        : _buildResponsiveContent(segments, null, work);
   }
 
   Widget _buildResponsiveContent(
     WorkContentsSegments segments,
     LookupFrequencies? frequencies,
-    SemivowelOrthography editionSemivowelOrthography,
+    WorkDetails work,
   ) => LayoutBuilder(
     builder: (context, pageConstraints) {
       //keep the generation that produced these segments (so stale callbacks can be ignored)
       final generation = _contentGeneration;
       return _StyledWordList(
-        key: ValueKey((widget.workId, generation)), // Recreate selection state after explicit nav
+        key: ValueKey((work.id, generation)), // Recreate selection state after explicit nav
         segments: segments,
         frequencies: frequencies,
-        editionSemivowelOrthography: editionSemivowelOrthography,
+        editionSemivowelOrthography: work.editionSemivowelOrthography,
         highlights: widget.highlights,
         onNavigateNext: _loadNextPage,
         onNavigatePrevious: _loadPreviousPage,
@@ -280,7 +279,7 @@ class TextPageState() extends ConsumerState<TextPage> with RestorationMixin {
     ReadingPlaces Function(ReadingPlaces places) change,
   ) async {
     if (widget.savesReadingPlaces) {
-      final provider = readingPlacesProvider(widget.workId);
+      final provider = readingPlacesProvider(_work.permanentId);
       // In place of ref, because the reader can close during the wait
       final container = ProviderScope.containerOf(context, listen: false);
       // A restored app opens the reader before the work's page has loaded the places
@@ -424,10 +423,11 @@ class TextPageState() extends ConsumerState<TextPage> with RestorationMixin {
     final canOpen = !_indexOpen;
     if (canOpen) {
       _indexOpen = true;
-      final workId = widget.workId;
+      final openedWorkId = widget.workId;
       try {
         ContextMenuController.removeAny();
-        final work = ref.read(workDetailsProvider(workId)).value;
+        final work = ref.read(workDetailsProvider(openedWorkId)).value;
+        final workId = work?.id ?? openedWorkId;
         final settings = ref.read(readerSettingsProvider).value ?? const ReaderSettings.defaults();
         final selected = await showWorkIndex(
           context: context,
@@ -439,7 +439,7 @@ class TextPageState() extends ConsumerState<TextPage> with RestorationMixin {
           currentIndex: _currentFirstVisibleIndex,
         );
         // The displayed work may have changed while the sheet was open
-        final target = mounted && widget.workId == workId && selected?.workId == workId
+        final target = mounted && widget.workId == openedWorkId && selected?.workId == workId
             ? selected
             : null;
         if (target != null) {
@@ -455,7 +455,7 @@ class TextPageState() extends ConsumerState<TextPage> with RestorationMixin {
     final hasContent = _lastIndex >= 0;
     if (hasContent) {
       final target = tokenIndex.clamp(0, _lastIndex);
-      log.info(() => 'Jumping to token $target in ${widget.workId}');
+      log.info(() => 'Jumping to token $target in ${_work.id}');
       setState(() {
         _contentGeneration++;
         _pageReady = false;

@@ -79,6 +79,24 @@ void main() {
       expect(selection.reconciledWith(catalog), selection);
     });
 
+    test('an earlier edition of a work gives way to the installed one', () {
+      final selection = LibrarySelection(const {
+        _hirtius: {'De bello Africo in an earlier edition'},
+      });
+      final withAnotherEdition = LibraryCatalog(
+        authors: catalog.authors,
+        anonymousWorks: catalog.anonymousWorks,
+        installedIdsByEarlierId: const {'De bello Africo in an earlier edition': _africanWar},
+      );
+
+      expect(
+        selection.reconciledWith(withAnotherEdition),
+        LibrarySelection(const {
+          _hirtius: {_africanWar},
+        }),
+      );
+    });
+
     test('a work outside the catalog is out of the selection', () {
       final selection = LibrarySelection(const {
         _hirtius: {_africanWar, 'De bello Alexandrino'},

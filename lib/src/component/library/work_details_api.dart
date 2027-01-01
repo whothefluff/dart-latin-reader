@@ -12,11 +12,11 @@ part 'work_details_api.g.dart';
 //infrastructure
 
 @riverpod
-Future<WorkDetails> workDetails(Ref ref, String work) async {
+Future<WorkDetails> workDetails(Ref ref, String idOfAnyEdition) async {
   ref.cacheFor(const Duration(minutes: 2));
   final db = await ref.watch(dbProvider.future);
   final repo = LibraryRepository(db.libraryDrift);
-  return await GetWorkDetailsUseCase(repo, work).invoke();
+  return await GetWorkDetailsUseCase(repo, idOfAnyEdition).invoke();
 }
 
 class LibraryRepository(
@@ -24,9 +24,9 @@ class LibraryRepository(
 ) implements ILibraryRepository {
   //
   @override
-  Future<WorkDetails> getWorkDetailsOf(String work) async {
-    log.fine('reading details of work "$work" from db');
-    final dbData = await _db.getLibraryWorkDetails(work).getSingle();
+  Future<WorkDetails> getWorkDetailsOf(String idOfAnyEdition) async {
+    log.fine('reading details of work "$idOfAnyEdition" from db');
+    final dbData = await _db.getLibraryWorkDetails(idOfAnyEdition: idOfAnyEdition).getSingle();
     return dbData;
   }
 
@@ -37,17 +37,17 @@ class LibraryRepository(
 
 abstract interface class ILibraryRepository() {
   //
-  Future<WorkDetails> getWorkDetailsOf(String work);
+  Future<WorkDetails> getWorkDetailsOf(String idOfAnyEdition);
   //
 }
 
 class GetWorkDetailsUseCase(
   final ILibraryRepository _repository,
-  final String _work,
+  final String _idOfAnyEdition,
 ) implements IGetWorkDetailsUseCase {
   //
   @override
-  Future<WorkDetails> invoke() async => await _repository.getWorkDetailsOf(_work);
+  Future<WorkDetails> invoke() async => await _repository.getWorkDetailsOf(_idOfAnyEdition);
   //
 }
 
@@ -61,7 +61,11 @@ abstract interface class IGetWorkDetailsUseCase() {
 
 @immutable
 class const WorkDetails({
+  /// Of the installed edition
   required final String id,
+
+  /// The same for every edition of the work, like its reading places
+  required final String permanentId,
   required final String name,
   required final String about,
 

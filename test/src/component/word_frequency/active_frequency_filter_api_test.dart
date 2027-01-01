@@ -21,6 +21,7 @@ const _byForm = FrequencyFilterSettings(
 
 const _fables = 'fables';
 const _duties = 'duties';
+const _earlierDuties = 'duties in an earlier edition';
 
 final _catalog = LibraryCatalog(
   authors: UnmodifiableListView(const []),
@@ -28,6 +29,7 @@ final _catalog = LibraryCatalog(
     CatalogWork(id: _fables, name: _fables),
     CatalogWork(id: _duties, name: _duties),
   ]),
+  installedIdsByEarlierId: const {_earlierDuties: _duties},
 );
 
 LibrarySelection _only(String workId) => LibrarySelection({
@@ -59,6 +61,23 @@ void main() {
 
       expect((await filter.read()).workIds, [_duties]);
       expect(logged, isEmpty);
+    });
+
+    test('a selection from before a change of the library has its own works alone', () async {
+      final container = ProviderContainer.test(
+        overrides: [
+          libraryCatalogProvider.overrideWith((_) async => _catalog),
+          frequencyFilterSettingsProvider.overrideWithBuild((_, _) async => _byForm),
+        ],
+      );
+      final selection = container.listen(librarySelectionProvider.notifier, (_, _) {}).read();
+      final filter = container.listen(activeFrequencyFilterProvider.future, (_, _) {});
+
+      selection.updateSelection(_only(_earlierDuties));
+      expect((await filter.read()).workIds, [_duties]);
+
+      selection.updateSelection(_only('a work outside the library'));
+      expect((await filter.read()).workIds, isEmpty);
     });
   });
 }

@@ -301,6 +301,15 @@ CREATE TABLE "RemovedWorks"(
 STRICT,
 WITHOUT ROWID;
 
+-- With the replaced and the removed editions, because an id has to lead to its work for good
+CREATE TABLE "EditionIds"(
+    "ordinal" INTEGER NOT NULL PRIMARY KEY, --in the order of the installs
+    "id" BLOB NOT NULL MAPPED BY `const UuidConverter()`,
+    "workUrn" TEXT NOT NULL,
+    UNIQUE( id )
+)
+STRICT;
+
 CREATE VIEW "library.staging.ResolvedMacronizations" AS
     WITH RawResolution AS ( SELECT WorkContents.workId,
                                    WorkContents.idx,
@@ -447,37 +456,63 @@ CREATE VIEW "library.AuthorDetails" AS
 
 getLibraryAuthorDetails: SELECT * FROM "library.AuthorDetails" WHERE id = ?;
 
-CREATE VIEW "library.WorkDetails" AS 
-    WITH Aux AS ( SELECT id,
-                         name,
-                         about,
-                         uvLowercase,
-                         uvCapitals,
-                         ijLowercase,
-                         ijCapitals
-                      FROM Works ),
-         WorksContents AS ( SELECT WorkContents.workId,
-                                   COUNT( * ) FILTER( WHERE WorkContents.tokenType <= 3 ) AS numberOfWords,
-                                   -- COALESCE required because of Drift typing
-                                   COALESCE( MAX( WorkContents.idx ), -1 ) AS lastIndex
-                                FROM Aux
-                                INNER JOIN WorkContents
-                                    ON Aux.id = WorkContents.workId
-                                GROUP BY WorkContents.workId )
-        SELECT Aux.*,
-               WorksContents.numberOfWords,
-               WorksContents.lastIndex,
-               AuthorsAndWorks.authorId,
-               Authors.name AS authorName
-            FROM Aux
-            INNER JOIN WorksContents
-                ON Aux.id = WorksContents.workId
-            LEFT OUTER JOIN AuthorsAndWorks
-                ON Aux.id = AuthorsAndWorks.workId
-            LEFT OUTER JOIN Authors 
-                ON AuthorsAndWorks.authorId = Authors.id;
+CREATE VIEW "library.InstalledEditionsByAnyId" AS
+    SELECT EditionIds.id,
+           InstalledEditions.workId AS installedId,
+           FirstEditions.id AS permanentId
+        FROM EditionIds
+        INNER JOIN InstalledEditions
+            ON EditionIds.workUrn = InstalledEditions.workUrn
+        INNER JOIN EditionIds AS FirstEditions
+            ON FirstEditions.ordinal = ( SELECT MIN( Aux.ordinal )
+                                             FROM EditionIds AS Aux
+                                             WHERE Aux.workUrn = InstalledEditions.workUrn )
+    UNION ALL
+    -- A local build has no URNs
+    SELECT id,
+           id AS installedId,
+           id AS permanentId
+        FROM Works
+        WHERE id NOT IN ( SELECT workId FROM InstalledEditions );
 
-getLibraryWorkDetails WITH WorkDetails: SELECT * FROM "library.WorkDetails" WHERE id = ?;
+getLibraryIdsOfEarlierEditions:
+    SELECT id,
+           installedId
+        FROM "library.InstalledEditionsByAnyId"
+        WHERE id <> installedId;
+
+CREATE VIEW "library.WorkDetails" AS
+    SELECT Works.id,
+           Works.name,
+           Works.about,
+           Works.uvLowercase,
+           Works.uvCapitals,
+           Works.ijLowercase,
+           Works.ijCapitals,
+           Editions.permanentId,
+           -- A subquery for each work, because SQLite would group the tokens of the whole library for a join.
+           -- COALESCE required because of Drift typing
+           COALESCE( ( SELECT COUNT( * )
+                           FROM WorkContents
+                           WHERE WorkContents.workId = Works.id
+                                 AND WorkContents.tokenType <= 3 ), 0 ) AS numberOfWords,
+           COALESCE( ( SELECT MAX( WorkContents.idx )
+                           FROM WorkContents
+                           WHERE WorkContents.workId = Works.id ), -1 ) AS lastIndex,
+           AuthorsAndWorks.authorId,
+           Authors.name AS authorName
+        FROM Works
+        INNER JOIN "library.InstalledEditionsByAnyId" AS Editions
+            ON Works.id = Editions.id
+        LEFT OUTER JOIN AuthorsAndWorks
+            ON Works.id = AuthorsAndWorks.workId
+        LEFT OUTER JOIN Authors
+            ON AuthorsAndWorks.authorId = Authors.id;
+
+getLibraryWorkDetails WITH WorkDetails:
+    SELECT *
+        FROM "library.WorkDetails"
+        WHERE id = ( SELECT installedId FROM "library.InstalledEditionsByAnyId" WHERE id = :idOfAnyEdition );
 
 CREATE VIEW "library.WorkContents" AS 
     WITH ClosestSubdivision AS ( SELECT WorkContents.workId,

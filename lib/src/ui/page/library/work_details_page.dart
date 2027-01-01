@@ -14,6 +14,7 @@ import '../../widget/show_loading.dart';
 import 'reading_place_buttons.dart';
 
 class const WorkDetailsPage(
+  /// The id of any edition of the work
   final String workId, {
   super.key,
 
@@ -24,7 +25,6 @@ class const WorkDetailsPage(
   @override
   Widget build(context, ref) {
     final workDetailsAsync = ref.watch(workDetailsProvider(workId));
-    final readingPlacesAsync = ref.watch(readingPlacesProvider(workId));
     return SafeBodyScaffold(
       appBar: AppBar(
         title: workDetailsAsync.maybeWhen(
@@ -33,37 +33,40 @@ class const WorkDetailsPage(
         ),
       ),
       body: workDetailsAsync.when(
-        data: (workDetails) => readingPlacesAsync.when(
-          data: (readingPlaces) => ListView(
-            children: [
-              BookThingy(
-                id: workDetails.id,
-                title: workDetails.name,
-                lastIndex: workDetails.lastIndex,
-                readingPlaces: readingPlaces?.withoutFinishedProgress(workDetails.lastIndex),
-                numberOfWords: workDetails.numberOfWords,
-                authorId: workDetails.authorId,
-                authorName: workDetails.authorName,
-                underAuthor: underAuthor,
-              ),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Column(
-                  children: [
-                    RichText(
-                      text: TextSpan(
-                        text: workDetails.about,
-                        style: DefaultTextStyle.of(context).style,
-                      ),
+        data: (workDetails) => ref
+            .watch(readingPlacesProvider(workDetails.permanentId))
+            .when(
+              data: (readingPlaces) => ListView(
+                children: [
+                  BookThingy(
+                    id: workDetails.id,
+                    permanentId: workDetails.permanentId,
+                    title: workDetails.name,
+                    lastIndex: workDetails.lastIndex,
+                    readingPlaces: readingPlaces?.withoutFinishedProgress(workDetails.lastIndex),
+                    numberOfWords: workDetails.numberOfWords,
+                    authorId: workDetails.authorId,
+                    authorName: workDetails.authorName,
+                    underAuthor: underAuthor,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Column(
+                      children: [
+                        RichText(
+                          text: TextSpan(
+                            text: workDetails.about,
+                            style: DefaultTextStyle.of(context).style,
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
-          ),
-          loading: showLoading,
-          error: showError(ref, readingPlacesProvider(workId)),
-        ),
+              loading: showLoading,
+              error: showError(ref, readingPlacesProvider(workDetails.permanentId)),
+            ),
         loading: showLoading,
         error: showError(ref, workDetailsProvider(workId)),
       ),
@@ -76,6 +79,7 @@ class const WorkDetailsPage(
 class const BookThingy({
   super.key,
   required final String id,
+  required final String permanentId,
   required final String title,
   required final int lastIndex,
   required final ReadingPlaces? readingPlaces,
@@ -200,7 +204,12 @@ class const BookThingy({
 
   PlaceButtonsWithLabelsToFit? _placeButtons() => switch (readingPlaces) {
     final readingPlaces? => PlaceButtonsWithLabelsToFit(
-      buttons: ReadingPlaceButtons(workId: id, lastIndex: lastIndex, places: readingPlaces),
+      buttons: ReadingPlaceButtons(
+        workId: id,
+        permanentWorkId: permanentId,
+        lastIndex: lastIndex,
+        places: readingPlaces,
+      ),
     ),
     null => null,
   };

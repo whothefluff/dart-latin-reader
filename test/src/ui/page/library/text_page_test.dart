@@ -329,6 +329,7 @@ Future<AppDb> _titledPoem() async {
 Future<void> _openFables(
   WidgetTester tester,
   AppDb db, {
+  String idOfAnyEdition = fables,
   required int startingPoint,
   ReaderSettings settings = _withoutMacronsOrMarks,
   ThemeData? theme,
@@ -341,7 +342,7 @@ Future<void> _openFables(
       ],
       child: MaterialApp(
         theme: theme,
-        home: TextPage(fables, startingPoint: startingPoint),
+        home: TextPage(idOfAnyEdition, startingPoint: startingPoint),
       ),
     ),
   );
@@ -409,6 +410,8 @@ Future<(String, String?, PrintedNumeral)> _numeralOpenedBy(
 Future<void> _visitFables(
   WidgetTester tester,
   AppDb db, {
+  String idOfAnyEdition = fables,
+  String permanentId = fables,
   required int startingPoint,
   required FutureOr<ReadingPlaces?> savedPlaces,
 }) async {
@@ -418,10 +421,10 @@ Future<void> _visitFables(
         dbProvider.overrideWith((_) => db),
         readerSettingsProvider.overrideWithBuild((_, _) async => _withoutMacronsOrMarks),
         settingsRepositoryProvider.overrideWithValue(_InMemorySettings()),
-        readingPlacesProvider(fables).overrideWithBuild((_, _) => savedPlaces),
+        readingPlacesProvider(permanentId).overrideWithBuild((_, _) => savedPlaces),
       ],
       child: MaterialApp(
-        home: TextPage(fables, startingPoint: startingPoint, savesReadingPlaces: true),
+        home: TextPage(idOfAnyEdition, startingPoint: startingPoint, savesReadingPlaces: true),
       ),
     ),
   );
@@ -790,10 +793,14 @@ void main() {
       db = await _numeralAndItsWord();
     });
 
-    testWidgets('each has the color of its own frequency', (tester) async {
+    testWidgets('each has the color of its own frequency, by the id of an earlier edition too', (
+      tester,
+    ) async {
+      await recordTheEditionsOfFables(db);
       await _openFables(
         tester,
         db,
+        idOfAnyEdition: earlierFables,
         startingPoint: 0,
         settings: _withoutMacronsOrMarks.copyWith(
           markCommonWords: true,
@@ -967,6 +974,49 @@ void main() {
       );
 
       expect(_placesInFables(tester).lastVisitedPageStart, firstTokenOf('88.8'));
+    });
+
+    testWidgets('a page turn in a later edition moves the places of the earlier one', (
+      tester,
+    ) async {
+      await recordTheEditionsOfFables(db);
+      await _showVerses(tester, 7);
+      await _visitFables(
+        tester,
+        db,
+        permanentId: earlierFables,
+        startingPoint: 0,
+        savedPlaces: null,
+      );
+
+      await _turnForward(tester);
+
+      final nextPage = page('84.8', '85.2');
+      expect(
+        tester.container().read(readingPlacesProvider(earlierFables)).requireValue,
+        ReadingPlaces(lastVisitedPageStart: nextPage.first, progress: nextPage),
+      );
+    });
+
+    testWidgets('a work opened past its end by the id of an earlier edition shows its last verse', (
+      tester,
+    ) async {
+      await recordTheEditionsOfFables(db);
+      await _showVerses(tester, 7);
+
+      await _visitFables(
+        tester,
+        db,
+        idOfAnyEdition: earlierFables,
+        permanentId: earlierFables,
+        startingPoint: lastTokenOf('88.8') + 100,
+        savedPlaces: null,
+      );
+
+      expect(
+        tester.container().read(readingPlacesProvider(earlierFables)).requireValue,
+        ReadingPlaces.firstVisit(firstTokenOf('88.8')),
+      );
     });
 
     testWidgets('a page back moves the last visit alone', (tester) async {

@@ -56,15 +56,17 @@ const _progressAsTheMainPlace = LibrarySettings(
 
 final int _lastIndex = lastTokenOf('88.8') + 1;
 
-/// Shows the page of [fables], a work with [savedPlaces].
+/// Shows the page of [fables], a work with [savedPlaces], opened by the id [idOfAnyEdition].
 Future<void> _pumpPage(
   WidgetTester tester,
   AppDb db, {
   required ReadingPlaces? savedPlaces,
   LibrarySettings settings = _lastVisitAsTheMainPlace,
+  String idOfAnyEdition = fables,
+  String permanentId = fables,
 }) async {
   final router = GoRouter(
-    initialLocation: '/library/works/$fables',
+    initialLocation: '/library/works/$idOfAnyEdition',
     routes: [
       GoRoute(
         path: '/library/works/:workId',
@@ -83,7 +85,7 @@ Future<void> _pumpPage(
         dbProvider.overrideWith((_) => db),
         settingsRepositoryProvider.overrideWithValue(_InMemorySettings()),
         librarySettingsProvider.overrideWithBuild((_, _) async => settings),
-        readingPlacesProvider(fables).overrideWithBuild((_, _) async => savedPlaces),
+        readingPlacesProvider(permanentId).overrideWithBuild((_, _) async => savedPlaces),
       ],
       child: MaterialApp.router(routerConfig: router),
     ),
@@ -213,6 +215,36 @@ void main() {
       expect(_forgetButtons, findsNWidgets(2));
       expect(await _tokenOpenedBy(tester, _placeButton('85.1')), in85v1);
       expect(await _tokenOpenedBy(tester, _placeButton('84.1')), in84v1);
+    });
+
+    testWidgets('has the places of an earlier edition', (tester) async {
+      await recordTheEditionsOfFables(db);
+
+      await _pumpPage(tester, db, savedPlaces: thenAt85v1, permanentId: earlierFables);
+
+      expect(await _tokenOpenedBy(tester, _placeButton('85.1')), firstTokenOf('85.1'));
+      await _tap(tester, _forgetButtonAt('85.1'));
+      await _tap(tester, _inTheDialog(FilledButton));
+      expect(
+        tester.container().read(readingPlacesProvider(earlierFables)).requireValue,
+        readTo84v1,
+      );
+    });
+
+    testWidgets('has the installed edition after an opening by the id of an earlier one', (
+      tester,
+    ) async {
+      await recordTheEditionsOfFables(db);
+
+      await _pumpPage(
+        tester,
+        db,
+        savedPlaces: thenAt85v1,
+        idOfAnyEdition: earlierFables,
+        permanentId: earlierFables,
+      );
+
+      expect(await _tokenOpenedBy(tester, _placeButton('85.1')), firstTokenOf('85.1'));
     });
 
     testWidgets('has the last visit first, in a solid button', (tester) async {
