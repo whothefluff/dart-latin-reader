@@ -390,6 +390,32 @@ Future<void> deleteAuthors(AppDb db, List<String> authorIds) async {
   await (db.delete(db.authors)..where((author) => author.id.isInValues(authorIds))).go();
 }
 
+/// Rows of `Authors` and of `AuthorAbbreviations`.
+typedef AuthorRows = ({List<Author> authors, List<AuthorAbbreviation> abbreviations});
+
+/// Returns the rows of the present authors in [authorIds].
+Future<AuthorRows> readAuthors(AppDb db, List<String> authorIds) async => (
+  authors: await (db.select(
+    db.authors,
+  )..where((author) => author.id.isInValues(authorIds))).get(),
+  abbreviations: await (db.select(
+    db.authorAbbreviations,
+  )..where((abbreviation) => abbreviation.authorId.isInValues(authorIds))).get(),
+);
+
+/// Replaces the rows of the authors in [authorIds] with those in [rows].
+Future<void> replaceAuthors(AppDb db, List<String> authorIds, AuthorRows rows) async {
+  await deleteAuthors(db, authorIds);
+  await db.batch(
+    (b) => b
+      ..insertAll(db.authors, rows.authors.where((author) => authorIds.contains(author.id)))
+      ..insertAll(
+        db.authorAbbreviations,
+        rows.abbreviations.where((abbreviation) => authorIds.contains(abbreviation.authorId)),
+      ),
+  );
+}
+
 /// Deletes the authors without an installed work.
 Future<void> deleteAuthorsWithoutAWork(AppDb db) async {
   await db.customStatement('''

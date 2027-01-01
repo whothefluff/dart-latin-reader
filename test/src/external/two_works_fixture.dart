@@ -83,6 +83,38 @@ class const _FilesOfCarminaAlteraByFictor() implements util.CsvSource {
 
 const filesOfCarminaAlteraByFictor = _FilesOfCarminaAlteraByFictor();
 
+/// The files of [_work] with a later biography, portrait and abbreviations of Fictor.
+class const FilesWithALaterFictor(final util.CsvSource _work) implements util.CsvSource {
+  //
+  @override
+  Future<String> loadString(String fileName) async {
+    final csvData = await _work.loadString(fileName);
+    return switch (fileName) {
+      'authors.csv' => csvData.replaceAll(
+        ',An invented poet.,Zml4dHVyZQ==',
+        ',A poet with a later text.,$_laterPortrait',
+      ),
+      'author_abbreviations.csv' =>
+        'authorId,id,val\n'
+            '$fictorInCarminaPrimaAndTheAggregate,0,F.\n'
+            '$fictorInCarminaPrimaAndTheAggregate,1,Fic.',
+      _ => csvData,
+    };
+  }
+
+  //
+}
+
+const _laterPortrait = 'bGF0ZXI=';
+
+/// Expects a library where Fictor has the rows of [FilesWithALaterFictor], and no other.
+Future<void> expectALaterFictor(AppDb db) async {
+  final author = await db.select(db.authors).getSingle();
+  expect((author.about, base64Encode(author.image)), ('A poet with a later text.', _laterPortrait));
+  final abbreviations = await db.select(db.authorAbbreviations).get();
+  expect(abbreviations.map((abbreviation) => abbreviation.val), ['F.', 'Fic.']);
+}
+
 /// Carmina altera under the id of another edition.
 class const _FilesOfCarminaAlteraInAnotherEdition() implements util.CsvSource {
   //

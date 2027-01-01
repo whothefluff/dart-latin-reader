@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:latin_reader/src/component/library/work_edition.dart';
 import 'package:latin_reader/src/external/database.dart';
 import 'package:latin_reader/src/external/db_util.dart' as util;
 import 'package:latin_reader/src/external/library_changes.dart';
@@ -30,6 +31,11 @@ void main() {
   Future<void> installCarminaAltera() async {
     files.work = filesOfCarminaAlteraByFictor;
     await installWorks(db, [editionOfCarminaAltera]);
+  }
+
+  Future<void> install(WorkEdition edition, util.CsvSource work) async {
+    files.work = work;
+    await installWorks(db, [edition]);
   }
 
   Future<List<String>> urnsOfRemovedWorks() async {
@@ -82,6 +88,26 @@ void main() {
       );
       expect(works.map((work) => work.id).toSet(), {anotherEditionOfCarminaAltera.workId});
       expect(works.map((work) => work.permanentId).toSet(), {carminaAltera});
+    });
+
+    test('gives an author the rows of his latest work, installed last', () async {
+      await install(editionOfCarminaPrima.inRevision(2), filesOfCarminaPrima);
+      await install(
+        editionOfCarminaAltera.inRevision(5),
+        const FilesWithALaterFictor(filesOfCarminaAlteraByFictor),
+      );
+
+      await expectALaterFictor(db);
+    });
+
+    test('gives an author the rows of his latest work, installed first', () async {
+      await install(
+        editionOfCarminaPrima.inRevision(5),
+        const FilesWithALaterFictor(filesOfCarminaPrima),
+      );
+      await install(editionOfCarminaAltera.inRevision(2), filesOfCarminaAlteraByFictor);
+
+      await expectALaterFictor(db);
     });
 
     test('leaves the library whole after a failure', () async {
