@@ -80,6 +80,8 @@ void main() {
         'UnambiguousMacronizations': 21,
         'WorkMacronizations': 6,
         'AuthorsAndWorks': 2,
+        'InstalledEditions': 0,
+        'RemovedWorks': 0,
         'MorphologicalDetails': 26,
         'MorphologicalDetailInflections': 88,
         'SearchableMorphDetInflections': 88,

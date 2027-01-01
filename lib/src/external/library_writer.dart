@@ -7,6 +7,7 @@ import 'package:drift/native.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../logger.dart';
+import '../component/library/work_edition.dart';
 import 'database.dart';
 import 'db_util.dart';
 import 'library_changes.dart';
@@ -33,9 +34,15 @@ class LibraryWriter(
   //
   final _library = _LibraryInAnotherIsolate(path, open);
 
-  /// Installs the works in [files], whose authors get the ids in [canonicalAuthorIds].
-  Future<void> install(CsvSource files, {required Map<String, String> canonicalAuthorIds}) =>
-      _commit(installWorks, _FilesWithCanonicalAuthorIds(files, canonicalAuthorIds));
+  /// Installs [editions] from [files], whose authors get the ids in [canonicalAuthorIds].
+  Future<void> install(
+    List<WorkEdition> editions,
+    CsvSource files, {
+    required Map<String, String> canonicalAuthorIds,
+  }) => _commit(
+    (db) => installWorks(db, editions),
+    _FilesWithCanonicalAuthorIds(files, canonicalAuthorIds),
+  );
 
   Future<void> remove(String workId) => _commit((db) => removeWork(db, workId), const _NoFiles());
 

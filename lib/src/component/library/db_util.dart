@@ -12,6 +12,7 @@ import 'library.drift.dart';
 import 'proper_noun_state.dart';
 import 'semivowel_orthography.dart';
 import 'subdivision_type.dart';
+import 'work_edition.dart';
 
 /// Returns the ids of the works in the files of [csvSource].
 Future<List<String>> workIdsIn(CsvSource csvSource) => _idsIn(csvSource, 'works.csv');
@@ -400,6 +401,39 @@ Future<void> deleteAuthorsWithoutAWork(AppDb db) async {
         WHERE id NOT IN ( SELECT authorId FROM AuthorsAndWorks )
   ''');
 }
+
+/// Records [editions] beside their works, and none of those works as removed any more.
+Future<void> recordEditions(AppDb db, List<WorkEdition> editions) => db.batch(
+  (b) => b
+    ..insertAll(
+      db.installedEditions,
+      editions.map(
+        (edition) => InstalledEditionsCompanion(
+          workId: Value(edition.workId),
+          workUrn: Value(edition.workUrn),
+          editionUrn: Value(edition.urn),
+          zipSha256: Value(edition.zipSha256),
+          revision: Value(edition.revision),
+        ),
+      ),
+      mode: InsertMode.insertOrRollback,
+    )
+    ..deleteWhere(
+      db.removedWorks,
+      (removed) => removed.workUrn.isIn(editions.map((edition) => edition.workUrn)),
+    ),
+);
+
+/// Records that the user removed the work with the id [workId].
+Future<void> recordRemoval(AppDb db, String workId) => db.customStatement(
+  '''
+    INSERT INTO RemovedWorks( workUrn )
+        SELECT workUrn
+            FROM InstalledEditions
+            WHERE workId = UNHEX( ?, '-' )
+  ''',
+  [workId],
+);
 
 /// Deletes the macronizations that `ResolveMacronizations` has read already.
 Future<void> emptyStagingTables(AppDb db) async {

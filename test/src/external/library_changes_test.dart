@@ -21,12 +21,15 @@ const _filesOfCarminaAltera = _FilesOfCarminaAlteraWithTheCanonicalAuthorId();
 
 /// Returns each table's rows in an order of their own.
 ///
-/// The macronizations of an import have no use after it, and `DataVersion` has a date.
+/// The macronizations of an import have no use after it, `DataVersion` has a date,
+/// and a full build has no editions.
 Future<Map<String, List<String>>> _rowsByTable(AppDb db) async {
   final tables = db.allTables.map((table) => table.actualTableName).toSet().difference({
     'UnambiguousMacronizations',
     'WorkMacronizations',
     'DataVersion',
+    'InstalledEditions',
+    'RemovedWorks',
   });
   return Map.fromEntries(
     await Future.wait(
@@ -55,9 +58,19 @@ void main() {
     addTearDown(db.close);
   });
 
-  Future<void> install(util.CsvSource work) async {
-    files.work = work;
-    await installWorks(db);
+  Future<void> installCarminaPrima() async {
+    files.work = filesOfCarminaPrima;
+    await installWorks(db, [editionOfCarminaPrima]);
+  }
+
+  Future<void> installCarminaAltera() async {
+    files.work = _filesOfCarminaAltera;
+    await installWorks(db, [editionOfCarminaAltera]);
+  }
+
+  Future<List<String>> urnsOfRemovedWorks() async {
+    final removed = await db.select(db.removedWorks).get();
+    return removed.map((work) => work.workUrn).toList();
   }
 
   Future<Map<String, List<String>>> rowsOfAFullBuildFrom(util.CsvSource csvSource) async {
@@ -68,24 +81,44 @@ void main() {
 
   group('installWorks', () {
     test('gives the rows of the full build, in the order of the aggregate', () async {
-      await install(filesOfCarminaPrima);
-      await install(_filesOfCarminaAltera);
+      await installCarminaPrima();
+      await installCarminaAltera();
 
       expect(await _rowsByTable(db), await rowsOfAFullBuildFrom(const TwoWorksCsvFiles()));
     });
 
     test('gives the rows of the full build, in the opposite order', () async {
-      await install(_filesOfCarminaAltera);
-      await install(filesOfCarminaPrima);
+      await installCarminaAltera();
+      await installCarminaPrima();
 
       expect(await _rowsByTable(db), await rowsOfAFullBuildFrom(const TwoWorksCsvFiles()));
     });
 
+    test('records the edition of each work', () async {
+      await installCarminaPrima();
+      await installCarminaAltera();
+
+      final editions = await db.select(db.installedEditions).get();
+      expect(editions.map((edition) => (edition.workId, edition.workUrn, edition.editionUrn)), [
+        (carminaPrima, 'urn:cts:latinLit:fict0001.fict001', editionOfCarminaPrima.urn),
+        (carminaAltera, 'urn:cts:latinLit:fict0001.fict002', editionOfCarminaAltera.urn),
+      ]);
+    });
+
     test('leaves the library whole after a failure', () async {
-      await install(filesOfCarminaPrima);
+      await installCarminaPrima();
       final before = await _rowsByTable(db);
 
-      await expectLater(install(filesOfCarminaPrima), throwsException);
+      await expectLater(installCarminaPrima(), throwsException);
+
+      expect(await _rowsByTable(db), before);
+    });
+
+    test('takes no files of another work', () async {
+      final before = await _rowsByTable(db);
+      files.work = _filesOfCarminaAltera;
+
+      await expectLater(installWorks(db, [editionOfCarminaPrima]), throwsStateError);
 
       expect(await _rowsByTable(db), before);
     });
@@ -93,8 +126,8 @@ void main() {
 
   group('removeWork', () {
     setUp(() async {
-      await install(filesOfCarminaPrima);
-      await install(_filesOfCarminaAltera);
+      await installCarminaPrima();
+      await installCarminaAltera();
     });
 
     test('leaves the rows of a full build without the first work', () async {
@@ -119,6 +152,18 @@ void main() {
       expect((await _rowsByTable(db)).withoutLemmaCounts, fullBuild.withoutLemmaCounts);
     });
 
+    test('records the work, until its next install', () async {
+      expect(await urnsOfRemovedWorks(), isEmpty);
+
+      await removeWork(db, carminaPrima);
+
+      expect(await urnsOfRemovedWorks(), [editionOfCarminaPrima.workUrn]);
+
+      await installCarminaPrima();
+
+      expect(await urnsOfRemovedWorks(), isEmpty);
+    });
+
     test('leaves the lemma counts of every work', () async {
       final before = await _rowsByTable(db);
 
@@ -134,14 +179,14 @@ void main() {
         "WHERE workId = UNHEX( '$carminaPrima', '-' )",
       );
 
-      await install(filesOfCarminaPrima);
+      await installCarminaPrima();
 
       expect(await _rowsByTable(db), await rowsOfAFullBuildFrom(const TwoWorksCsvFiles()));
     });
 
     test('makes room for the same work again', () async {
       await removeWork(db, carminaPrima);
-      await install(filesOfCarminaPrima);
+      await installCarminaPrima();
 
       expect(await _rowsByTable(db), await rowsOfAFullBuildFrom(const TwoWorksCsvFiles()));
     });
@@ -159,7 +204,7 @@ void main() {
     expect((await _rowsByTable(fullBuild)).withoutLemmaCounts, withoutTheWork.withoutLemmaCounts);
 
     filesOfTheFullBuild.work = filesOfCarminaPrima;
-    await installWorks(fullBuild);
+    await installWorks(fullBuild, [editionOfCarminaPrima]);
 
     expect(await _rowsByTable(fullBuild), before);
   });

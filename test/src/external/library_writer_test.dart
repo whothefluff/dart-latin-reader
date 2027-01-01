@@ -97,7 +97,11 @@ void main() {
     final commit = Completer<void>();
     container.listen(libraryCommitsProvider, (_, _) => commit.complete());
 
-    final change = writer.install(filesOfCarminaAltera, canonicalAuthorIds: _canonicalAuthorIds);
+    final change = writer.install(
+      [editionOfCarminaAltera],
+      filesOfCarminaAltera,
+      canonicalAuthorIds: _canonicalAuthorIds,
+    );
     await commit.future;
 
     expect(await _shownWorks(container), ['Carmina Altera', 'Carmina Prima']);
@@ -118,7 +122,11 @@ void main() {
     final container = _launchOver(library);
     final writer = await container.read(libraryWriterProvider.future);
 
-    await writer.install(filesOfCarminaAltera, canonicalAuthorIds: _canonicalAuthorIds);
+    await writer.install(
+      [editionOfCarminaAltera],
+      filesOfCarminaAltera,
+      canonicalAuthorIds: _canonicalAuthorIds,
+    );
 
     final authors = await container.read(authorsProvider.future);
     expect(authors.map((author) => (author.id, author.numberOfWorks)), [
@@ -141,7 +149,7 @@ void main() {
     final writer = await container.read(libraryWriterProvider.future);
 
     await expectLater(
-      writer.install(filesOfCarminaPrima, canonicalAuthorIds: const {}),
+      writer.install([editionOfCarminaPrima], filesOfCarminaPrima, canonicalAuthorIds: const {}),
       throwsException,
     );
 
@@ -173,7 +181,7 @@ void main() {
 
     test('a change without a commit still fails', () async {
       await expectLater(
-        writer.install(filesOfCarminaPrima, canonicalAuthorIds: const {}),
+        writer.install([editionOfCarminaPrima], filesOfCarminaPrima, canonicalAuthorIds: const {}),
         throwsException,
       );
 
