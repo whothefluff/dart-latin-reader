@@ -23,9 +23,29 @@ const _bundledDatabaseId = String.fromEnvironment('BUNDLED_DATABASE_ID');
 
 const _useBundledDatabase = _bundledDatabaseId != '';
 
-/// Provides one db connection for the lifetime of the app
+/// Provides the app's one db connection, again after each commit to the library.
+///
+/// So a commit reaches every provider with a read behind it, a cached one too.
 @Riverpod(keepAlive: true)
 Future<AppDb> db(Ref ref) async {
+  ref.watch(libraryCommitsProvider);
+  return await ref.watch(dbConnectionProvider.future);
+}
+
+/// Counts the commits to the library since the launch.
+@Riverpod(keepAlive: true)
+class LibraryCommitsNotifier() extends _$LibraryCommitsNotifier {
+  //
+  @override
+  int build() => 0;
+
+  void add() => state++;
+  //
+}
+
+/// Keeps one db connection open for the lifetime of the app
+@Riverpod(keepAlive: true)
+Future<AppDb> dbConnection(Ref ref) async {
   final database = AppDb();
   // Ensure the connection closes if the provider is ever destroyed
   ref.onDispose(() {
