@@ -109,16 +109,7 @@ class TextPageState() extends ConsumerState<TextPage> with RestorationMixin {
 
   @override
   Widget build(context) {
-    final workProvider = ref.watch(
-      workDetailsProvider(widget.workId).select(
-        (model) => model.whenData(
-          (work) => (
-            lastIndex: work.lastIndex,
-            editionSemivowelOrthography: work.editionSemivowelOrthography,
-          ),
-        ),
-      ),
-    );
+    final workProvider = ref.watch(workDetailsProvider(widget.workId));
     //the scaffold wraps both stages so the loading and error states are padded too
     return SafeBodyScaffold(
       //keep outside the loading/data/error content so its FocusScope survives page replacement
@@ -127,6 +118,7 @@ class TextPageState() extends ConsumerState<TextPage> with RestorationMixin {
         onPrevious: _loadPreviousPage,
         onOpenMenu: _openMenu,
         child: workProvider.when(
+          skipLoadingOnReload: true, // keep the page and its selection
           data: (work) {
             _lastIndex = work.lastIndex;
             return _contents(work.editionSemivowelOrthography);
@@ -141,6 +133,7 @@ class TextPageState() extends ConsumerState<TextPage> with RestorationMixin {
   Widget _contents(SemivowelOrthography editionSemivowelOrthography) {
     final segmentsProvider = ref.watch(workContentsProvider(widget.workId, _fromIndex, _toIndex));
     return segmentsProvider.when(
+      skipLoadingOnReload: true, // keep the page and its selection
       data: (segments) => _withFrequencies(segments, editionSemivowelOrthography),
       loading: showLoading,
       error: showError(ref, workContentsProvider(widget.workId, _fromIndex, _toIndex)),
@@ -169,6 +162,7 @@ class TextPageState() extends ConsumerState<TextPage> with RestorationMixin {
         ? ref
               .watch(provider)
               .when(
+                skipLoadingOnReload: true, // keep the page and its selection
                 data: (frequencies) =>
                     _buildResponsiveContent(segments, frequencies, editionSemivowelOrthography),
                 loading: showLoading,
