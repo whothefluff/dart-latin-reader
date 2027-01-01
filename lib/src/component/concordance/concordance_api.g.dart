@@ -10,14 +10,14 @@ part of 'concordance_api.dart';
 // ignore_for_file: type=lint, type=warning
 /// The hits of [query], or `null` while its part has to be picked again.
 ///
-/// [limit] entries starting from [offset].
+/// [limit] entries starting from [offset], or the last page if the library has none left there.
 
 @ProviderFor(concordanceHits)
 final concordanceHitsProvider = ConcordanceHitsFamily._();
 
 /// The hits of [query], or `null` while its part has to be picked again.
 ///
-/// [limit] entries starting from [offset].
+/// [limit] entries starting from [offset], or the last page if the library has none left there.
 
 final class ConcordanceHitsProvider
     extends
@@ -29,7 +29,7 @@ final class ConcordanceHitsProvider
     with $FutureModifier<ConcordanceHits?>, $FutureProvider<ConcordanceHits?> {
   /// The hits of [query], or `null` while its part has to be picked again.
   ///
-  /// [limit] entries starting from [offset].
+  /// [limit] entries starting from [offset], or the last page if the library has none left there.
   ConcordanceHitsProvider._({
     required ConcordanceHitsFamily super.from,
     required (ConcordanceQuery, int, int) super.argument,
@@ -78,7 +78,7 @@ String _$concordanceHitsHash() => r'f9ee2a57a8d058e9991956652c617c7805b08ed0';
 
 /// The hits of [query], or `null` while its part has to be picked again.
 ///
-/// [limit] entries starting from [offset].
+/// [limit] entries starting from [offset], or the last page if the library has none left there.
 
 final class ConcordanceHitsFamily extends $Family
     with
@@ -97,7 +97,7 @@ final class ConcordanceHitsFamily extends $Family
 
   /// The hits of [query], or `null` while its part has to be picked again.
   ///
-  /// [limit] entries starting from [offset].
+  /// [limit] entries starting from [offset], or the last page if the library has none left there.
 
   ConcordanceHitsProvider call(ConcordanceQuery query, int offset, int limit) =>
       ConcordanceHitsProvider._(argument: (query, offset, limit), from: this);

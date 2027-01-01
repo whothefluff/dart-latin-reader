@@ -8,6 +8,7 @@ import 'package:latin_reader/src/component/concordance/concordance_api.dart';
 import 'package:latin_reader/src/component/concordance/concordance_query.dart';
 import 'package:latin_reader/src/component/library/work_index_api.dart';
 import 'package:latin_reader/src/component/settings/general_settings_api.dart';
+import 'package:latin_reader/src/component/word_frequency/library_selection_api.dart';
 import 'package:latin_reader/src/core/semivowel_search.dart';
 import 'package:latin_reader/src/external/database.dart';
 import 'package:latin_reader/src/external/uuid_converter.dart';
@@ -169,6 +170,18 @@ Future<String> _searchForRoma(AppDb db, {required String editionLabel}) async {
   ).toJson();
 }
 
+/// Returns the page of two hits from [offset] on of a search for [form] in [db].
+Future<ConcordanceHits> _pageOfTwo(
+  AppDb db, {
+  required String form,
+  required int offset,
+  LibrarySelection selection = const LibrarySelection.empty(),
+}) async {
+  final query = ConcordanceQuery(slots: [FormCriterion(form)], selection: selection);
+  final page = _appOver(db).listen(concordanceHitsProvider(query, offset, 2).future, (_, _) {});
+  return (await page.read())!;
+}
+
 /// Returns the tokens that [savedSearch] finds in [db], or `null` while its part has to be picked again.
 Future<List<int>?> _found(AppDb db, String savedSearch) async {
   final provider = concordanceHitsProvider(ConcordanceQuery.fromJson(savedSearch), 0, 25);
@@ -178,6 +191,48 @@ Future<List<int>?> _found(AppDb db, String savedSearch) async {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  group('a page past the last hit', () {
+    late AppDb db;
+
+    setUp(() async {
+      db = await _bookOf(const [
+        _Division('POEM', editionLabel: '1', ownWords: ['Roma', 'est', 'Roma', 'est', 'Roma']),
+      ]);
+    });
+
+    test('gives way to the last page with hits', () async {
+      final page = await _pageOfTwo(db, form: 'Roma', offset: 6);
+
+      expect((page.hits.single.firstIdx, page.offset, page.total), (4, 2, 3));
+    });
+
+    test('gives way to the one page of a few hits', () async {
+      final page = await _pageOfTwo(db, form: 'est', offset: 2);
+
+      expect(page.hits.map((hit) => hit.firstIdx), [1, 3]);
+      expect(page.offset, 0);
+    });
+
+    test('is the first one without any hit', () async {
+      final page = await _pageOfTwo(db, form: 'Carthago', offset: 2);
+
+      expect((page.hits.length, page.offset, page.total), (0, 0, 0));
+    });
+
+    test('is the first one without any work to search', () async {
+      final page = await _pageOfTwo(
+        db,
+        form: 'Roma',
+        offset: 2,
+        selection: LibrarySelection(const {
+          null: {'a work outside the library'},
+        }),
+      );
+
+      expect((page.hits.length, page.offset, page.total), (0, 0, 0));
+    });
+  });
 
   group('a saved search in a part', () {
     test('finds that part alone in a text with a shorter poem', () async {

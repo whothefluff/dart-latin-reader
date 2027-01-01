@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/logger.dart';
 import 'package:latin_reader/src/component/library/reading_places_api.dart';
 import 'package:latin_reader/src/component/library/semivowel_orthography.dart';
+import 'package:latin_reader/src/component/library/work_edition.dart';
 import 'package:latin_reader/src/component/settings/concordance_settings_api.dart';
 import 'package:latin_reader/src/component/settings/dictionary_settings_api.dart';
 import 'package:latin_reader/src/component/settings/frequency_filter_settings_api.dart';
@@ -1005,6 +1006,38 @@ void main() {
     expect(_pageText(tester).length, lessThan(firstPage.length));
   });
 
+  testWidgets('a release without any hit on the open page shows the last page of hits', (
+    tester,
+  ) async {
+    final (:library, :release) = (await tester.runAsync(
+      () => _libraryAndARelease(filesOfCarminaAlteraWithoutApriles, editionOfCarminaAltera),
+    ))!;
+    await _launch(tester, library: library, hitsPerPage: const ConcordanceSettings(pageSize: 1));
+    await _openTab(tester, Icons.manage_search);
+    await _searchTheConcordance(tester, 'est');
+    await _goToTheNextPage(tester);
+    await _goToTheNextPage(tester);
+    expect(_hits, findsOneWidget);
+    expect(_canGoToTheNextPage(tester), isFalse);
+
+    await tester.runAsync(() => takeRelease(library, release));
+    tester.container().read(libraryCommitsProvider.notifier).add();
+    await _settle(tester);
+
+    expect(_hits, findsOneWidget);
+    expect(_canGoToTheNextPage(tester), isFalse);
+
+    await tester.restartAndRestore();
+    await _settle(tester);
+
+    expect(_hits, findsOneWidget);
+    expect(_canGoToTheNextPage(tester), isFalse);
+    await tester.tap(_previousPageButton);
+    await _settle(tester);
+    expect(_hits, findsOneWidget);
+    expect(_canGoToTheNextPage(tester), isTrue);
+  });
+
   testWidgets("a restored app shows a numeral's value and card again, over the reader", (
     tester,
   ) async {
@@ -1095,7 +1128,14 @@ void main() {
 }
 
 /// Returns a library of Carmina Altera, and a release that brings another edition of it.
-Future<({AppDb library, File release})> _libraryAndAReleaseWithAnotherEdition() async {
+Future<({AppDb library, File release})> _libraryAndAReleaseWithAnotherEdition() =>
+    _libraryAndARelease(filesOfCarminaAlteraInAnotherEdition, anotherEditionOfCarminaAltera);
+
+/// Returns a library of Carmina Altera, and a release that brings [edition] of it with [files].
+Future<({AppDb library, File release})> _libraryAndARelease(
+  util.CsvSource files,
+  WorkEdition edition,
+) async {
   final directory = Directory.systemTemp.createTempSync('latin_reader_app_');
   addTearDown(() => directory.deleteSync(recursive: true));
   final library = await openPopulated(ReferenceFilesAnd(filesOfCarminaAlteraByFictor));
@@ -1107,25 +1147,23 @@ Future<({AppDb library, File release})> _libraryAndAReleaseWithAnotherEdition() 
     editions: [editionOfCarminaAltera],
   );
   final release = File(p.join(directory.path, 'release.db'));
-  final releasedLibrary = await openPopulated(
-    ReferenceFilesAnd(filesOfCarminaAlteraInAnotherEdition),
-    file: release,
-  );
+  final releasedLibrary = await openPopulated(ReferenceFilesAnd(files), file: release);
   await recordRevisions(
     releasedLibrary,
     bundleRevision: 2,
     referenceDataRevision: 2,
-    editions: [anotherEditionOfCarminaAltera.inRevision(2)],
+    editions: [edition.inRevision(2)],
   );
   await releasedLibrary.close();
   return (library: library, release: release);
 }
 
-/// Launches the app on [library], or on the two works, as `main` does, with the settings above and
-/// [frequencyView].
+/// Launches the app like `main` on [library], or on the two works, with the settings above,
+/// [hitsPerPage] and [frequencyView].
 Future<void> _launch(
   WidgetTester tester, {
   AppDb? library,
+  ConcordanceSettings hitsPerPage = _pagesOf25,
   FrequencySettings frequencyView = _openingTheDictionary,
 }) async {
   tester.view
@@ -1144,7 +1182,7 @@ Future<void> _launch(
         dictionarySettingsProvider.overrideWithBuild((_, _) async => _openingFirstSense),
         frequencyViewSettingsProvider.overrideWithBuild((_, _) async => frequencyView),
         frequencyFilterSettingsProvider.overrideWithBuild((_, _) async => _byForm),
-        concordanceSettingsProvider.overrideWithBuild((_, _) async => _pagesOf25),
+        concordanceSettingsProvider.overrideWithBuild((_, _) async => hitsPerPage),
         dbConnectionProvider.overrideWith((_) => library ?? _twoWorks),
       ],
       observers: const [ProviderFailureLogger()],
@@ -1442,6 +1480,18 @@ Future<void> _searchTheConcordance(WidgetTester tester, String form) async {
   await tester.enterText(find.byType(TextField), form);
   await _settle(tester);
   await tester.tap(find.bySubtype<FilledButton>());
+  await _settle(tester);
+}
+
+Finder get _nextPageButton => find.widgetWithIcon(IconButton, Icons.chevron_right);
+
+Finder get _previousPageButton => find.widgetWithIcon(IconButton, Icons.chevron_left);
+
+bool _canGoToTheNextPage(WidgetTester tester) =>
+    tester.widget<IconButton>(_nextPageButton).onPressed != null;
+
+Future<void> _goToTheNextPage(WidgetTester tester) async {
+  await tester.tap(_nextPageButton);
   await _settle(tester);
 }
 
