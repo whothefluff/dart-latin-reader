@@ -532,7 +532,109 @@ CREATE VIEW "library.WorkContents" AS
             WHERE rn = 1
             ORDER BY idx;
 
-getLibraryWorkContentsPartial WITH WorkContentsSegment: SELECT * FROM "library.WorkContents" WHERE workId = ? AND idx BETWEEN ? AND ?;
+-- "library.WorkContents" for one page. A filter over that view can't reach into its recursive tree, so it would go
+-- through the subdivisions of the whole library
+getLibraryWorkContentsPartial WITH WorkContentsSegment:
+    WITH RECURSIVE SubdivisionsOverThePage AS ( SELECT *,
+                                                       0 AS depth,
+                                                       CASE WHEN typ IN ('POEM','PROL','EPIL','CHAP','SCEN','LETT')
+                                                            THEN node
+                                                            ELSE NULL -- required because of Drift typing
+                                                       END AS piece
+                                                    FROM WorkContentSubdivisions
+                                                    WHERE workId = :workId
+                                                          AND parent IS NULL
+                                                          AND fromIndex <= :toIndex
+                                                          AND toIndex >= :fromIndex
+                                                UNION ALL
+                                                SELECT s.*,
+                                                       Parents.depth + 1,
+                                                       CASE WHEN s.typ IN ('POEM','PROL','EPIL','CHAP','SCEN','LETT')
+                                                            THEN s.node
+                                                            WHEN Parents.typ IN ('BOOK','ORAT')
+                                                            THEN Parents.node
+                                                            ELSE Parents.piece
+                                                       END
+                                                    FROM WorkContentSubdivisions AS s
+                                                    INNER JOIN SubdivisionsOverThePage AS Parents
+                                                        ON s.workId = Parents.workId
+                                                           AND s.parent = Parents.node
+                                                    WHERE s.fromIndex <= :toIndex -- no subdivision reaches outside its parent
+                                                          AND s.toIndex >= :fromIndex ),
+         ClosestSubdivision AS ( SELECT WorkContents.workId,
+                                        WorkContents.idx,
+                                        WorkContents.word,
+                                        WorkContents.macronizedWord,
+                                        WorkContents.uncertaintyBitMask,
+                                        WorkContents.ictusBitMask,
+                                        WorkContents.sourceReference,
+                                        WorkContents.lookupForm,
+                                        WorkContents.macronLookupForm,
+                                        WorkContents.baseNormForm,
+                                        WorkContents.properNounState,
+                                        COALESCE( Languages.val, 'la' ) AS language,
+                                        WorkContents.tokenType = 3 AS isNumeral,
+                                        WorkContents.numeralValue,
+                                        WorkContents.tokenType = 2 AS isAbbreviation,
+                                        WorkContents.tokenType = 1 AND WorkContents.expansion IS NOT NULL AS isPrintedShort,
+                                        Blockquotes.workId IS NOT NULL AS isUnderBlockquote,
+                                        Subdivisions.node,
+                                        Subdivisions.typ,
+                                        Subdivisions.parent,
+                                        Subdivisions.depth,
+                                        Subdivisions.piece,
+                                        Subdivisions.editionLabel,
+                                        WorkContents.idx = Subdivisions.fromIndex AS startsNodeRow,
+                                        ROW_NUMBER( ) OVER( PARTITION BY WorkContents.workId, WorkContents.idx
+                                                            ORDER BY Subdivisions.fromIndex DESC, -- deterministic ordering thanks to the node
+                                                                     Subdivisions.depth DESC,
+                                                                     Subdivisions.toIndex ASC,
+                                                                     Subdivisions.node ) AS rn
+                                     FROM WorkContents
+                                     -- Before the subdivisions, so that each token's row is looked up once
+                                     LEFT JOIN WorkContentSupplementary AS Languages
+                                         ON WorkContents.workId = Languages.workId
+                                            AND Languages.typ = 'LANG'
+                                            AND WorkContents.idx BETWEEN Languages.fromIndex AND Languages.toIndex
+                                     LEFT JOIN WorkContentSupplementary AS Blockquotes
+                                         ON WorkContents.workId = Blockquotes.workId
+                                            AND Blockquotes.typ = 'REND'
+                                            AND Blockquotes.val = 'blockquote'
+                                            AND WorkContents.idx BETWEEN Blockquotes.fromIndex AND Blockquotes.toIndex
+                                     INNER JOIN SubdivisionsOverThePage AS Subdivisions
+                                         ON WorkContents.workId = Subdivisions.workId
+                                            AND WorkContents.idx BETWEEN Subdivisions.fromIndex AND Subdivisions.toIndex
+                                            AND Subdivisions.typ <> 'TITL'
+                                     WHERE WorkContents.workId = :workId
+                                           AND WorkContents.idx BETWEEN :fromIndex AND :toIndex )
+        SELECT workId,
+               parent,
+               node,
+               idx,
+               word,
+               macronizedWord,
+               uncertaintyBitMask,
+               ictusBitMask,
+               typ,
+               depth,
+               piece,
+               editionLabel,
+               startsNodeRow,
+               lookupForm,
+               macronLookupForm,
+               baseNormForm,
+               properNounState,
+               language,
+               isNumeral,
+               numeralValue,
+               isAbbreviation,
+               language = 'la' AS isLatin,
+               isPrintedShort,
+               isUnderBlockquote,
+               sourceReference
+            FROM ClosestSubdivision
+            WHERE rn = 1
+            ORDER BY idx;
 
 CREATE VIEW "library.ReadingStarts" AS
     SELECT WorkContents.workId,

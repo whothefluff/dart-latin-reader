@@ -1,8 +1,12 @@
+import 'dart:typed_data';
+
+import 'package:drift/drift.dart' show QueryExecutor, QueryInterceptor, Variable;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latin_reader/src/external/database.dart';
 import 'package:latin_reader/src/external/uuid_converter.dart';
 import 'package:sqlite3/sqlite3.dart' show SqliteException;
 
+import '../../external/two_works_fixture.dart';
 import 'library_fixture.dart';
 
 const _book = '00000000-0000-0000-0000-0000000000c1';
@@ -26,6 +30,23 @@ final Matcher _checkFailure = throwsA(
     contains('CHECK constraint failed'),
   ),
 );
+
+typedef _Row = Map<String, Object?>;
+
+/// Keeps the rows of the last query as SQLite gives them, with every column.
+class _LastRows() extends QueryInterceptor {
+  //
+  var rows = <_Row>[];
+
+  @override
+  Future<List<_Row>> runSelect(
+    QueryExecutor executor,
+    String statement,
+    List<Object?> args,
+  ) async => rows = await executor.runSelect(statement, args);
+
+  //
+}
 
 /// Adds a subdivision of the two tokens of [fables].
 Future<void> _addSubdivision(
@@ -384,6 +405,56 @@ void main() {
         ['SECT', '1'],
         ['PARA', null],
       ]);
+    });
+  });
+
+  group('getLibraryWorkContentsPartial', () {
+    test('has the rows of "library.WorkContents" for every page of two works', () async {
+      final last = _LastRows();
+      final twoWorks = await openTwoWorks(interceptor: last);
+      addTearDown(twoWorks.close);
+      final works = await twoWorks
+          .customSelect('SELECT workId, MAX( idx ) AS lastIndex FROM WorkContents GROUP BY workId')
+          .get();
+      final pages = works.expand((work) {
+        final lastIndex = work.read<int>('lastIndex');
+        return List.generate(lastIndex + 1, (from) => from).expand(
+          (from) => List.generate(
+            lastIndex + 1 - from,
+            (length) => (
+              workId: const UuidConverter().fromSql(work.data['workId'] as Uint8List),
+              from: from,
+              to: from + length,
+            ),
+          ),
+        );
+      }).toList();
+
+      await pages.fold(
+        Future<void>.value(),
+        (previous, page) => previous.then((_) async {
+          await twoWorks.libraryDrift
+              .getLibraryWorkContentsPartial(
+                workId: page.workId,
+                fromIndex: page.from,
+                toIndex: page.to,
+              )
+              .get();
+          final ofTheQuery = last.rows;
+          await twoWorks
+              .customSelect(
+                '''
+                SELECT *
+                    FROM "library.WorkContents"
+                    WHERE workId = unhex( ?, '-' )
+                          AND idx BETWEEN ? AND ?
+                ''',
+                variables: [Variable(page.workId), Variable(page.from), Variable(page.to)],
+              )
+              .get();
+          expect(ofTheQuery, last.rows, reason: '$page');
+        }),
+      );
     });
   });
 }

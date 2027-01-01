@@ -10891,23 +10891,24 @@ class LibraryDrift extends i7.ModularAccessor {
     );
   }
 
-  i0.Selectable<i10.WorkContentsSegment> getLibraryWorkContentsPartial(
-    String var1,
-    int var2,
-    int var3,
-  ) {
+  i0.Selectable<i10.WorkContentsSegment> getLibraryWorkContentsPartial({
+    required String workId,
+    required int toIndex,
+    required int fromIndex,
+  }) {
     return customSelect(
-      'SELECT * FROM "library.WorkContents" WHERE workId = ?1 AND idx BETWEEN ?2 AND ?3',
+      'WITH RECURSIVE SubdivisionsOverThePage AS (SELECT *, 0 AS depth, CASE WHEN typ IN (\'POEM\', \'PROL\', \'EPIL\', \'CHAP\', \'SCEN\', \'LETT\') THEN node ELSE NULL END AS piece FROM WorkContentSubdivisions WHERE workId = ?1 AND parent IS NULL AND fromIndex <= ?2 AND toIndex >= ?3 UNION ALL SELECT s.*, Parents.depth + 1, CASE WHEN s.typ IN (\'POEM\', \'PROL\', \'EPIL\', \'CHAP\', \'SCEN\', \'LETT\') THEN s.node WHEN Parents.typ IN (\'BOOK\', \'ORAT\') THEN Parents.node ELSE Parents.piece END FROM WorkContentSubdivisions AS s INNER JOIN SubdivisionsOverThePage AS Parents ON s.workId = Parents.workId AND s.parent = Parents.node WHERE s.fromIndex <= ?2 AND s.toIndex >= ?3), ClosestSubdivision AS (SELECT WorkContents.workId, WorkContents.idx, WorkContents.word, WorkContents.macronizedWord, WorkContents.uncertaintyBitMask, WorkContents.ictusBitMask, WorkContents.sourceReference, WorkContents.lookupForm, WorkContents.macronLookupForm, WorkContents.baseNormForm, WorkContents.properNounState, COALESCE(Languages.val, \'la\') AS language, WorkContents.tokenType = 3 AS isNumeral, WorkContents.numeralValue, WorkContents.tokenType = 2 AS isAbbreviation, WorkContents.tokenType = 1 AND WorkContents.expansion IS NOT NULL AS isPrintedShort, Blockquotes.workId IS NOT NULL AS isUnderBlockquote, Subdivisions.node, Subdivisions.typ, Subdivisions.parent, Subdivisions.depth, Subdivisions.piece, Subdivisions.editionLabel, WorkContents.idx = Subdivisions.fromIndex AS startsNodeRow, ROW_NUMBER() OVER (PARTITION BY WorkContents.workId, WorkContents.idx ORDER BY Subdivisions.fromIndex DESC, Subdivisions.depth DESC, Subdivisions.toIndex ASC, Subdivisions.node) AS rn FROM WorkContents LEFT JOIN WorkContentSupplementary AS Languages ON WorkContents.workId = Languages.workId AND Languages.typ = \'LANG\' AND WorkContents.idx BETWEEN Languages.fromIndex AND Languages.toIndex LEFT JOIN WorkContentSupplementary AS Blockquotes ON WorkContents.workId = Blockquotes.workId AND Blockquotes.typ = \'REND\' AND Blockquotes.val = \'blockquote\' AND WorkContents.idx BETWEEN Blockquotes.fromIndex AND Blockquotes.toIndex INNER JOIN SubdivisionsOverThePage AS Subdivisions ON WorkContents.workId = Subdivisions.workId AND WorkContents.idx BETWEEN Subdivisions.fromIndex AND Subdivisions.toIndex AND Subdivisions.typ <> \'TITL\' WHERE WorkContents.workId = ?1 AND WorkContents.idx BETWEEN ?3 AND ?2) SELECT workId, parent, node, idx, word, macronizedWord, uncertaintyBitMask, ictusBitMask, typ, depth, piece, editionLabel, startsNodeRow, lookupForm, macronLookupForm, baseNormForm, properNounState, language, isNumeral, numeralValue, isAbbreviation, language = \'la\' AS isLatin, isPrintedShort, isUnderBlockquote, sourceReference FROM ClosestSubdivision WHERE rn = 1 ORDER BY idx',
       variables: [
-        i0.Variable<i2.Uint8List>(i1.WorkContents.$converterworkId.toSql(var1)),
-        i0.Variable<int>(var2),
-        i0.Variable<int>(var3),
+        i0.Variable<i2.Uint8List>(
+          i1.WorkContents.$converterworkId.toSql(workId),
+        ),
+        i0.Variable<int>(toIndex),
+        i0.Variable<int>(fromIndex),
       ],
       readsFrom: {
+        this.workContentSubdivisions,
         this.workContents,
         this.workContentSupplementary,
-        this.workContentSubdivisions,
-        this.works,
       },
     ).map(
       (i0.QueryRow row) => i10.WorkContentsSegment(
@@ -11045,15 +11046,12 @@ class LibraryDrift extends i7.ModularAccessor {
   i1.LibraryWorkDetails get libraryWorkDetails =>
       i7.ReadDatabaseContainer(attachedDatabase)
           .resultSet<i1.LibraryWorkDetails>('library.WorkDetails');
-  i1.LibraryWorkContents get libraryWorkContents =>
-      i7.ReadDatabaseContainer(attachedDatabase)
-          .resultSet<i1.LibraryWorkContents>('library.WorkContents');
-  i1.WorkContentSupplementary get workContentSupplementary =>
-      i7.ReadDatabaseContainer(attachedDatabase)
-          .resultSet<i1.WorkContentSupplementary>('WorkContentSupplementary');
   i1.WorkContentSubdivisions get workContentSubdivisions =>
       i7.ReadDatabaseContainer(attachedDatabase)
           .resultSet<i1.WorkContentSubdivisions>('WorkContentSubdivisions');
+  i1.WorkContentSupplementary get workContentSupplementary =>
+      i7.ReadDatabaseContainer(attachedDatabase)
+          .resultSet<i1.WorkContentSupplementary>('WorkContentSupplementary');
   i1.LibraryReadingStarts get libraryReadingStarts =>
       i7.ReadDatabaseContainer(attachedDatabase)
           .resultSet<i1.LibraryReadingStarts>('library.ReadingStarts');
