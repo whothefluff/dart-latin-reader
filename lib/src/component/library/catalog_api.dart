@@ -135,6 +135,14 @@ class const LibraryCatalog({
   Iterable<String> get allWorkIds =>
       authors.expand((a) => a.works).followedBy(anonymousWorks).map((w) => w.id).toList();
 
+  /// The works without an author are under `null`.
+  Map<String?, Set<String>> get workIdsByAuthorId => {
+    ...Map.fromEntries(
+      authors.map((author) => MapEntry(author.id, author.works.map((work) => work.id).toSet())),
+    ),
+    null: anonymousWorks.map((work) => work.id).toSet(),
+  };
+
   @override
   String toString() =>
       'LibraryCatalog{authors: ${authors.length}, anonymousWorks: ${anonymousWorks.length}}';

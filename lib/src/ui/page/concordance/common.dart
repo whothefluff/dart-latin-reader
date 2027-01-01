@@ -79,10 +79,11 @@ String lemmaDetails(LemmaChoice lemma) {
   };
 }
 
-/// "All authors & works", or "2 sources, 7 works"
-String selectionSummary(LibrarySelection selection) {
-  final works = selection.allWorkIds.length;
-  final sources = selection.sourceCount;
+/// "All authors & works", or "2 sources, 7 works" by the current [catalog], if it's there already
+String selectionSummary(LibrarySelection selection, LibraryCatalog? catalog) {
+  final current = catalog == null ? selection : selection.reconciledWith(catalog);
+  final works = current.allWorkIds.length;
+  final sources = current.sourceCount;
   return selection.isEmpty
       ? 'All authors & works'
       : '$sources source${sources == 1 ? '' : 's'}, $works work${works == 1 ? '' : 's'}';
@@ -131,11 +132,15 @@ String partLabel(WorkIndexEntry subdivision) =>
 /// Where and how [query] searches, e.g. All authors & works · macrons · following word
 ///
 /// A part without a [currentSubdivisionOfThePart] keeps the label of its pick.
-String describeScope(ConcordanceQuery query, WorkIndexEntry? currentSubdivisionOfThePart) => [
+String describeScope(
+  ConcordanceQuery query,
+  LibraryCatalog? catalog,
+  WorkIndexEntry? currentSubdivisionOfThePart,
+) => [
   if (currentSubdivisionOfThePart != null)
     partLabel(currentSubdivisionOfThePart)
   else
-    query.part?.labelWhenPicked ?? selectionSummary(query.selection),
+    query.part?.labelWhenPicked ?? selectionSummary(query.selection, catalog),
   if (query.matchMacrons) 'macrons',
   ?_titlesNote(query.titles),
   if (query.sort != ConcordanceSort.textOrder) 'by ${sortLabel(query.sort).toLowerCase()}',

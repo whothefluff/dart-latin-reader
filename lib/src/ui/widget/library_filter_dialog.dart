@@ -22,7 +22,7 @@ class _LibraryFilterDialogState() extends State<LibraryFilterDialog> {
   //
   final _searchController = TextEditingController();
   var _query = '';
-  late LibrarySelection _draft = widget.selection;
+  late LibrarySelection _draft = widget.selection.reconciledWith(widget.catalog);
 
   @override
   void dispose() {

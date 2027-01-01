@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart' show immutable;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../logger.dart';
+import '../library/catalog_api.dart';
 
 part 'library_selection_api.g.dart';
 
@@ -96,6 +97,22 @@ class LibrarySelection {
       works.removeAll(workIds);
     }
     return LibrarySelection(next);
+  }
+
+  /// Returns the selected works that [catalog] has, each under an author of its own there.
+  LibrarySelection reconciledWith(LibraryCatalog catalog) {
+    final current = catalog.workIdsByAuthorId;
+    final worksUnderAnotherAuthor = _byAuthor.entries.expand(
+      (bucket) => bucket.value.difference(current[bucket.key] ?? const {}),
+    );
+    return LibrarySelection(
+      current.map(
+        (authorId, works) => MapEntry(
+          authorId,
+          works.intersection({...worksOf(authorId), ...worksUnderAnotherAuthor}),
+        ),
+      ),
+    );
   }
 
   /// Work IDs by author ID, with works that have no author under `''`
