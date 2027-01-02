@@ -13918,9 +13918,8 @@ libitum,0,libet,,False
 libitum,1,libita,,False
 Libonis,0,Libo2,,False
 librariorum,0,librarium,,False
-librariorum,1,librarius,,False
-librariorum,2,librarius1,,False
-librariorum,3,librarius2,,False
+librariorum,1,librarius1,,False
+librariorum,2,librarius2,,False
 libratum,0,libro,,False
 libri,0,liber4,,False
 librilibus,0,librile,,False
@@ -22967,6 +22966,7 @@ seri,1,sero1,,False
 seri,2,sero2,,False
 seri,3,serum,,False
 seri,4,serus,,False
+seri,5,serus,serum,False
 serio,0,serio,,False
 serio,1,serium,,False
 serio,2,serius1,,False
@@ -22982,6 +22982,7 @@ sero,2,sero3,,False
 sero,3,sero4,,False
 sero,4,serum,,False
 sero,5,serus,,False
+sero,6,serus,serum,False
 serpens,0,serpens,,False
 serpens,1,serpo,,False
 serpentibus,0,serpens,,False
@@ -22992,7 +22993,8 @@ sertis,2,sertaCampanica2,,False
 Sertorio,0,Sertorius,,False
 serum,0,serum,,False
 serum,1,serus,,False
-Serum,2,Seres,,False
+serum,2,serus,serum,False
+Serum,3,Seres,,False
 serunt,0,sero1,,False
 serunt,1,sero2,,False
 serva,0,serva,,False
@@ -25331,6 +25333,7 @@ Triviam,1,Trivia,,False
 trivio,0,trivium,,False
 trivio,1,trivius,,False
 Troia,0,Troius,,False
+Troia,1,Troja,,False
 Troicaque,0,Troicus,,False
 troiugenum,0,,,False
 troucillum,0,,,False
